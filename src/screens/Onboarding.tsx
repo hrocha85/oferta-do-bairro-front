@@ -33,10 +33,10 @@ export default function Onboarding() {
 
   return (
     <Tela aba={false}>
-      <Box sx={{ px: '18px', pt: '6px', pb: 3 }}>
+      <Box sx={{ maxWidth: 640, mx: 'auto', px: { xs: '18px', md: '28px' }, pt: { xs: '6px', md: '16px' }, pb: 4 }}>
         <Logo size={30} />
-        <Typography variant="h3" component="h1" sx={{ fontSize: 27, mt: '12px', mb: '10px' }}>Boas-vindas! As ofertas do seu bairro num lugar só.</Typography>
-        <Box sx={{ display: 'flex', gap: '10px' }}>
+        <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 26, md: 30 }, mt: '14px', mb: '12px' }}>Boas-vindas! As ofertas do seu bairro num lugar só.</Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           <Box sx={PASSO}><Box sx={NUM}>1</Box><Art name="phoneIg" w={70} /><Typography sx={{ fontSize: 18 }}><b>A gente junta</b> as ofertas dos mercados perto de você</Typography></Box>
           <Box sx={PASSO}><Box sx={NUM}>2</Box><Art name="neighbors" w={112} h={70} /><Typography sx={{ fontSize: 18 }}><b>Os vizinhos confirmam</b> o preço com um joinha</Typography></Box>
         </Box>

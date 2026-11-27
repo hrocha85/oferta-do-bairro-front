@@ -1,4 +1,4 @@
-import { Box, ButtonBase, InputAdornment, InputBase, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, InputAdornment, InputBase, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CartaoOferta } from '../components/CartaoOferta';
@@ -44,8 +44,8 @@ export default function Home() {
 
   return (
     <Tela>
-      <Box sx={{ px: '18px', pb: 2 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: '4px', mb: '10px' }}>
+      <Box sx={{ px: { xs: '18px', md: '28px' }, py: { xs: 0, md: 1 }, pb: 3 }}>
+        <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mt: '4px', mb: '10px' }}>
           <Logo size={22} />
           <Pill onClick={() => nav('/boas-vindas')} sx={{ bgcolor: c.azulClaro, color: c.azulNoite, fontSize: 16, px: '12px', py: '4px', minHeight: 40, whiteSpace: 'nowrap' }} aria-label={`Bairro: ${e.bairro || 'Vila Esperança'}. Trocar bairro`}>
             <Icon name="map" size={20} /> {e.bairro || 'Vila Esperança'}
@@ -56,7 +56,7 @@ export default function Home() {
           startAdornment={<InputAdornment position="start"><Icon name="search" size={26} color={c.azul} /></InputAdornment>}
           sx={{ bgcolor: '#fff', border: `2.5px solid ${c.azul}`, borderRadius: '18px', height: 62, px: '14px', fontSize: 20, boxShadow: `0 3px 0 ${c.azulClaro}`, '& .MuiInputAdornment-root': { mr: '10px' }, '& input': { p: 0, textOverflow: 'ellipsis' }, '& input::-webkit-search-cancel-button': { display: 'none' }, '& input::placeholder': { color: c.cinza, opacity: 1 } }} />
         {!buscando && <InstalarPwaBanner />}
-        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', mt: '12px' }} role="group" aria-label="Categorias">
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' }, gap: '10px', mt: '12px' }} role="group" aria-label="Categorias">
           {CATS.map((k) => {
             const on = categoria === k.id;
             return (
@@ -69,13 +69,13 @@ export default function Home() {
         </Box>
 
         {!buscando && (<>
-          <Typography variant="sec" component="h2" sx={{ mt: '14px', mb: '8px' }}>Destaques do dia</Typography>
-          <Box sx={{ display: 'flex', gap: '12px', overflowX: 'auto', mr: '-18px', pr: '18px', scrollSnapType: 'x mandatory', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
+          <Typography variant="sec" component="h2" sx={{ mt: '16px', mb: '8px' }}>Destaques do dia</Typography>
+          <Box sx={{ display: 'flex', gap: '12px', overflowX: 'auto', mr: { xs: '-18px', md: 0 }, pr: { xs: '18px', md: 0 }, scrollSnapType: 'x mandatory', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
             {destaques.map((o, i) => {
               const m = mercado(o.mercadoId);
               const escuro = i % 2 === 0;
               return (
-                <ButtonBase key={o.id} onClick={() => nav(`/oferta/${o.id}`)} sx={{ flex: 'none', width: 322, borderRadius: '20px', bgcolor: escuro ? c.azulNoite : c.laranja, color: escuro ? '#fff' : c.grafite, p: '14px', display: 'flex', gap: '12px', justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', scrollSnapAlign: 'start', fontFamily: 'inherit' }}>
+                <ButtonBase key={o.id} onClick={() => nav(`/oferta/${o.id}`)} sx={{ flex: 'none', width: { xs: 322, md: 340 }, borderRadius: '20px', bgcolor: escuro ? c.azulNoite : c.laranja, color: escuro ? '#fff' : c.grafite, p: '14px', display: 'flex', gap: '12px', justifyContent: 'flex-start', alignItems: 'flex-start', textAlign: 'left', scrollSnapAlign: 'start', fontFamily: 'inherit' }}>
                   <FotoOferta o={o} w={128} h={104} artW={80} bg="#fff" />
                   <Box>
                     <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.25 }}>{o.nome}</Typography>
@@ -88,19 +88,19 @@ export default function Home() {
           </Box>
         </>)}
 
-        <Typography variant="sec" component="h2" sx={{ mt: '14px', mb: '8px' }}>
+        <Typography variant="sec" component="h2" sx={{ mt: '18px', mb: '10px' }}>
           {buscando ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}` : 'Ofertas perto de você'}
         </Typography>
-        <Stack spacing="12px">
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: 'repeat(3, 1fr)' }, gap: '12px' }}>
           {lista.map((o) => <CartaoOferta key={o.id} o={o} />)}
-          {!lista.length && (
-            <Box sx={{ textAlign: 'center', py: 3, bgcolor: c.azulClaro, borderRadius: '18px' }}>
-              <Art name="cameraTag" w={140} h={105} />
-              <Typography sx={{ fontWeight: 700, mt: 1 }}>Nenhuma oferta encontrada.</Typography>
-              <Typography sx={{ color: c.cinza, fontSize: 17, px: 2 }}>Viu esse produto barato? Mande a foto da etiqueta em Contribuir.</Typography>
-            </Box>
-          )}
-        </Stack>
+        </Box>
+        {!lista.length && (
+          <Box sx={{ textAlign: 'center', py: 3, bgcolor: c.azulClaro, borderRadius: '18px', mt: 2 }}>
+            <Art name="cameraTag" w={140} h={105} />
+            <Typography sx={{ fontWeight: 700, mt: 1 }}>Nenhuma oferta encontrada.</Typography>
+            <Typography sx={{ color: c.cinza, fontSize: 17, px: 2 }}>Viu esse produto barato? Mande a foto da etiqueta em Contribuir.</Typography>
+          </Box>
+        )}
       </Box>
     </Tela>
   );

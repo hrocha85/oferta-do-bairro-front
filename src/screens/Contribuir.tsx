@@ -65,7 +65,7 @@ export default function Contribuir() {
 
   return (
     <Tela aba={false}>
-      <Box sx={{ px: '18px', pb: 3 }}>
+      <Box sx={{ maxWidth: 640, mx: 'auto', px: { xs: '18px', md: '28px' }, py: { xs: 0, md: 1 }, pb: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Voltar />
           <Typography sx={{ fontSize: 17, fontWeight: 700, color: c.cinza }}>Passo {passo} de 3</Typography>
