@@ -1,5 +1,6 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useState } from 'react';
+import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
 import { useApp } from '../data/store';
@@ -75,7 +76,9 @@ export default function Perfil() {
         ))}
 
         <Box sx={{ mt: 3, pt: 2, borderTop: `2px solid ${c.borda}` }}>
-          <Typography sx={{ fontWeight: 700, mb: 1 }}>Como mostrar seu título</Typography>
+          <Typography sx={{ fontWeight: 700, mb: 1 }}>Aplicativo no celular</Typography>
+          <InstalarPwaBanner modo="perfil" />
+          <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>Como mostrar seu título</Typography>
           <ToggleButtonGroup exclusive value={genero} onChange={(_, v) => v && setGenero(v)} sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}>
             <ToggleButton value="f">Forma feminina</ToggleButton><ToggleButton value="m">Forma masculina</ToggleButton>
           </ToggleButtonGroup>

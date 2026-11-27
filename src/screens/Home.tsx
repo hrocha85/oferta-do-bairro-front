@@ -2,6 +2,7 @@ import { Box, ButtonBase, InputAdornment, InputBase, Stack, Typography } from '@
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CartaoOferta } from '../components/CartaoOferta';
+import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, FotoOferta, Icon, Logo, Pill, Preco } from '../components/ui';
 import { useApp } from '../data/store';
@@ -54,6 +55,7 @@ export default function Home() {
           inputProps={{ 'aria-label': 'O que você quer comprar hoje?', enterKeyHint: 'search' }}
           startAdornment={<InputAdornment position="start"><Icon name="search" size={26} color={c.azul} /></InputAdornment>}
           sx={{ bgcolor: '#fff', border: `2.5px solid ${c.azul}`, borderRadius: '18px', height: 62, px: '14px', fontSize: 20, boxShadow: `0 3px 0 ${c.azulClaro}`, '& .MuiInputAdornment-root': { mr: '10px' }, '& input': { p: 0, textOverflow: 'ellipsis' }, '& input::-webkit-search-cancel-button': { display: 'none' }, '& input::placeholder': { color: c.cinza, opacity: 1 } }} />
+        {!buscando && <InstalarPwaBanner />}
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', mt: '12px' }} role="group" aria-label="Categorias">
           {CATS.map((k) => {
             const on = categoria === k.id;
