@@ -1,0 +1,68 @@
+import type { ArtName } from '../art/art';
+
+export type Categoria = 'hortifruti' | 'acougue' | 'limpeza' | 'mercearia';
+export type Fonte = 'Instagram' | 'Site' | 'Comunidade';
+/** ia = foto gerada por IA (selo "Imagem ilustrativa"); comunidade = enviada por usuário (selo "Foto da comunidade") */
+export type TipoFoto = 'ia' | 'comunidade';
+
+export interface Mercado {
+  id: string;
+  nome: string;          // "Mercadinho Boa Vizinhança"
+  nomeCurto: string;     // "Boa Vizinhança"
+  distanciaM: number;
+  endereco: string;
+  abertoAgora: boolean;
+  horario: string;       // "até 21h" / "fecha às 21h"
+  arte: ArtName;
+  arteSemPlaca: ArtName;
+  pino: { x: number; y: number; cor?: 'verde' };
+  contato: { whatsapp?: string; telefone?: string; instagram?: string; site?: string };
+  /** dados inventados: links de contato não abrem de verdade */
+  ficticio: boolean;
+}
+
+export interface Oferta {
+  id: string;
+  mercadoId: string;
+  nome: string;
+  preco: number;
+  mediaBairro: number;
+  categoria: Categoria;
+  foto: TipoFoto;
+  arte?: ArtName;        // ilustração (IA ou comunidade de exemplo)
+  fotoUrl?: string;      // foto real enviada (dataURL ou URL da API)
+  fonte: Fonte;
+  validade?: string;     // "30/11"
+  confirmacoes: number;
+  destaque?: boolean;
+  criadaPeloUsuario?: boolean;
+}
+
+export interface Avaliacao { id: string; mercadoId: string; autor: string; nota: number; texto: string; quando: string }
+export interface Comentario { id: string; ofertaId: string; autor: string; texto: string; quando: string; foto?: ArtName }
+
+export interface Nivel { id: 'n1' | 'n2' | 'n3' | 'n4' | 'n5'; nome: string; feminino: string; masculino: string; min: number; max: number | null }
+export interface Conquista { id: 'b_star' | 'b_eye' | 'b_sun' | 'b_radar' | 'b_box'; nome: string; regra: string }
+
+export interface Usuario { nome: string; genero: 'f' | 'm'; pontosIniciais: number; conquistas: Conquista['id'][] }
+
+export interface Atividade { id: string; tipo: 'foto' | 'joinha' | 'reporte' | 'comentario' | 'oferta'; titulo: string; detalhe: string; pontos: number; quando: string; pendente?: boolean }
+export interface ItemLista { id: string; texto: string; feito: boolean }
+
+/** Estado do usuário salvo localmente (localStorage) */
+export interface EstadoUsuario {
+  versao: 1;
+  onboardingFeito: boolean;
+  bairro: string;
+  favoritos: string[];
+  joinhas: Record<string, true>;
+  reportes: Record<string, 'acabou' | 'divergente'>;
+  ofertasSeguidas: string[];
+  mercadosSeguidos: string[];
+  pontos: number;
+  atividades: Atividade[];
+  lista: ItemLista[];
+  visaoLista: 'item' | 'mercado';
+  comentarios: Comentario[];
+  contribuicoes: Oferta[];
+}

@@ -1,0 +1,93 @@
+import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography } from '@mui/material';
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Tela } from '../components/Layout';
+import { Art, Icon } from '../components/ui';
+import { useApp } from '../data/store';
+import type { Categoria, Mercado } from '../data/types';
+import { distancia, norm } from '../data/util';
+import { abrirContato } from '../components/contato';
+import { c } from '../theme';
+
+const NOMES_CAT: Record<Categoria, string> = { hortifruti: 'Hortifrúti', acougue: 'Açougue', limpeza: 'Limpeza', mercearia: 'Mercearia' };
+
+function Pino({ m, n, sel, onClick }: { m: Mercado; n: number; sel: boolean; onClick: () => void }) {
+  const cor = sel ? c.laranja : m.pino.cor === 'verde' ? c.verde : c.azul;
+  return (
+    <ButtonBase onClick={onClick} aria-pressed={sel} aria-label={`${m.nomeCurto}: ${n} ofertas`}
+      sx={{ position: 'absolute', left: m.pino.x, top: m.pino.y, transform: `translate(-50%,-100%) scale(${sel ? 1.18 : 1})`, transformOrigin: 'bottom center', display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: sel ? 2 : 1, fontFamily: 'inherit', transition: 'transform .15s' }}>
+      <Box sx={{ bgcolor: cor, color: sel ? c.grafite : '#fff', border: '3px solid #fff', borderRadius: '16px', px: '10px', py: '3px', fontWeight: 700, fontSize: 17, boxShadow: '0 2px 6px #0003', whiteSpace: 'nowrap' }}>{n} ofertas</Box>
+      <Box sx={{ width: 0, height: 0, borderLeft: '9px solid transparent', borderRight: '9px solid transparent', borderTop: `12px solid ${cor}`, mt: '-2px' }} />
+      <Box sx={{ bgcolor: '#fffd', borderRadius: '6px', px: '6px', fontSize: 15, fontWeight: 700, color: c.grafite, mt: '2px', whiteSpace: 'nowrap' }}>{m.nomeCurto}</Box>
+    </ButtonBase>
+  );
+}
+
+export default function Mapa() {
+  const { cat, ofertas, avisar } = useApp();
+  const nav = useNavigate();
+  const [selId, setSel] = useState('boa-vizinhanca');
+  const [ate1km, setAte1km] = useState(true);
+  const [aberto, setAberto] = useState(false);
+  const [categoria, setCategoria] = useState<Categoria | null>(null);
+  const [menu, setMenu] = useState<HTMLElement | null>(null);
+  const [q, setQ] = useState('');
+
+  const visiveis = useMemo(() => cat.mercados.map((m) => {
+    let os = ofertas.filter((o) => o.mercadoId === m.id);
+    if (categoria) os = os.filter((o) => o.categoria === categoria);
+    const t = norm(q.trim());
+    const casaNome = !t || norm(m.nome).includes(t);
+    if (t && !casaNome) os = os.filter((o) => norm(o.nome).includes(t));
+    const ok = (!ate1km || m.distanciaM <= 1000) && (!aberto || m.abertoAgora) && os.length > 0;
+    return { m, n: os.length, ok };
+  }).filter((x) => x.ok), [cat.mercados, ofertas, categoria, q, ate1km, aberto]);
+
+  const sel = visiveis.find((v) => v.m.id === selId) ?? visiveis[0];
+
+  return (
+    <Tela fundo={<Box sx={{ position: 'absolute', inset: 0, '& svg': { width: '100%', height: '100%' } }}><Art name="mapBg" w={390} h={844} sx={{ width: '100%', height: '100%' }} /></Box>}>
+      <Box sx={{ position: 'absolute', inset: 0, top: -40 }}>
+        {visiveis.map(({ m, n }) => <Pino key={m.id} m={m} n={n} sel={sel?.m.id === m.id} onClick={() => setSel(m.id)} />)}
+      </Box>
+      <Box sx={{ position: 'absolute', left: 16, right: 16, top: 10, zIndex: 3 }}>
+        <InputBase value={q} onChange={(ev) => setQ(ev.target.value)} placeholder="Buscar mercado ou produto" type="search" fullWidth
+          inputProps={{ 'aria-label': 'Buscar mercado ou produto' }}
+          startAdornment={<InputAdornment position="start"><Icon name="search" size={26} color={c.azul} /></InputAdornment>}
+          sx={{ bgcolor: '#fff', borderRadius: '18px', height: 60, px: '14px', fontSize: 20, boxShadow: '0 4px 14px #0003', border: `2px solid ${c.borda}`, '& input::placeholder': { color: c.cinza, opacity: 1 } }} />
+        <Box sx={{ display: 'flex', gap: '8px', mt: '10px', overflowX: 'auto', scrollbarWidth: 'none' }}>
+          {[
+            { l: 'Até 1 km', on: ate1km, f: () => setAte1km((v) => !v) },
+            { l: 'Aberto agora', on: aberto, f: () => setAberto((v) => !v) },
+          ].map((x) => <Chip key={x.l} label={x.l} onClick={x.f} aria-pressed={x.on} sx={chip(x.on)} />)}
+          <Chip label={categoria ? NOMES_CAT[categoria] : 'Categorias'} onClick={(ev) => setMenu(ev.currentTarget)} aria-haspopup="menu" sx={chip(!!categoria)} />
+          <Menu anchorEl={menu} open={!!menu} onClose={() => setMenu(null)}>
+            <MenuItem onClick={() => { setCategoria(null); setMenu(null); }}>Todas as categorias</MenuItem>
+            {(Object.keys(NOMES_CAT) as Categoria[]).map((k) => <MenuItem key={k} selected={categoria === k} onClick={() => { setCategoria(k); setMenu(null); }}>{NOMES_CAT[k]}</MenuItem>)}
+          </Menu>
+        </Box>
+      </Box>
+      <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 3, bgcolor: '#fff', borderRadius: '26px 26px 0 0', boxShadow: '0 -6px 20px #0003', p: '10px 18px 16px' }}>
+        <Box sx={{ width: 56, height: 6, borderRadius: 3, bgcolor: '#C9D0DA', mx: 'auto', mb: '10px' }} />
+        {sel ? (<>
+          <Box sx={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <Art name={sel.m.arte} w={84} h={70} />
+            <Box>
+              <Typography variant="h4" component="h2" sx={{ fontSize: 24 }}>{sel.m.nome}</Typography>
+              <Typography sx={{ fontSize: 18, mt: '2px' }}><Box component="b" sx={{ color: sel.m.abertoAgora ? c.verde : c.vermelho }}>{sel.m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {sel.m.abertoAgora ? sel.m.horario.replace('até', 'fecha às') : sel.m.horario}</Typography>
+              <Typography sx={{ fontSize: 18, color: c.cinza }}>{distancia(sel.m.distanciaM)} · {sel.n} ofertas {categoria || q ? 'nesse filtro' : 'ativas'}</Typography>
+            </Box>
+          </Box>
+          <Box sx={{ display: 'flex', gap: '10px', mt: '12px' }}>
+            <Button size="compact" sx={{ flex: 1 }} onClick={() => nav(`/mercado/${sel.m.id}`)}>Ver ofertas</Button>
+            <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
+          </Box>
+        </>) : (
+          <Typography sx={{ textAlign: 'center', py: 2, fontWeight: 700 }}>Nenhum mercado com esses filtros. Tente tirar um filtro.</Typography>
+        )}
+      </Box>
+    </Tela>
+  );
+}
+
+const chip = (on: boolean) => ({ bgcolor: on ? c.azulNoite : '#fff', color: on ? '#fff' : c.grafite, border: `2px solid ${on ? c.azulNoite : c.borda}`, boxShadow: '0 2px 6px #0002', flex: 'none', minHeight: 44, '&:hover': { bgcolor: on ? c.azulNoite : '#f4f6f9' } });

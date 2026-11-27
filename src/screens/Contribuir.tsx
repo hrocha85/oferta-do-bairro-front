@@ -1,0 +1,125 @@
+import { Box, Button, Checkbox, FormControlLabel, InputAdornment, MenuItem, TextField, Typography } from '@mui/material';
+import { useRef, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Tela } from '../components/Layout';
+import { Art, Icon, Selo, Voltar } from '../components/ui';
+import { useApp } from '../data/store';
+import type { Categoria, Oferta } from '../data/types';
+import { brl } from '../data/util';
+import { c } from '../theme';
+
+/** Reduz a foto para caber no localStorage (lado maior 640 px, JPEG). */
+async function reduzir(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = url; });
+    const k = Math.min(1, 640 / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    cv.getContext('2d')!.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', 0.72);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+const NUM = (ativo: boolean, feito: boolean) => ({ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 20, flex: 'none', bgcolor: feito ? c.verde : ativo ? c.azul : c.azulClaro, color: feito || ativo ? '#fff' : c.azulNoite });
+
+function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: boolean; feito: boolean; titulo: string; sub?: ReactNode; children?: ReactNode }) {
+  return (
+    <Box component="section" aria-current={ativo ? 'step' : undefined} sx={{ border: ativo ? `3px solid ${c.azul}` : `2px solid ${c.borda}`, borderRadius: ativo ? '20px' : '18px', p: '10px 12px', mt: ativo ? '10px' : '8px', bgcolor: '#fff' }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: ativo ? '10px' : '12px' }}>
+        <Box sx={NUM(ativo, feito)}>{feito ? <Icon name="check" size={22} /> : n}</Box>
+        <Box><Typography sx={{ fontWeight: 700, fontSize: ativo ? 20 : 19 }}>{titulo}</Typography>{sub && !ativo && <Typography sx={{ fontSize: 16, color: c.cinza }}>{sub}</Typography>}</Box>
+      </Box>
+      {ativo && children}
+    </Box>
+  );
+}
+
+export default function Contribuir() {
+  const { cat, set, pontuar, avisar } = useApp();
+  const nav = useNavigate();
+  const [passo, setPasso] = useState(1);
+  const [foto, setFoto] = useState<string | null>(null);
+  const [mercadoId, setMercadoId] = useState(cat.mercados[0].id);
+  const [produto, setProduto] = useState('');
+  const [preco, setPreco] = useState('');
+  const [categoria, setCategoria] = useState<Categoria>('mercearia');
+  const [aceite, setAceite] = useState(false);
+  const camRef = useRef<HTMLInputElement>(null);
+  const galRef = useRef<HTMLInputElement>(null);
+
+  const valor = Number(preco.replace(/[^\d,.]/g, '').replace(',', '.'));
+  const passo2ok = produto.trim().length >= 2 && valor > 0;
+  const m = cat.mercados.find((x) => x.id === mercadoId)!;
+
+  const escolher = async (f?: File) => {
+    if (!f) return;
+    try { setFoto(await reduzir(f)); setPasso(2); } catch { avisar('Não deu para abrir essa foto. Tente outra.'); }
+  };
+  const publicar = () => {
+    const o: Oferta = { id: 'u-' + Date.now().toString(36), mercadoId, nome: produto.trim(), preco: valor, mediaBairro: valor, categoria, foto: 'comunidade', fotoUrl: foto ?? undefined, fonte: 'Comunidade', confirmacoes: 0, criadaPeloUsuario: true };
+    set((s) => ({ ...s, contribuicoes: [o, ...s.contribuicoes] }));
+    pontuar({ tipo: 'foto', titulo: `Foto da etiqueta: ${o.nome}`, detalhe: m.nomeCurto, pontos: cat.pontos.foto });
+    avisar(`Oferta publicada! +${cat.pontos.foto} pontos.`);
+    nav(`/oferta/${o.id}`, { replace: true });
+  };
+
+  return (
+    <Tela aba={false}>
+      <Box sx={{ px: '18px', pb: 3 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Voltar />
+          <Typography sx={{ fontSize: 17, fontWeight: 700, color: c.cinza }}>Passo {passo} de 3</Typography>
+        </Box>
+        <Typography variant="h2" component="h1" sx={{ fontSize: 28, mt: '6px' }}>Contribuir com uma oferta</Typography>
+        <Typography sx={{ fontSize: 18, color: c.cinza }}>3 passos rápidos · ganhe <Box component="b" sx={{ color: c.laranjaTexto }}>+{cat.pontos.foto} pontos</Box> por foto verificada</Typography>
+
+        <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(ev) => escolher(ev.target.files?.[0])} />
+        <input ref={galRef} type="file" accept="image/*" hidden onChange={(ev) => escolher(ev.target.files?.[0])} />
+
+        <Passo n={1} ativo={passo === 1} feito={passo > 1 && !!foto} titulo="Tire a foto ou use a galeria" sub={foto ? <Box component="span" onClick={() => setPasso(1)} sx={{ color: c.azul, textDecoration: 'underline', cursor: 'pointer' }}>Trocar a foto</Box> : undefined}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', mt: '4px' }}>
+            {foto ? <Box sx={{ position: 'relative', width: 150, height: 112, borderRadius: '12px', overflow: 'hidden', flex: 'none' }}><Box component="img" src={foto} alt="Sua foto" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /><Selo tipo="comunidade" /></Box>
+              : <Art name="cameraTag" w={88} h={112} />}
+            <Typography sx={{ fontSize: 17, lineHeight: 1.25 }}>Mostre a <b>etiqueta com o preço</b> e o produto. Sem pessoas na foto.</Typography>
+          </Box>
+          <Box sx={{ display: 'flex', gap: '10px', mt: '6px' }}>
+            <Button size="compact" sx={{ flex: 1 }} startIcon={<Icon name="camera" size={24} />} onClick={() => camRef.current?.click()}>Tirar foto</Button>
+            <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="gallery" size={24} />} onClick={() => galRef.current?.click()}>Galeria</Button>
+          </Box>
+        </Passo>
+
+        <Passo n={2} ativo={passo === 2} feito={passo > 2} titulo="Mercado, produto e preço" sub={passo > 2 ? `${m.nomeCurto} · ${produto} · ${brl(valor)}` : 'Ex.: Boa Vizinhança · Café 500 g · R$\u00a012,90'}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '12px', mt: '12px' }}>
+            <TextField select label="Mercado" value={mercadoId} onChange={(ev) => setMercadoId(ev.target.value)}>
+              {cat.mercados.map((x) => <MenuItem key={x.id} value={x.id}>{x.nomeCurto}</MenuItem>)}
+            </TextField>
+            <TextField label="Produto" placeholder="Ex.: Café 500 g" value={produto} onChange={(ev) => setProduto(ev.target.value)} />
+            <TextField label="Preço" placeholder="12,90" value={preco} onChange={(ev) => setPreco(ev.target.value)} slotProps={{ htmlInput: { inputMode: 'decimal' }, input: { startAdornment: <InputAdornment position="start">R$</InputAdornment> } }} />
+            <TextField select label="Categoria" value={categoria} onChange={(ev) => setCategoria(ev.target.value as Categoria)}>
+              <MenuItem value="hortifruti">Hortifrúti</MenuItem><MenuItem value="acougue">Açougue</MenuItem><MenuItem value="limpeza">Limpeza</MenuItem><MenuItem value="mercearia">Mercearia</MenuItem>
+            </TextField>
+            <Box sx={{ display: 'flex', gap: '10px' }}>
+              <Button variant="outlined" size="compact" sx={{ flex: 1 }} onClick={() => setPasso(1)}>Voltar</Button>
+              <Button size="compact" sx={{ flex: 1 }} disabled={!passo2ok} onClick={() => setPasso(3)}>Continuar</Button>
+            </Box>
+          </Box>
+        </Passo>
+
+        <Passo n={3} ativo={passo === 3} feito={false} titulo="Publicar">
+          <FormControlLabel sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 18, pt: '8px' } }}
+            control={<Checkbox checked={aceite} onChange={(ev) => setAceite(ev.target.checked)} sx={{ '& svg': { fontSize: 34 } }} />}
+            label="Li o aviso abaixo. A foto fica pública e eu respondo pelo que envio." />
+          <Button fullWidth sx={{ mt: 1 }} disabled={!aceite || !foto || !passo2ok} onClick={publicar}>Publicar oferta</Button>
+        </Passo>
+
+        <Box sx={{ bgcolor: c.laranjaClaro, border: `2px solid ${c.laranja}`, borderRadius: '18px', p: '10px 12px', mt: '10px', fontSize: 17, lineHeight: 1.3, '& > div': { display: 'flex', gap: '6px' } }}>
+          <Typography component="h2" sx={{ fontWeight: 700, fontSize: 19, color: c.grafite, mb: '4px' }}>Antes de enviar, combinado?</Typography>
+          <div><Icon name="check" size={20} color={c.verde} /><span><b>Pode:</b> etiqueta, gôndola e produto.</span></div>
+          <div><Icon name="x" size={20} color={c.vermelho} /><span><b>Não pode:</b> pessoas, rostos e documentos.</span></div>
+          <div><Icon name="blur" size={20} color={c.azulNoite} /><span>Rostos e pessoas são desfocados sozinhos.</span></div>
+          <div><Icon name="shield" size={20} color={c.azulNoite} /><span>A foto fica pública com o selo “Foto da comunidade”, e você responde pelo que envia.</span></div>
+        </Box>
+      </Box>
+    </Tela>
+  );
+}
