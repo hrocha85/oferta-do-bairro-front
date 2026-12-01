@@ -74,34 +74,57 @@ export default function Lista() {
 
   return (
     <Tela>
-      <Box sx={{ px: '18px', pb: 2 }}>
-        <Typography variant="h1" sx={{ fontSize: 30, mt: '4px' }}>Minha lista</Typography>
-        <Box component="form" onSubmit={adicionar} sx={{ display: 'flex', gap: '8px', mt: '8px' }}>
-          <TextField fullWidth value={novo} onChange={(ev) => setNovo(ev.target.value)} placeholder="Ex.: leite, sabão em pó" slotProps={{ htmlInput: { 'aria-label': 'Item para comprar', enterKeyHint: 'done' } }} />
-          <Button type="submit" size="compact" sx={{ width: 118, flex: 'none', minHeight: 56 }}>Adicionar</Button>
-        </Box>
-        <ToggleButtonGroup exclusive value={e.visaoLista} onChange={(_, v) => v && set((s) => ({ ...s, visaoLista: v }))} aria-label="Agrupar a lista"
-          sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px', mt: '10px' }}>
-          <ToggleButton value="item">Por item</ToggleButton>
-          <ToggleButton value="mercado">Por mercado</ToggleButton>
-        </ToggleButtonGroup>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, py: { xs: 0, md: 3 }, pb: 5 }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: 28, md: 34 }, mt: '4px' }}>Minha lista</Typography>
 
-        {!e.lista.length && (
-          <Box sx={{ textAlign: 'center', mt: 3 }}><Art name="mercearia" w={96} /><Typography sx={{ fontWeight: 700 }}>Sua lista está vazia.</Typography><Typography sx={{ color: c.cinza }}>Escreva o que precisa comprar e a gente mostra onde está mais barato.</Typography></Box>
-        )}
-        {e.visaoLista === 'mercado'
-          ? grupos.map(({ m, ls }) => <Box key={m?.id ?? '_'} sx={GRUPO}><Cabecalho m={m} ls={ls} />{ls.map((l) => <LinhaItem key={l.item.id} l={l} />)}</Box>)
-          : !!linhas.length && <Box sx={GRUPO}>{linhas.map((l) => <LinhaItem key={l.item.id} l={l} mostrarMercado />)}</Box>}
+        <Box sx={{ display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '1fr 360px' }, gap: { md: 4 }, alignItems: 'start', mt: '8px' }}>
+          {/* Coluna 1: Adicionar itens e listagem */}
+          <Box>
+            <Box component="form" onSubmit={adicionar} sx={{ display: 'flex', gap: '8px' }}>
+              <TextField fullWidth value={novo} onChange={(ev) => setNovo(ev.target.value)} placeholder="Ex.: leite, sabão em pó" slotProps={{ htmlInput: { 'aria-label': 'Item para comprar', enterKeyHint: 'done' } }} />
+              <Button type="submit" size="compact" sx={{ width: 118, flex: 'none', minHeight: 56 }}>Adicionar</Button>
+            </Box>
+            <ToggleButtonGroup exclusive value={e.visaoLista} onChange={(_, v) => v && set((s) => ({ ...s, visaoLista: v }))} aria-label="Agrupar a lista"
+              sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px', mt: '12px' }}>
+              <ToggleButton value="item">Por item</ToggleButton>
+              <ToggleButton value="mercado">Por mercado</ToggleButton>
+            </ToggleButtonGroup>
 
-        {!!e.lista.length && (
-          <Box sx={{ bgcolor: c.verdeClaro, borderRadius: '16px', p: '10px 14px', mt: '10px', fontSize: 19 }}>
-            <b>Total estimado: {brl(total)}</b>
-            {economia > 0 && <Box sx={{ color: c.verde, fontWeight: 700, fontSize: 18 }}>Você economiza cerca de {brl(economia)}</Box>}
-            <Box sx={{ fontSize: 15, color: c.grafite, mt: '2px' }}>Comparado à média de preço do bairro. Preços informativos.</Box>
+            {!e.lista.length && (
+              <Box sx={{ textAlign: 'center', mt: 4, py: 4, bgcolor: c.azulClaro, borderRadius: '18px' }}>
+                <Art name="mercearia" w={96} />
+                <Typography sx={{ fontWeight: 700, mt: 1 }}>Sua lista está vazia.</Typography>
+                <Typography sx={{ color: c.cinza, px: 2 }}>Escreva o que precisa comprar e a gente mostra onde está mais barato.</Typography>
+              </Box>
+            )}
+            {e.visaoLista === 'mercado'
+              ? grupos.map(({ m, ls }) => <Box key={m?.id ?? '_'} sx={GRUPO}><Cabecalho m={m} ls={ls} />{ls.map((l) => <LinhaItem key={l.item.id} l={l} />)}</Box>)
+              : !!linhas.length && <Box sx={GRUPO}>{linhas.map((l) => <LinhaItem key={l.item.id} l={l} mostrarMercado />)}</Box>}
+
+            {e.lista.some((i) => i.feito) && <Button variant="outlined" size="compact" fullWidth sx={{ mt: '14px' }} onClick={limparFeitos}>Tirar os itens marcados</Button>}
           </Box>
-        )}
-        {e.lista.some((i) => i.feito) && <Button variant="outlined" size="compact" fullWidth sx={{ mt: '10px' }} onClick={limparFeitos}>Tirar os itens marcados</Button>}
-        <Typography sx={{ fontSize: 15, color: c.cinza, mt: 1 }}>{cat.mercados.length} mercados comparados no seu bairro.</Typography>
+
+          {/* Coluna 2 no Desktop: Resumo de economia e totalizador */}
+          {!!e.lista.length && (
+            <Box sx={{ position: { md: 'sticky' }, top: { md: 92 }, mt: { xs: 2, md: 0 } }}>
+              <Box sx={{ bgcolor: c.verdeClaro, border: `2px solid ${c.verde}`, borderRadius: '20px', p: '16px', fontSize: 19 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: 24, color: c.azulNoite }}>Resumo da compra</Typography>
+                <Box sx={{ mt: 1.5 }}>
+                  <Typography sx={{ fontSize: 16, color: c.cinza }}>Total estimado:</Typography>
+                  <Typography sx={{ fontWeight: 800, fontSize: 32, color: c.azulNoite }}>{brl(total)}</Typography>
+                </Box>
+                {economia > 0 && (
+                  <Box sx={{ color: c.verde, fontWeight: 700, fontSize: 18, mt: 1, bgcolor: '#fff', p: '8px 12px', borderRadius: '12px' }}>
+                    Economia estimada: {brl(economia)}
+                  </Box>
+                )}
+                <Typography sx={{ fontSize: 14, color: c.cinza, mt: 1.5, lineHeight: 1.3 }}>
+                  Preços informativos comparados à média de preços de {cat.mercados.length} mercados do bairro.
+                </Typography>
+              </Box>
+            </Box>
+          )}
+        </Box>
       </Box>
     </Tela>
   );

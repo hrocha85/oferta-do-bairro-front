@@ -78,7 +78,14 @@ screenshots/            8 PNGs 390x844 @3x do build
 comparacao/             original (esq.) x app (dir.) por tela
 ```
 
-### Trocar o mock por uma API
+### Usar a API (`oferta-do-bairro-back`)
+
+1. Suba a API (`npm run dev` no repo `oferta-do-bairro-back`, porta 3333).
+2. Crie `.env.local` com `VITE_API_URL=http://localhost:3333` (veja `.env.example`) e rode `npm run dev`.
+
+Com a variável definida: o catálogo vem de `GET /api/catalogo`, a busca/categoria da Home de `GET /api/ofertas` e a contagem de ofertas por mercado do Mapa de `GET /api/mercados`. Sem a variável, ou se a API cair, o app usa os mocks e os filtros locais, como antes. As ofertas contribuídas pelo usuário continuam só no aparelho e são filtradas localmente. A Lista de compras ainda calcula o melhor preço no cliente (a API já tem `POST /api/lista/melhores-ofertas`).
+
+### Trocar o mock por outra API
 
 Toda leitura passa por `src/data/repository.ts`. Crie uma classe que implemente `CatalogoRepository.carregar(): Promise<Catalogo>` (por exemplo com `fetch('/api/…')`) e troque a instância `catalogoRepo`. O estado do usuário (joinhas, lista, pontos…) fica em `EstadoRepository`. Na versão com API, as ações de `store.tsx` (`toggleJoinha`, `pontuar`, publicar contribuição) viram chamadas ao backend, que passa a calcular pontos e confirmações (regras anti-fraude da Seção 4).
 

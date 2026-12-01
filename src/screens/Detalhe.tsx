@@ -53,7 +53,7 @@ export default function Detalhe() {
 
   return (
     <Tela aba={false} rodape={
-      <Box sx={{ flex: 'none', bgcolor: '#fff', borderTop: `2px solid ${c.borda}`, p: '10px 16px 18px', display: 'flex', gap: '10px' }}>
+      <Box sx={{ flex: 'none', bgcolor: '#fff', borderTop: `2px solid ${c.borda}`, p: '10px 16px 18px', display: { xs: 'flex', md: 'none' }, gap: '10px' }}>
         <Button color="success" sx={{ flex: 1, ...(dei && { bgcolor: c.verdeClaro, color: c.verde, border: `2.5px solid ${c.verde}`, '&:hover': { bgcolor: c.verdeClaro } }) }} aria-pressed={dei} onClick={() => toggleJoinha(o)} startIcon={dei ? <Icon name="check" size={26} /> : <Art name="thumbs" w={26} />}>
           {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
         </Button>
@@ -62,60 +62,80 @@ export default function Detalhe() {
         </Button>
       </Box>
     }>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: '2px 14px 6px' }}>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: { xs: '8px 16px 8px', md: '16px 28px 12px' } }}>
         <Voltar />
         <Pill onClick={seguir} aria-pressed={seguindo} sx={{ border: `2px solid ${seguindo ? c.vermelho : c.borda}`, bgcolor: seguindo ? '#FDECEA' : '#fff', color: c.grafite }}>
           <Icon name="heart" size={20} color={c.vermelho} /> {seguindo ? 'Seguindo' : 'Seguir item'}
         </Pill>
       </Box>
-      <Box sx={{ mx: '16px' }}><FotoOferta o={o} w="100%" h={176} artW={o.arte === 'coffeeSmall' ? 190 : 150} grande /></Box>
-      <Box sx={{ px: '18px', mt: '10px', pb: 3 }}>
-        <Typography variant="h1" sx={{ fontFamily: 'Atkinson Hyperlegible', fontWeight: 700, fontSize: 21, color: c.grafite, lineHeight: 1.3 }}>{o.nome}</Typography>
-        <Typography component={Link} to={`/mercado/${m.id}`} sx={{ fontSize: 17, color: c.cinza, textDecoration: 'none' }}>{m.nome} · {distancia(m.distanciaM)}</Typography>
-        <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '10px', mt: '2px' }}>
-          <Preco v={brl(o.preco)} size={44} />{o.validade && <Typography sx={{ fontSize: 17, color: c.cinza }}>válido até {o.validade}</Typography>}
-        </Box>
-        <Box sx={{ bgcolor: c.verdeClaro, borderRadius: '14px', p: '8px 12px', mt: '6px', fontSize: 18 }}>
-          {economia > 0.009 ? <><Box component="b" sx={{ color: c.verde }}>{brl(economia)} abaixo da média</Box> do bairro ({brl(o.mediaBairro)})</> : <>Preço na média do bairro ({brl(o.mediaBairro)})</>}
-          <Box sx={{ color: c.verde, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', fontSize: 17 }}><Icon name="check" size={20} /> Confirmado por {n} {n === 1 ? 'vizinho' : 'vizinhos'} hoje</Box>
-        </Box>
-        <Typography sx={{ fontSize: 16, mt: '4px', color: c.cinza }}>Preço informativo: confirme na loja.</Typography>
-        <Box sx={{ display: 'flex', gap: '8px', mt: '8px', alignItems: 'center' }}>
-          <Typography component="span" sx={{ fontSize: 17, width: 72, color: c.cinza }}>Fonte:</Typography>
-          {o.fonte === 'Comunidade'
-            ? <Box component="span" sx={{ ...SRC, textDecoration: 'none' }}><Icon name={fonteIcon} size={20} /> Comunidade</Box>
-            : <>
-              <ButtonBase sx={{ ...SRC, textDecoration: 'underline' }} onClick={() => abrirContato(m, 'instagram', avisar)}><Icon name="insta" size={20} /> Instagram</ButtonBase>
-              <ButtonBase sx={{ ...SRC, textDecoration: 'underline' }} onClick={() => abrirContato(m, 'site', avisar)}><Icon name="globe" size={20} /> Site</ButtonBase>
-            </>}
-        </Box>
-        <Box sx={{ display: 'flex', gap: '8px', mt: '8px', alignItems: 'center' }}>
-          <Typography component="span" sx={{ fontSize: 17, width: 72, color: c.cinza }}>Contato:</Typography>
-          <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'whatsapp', avisar)}><Icon name="chat" size={20} /> WhatsApp</ButtonBase>
-          <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'ligar', avisar)}><Icon name="phone" size={20} /> Ligar</ButtonBase>
+
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '440px 1fr' }, gap: { md: 4 }, px: { xs: '16px', md: '28px' }, pb: 5 }}>
+        {/* Coluna 1 no Desktop: Foto, Contatos e Ações de Confirmação */}
+        <Box>
+          <FotoOferta o={o} w="100%" h={220} artW={o.arte === 'coffeeSmall' ? 190 : 150} grande />
+
+          <Box sx={{ display: 'flex', gap: '8px', mt: '14px', alignItems: 'center' }}>
+            <Typography component="span" sx={{ fontSize: 17, width: 72, color: c.cinza }}>Fonte:</Typography>
+            {o.fonte === 'Comunidade'
+              ? <Box component="span" sx={{ ...SRC, textDecoration: 'none' }}><Icon name={fonteIcon} size={20} /> Comunidade</Box>
+              : <>
+                <ButtonBase sx={{ ...SRC, textDecoration: 'underline' }} onClick={() => abrirContato(m, 'instagram', avisar)}><Icon name="insta" size={20} /> Instagram</ButtonBase>
+                <ButtonBase sx={{ ...SRC, textDecoration: 'underline' }} onClick={() => abrirContato(m, 'site', avisar)}><Icon name="globe" size={20} /> Site</ButtonBase>
+              </>}
+          </Box>
+          <Box sx={{ display: 'flex', gap: '8px', mt: '8px', alignItems: 'center' }}>
+            <Typography component="span" sx={{ fontSize: 17, width: 72, color: c.cinza }}>Contato:</Typography>
+            <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'whatsapp', avisar)}><Icon name="chat" size={20} /> WhatsApp</ButtonBase>
+            <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'ligar', avisar)}><Icon name="phone" size={20} /> Ligar</ButtonBase>
+          </Box>
+
+          {/* Botões de Ação no Desktop (embaixo da foto) */}
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: '10px', mt: 3 }}>
+            <Button color="success" sx={{ flex: 1.2, minHeight: 56, ...(dei && { bgcolor: c.verdeClaro, color: c.verde, border: `2.5px solid ${c.verde}`, '&:hover': { bgcolor: c.verdeClaro } }) }} aria-pressed={dei} onClick={() => toggleJoinha(o)} startIcon={dei ? <Icon name="check" size={26} /> : <Art name="thumbs" w={26} />}>
+              {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
+            </Button>
+            <Button variant="outlined" color="error" sx={{ flex: 1, minHeight: 56 }} onClick={() => setReportar(true)} disabled={!!reportado} startIcon={<Art name="alert" w={24} />}>
+              {reportado ? 'Aviso enviado' : 'Acabou / Divergente'}
+            </Button>
+          </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: '8px' }}>
-          <Typography variant="sec" component="h2" sx={{ fontSize: 21 }}>Fotos da comunidade</Typography>
-          <Typography sx={{ fontSize: 17, color: c.azul, fontWeight: 700 }}>{fotos.length} {fotos.length === 1 ? 'foto' : 'fotos'}</Typography>
-        </Box>
-        {comentarios.map((k, i) => (
-          <Box key={k.id} sx={{ display: 'flex', gap: '10px', mt: '6px', ...(i > 0 && { borderTop: `1.5px solid ${c.borda}`, pt: '8px' }) }}>
-            {k.foto && <Box sx={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', height: 96, width: 140, flex: 'none' }}><Art name={k.foto} w={140} h={96} /><Selo tipo="comunidade" /></Box>}
-            <Box sx={{ flex: 1, fontSize: 17, lineHeight: 1.25 }}>
-              <Box sx={{ display: 'flex', gap: '6px', alignItems: 'center' }}><Art name="avatarAntonio" w={30} /><b>{k.autor}</b></Box>
-              “{k.texto}” <Box component="span" sx={{ fontSize: 15, color: c.cinza }}>· {k.quando}</Box>
-            </Box>
+        {/* Coluna 2 no Desktop: Detalhes, Preço, Economia e Comunidade */}
+        <Box sx={{ mt: { xs: '12px', md: 0 } }}>
+          <Typography variant="h1" sx={{ fontFamily: 'Atkinson Hyperlegible', fontWeight: 700, fontSize: { xs: 22, md: 26 }, color: c.grafite, lineHeight: 1.3 }}>{o.nome}</Typography>
+          <Typography component={Link} to={`/mercado/${m.id}`} sx={{ fontSize: 18, color: c.cinza, textDecoration: 'none', display: 'inline-block', mt: '2px' }}>{m.nome} · {distancia(m.distanciaM)}</Typography>
+          <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '10px', mt: '4px' }}>
+            <Preco v={brl(o.preco)} size={44} />{o.validade && <Typography sx={{ fontSize: 17, color: c.cinza }}>válido até {o.validade}</Typography>}
           </Box>
-        ))}
-        <Box sx={{ display: 'flex', gap: '8px', mt: '12px' }}>
-          <TextField fullWidth value={comentario} onChange={(ev) => setComentario(ev.target.value)} placeholder="Comente: tem estoque? preço certo?" slotProps={{ htmlInput: { 'aria-label': 'Escrever comentário', maxLength: 280 } }} />
-          <Button size="compact" sx={{ flex: 'none', px: 2 }} onClick={comentar} disabled={!comentario.trim()}>Enviar</Button>
+          <Box sx={{ bgcolor: c.verdeClaro, borderRadius: '14px', p: '10px 14px', mt: '8px', fontSize: 18 }}>
+            {economia > 0.009 ? <><Box component="b" sx={{ color: c.verde }}>{brl(economia)} abaixo da média</Box> do bairro ({brl(o.mediaBairro)})</> : <>Preço na média do bairro ({brl(o.mediaBairro)})</>}
+            <Box sx={{ color: c.verde, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', fontSize: 17, mt: '2px' }}><Icon name="check" size={20} /> Confirmado por {n} {n === 1 ? 'vizinho' : 'vizinhos'} hoje</Box>
+          </Box>
+          <Typography sx={{ fontSize: 16, mt: '4px', color: c.cinza }}>Preço informativo: confirme na loja.</Typography>
+
+          <Button variant="outlined" size="compact" fullWidth sx={{ mt: '14px', minHeight: 54 }} startIcon={<Icon name="list" size={24} />}
+            onClick={() => { set((s) => ({ ...s, lista: [...s.lista, { id: Date.now().toString(36), texto: o.nome, feito: false }] })); avisar('Item colocado na sua lista.'); }}>
+            Pôr na minha lista
+          </Button>
+
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: 3 }}>
+            <Typography variant="sec" component="h2" sx={{ fontSize: 21 }}>Fotos da comunidade</Typography>
+            <Typography sx={{ fontSize: 17, color: c.azul, fontWeight: 700 }}>{fotos.length} {fotos.length === 1 ? 'foto' : 'fotos'}</Typography>
+          </Box>
+          {comentarios.map((k, i) => (
+            <Box key={k.id} sx={{ display: 'flex', gap: '10px', mt: '8px', ...(i > 0 && { borderTop: `1.5px solid ${c.borda}`, pt: '8px' }) }}>
+              {k.foto && <Box sx={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', height: 96, width: 140, flex: 'none' }}><Art name={k.foto} w={140} h={96} /><Selo tipo="comunidade" /></Box>}
+              <Box sx={{ flex: 1, fontSize: 17, lineHeight: 1.25 }}>
+                <Box sx={{ display: 'flex', gap: '6px', alignItems: 'center' }}><Art name="avatarAntonio" w={30} /><b>{k.autor}</b></Box>
+                “{k.texto}” <Box component="span" sx={{ fontSize: 15, color: c.cinza }}>· {k.quando}</Box>
+              </Box>
+            </Box>
+          ))}
+          <Box sx={{ display: 'flex', gap: '8px', mt: 2 }}>
+            <TextField fullWidth value={comentario} onChange={(ev) => setComentario(ev.target.value)} placeholder="Comente: tem estoque? preço certo?" slotProps={{ htmlInput: { 'aria-label': 'Escrever comentário', maxLength: 280 } }} />
+            <Button size="compact" sx={{ flex: 'none', px: 3 }} onClick={comentar} disabled={!comentario.trim()}>Enviar</Button>
+          </Box>
         </Box>
-        <Button variant="outlined" size="compact" fullWidth sx={{ mt: '10px' }} startIcon={<Icon name="list" size={24} />}
-          onClick={() => { set((s) => ({ ...s, lista: [...s.lista, { id: Date.now().toString(36), texto: o.nome, feito: false }] })); avisar('Item colocado na sua lista.'); }}>
-          Pôr na minha lista
-        </Button>
       </Box>
 
       <Dialog open={reportar} onClose={() => setReportar(false)} fullWidth>

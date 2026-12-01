@@ -39,15 +39,6 @@ export function FotoOferta({ o, w, h, artW, bg = c.laranjaClaro, grande }: { o: 
   );
 }
 
-/** Faixa superior: o app é protótipo com dados fictícios (pílula das telas) */
-export function FaixaPrototipo() {
-  return (
-    <Box sx={{ height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-      <Box component="span" sx={{ bgcolor: c.grafite, color: '#fff', borderRadius: 99, px: '10px', py: '2px', fontSize: 13, fontWeight: 700, letterSpacing: '.2px' }}>Protótipo · dados fictícios</Box>
-    </Box>
-  );
-}
-
 export function Pill({ children, sx, onClick, ...rest }: BoxProps & { onClick?: () => void }) {
   const base = { display: 'inline-flex', alignItems: 'center', gap: '6px', borderRadius: 99, px: '14px', py: '6px', fontWeight: 700, fontSize: 17, minHeight: 48, fontFamily: 'inherit' } as const;
   if (onClick) return <ButtonBase onClick={onClick} sx={{ ...base, ...(sx as object) }} {...(rest as object)}>{children}</ButtonBase>;

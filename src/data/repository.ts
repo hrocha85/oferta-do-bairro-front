@@ -9,6 +9,7 @@ import ofertas from './mock/ofertas.json';
 import comunidade from './mock/comunidade.json';
 import gamificacao from './mock/gamificacao.json';
 import usuario from './mock/usuario.json';
+import { apiAtiva, carregarCatalogoApi } from './api';
 
 export interface Catalogo {
   mercados: Mercado[];
@@ -77,5 +78,18 @@ class EstadoLocalStorage implements EstadoRepository {
   limpar() { localStorage.removeItem(CHAVE); }
 }
 
-export const catalogoRepo: CatalogoRepository = new CatalogoMock();
+/** Catálogo vindo da API; se ela estiver fora do ar, cai no mock local para o app continuar funcionando. */
+class CatalogoApi implements CatalogoRepository {
+  private readonly fallback = new CatalogoMock();
+  async carregar(): Promise<Catalogo> {
+    try {
+      return await carregarCatalogoApi();
+    } catch (err) {
+      console.warn('[oferta-do-bairro] API indisponível, usando dados locais.', err);
+      return this.fallback.carregar();
+    }
+  }
+}
+
+export const catalogoRepo: CatalogoRepository = apiAtiva ? new CatalogoApi() : new CatalogoMock();
 export const estadoRepo: EstadoRepository = new EstadoLocalStorage();

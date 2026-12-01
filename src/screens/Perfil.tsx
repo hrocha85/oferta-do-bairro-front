@@ -1,5 +1,6 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useState } from 'react';
+import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
 import { useApp } from '../data/store';
@@ -17,70 +18,81 @@ export default function Perfil() {
 
   return (
     <Tela>
-      <Box sx={{ px: '18px', pb: 2 }}>
-        <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center', mt: '4px' }}>
-          <Box sx={{ position: 'relative', width: 96, height: 96, flex: 'none' }} aria-hidden>
-            <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', border: `6px solid ${c.laranja}`, bgcolor: c.azulClaro }} />
-            <Box sx={{ position: 'absolute', inset: '8px' }}><Art name="avatarLucia" w={80} /></Box>
-            <Box sx={{ position: 'absolute', right: -6, bottom: -4 }}><Art name={`medal_${atual.id}`} w={38} /></Box>
-          </Box>
-          <Box sx={{ flex: 1 }}>
-            <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{cat.usuario.nome}</Typography>
-            <Typography sx={{ fontWeight: 700, fontSize: 19, color: c.laranjaTexto }}>Nível {idx + 1} · {titulo(atual)}</Typography>
-            <Preco v={`${pontosFmt(e.pontos)} pontos`} size={28} sx={{ mt: '2px' }} />
-          </Box>
-        </Box>
-        <Box sx={{ mt: '8px' }}>
-          <LinearProgress variant="determinate" value={progresso} aria-label={`Progresso para o próximo nível: ${progresso}%`} />
-          <Typography sx={{ fontSize: 17, mt: '3px' }}>{prox ? <>Faltam <b>{pontosFmt(faltam)} pontos</b> para <b>{titulo(prox)}</b></> : <>Você chegou ao nível mais alto!</>}</Typography>
-        </Box>
-
-        <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: '8px', mb: '4px' }}>Seus níveis</Typography>
-        {cat.niveis.map((n, i) => {
-          const cur = i === idx, bloq = i > idx;
-          return (
-            <Box key={n.id} sx={{ display: 'flex', alignItems: 'center', gap: '10px', p: '4px 8px', borderRadius: '14px', fontSize: 18, ...(cur && { bgcolor: c.laranjaClaro, border: `2.5px solid ${c.laranja}` }) }}>
-              <Art name={bloq ? `medalLocked_${n.id}` : `medal_${n.id}`} w={40} />
-              <Box sx={{ flex: 1, fontWeight: 700, lineHeight: 1.15, color: bloq ? c.cinza : undefined }}>{n.nome}</Box>
-              {cur ? <Box component="b" sx={{ color: c.laranjaTexto, fontSize: 16 }}>Você está aqui</Box>
-                : i < idx ? <Box sx={{ color: c.verde, fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'center', gap: '6px' }}><Icon name="check" size={18} /> Feito</Box>
-                : <Box component="span" sx={{ color: c.cinza, fontSize: 16 }}>{faixa(n)}</Box>}
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, py: { xs: 0, md: 3 }, pb: 5 }}>
+        <Box sx={{ display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '1fr 1fr' }, gap: { md: 4 } }}>
+          {/* Coluna 1: Dados do Usuário e Níveis */}
+          <Box>
+            <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center', mt: '4px' }}>
+              <Box sx={{ position: 'relative', width: 96, height: 96, flex: 'none' }} aria-hidden>
+                <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', border: `6px solid ${c.laranja}`, bgcolor: c.azulClaro }} />
+                <Box sx={{ position: 'absolute', inset: '8px' }}><Art name="avatarLucia" w={80} /></Box>
+                <Box sx={{ position: 'absolute', right: -6, bottom: -4 }}><Art name={`medal_${atual.id}`} w={38} /></Box>
+              </Box>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{cat.usuario.nome}</Typography>
+                <Typography sx={{ fontWeight: 700, fontSize: 19, color: c.laranjaTexto }}>Nível {idx + 1} · {titulo(atual)}</Typography>
+                <Preco v={`${pontosFmt(e.pontos)} pontos`} size={28} sx={{ mt: '2px' }} />
+              </Box>
             </Box>
-          );
-        })}
+            <Box sx={{ mt: '8px' }}>
+              <LinearProgress variant="determinate" value={progresso} aria-label={`Progresso para o próximo nível: ${progresso}%`} />
+              <Typography sx={{ fontSize: 17, mt: '3px' }}>{prox ? <>Faltam <b>{pontosFmt(faltam)} pontos</b> para <b>{titulo(prox)}</b></> : <>Você chegou ao nível mais alto!</>}</Typography>
+            </Box>
 
-        <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: '8px', mb: '4px' }}>Suas conquistas</Typography>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-          {cat.conquistas.map((b) => {
-            const tem = cat.usuario.conquistas.includes(b.id);
-            return (
-              <ButtonBase key={b.id} onClick={() => setConquista(b)} aria-label={`${b.nome}: ${tem ? 'conquistada' : 'bloqueada'}`}
-                sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', textAlign: 'center', gap: '2px', fontSize: 15, fontWeight: 700, lineHeight: 1.1, width: 66, color: tem ? c.grafite : c.cinza, fontFamily: 'inherit', borderRadius: '10px', py: '2px' }}>
-                <Art name={tem ? `medal_${b.id}` : `medalLocked_${b.id}`} w={50} /><span>{b.nome}</span>
-              </ButtonBase>
-            );
-          })}
-        </Box>
-
-        <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: '12px', mb: '4px', position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Suas contribuições</Typography>
-        {e.atividades.map((a, i) => (
-          <Box key={a.id} sx={{ display: 'flex', alignItems: 'center', gap: '10px', mt: i ? '6px' : '8px', borderTop: `1.5px solid ${c.borda}`, pt: '6px', fontSize: 17 }}>
-            {a.tipo === 'joinha' ? <Box sx={{ width: 44, height: 33, borderRadius: '8px', bgcolor: c.verde, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><Art name="thumbs" w={22} /></Box>
-              : a.tipo === 'reporte' ? <Box sx={{ width: 44, display: 'flex', justifyContent: 'center' }}><Art name="alert" w={30} /></Box>
-              : a.tipo === 'comentario' ? <Box sx={{ width: 44, display: 'flex', justifyContent: 'center', color: c.azulNoite }}><Icon name="chat" size={30} /></Box>
-              : <Art name="cameraTagSm" w={44} h={33} />}
-            <Box sx={{ flex: 1 }}><b>{a.titulo}</b><Box sx={{ fontSize: 15, color: c.cinza }}>{a.quando} · {a.detalhe}</Box></Box>
-            <Box component="b" sx={{ color: a.pendente ? c.cinza : c.verde, fontSize: 19 }}>{a.pendente ? `(+${a.pontos})` : `+${a.pontos}`}</Box>
+            <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: 2, mb: '6px' }}>Seus níveis</Typography>
+            {cat.niveis.map((n, i) => {
+              const cur = i === idx, bloq = i > idx;
+              return (
+                <Box key={n.id} sx={{ display: 'flex', alignItems: 'center', gap: '10px', p: '6px 10px', borderRadius: '14px', fontSize: 18, mb: '4px', ...(cur && { bgcolor: c.laranjaClaro, border: `2.5px solid ${c.laranja}` }) }}>
+                  <Art name={bloq ? `medalLocked_${n.id}` : `medal_${n.id}`} w={40} />
+                  <Box sx={{ flex: 1, fontWeight: 700, lineHeight: 1.15, color: bloq ? c.cinza : undefined }}>{n.nome}</Box>
+                  {cur ? <Box component="b" sx={{ color: c.laranjaTexto, fontSize: 16 }}>Você está aqui</Box>
+                    : i < idx ? <Box sx={{ color: c.verde, fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'center', gap: '6px' }}><Icon name="check" size={18} /> Feito</Box>
+                    : <Box component="span" sx={{ color: c.cinza, fontSize: 16 }}>{faixa(n)}</Box>}
+                </Box>
+              );
+            })}
           </Box>
-        ))}
 
-        <Box sx={{ mt: 3, pt: 2, borderTop: `2px solid ${c.borda}` }}>
-          <Typography sx={{ fontWeight: 700, mb: 1 }}>Como mostrar seu título</Typography>
-          <ToggleButtonGroup exclusive value={genero} onChange={(_, v) => v && setGenero(v)} sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}>
-            <ToggleButton value="f">Forma feminina</ToggleButton><ToggleButton value="m">Forma masculina</ToggleButton>
-          </ToggleButtonGroup>
-          <Typography sx={{ fontSize: 15, color: c.cinza, mt: 2 }}>Pontos, níveis e selos não valem dinheiro.</Typography>
-          <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar o protótipo?')) resetar(); }}>Recomeçar protótipo</Button>
+          {/* Coluna 2: Conquistas, Contribuições e Configurações */}
+          <Box sx={{ mt: { xs: 2, md: 0 } }}>
+            <Typography variant="sec" component="h2" sx={{ fontSize: 21, mb: '6px' }}>Suas conquistas</Typography>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', bgcolor: c.azulClaro, p: 1.5, borderRadius: '16px' }}>
+              {cat.conquistas.map((b) => {
+                const tem = cat.usuario.conquistas.includes(b.id);
+                return (
+                  <ButtonBase key={b.id} onClick={() => setConquista(b)} aria-label={`${b.nome}: ${tem ? 'conquistada' : 'bloqueada'}`}
+                    sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center', textAlign: 'center', gap: '2px', fontSize: 15, fontWeight: 700, lineHeight: 1.1, width: 66, color: tem ? c.grafite : c.cinza, fontFamily: 'inherit', borderRadius: '10px', py: '2px' }}>
+                    <Art name={tem ? `medal_${b.id}` : `medalLocked_${b.id}`} w={50} /><span>{b.nome}</span>
+                  </ButtonBase>
+                );
+              })}
+            </Box>
+
+            <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: 2, mb: '6px' }}>Suas contribuições</Typography>
+            {e.atividades.map((a, i) => (
+              <Box key={a.id} sx={{ display: 'flex', alignItems: 'center', gap: '10px', mt: i ? '6px' : '8px', borderTop: `1.5px solid ${c.borda}`, pt: '6px', fontSize: 17 }}>
+                {a.tipo === 'joinha' ? <Box sx={{ width: 44, height: 33, borderRadius: '8px', bgcolor: c.verde, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><Art name="thumbs" w={22} /></Box>
+                  : a.tipo === 'reporte' ? <Box sx={{ width: 44, display: 'flex', justifyContent: 'center' }}><Art name="alert" w={30} /></Box>
+                  : a.tipo === 'comentario' ? <Box sx={{ width: 44, display: 'flex', justifyContent: 'center', color: c.azulNoite }}><Icon name="chat" size={30} /></Box>
+                  : <Art name="cameraTagSm" w={44} h={33} />}
+                <Box sx={{ flex: 1 }}><b>{a.titulo}</b><Box sx={{ fontSize: 15, color: c.cinza }}>{a.quando} · {a.detalhe}</Box></Box>
+                <Box component="b" sx={{ color: a.pendente ? c.cinza : c.verde, fontSize: 19 }}>{a.pendente ? `(+${a.pontos})` : `+${a.pontos}`}</Box>
+              </Box>
+            ))}
+
+            <Box sx={{ mt: 2.5, pt: 2, borderTop: `2px solid ${c.borda}` }}>
+              <Typography sx={{ fontWeight: 700, mb: 1 }}>Aplicativo no celular</Typography>
+              <InstalarPwaBanner modo="perfil" />
+
+              <Typography sx={{ fontWeight: 700, mt: 2, mb: 1 }}>Como mostrar seu título</Typography>
+              <ToggleButtonGroup exclusive value={genero} onChange={(_, v) => v && setGenero(v)} sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}>
+                <ToggleButton value="f">Forma feminina</ToggleButton><ToggleButton value="m">Forma masculina</ToggleButton>
+              </ToggleButtonGroup>
+              <Typography sx={{ fontSize: 15, color: c.cinza, mt: 1.5 }}>Pontos, níveis e selos não valem dinheiro.</Typography>
+              <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar o protótipo?')) resetar(); }}>Recomeçar protótipo</Button>
+            </Box>
+          </Box>
         </Box>
       </Box>
 
