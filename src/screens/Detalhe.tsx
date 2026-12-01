@@ -62,14 +62,14 @@ export default function Detalhe() {
         </Button>
       </Box>
     }>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: { xs: '4px 16px 8px', md: '8px 28px 12px' } }}>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', p: { xs: '8px 16px 8px', md: '16px 28px 12px' } }}>
         <Voltar />
         <Pill onClick={seguir} aria-pressed={seguindo} sx={{ border: `2px solid ${seguindo ? c.vermelho : c.borda}`, bgcolor: seguindo ? '#FDECEA' : '#fff', color: c.grafite }}>
           <Icon name="heart" size={20} color={c.vermelho} /> {seguindo ? 'Seguindo' : 'Seguir item'}
         </Pill>
       </Box>
 
-      <Box sx={{ display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '440px 1fr' }, gap: { md: 4 }, px: { xs: '16px', md: '28px' }, pb: 3 }}>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '440px 1fr' }, gap: { md: 4 }, px: { xs: '16px', md: '28px' }, pb: 5 }}>
         {/* Coluna 1 no Desktop: Foto, Contatos e Ações de Confirmação */}
         <Box>
           <FotoOferta o={o} w="100%" h={220} artW={o.arte === 'coffeeSmall' ? 190 : 150} grande />

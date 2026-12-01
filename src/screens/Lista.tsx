@@ -74,8 +74,8 @@ export default function Lista() {
 
   return (
     <Tela>
-      <Box sx={{ px: { xs: '18px', md: '28px' }, py: { xs: 0, md: 2 }, pb: 4 }}>
-        <Typography variant="h1" sx={{ fontSize: { xs: 28, md: 32 }, mt: '4px' }}>Minha lista</Typography>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, py: { xs: 0, md: 3 }, pb: 5 }}>
+        <Typography variant="h1" sx={{ fontSize: { xs: 28, md: 34 }, mt: '4px' }}>Minha lista</Typography>
 
         <Box sx={{ display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '1fr 360px' }, gap: { md: 4 }, alignItems: 'start', mt: '8px' }}>
           {/* Coluna 1: Adicionar itens e listagem */}
@@ -106,7 +106,7 @@ export default function Lista() {
 
           {/* Coluna 2 no Desktop: Resumo de economia e totalizador */}
           {!!e.lista.length && (
-            <Box sx={{ position: { md: 'sticky' }, top: { md: 20 }, mt: { xs: 2, md: 0 } }}>
+            <Box sx={{ position: { md: 'sticky' }, top: { md: 92 }, mt: { xs: 2, md: 0 } }}>
               <Box sx={{ bgcolor: c.verdeClaro, border: `2px solid ${c.verde}`, borderRadius: '20px', p: '16px', fontSize: 19 }}>
                 <Typography sx={{ fontWeight: 800, fontSize: 24, color: c.azulNoite }}>Resumo da compra</Typography>
                 <Box sx={{ mt: 1.5 }}>

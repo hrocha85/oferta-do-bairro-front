@@ -24,38 +24,39 @@ export default function Mercado() {
   const acoes: { a: Acao; l: string; i: IconName }[] = [{ a: 'whatsapp', l: 'WhatsApp', i: 'chat' }, { a: 'ligar', l: 'Ligar', i: 'phone' }, { a: 'instagram', l: 'Instagram', i: 'insta' }, { a: 'site', l: 'Site', i: 'globe' }];
 
   return (
-    <Tela aba="/mapa" semFaixa>
-      <Box sx={{ bgcolor: c.azulClaro, p: { xs: '0 16px 14px', md: '0 28px 18px' } }}>
-        <Box sx={{ height: 40, display: { xs: 'flex', md: 'none' }, alignItems: 'center', justifyContent: 'center' }}><Box component="span" sx={{ bgcolor: c.grafite, color: '#fff', borderRadius: 99, px: '10px', py: '2px', fontSize: 13, fontWeight: 700 }}>Protótipo · dados fictícios</Box></Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: '8px' }}>
-          <Voltar fundo="#fff" />
-          <Pill onClick={() => { set((s) => ({ ...s, mercadosSeguidos: seguindo ? s.mercadosSeguidos.filter((x) => x !== m.id) : [...s.mercadosSeguidos, m.id] })); avisar(seguindo ? `Você deixou de seguir o ${m.nomeCurto}.` : `Seguindo! Você vai ver primeiro as ofertas do ${m.nomeCurto}.`); }}
-            aria-pressed={seguindo} sx={{ bgcolor: seguindo ? '#fff' : c.azul, color: seguindo ? c.azulNoite : '#fff', border: seguindo ? `2px solid ${c.azul}` : 'none' }}>
-            <Icon name={seguindo ? 'check' : 'heart'} size={20} /> {seguindo ? 'Seguindo' : 'Seguir'}
-          </Pill>
-        </Box>
-        <Box sx={{ display: 'flex', gap: '16px', alignItems: 'center', mt: '12px' }}>
-          <Art name={m.arte} w={108} h={90} />
-          <Box>
-            <Typography variant="h4" component="h1" sx={{ fontSize: { xs: 25, md: 28 } }}>{m.nome}</Typography>
-            <Typography sx={{ fontSize: 18 }}><Box component="b" sx={{ color: m.abertoAgora ? c.verde : c.vermelho }}>{m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {m.horario}</Typography>
-            <Typography sx={{ fontSize: 17, mt: '2px', color: c.cinza }}>{distancia(m.distanciaM)} · {m.endereco}</Typography>
+    <Tela aba="/mapa">
+      <Box sx={{ bgcolor: c.azulClaro, p: { xs: '8px 16px 14px', md: '20px 32px 24px' }, borderBottom: { md: `1.5px solid ${c.borda}` } }}>
+        <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Voltar fundo="#fff" />
+            <Pill onClick={() => { set((s) => ({ ...s, mercadosSeguidos: seguindo ? s.mercadosSeguidos.filter((x) => x !== m.id) : [...s.mercadosSeguidos, m.id] })); avisar(seguindo ? `Você deixou de seguir o ${m.nomeCurto}.` : `Seguindo! Você vai ver primeiro as ofertas do ${m.nomeCurto}.`); }}
+              aria-pressed={seguindo} sx={{ bgcolor: seguindo ? '#fff' : c.azul, color: seguindo ? c.azulNoite : '#fff', border: seguindo ? `2px solid ${c.azul}` : 'none' }}>
+              <Icon name={seguindo ? 'check' : 'heart'} size={20} /> {seguindo ? 'Seguindo' : 'Seguir'}
+            </Pill>
+          </Box>
+          <Box sx={{ display: 'flex', gap: { xs: '16px', md: '24px' }, alignItems: 'center', mt: { xs: '12px', md: '18px' } }}>
+            <Art name={m.arte} w={116} h={96} />
+            <Box>
+              <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 25, md: 32 } }}>{m.nome}</Typography>
+              <Typography sx={{ fontSize: 18, mt: '2px' }}><Box component="b" sx={{ color: m.abertoAgora ? c.verde : c.vermelho }}>{m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {m.horario}</Typography>
+              <Typography sx={{ fontSize: 17, mt: '2px', color: c.cinza }}>{distancia(m.distanciaM)} · {m.endereco}</Typography>
+            </Box>
           </Box>
         </Box>
       </Box>
-      <Box sx={{ px: { xs: '18px', md: '28px' }, mt: '14px', pb: 3 }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr 1fr', md: 'repeat(5, 1fr)' }, gap: '10px' }}>
+      <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, mt: { xs: '14px', md: '24px' }, pb: 5 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr 1fr', sm: 'repeat(5, 1fr)' }, gap: { xs: '10px', md: '14px' } }}>
           {acoes.map((x) => <ButtonBase key={x.a} sx={ACT} onClick={() => abrirContato(m, x.a, avisar)}><Icon name={x.i} size={26} />{x.l}</ButtonBase>)}
-          <Button sx={{ gridColumn: { xs: 'span 2', md: 'span 1' }, height: 68, borderRadius: '14px', fontSize: 19 }} startIcon={<Icon name="route" size={28} />} onClick={() => abrirContato(m, 'rota', avisar)}>Traçar rota</Button>
+          <Button sx={{ gridColumn: { xs: 'span 2', sm: 'span 1' }, height: 68, borderRadius: '14px', fontSize: 19 }} startIcon={<Icon name="route" size={28} />} onClick={() => abrirContato(m, 'rota', avisar)}>Traçar rota</Button>
         </Box>
-        <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="fullWidth" sx={{ mt: '16px' }}>
+        <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="fullWidth" sx={{ mt: { xs: '16px', md: '24px' } }}>
           <Tab label={`Ofertas ativas (${os.length})`} />
           <Tab label="Avaliações da comunidade" />
         </Tabs>
         {aba === 0 ? (
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: '12px', mt: '14px' }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
             {os.map((o) => (
-              <Card key={o.id} component={ButtonBase} onClick={() => nav(`/oferta/${o.id}`)} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px' }}>
+              <Card key={o.id} component={ButtonBase} onClick={() => nav(`/oferta/${o.id}`)} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
                 <FotoOferta o={o} w={128} h={96} artW={70} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>
@@ -66,13 +67,13 @@ export default function Mercado() {
             ))}
           </Box>
         ) : (
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: '12px', mt: '14px' }}>
-            {!avs.length && <Typography sx={{ color: c.cinza }}>Ainda não há avaliações. Seja a primeira pessoa a avaliar!</Typography>}
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
+            {!avs.length && <Typography sx={{ color: c.cinza, py: 3, gridColumn: '1 / -1', textAlign: 'center' }}>Ainda não há avaliações. Seja a primeira pessoa a avaliar!</Typography>}
             {avs.map((a) => (
-              <Card key={a.id} sx={{ p: '14px', borderRadius: '16px' }}>
+              <Card key={a.id} sx={{ p: '16px', borderRadius: '16px', bgcolor: '#fff' }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><b>{a.autor}</b><Rating value={a.nota} readOnly aria-label={`${a.nota} de 5 estrelas`} /></Box>
-                <Typography sx={{ mt: '6px', fontSize: 17 }}>{a.texto}</Typography>
-                <Typography sx={{ fontSize: 15, color: c.cinza, mt: '4px' }}>{a.quando}</Typography>
+                <Typography sx={{ mt: '8px', fontSize: 17 }}>{a.texto}</Typography>
+                <Typography sx={{ fontSize: 15, color: c.cinza, mt: '6px' }}>{a.quando}</Typography>
               </Card>
             ))}
           </Box>

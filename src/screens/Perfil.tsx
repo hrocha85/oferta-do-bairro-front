@@ -18,7 +18,7 @@ export default function Perfil() {
 
   return (
     <Tela>
-      <Box sx={{ px: { xs: '18px', md: '28px' }, py: { xs: 0, md: 1 }, pb: 3 }}>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, py: { xs: 0, md: 3 }, pb: 5 }}>
         <Box sx={{ display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: '1fr 1fr' }, gap: { md: 4 } }}>
           {/* Coluna 1: Dados do Usuário e Níveis */}
           <Box>

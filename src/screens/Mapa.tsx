@@ -3,8 +3,10 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tela } from '../components/Layout';
 import { Art, Icon } from '../components/ui';
+import { contagemMercadosApi } from '../data/api';
 import { useApp } from '../data/store';
-import type { Categoria, Mercado } from '../data/types';
+import type { Categoria, Mercado, Oferta } from '../data/types';
+import { useApiQuery } from '../data/useApiQuery';
 import { distancia, norm } from '../data/util';
 import { abrirContato } from '../components/contato';
 import { c } from '../theme';
@@ -24,7 +26,7 @@ function Pino({ m, n, sel, onClick }: { m: Mercado; n: number; sel: boolean; onC
 }
 
 export default function Mapa() {
-  const { cat, ofertas, avisar } = useApp();
+  const { cat, ofertas, e, avisar } = useApp();
   const nav = useNavigate();
   const [selId, setSel] = useState('boa-vizinhanca');
   const [ate1km, setAte1km] = useState(true);
@@ -33,23 +35,34 @@ export default function Mapa() {
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [q, setQ] = useState('');
 
+  // Contagem de ofertas por mercado calculada pela API; sem API (ou enquanto carrega/falha) vale o cálculo local.
+  const contagemApi = useApiQuery(
+    `${q.trim()}|${categoria ?? ''}|${ate1km}|${aberto}`,
+    (s) => contagemMercadosApi({ q, categoria, ateM: ate1km ? 1000 : undefined, abertoAgora: aberto }, s),
+  );
+
   const visiveis = useMemo(() => cat.mercados.map((m) => {
-    let os = ofertas.filter((o) => o.mercadoId === m.id);
-    if (categoria) os = os.filter((o) => o.categoria === categoria);
-    const t = norm(q.trim());
-    const casaNome = !t || norm(m.nome).includes(t);
-    if (t && !casaNome) os = os.filter((o) => norm(o.nome).includes(t));
-    const ok = (!ate1km || m.distanciaM <= 1000) && (!aberto || m.abertoAgora) && os.length > 0;
-    return { m, n: os.length, ok };
-  }).filter((x) => x.ok), [cat.mercados, ofertas, categoria, q, ate1km, aberto]);
+    const contar = (lista: Oferta[]) => {
+      let os = lista.filter((o) => o.mercadoId === m.id);
+      if (categoria) os = os.filter((o) => o.categoria === categoria);
+      const t = norm(q.trim());
+      const casaNome = !t || norm(m.nome).includes(t);
+      if (t && !casaNome) os = os.filter((o) => norm(o.nome).includes(t));
+      return os.length;
+    };
+    // com API: catálogo vem dela; contribuições do usuário (só no aparelho) somam localmente
+    const n = contagemApi ? (contagemApi.get(m.id) ?? 0) + contar(e.contribuicoes) : contar(ofertas);
+    const ok = (!ate1km || m.distanciaM <= 1000) && (!aberto || m.abertoAgora) && n > 0;
+    return { m, n, ok };
+  }).filter((x) => x.ok), [cat.mercados, ofertas, categoria, q, ate1km, aberto, contagemApi, e.contribuicoes]);
 
   const sel = visiveis.find((v) => v.m.id === selId) ?? visiveis[0];
 
   return (
-    <Tela>
+    <Tela fixa>
       <Box sx={{ display: { xs: 'block', md: 'flex' }, height: '100%', position: 'relative', overflow: 'hidden' }}>
         {/* Painel Esquerdo: Mapa com Pinos */}
-        <Box sx={{ position: 'relative', width: { xs: '100%', md: 440 }, height: '100%', flex: 'none', overflow: 'hidden', borderRight: { md: `1.5px solid ${c.borda}` } }}>
+        <Box sx={{ position: 'relative', width: { xs: '100%', md: 480, lg: 520 }, height: '100%', flex: 'none', overflow: 'hidden', borderRight: { md: `1.5px solid ${c.borda}` } }}>
           {/* Fundo do Mapa */}
           <Box sx={{ position: 'absolute', inset: 0, '& svg': { width: '100%', height: '100%' } }}>
             <Art name="mapBg" w={390} h={844} sx={{ width: '100%', height: '100%' }} />
