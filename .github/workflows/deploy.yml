@@ -22,7 +22,10 @@ jobs:
 
       - name: Gerar o HTML estático
         run: |
-          npm ci
+          # Workaround para bug do npm (cli#4828) com bindings nativos opcionais
+          # do rolldown/oxlint quando o package-lock.json foi gerado no Windows.
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
           npm run lint
           npm run build
           test -f dist/index.html
