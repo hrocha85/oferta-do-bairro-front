@@ -1,0 +1,90 @@
+name: Deploy Oferta do Bairro PWA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Gerar o HTML estático
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          test -f dist/index.html
+          test -f dist/.htaccess
+          tar -C dist -czf "$GITHUB_WORKSPACE/site.tgz" .
+
+      - name: Enviar o pacote
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          port: ${{ secrets.PORT }}
+          source: site.tgz
+          target: /tmp
+
+      - name: Publicar no servidor
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          port: ${{ secrets.PORT }}
+          script: |
+            exec 2>&1
+            set -e
+
+            domain="ofertadobairro.upbase.com.br"
+            echo "Detectando diretório de destino para '$domain'..."
+
+            if [ -d "/home/${{ secrets.USERNAME }}/public_html/$domain" ]; then
+              dest="/home/${{ secrets.USERNAME }}/public_html/$domain"
+            elif [ -d "/home/${{ secrets.USERNAME }}/$domain" ]; then
+              dest="/home/${{ secrets.USERNAME }}/$domain"
+            elif [ -d "/home/${{ secrets.USERNAME }}/domains/$domain/public_html" ]; then
+              dest="/home/${{ secrets.USERNAME }}/domains/$domain/public_html"
+            else
+              echo "ERRO: O diretório para '$domain' não foi encontrado no servidor."
+              echo "Caminhos verificados:"
+              echo " - /home/${{ secrets.USERNAME }}/public_html/$domain"
+              echo " - /home/${{ secrets.USERNAME }}/$domain"
+              echo " - /home/${{ secrets.USERNAME }}/domains/$domain/public_html"
+              echo ""
+              echo "Pastas existentes em public_html:"
+              ls -1d /home/${{ secrets.USERNAME }}/public_html/*/ 2>/dev/null || true
+              echo ""
+              echo "Pastas existentes na home:"
+              ls -1d /home/${{ secrets.USERNAME }}/*/ 2>/dev/null || true
+              echo ""
+              echo "Pastas existentes em domains:"
+              ls -1d /home/${{ secrets.USERNAME }}/domains/*/ 2>/dev/null || true
+              echo ""
+              echo "Pastas existentes em domains/*/public_html:"
+              ls -1d /home/${{ secrets.USERNAME }}/domains/*/public_html 2>/dev/null || true
+              exit 1
+            fi
+
+            echo "Publicando em: $dest"
+            tar -xzf /tmp/site.tgz -C "$dest"
+            rm -f /tmp/site.tgz
+            test -f "$dest/index.html"
+            test -f "$dest/.htaccess"
+            echo "Deploy do front concluído em $dest"
