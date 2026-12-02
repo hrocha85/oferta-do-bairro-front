@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tela } from '../components/Layout';
-import { Art, Icon, Logo } from '../components/ui';
+import { Art, Icon } from '../components/ui';
 import { useApp } from '../data/store';
 import { c } from '../theme';
 
