@@ -109,6 +109,9 @@ export default function Contribuir() {
           <FormControlLabel sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 18, pt: '8px' } }}
             control={<Checkbox checked={aceite} onChange={(ev) => setAceite(ev.target.checked)} sx={{ '& svg': { fontSize: 34 } }} />}
             label="Li o aviso abaixo. A foto fica pública e eu respondo pelo que envio." />
+          <Typography sx={{ fontSize: 14, fontWeight: 700, color: c.azulNoite, bgcolor: c.azulClaro, borderLeft: `3px solid ${c.laranja}`, borderRadius: '8px', px: '10px', py: '8px', mt: 1, lineHeight: 1.35 }}>
+            Ao publicar, você se responsabiliza pela oferta e pela foto enviadas.
+          </Typography>
           <Button fullWidth sx={{ mt: 1 }} disabled={!aceite || !foto || !passo2ok} onClick={publicar}>Publicar oferta</Button>
         </Passo>
 
@@ -116,7 +119,7 @@ export default function Contribuir() {
           <Typography component="h2" sx={{ fontWeight: 700, fontSize: 19, color: c.grafite, mb: '4px' }}>Antes de enviar, combinado?</Typography>
           <div><Icon name="check" size={20} color={c.verde} /><span><b>Pode:</b> etiqueta, gôndola e produto.</span></div>
           <div><Icon name="x" size={20} color={c.vermelho} /><span><b>Não pode:</b> pessoas, rostos e documentos.</span></div>
-          <div><Icon name="blur" size={20} color={c.azulNoite} /><span>Rostos e pessoas são desfocados sozinhos.</span></div>
+          <div><Icon name="shield" size={20} color={c.azulNoite} /><span>Evite fotografar pessoas, placas de carro ou documentos.</span></div>
           <div><Icon name="shield" size={20} color={c.azulNoite} /><span>A foto fica pública com o selo “Foto da comunidade”, e você responde pelo que envia.</span></div>
         </Box>
       </Box>
