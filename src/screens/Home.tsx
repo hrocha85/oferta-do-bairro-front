@@ -164,7 +164,7 @@ export default function Home() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
-                    mt: -2,
+                    mt: 1,
                     zIndex: 2,
                   }}
                 >

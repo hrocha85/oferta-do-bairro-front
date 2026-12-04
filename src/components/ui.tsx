@@ -1,11 +1,27 @@
 import { Box, ButtonBase, Typography, type BoxProps, type SxProps, type Theme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { art, icons, type ArtName, type IconName } from '../art/art';
+import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c } from '../theme';
 import type { Oferta } from '../data/types';
 
-/** Ilustração SVG da Jéssica (gerada de telas/src/svg.py) */
-export function Art({ name, w, h, sx }: { name: ArtName; w: number; h?: number; sx?: SxProps<Theme> }) {
+export type SeloTamanho = 'mini' | 'compacto' | 'normal' | 'grande';
+
+/** Foto realista (quando mapeada em artPhotos) ou ilustração SVG como fallback. */
+export function Art({ name, w, h, sx, semSelo }: { name: ArtName; w: number; h?: number; sx?: SxProps<Theme>; semSelo?: boolean }) {
+  const foto = artPhotos[name];
+  if (foto) {
+    const seloTam: SeloTamanho = w >= 110 ? 'normal' : w >= 70 ? 'compacto' : 'mini';
+    const radius = w <= 56 ? '10px' : w <= 100 ? '12px' : '16px';
+    return (
+      <Box component="span" aria-hidden sx={{
+        position: 'relative', display: 'inline-flex', width: w, height: h ?? w, flex: 'none',
+        borderRadius: radius, overflow: 'hidden', bgcolor: c.azulClaro, ...sx,
+      }}>
+        <Box component="img" src={foto} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        {!semSelo && <Selo tipo="ia" tamanho={seloTam} />}
+      </Box>
+    );
+  }
   return <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: w, height: h ?? w, flex: 'none', '& svg': { display: 'block' }, ...sx }} dangerouslySetInnerHTML={{ __html: art[name] }} />;
 }
 
@@ -15,13 +31,23 @@ export function Icon({ name, size = 26, color }: { name: IconName; size?: number
 }
 
 /** Selo obrigatório: "Imagem ilustrativa" (IA) ou "Foto da comunidade" (usuário) */
-export function Selo({ tipo, grande }: { tipo: Oferta['foto']; grande?: boolean }) {
+export function Selo({ tipo, grande, tamanho }: { tipo: Oferta['foto']; grande?: boolean; tamanho?: SeloTamanho }) {
   const ia = tipo === 'ia';
+  const tam: SeloTamanho = tamanho ?? (grande ? 'grande' : 'normal');
+  const estilo =
+    tam === 'grande'
+      ? { left: 8, bottom: 8, fontSize: 15, px: '10px', py: '4px', whiteSpace: 'nowrap', borderRadius: '8px' }
+      : tam === 'normal'
+        ? { left: 4, right: 4, bottom: 4, fontSize: 12.5, py: '2px', whiteSpace: 'nowrap', borderRadius: '8px' }
+        : tam === 'compacto'
+          ? { left: 3, right: 3, bottom: 3, fontSize: 9.5, lineHeight: 1.1, px: '3px', py: '2px', whiteSpace: 'normal', borderRadius: '6px' }
+          : { left: 0, right: 0, bottom: 0, fontSize: 7.5, lineHeight: 1.05, px: '2px', py: '1.5px', whiteSpace: 'normal', borderRadius: 0 };
   return (
     <Box component="span" sx={{
-      position: 'absolute', whiteSpace: 'nowrap', color: '#fff', fontWeight: 700, borderRadius: '8px',
-      bgcolor: ia ? 'rgba(31,41,51,.92)' : c.azul, letterSpacing: '.2px', textAlign: 'center',
-      ...(grande ? { left: 8, bottom: 8, fontSize: 15, px: '10px', py: '4px' } : { left: 4, right: 4, bottom: 4, fontSize: 12.5, py: '2px' }),
+      position: 'absolute', color: '#fff', fontWeight: 700,
+      bgcolor: ia ? 'rgba(31,41,51,.92)' : c.azul, letterSpacing: tam === 'mini' ? '0' : '.2px', textAlign: 'center',
+      pointerEvents: 'none',
+      ...estilo,
     }}>{ia ? 'Imagem ilustrativa' : 'Foto da comunidade'}</Box>
   );
 }
@@ -29,11 +55,16 @@ export function Selo({ tipo, grande }: { tipo: Oferta['foto']; grande?: boolean 
 /** Foto da oferta com selo */
 export function FotoOferta({ o, w, h, artW, bg = c.laranjaClaro, grande }: { o: Oferta; w: number | string; h: number; artW?: number; bg?: string; grande?: boolean }) {
   const comunidadeArte = o.foto === 'comunidade' && o.arte && !o.fotoUrl;
+  const fotoSrc = o.fotoUrl ?? (!comunidadeArte && o.arte ? artPhotos[o.arte] : undefined);
   return (
     <Box sx={{ position: 'relative', width: w, height: h, borderRadius: grande ? '20px' : '12px', bgcolor: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', overflow: 'hidden' }}>
-      {o.fotoUrl ? <Box component="img" src={o.fotoUrl} alt={`Foto enviada: ${o.nome}`} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        : comunidadeArte ? <Art name={o.arte!} w={typeof w === 'number' ? w : 160} h={h} sx={{ width: '100%', '& svg': { width: '100%', height: '100%' } }} />
-        : o.arte ? (grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={190} h={162} /> : <Art name={o.arte} w={artW ?? h * 0.7} />) : null}
+      {fotoSrc ? (
+        <Box component="img" src={fotoSrc} alt={o.foto === 'comunidade' ? `Foto enviada: ${o.nome}` : `Imagem ilustrativa: ${o.nome}`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      ) : comunidadeArte ? (
+        <Art name={o.arte!} w={typeof w === 'number' ? w : 160} h={h} sx={{ width: '100%', '& svg': { width: '100%', height: '100%' } }} semSelo />
+      ) : o.arte ? (
+        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={190} h={162} semSelo /> : <Art name={o.arte} w={artW ?? h * 0.7} semSelo />
+      ) : null}
       <Selo tipo={o.foto} grande={grande} />
     </Box>
   );

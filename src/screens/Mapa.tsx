@@ -162,7 +162,7 @@ export default function Mapa() {
                     '&:hover': { bgcolor: '#fff', borderColor: c.azul },
                   }}
                 >
-                  <Art name={m.arteSemPlaca} w={48} h={40} />
+                  <Art name={m.arteSemPlaca} w={56} h={44} />
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography sx={{ fontWeight: 700, fontSize: 18, color: c.azulNoite }}>{m.nomeCurto}</Typography>
                     <Typography sx={{ fontSize: 15, color: c.cinza }}>{distancia(m.distanciaM)} · {n} ofertas</Typography>

@@ -2,7 +2,7 @@ import { Box, Button, ButtonBase, Checkbox, TextField, ToggleButton, ToggleButto
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tela } from '../components/Layout';
-import { Art, Icon, Preco } from '../components/ui';
+import { Art, Icon, Preco, Selo } from '../components/ui';
 import { useApp } from '../data/store';
 import type { ItemLista, Mercado, Oferta } from '../data/types';
 import { brl, distancia, melhorOferta } from '../data/util';
@@ -49,7 +49,16 @@ export default function Lista() {
           checkedIcon={<Box sx={{ width: 34, height: 34, borderRadius: '9px', border: `3px solid ${c.verde}`, bgcolor: c.verde, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={22} /></Box>}
           sx={{ p: '7px', m: '-7px' }} />
         <ButtonBase onClick={() => l.melhor && nav(`/oferta/${l.melhor.id}`)} disabled={!l.melhor} sx={{ flex: 1, display: 'flex', gap: '10px', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', minHeight: 48, borderRadius: '8px' }}>
-          {l.melhor?.arte ? <Art name={l.melhor.arte === 'communityBeans' ? 'beans' : l.melhor.arte} w={46} /> : <Box sx={{ width: 46 }} />}
+          {l.melhor?.fotoUrl ? (
+            <Box sx={{ position: 'relative', width: 46, height: 46, flex: 'none', borderRadius: '10px', overflow: 'hidden', bgcolor: c.azulClaro }}>
+              <Box component="img" src={l.melhor.fotoUrl} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <Selo tipo={l.melhor.foto} tamanho="mini" />
+            </Box>
+          ) : l.melhor?.arte ? (
+            <Art name={l.melhor.arte === 'communityBeans' ? 'beans' : l.melhor.arte} w={46} />
+          ) : (
+            <Box sx={{ width: 46, flex: 'none' }} />
+          )}
           <Box sx={{ flex: 1, fontSize: 19, fontWeight: 700, ...(l.item.feito && { textDecoration: 'line-through', color: c.cinza }) }}>
             {l.item.texto}
             {nota && <Box sx={{ fontSize: 15, fontWeight: 400, color: c.cinza, textDecoration: 'none' }}>{nota}</Box>}
@@ -62,7 +71,7 @@ export default function Lista() {
 
   const Cabecalho = ({ m, ls }: { m?: Mercado; ls: Linha[] }) => (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', mb: '4px' }}>
-      {m ? <Art name={m.arteSemPlaca} w={44} h={37} /> : <Box sx={{ width: 44 }} />}
+      {m ? <Art name={m.arteSemPlaca} w={52} h={44} /> : <Box sx={{ width: 52, flex: 'none' }} />}
       <Box sx={{ flex: 1 }}>
         <Typography sx={{ fontWeight: 700, fontSize: 19 }}>{m ? m.nomeCurto : 'Sem oferta encontrada'}</Typography>
         <Typography sx={{ fontSize: 16, color: c.cinza }}>{m ? `${distancia(m.distanciaM)} · ` : ''}{ls.length} {ls.length === 1 ? 'item' : 'itens'}</Typography>
