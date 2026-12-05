@@ -6,7 +6,7 @@ import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
 import { Tela } from '../components/Layout';
 import { PullToRefreshAtivo } from '../components/PullToRefresh';
-import { Art, Icon, Logo, Pill } from '../components/ui';
+import { Art, Icon, Logo, LogoLoja, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { idsOfertasApi } from '../data/api';
@@ -18,6 +18,7 @@ import { useApiQuery } from '../data/useApiQuery';
 import { agruparOfertasParaLista, type UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { ordenarOfertasPorTierImagem } from '../data/tierImagemOferta';
+import { hojeIsoSP, isoParaDdMm } from '../data/tempoSP';
 import { buscaOfertas } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
@@ -39,7 +40,9 @@ export default function Home() {
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const categoria = params.get('cat') as Categoria | null;
+  const lojaSelecionada = params.get('loja');
   const abaSeguindo = flags.seguirColaboradores && params.get('aba') === 'seguindo';
+  const hojeDdMm = isoParaDdMm(hojeIsoSP());
   const temBairro = temBairroCabecalho || !!e.bairro.trim();
   const tituloBairro = bairroGeocodado || e.bairro.trim();
   const podeOrdenarDistancia = temLocalizacao || temBairro;
@@ -60,6 +63,20 @@ export default function Home() {
     if (categoria === id) p.delete('cat'); else p.set('cat', id);
     setParams(p, { replace: true });
   };
+
+  const toggleLoja = (id: string) => {
+    const p = new URLSearchParams(params);
+    if (lojaSelecionada === id) p.delete('loja'); else p.set('loja', id);
+    setParams(p, { replace: true });
+  };
+
+  const lojasMaisProximas = useMemo(
+    () =>
+      [...cat.mercados]
+        .sort((a, b) => distanciaEfetiva(a) - distanciaEfetiva(b) || a.nomeCurto.localeCompare(b.nomeCurto, 'pt-BR'))
+        .slice(0, 5),
+    [cat.mercados, distanciaEfetiva],
+  );
 
   const limparFiltros = () => {
     setQ('');
@@ -85,6 +102,9 @@ export default function Home() {
       const minhas = new Set(e.contribuicoes.map((o) => o.id));
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
+    }
+    if (lojaSelecionada) {
+      l = l.filter((o) => o.mercadoId === lojaSelecionada);
     }
     const dist = (id: string) => distanciaEfetiva(mercado(id));
     const comparadorPrimario = (a: typeof l[0], b: typeof l[0]) => {
@@ -113,6 +133,7 @@ export default function Home() {
     ctxImagem,
     q,
     categoria,
+    lojaSelecionada,
     mercado,
     idsApi,
     e.contribuicoes,
@@ -123,7 +144,7 @@ export default function Home() {
     seguidosIds,
   ]);
 
-  const buscando = !!q.trim() || !!categoria;
+  const buscando = !!q.trim() || !!categoria || !!lojaSelecionada;
   const lista = useMemo(() => {
     if (abaSeguindo) {
       return filtradas.map((oferta) => ({ oferta, outrasUnidades: [] as UnidadeOfertaAgrupada[] }));
@@ -134,7 +155,7 @@ export default function Home() {
   const [limite, setLimite] = useState(PAGE);
   useEffect(() => {
     setLimite(PAGE);
-  }, [q, categoria, ordemEfetiva, abaSeguindo]);
+  }, [q, categoria, lojaSelecionada, ordemEfetiva, abaSeguindo]);
   const listaPagina = useMemo(() => lista.slice(0, limite), [lista, limite]);
 
   return (
@@ -225,7 +246,7 @@ export default function Home() {
               />
             )}
             <Chip
-              label="Menor preço"
+              label="Menor preço registrado"
               clickable
               onClick={() => setOrdemUsuario('preco')}
               aria-pressed={ordemEfetiva === 'preco'}
@@ -352,8 +373,62 @@ export default function Home() {
           </Box>
         )}
 
+        {/* Fileira horizontal com as 5 lojas mais próximas */}
+        {lojasMaisProximas.length > 0 && (
+          <Box
+            role="group"
+            aria-label="Lojas mais próximas"
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              mb: '10px',
+              overflowX: 'auto',
+              py: '4px',
+              px: '2px',
+              scrollbarWidth: 'none',
+              '&::-webkit-scrollbar': { display: 'none' },
+            }}
+          >
+            {lojasMaisProximas.map((m) => {
+              const ativo = lojaSelecionada === m.id;
+              return (
+                <ButtonBase
+                  key={m.id}
+                  onClick={() => toggleLoja(m.id)}
+                  aria-pressed={ativo}
+                  sx={{
+                    flex: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    minHeight: 40,
+                    px: '10px',
+                    borderRadius: '99px',
+                    fontFamily: 'inherit',
+                    fontWeight: 800,
+                    fontSize: 13.5,
+                    whiteSpace: 'nowrap',
+                    color: ativo ? c.branco : c.navy,
+                    background: ativo
+                      ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})`
+                      : `linear-gradient(180deg, ${c.branco}, ${c.paper2})`,
+                    border: `2px solid ${ativo ? c.navy : c.borda}`,
+                    boxShadow: ativo ? sh.pressed : sh.raised,
+                    transition: 'transform .08s, box-shadow .08s',
+                    '&:active': { transform: 'translateY(2px)', boxShadow: sh.pressed },
+                  }}
+                >
+                  <LogoLoja m={m} size={22} />
+                  <span>{m.nomeCurto}</span>
+                </ButtonBase>
+              );
+            })}
+          </Box>
+        )}
+
         {/* Cabeçalho da lista de ofertas */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: '6px', mb: '10px', gap: '8px' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', mt: '6px', mb: '10px', gap: '4px 8px' }}>
           <Typography variant="sec" component="h1" sx={{ fontSize: { xs: 21, md: 24 }, lineHeight: 1.1 }}>
             {abaSeguindo
               ? 'Ofertas de quem você segue'
@@ -365,10 +440,14 @@ export default function Home() {
                     ? `Ofertas perto de você (${lista.length})`
                     : `Todas as ofertas (${lista.length})`}
           </Typography>
-          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: c.muted, whiteSpace: 'nowrap' }}>
+          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: c.muted }}>
             {abaSeguindo
               ? 'mais recentes'
-              : ordemEfetiva === 'distancia' ? 'mais perto primeiro' : ordemEfetiva === 'recentes' ? 'mais recentes' : 'menor preço'}
+              : ordemEfetiva === 'distancia'
+                ? 'mais perto primeiro'
+                : ordemEfetiva === 'recentes'
+                  ? 'mais recentes'
+                  : `Menor preço entre as ofertas registradas no app em ${hojeDdMm}`}
           </Typography>
         </Box>
 

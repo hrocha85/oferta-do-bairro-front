@@ -12,7 +12,7 @@ import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
 import { BotaoListaOferta } from './BotaoListaOferta';
-import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
+import { Art, FotoOferta, Icon, LogoLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
 export function CartaoOferta({
@@ -35,15 +35,17 @@ export function CartaoOferta({
   const temDesconto = ref != null;
   const pct = ref != null ? Math.round(((ref - o.preco) / ref) * 100) : 0;
 
+  const abrirDetalhe = () =>
+    guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.');
+
   return (
     <Box className="skeuo-ticket" data-lista-card-origem="" sx={{ minWidth: 0, maxWidth: '100%' }}>
       <Box className="skeuo-ticket-body" sx={{ '--ny': '114px', minWidth: 0, maxWidth: '100%' }}>
-        {/* Parte amarela: etiqueta de preço */}
-        <ButtonBase
+        {/* Parte amarela: etiqueta de preço (overlay ButtonBase evita <button> aninhado com BotaoListaOferta) */}
+        <Box
           className="skeuo-tag"
-          onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')}
-          aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
           sx={{
+            position: 'relative',
             width: '100%',
             maxWidth: '100%',
             minWidth: 0,
@@ -59,8 +61,19 @@ export function CartaoOferta({
             gap: '12px',
             fontFamily: 'inherit',
             overflow: 'hidden',
+            cursor: 'pointer',
           }}
         >
+          <ButtonBase
+            onClick={abrirDetalhe}
+            aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 1,
+              borderRadius: 'inherit',
+            }}
+          />
           <span className="skeuo-hole" aria-hidden="true" />
           <FotoOferta
             o={o}
@@ -93,7 +106,9 @@ export function CartaoOferta({
             </Typography>
             <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
               <PrecoTag valor={o.preco} />
-              <BotaoListaOferta o={o} />
+              <Box sx={{ position: 'relative', zIndex: 2 }}>
+                <BotaoListaOferta o={o} />
+              </Box>
               {temDesconto && (
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px' }}>
                   <Box
@@ -133,80 +148,53 @@ export function CartaoOferta({
               )}
             </Box>
           </Box>
-        </ButtonBase>
+        </Box>
 
         {/* Parte inferior creme: mercado, distância, botão Valeu! e confirmações */}
         <Box className="skeuo-stub" sx={{ px: '12px', pt: '10px', pb: '12px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px' }}>
-            <Box
+            <ButtonBase
+              onClick={(ev) => {
+                ev.stopPropagation();
+                if (!m) return;
+                nav(`/mercado/${m.id}`);
+              }}
+              aria-label="Ver informações da loja"
               sx={{
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: 'space-between',
                 gap: '7px',
                 fontWeight: 800,
                 fontSize: 13.5,
                 color: c.navy,
+                fontFamily: 'inherit',
+                textAlign: 'left',
                 minWidth: 0,
-                flex: '1 1 8rem',
+                flex: '1 1 10rem',
                 maxWidth: '100%',
+                borderRadius: '10px',
+                py: '2px',
+                px: '2px',
+                mx: '-2px',
+                '&:hover': { bgcolor: 'rgba(13,42,92,.04)' },
               }}
             >
-              <Box sx={{ flex: 'none' }}>
-                <IconeLoja size={22} />
-              </Box>
-              <Box
-                component="span"
-                sx={{
-                  minWidth: 0,
-                  flex: 1,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                {m?.nome ?? m?.nomeCurto}
-              </Box>
-            </Box>
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexWrap: 'wrap',
-                flex: '0 1 auto',
-                justifyContent: 'flex-end',
-                marginLeft: 'auto',
-                maxWidth: '100%',
-              }}
-            >
-              {outrasUnidades.length > 0 && (
-                <ButtonBase
-                  onClick={() => setUnidadesAbertas((v) => !v)}
-                  aria-expanded={unidadesAbertas}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0, flex: 1 }}>
+                <LogoLoja m={m} size={24} />
+                <Box
+                  component="span"
                   sx={{
-                    height: 25,
-                    px: { xs: '7px', sm: '9px' },
-                    borderRadius: '12px',
-                    fontSize: { xs: 10.5, sm: 11.5 },
-                    fontWeight: 800,
-                    color: c.navy,
-                    background: 'linear-gradient(180deg, #ffffff, #eef3fb)',
-                    boxShadow: sh.pill,
-                    whiteSpace: 'nowrap',
-                    maxWidth: '100%',
+                    minWidth: 0,
+                    flex: 1,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
                   }}
                 >
-                  e mais {outrasUnidades.length}
-                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
-                    {outrasUnidades.length === 1 ? '\u00a0unidade' : '\u00a0unidades'}
-                  </Box>
-                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
-                    {'\u00a0un.'}
-                  </Box>
-                </ButtonBase>
-              )}
+                  {m?.nome ?? m?.nomeCurto}
+                </Box>
+              </Box>
               <Box
                 component="span"
                 sx={{
@@ -228,38 +216,76 @@ export function CartaoOferta({
                 <Icon name="map" size={13} color={c.navy} />
                 {distancia(distM)}
               </Box>
-            </Box>
+            </ButtonBase>
+            {outrasUnidades.length > 0 && (
+              <ButtonBase
+                onClick={(ev) => {
+                  ev.stopPropagation();
+                  setUnidadesAbertas((v) => !v);
+                }}
+                aria-expanded={unidadesAbertas}
+                sx={{
+                  height: 25,
+                  px: { xs: '7px', sm: '9px' },
+                  borderRadius: '12px',
+                  fontSize: { xs: 10.5, sm: 11.5 },
+                  fontWeight: 800,
+                  color: c.navy,
+                  background: 'linear-gradient(180deg, #ffffff, #eef3fb)',
+                  boxShadow: sh.pill,
+                  whiteSpace: 'nowrap',
+                  maxWidth: '100%',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  flexShrink: 0,
+                }}
+              >
+                e mais {outrasUnidades.length}
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  {outrasUnidades.length === 1 ? '\u00a0unidade' : '\u00a0unidades'}
+                </Box>
+                <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                  {'\u00a0un.'}
+                </Box>
+              </ButtonBase>
+            )}
           </Box>
 
           <Collapse in={unidadesAbertas && outrasUnidades.length > 0}>
             <Box sx={{ mt: '6px', pl: '29px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              {outrasUnidades.map((u) => (
-                <Box
-                  key={u.ofertaId}
-                  component="button"
-                  type="button"
-                  onClick={() => guard('verDetalhe', () => nav(`/oferta/${u.ofertaId}`), 'Entre para ver os detalhes desta oferta.')}
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '8px',
-                    border: 0,
-                    background: 'transparent',
-                    cursor: 'pointer',
-                    font: 'inherit',
-                    color: c.cinza,
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    textAlign: 'left',
-                    p: 0,
-                    minHeight: 32,
-                  }}
-                >
-                  <span>{u.nomeMercado}</span>
-                  <span>{distancia(u.distM)}</span>
-                </Box>
-              ))}
+              {outrasUnidades.map((u) => {
+                const um = mercado(u.mercadoId);
+                return (
+                  <Box
+                    key={u.ofertaId}
+                    component="button"
+                    type="button"
+                    onClick={() => guard('verDetalhe', () => nav(`/oferta/${u.ofertaId}`), 'Entre para ver os detalhes desta oferta.')}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      border: 0,
+                      background: 'transparent',
+                      cursor: 'pointer',
+                      font: 'inherit',
+                      color: c.cinza,
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      textAlign: 'left',
+                      p: 0,
+                      minHeight: 32,
+                    }}
+                  >
+                    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+                      <LogoLoja m={um} size={18} />
+                      <span>{u.nomeMercado}</span>
+                    </Box>
+                    <span>{distancia(u.distM)}</span>
+                  </Box>
+                );
+              })}
             </Box>
           </Collapse>
 

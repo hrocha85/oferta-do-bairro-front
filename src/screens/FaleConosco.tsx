@@ -1,5 +1,6 @@
 import { Box, Button, MenuItem, Rating, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { Tela } from '../components/Layout';
 import { Voltar } from '../components/ui';
@@ -7,6 +8,7 @@ import { CONTATO_EMAIL, CONTATO_WHATSAPP } from '../config/appInfo';
 import { normalizarPerfilComplementar } from '../data/perfilComplementar';
 import {
   ROTULO_TIPO_CONTATO,
+  assuntoEmailContato,
   enviarContatoApi,
   linkWhatsAppContato,
   mailtoContato,
@@ -21,8 +23,12 @@ const TIPOS = Object.keys(ROTULO_TIPO_CONTATO) as TipoContato[];
 export default function FaleConosco() {
   const { user } = useAuth();
   const { e, avisar } = useApp();
+  const [params] = useSearchParams();
   const perfil = normalizarPerfilComplementar(e.perfilComplementar);
-  const [tipo, setTipo] = useState<TipoContato>('duvida');
+  const tipoParam = params.get('tipo') as TipoContato | null;
+  const tipoInicial: TipoContato = tipoParam && TIPOS.includes(tipoParam) ? tipoParam : 'duvida';
+  const [tipo, setTipo] = useState<TipoContato>(tipoInicial);
+  const [assunto, setAssunto] = useState(params.get('assunto') ?? '');
   const [mensagem, setMensagem] = useState('');
   const [nota, setNota] = useState<number | null>(null);
   const [nome, setNome] = useState(user?.nome ?? '');
@@ -32,6 +38,7 @@ export default function FaleConosco() {
 
   const payload = () => ({
     tipo,
+    assunto: assunto.trim() || undefined,
     mensagem,
     nota: nota ?? undefined,
     nome: nome.trim() || undefined,
@@ -92,6 +99,13 @@ export default function FaleConosco() {
             ))}
           </TextField>
           <TextField
+            label="Assunto (opcional)"
+            value={assunto}
+            onChange={(ev) => setAssunto(ev.target.value)}
+            placeholder="Ex.: Remoção de logo, sugestão de loja..."
+            fullWidth
+          />
+          <TextField
             label="Mensagem"
             value={mensagem}
             onChange={(ev) => setMensagem(ev.target.value)}
@@ -119,7 +133,7 @@ export default function FaleConosco() {
           ) : null}
           {!apiAtiva && (
             <Typography sx={{ fontSize: 13, color: c.cinza, lineHeight: 1.35 }}>
-              Sem API ativa, o envio abre seu e-mail para {CONTATO_EMAIL} com assunto &quot;[Oferta do Bairro] {ROTULO_TIPO_CONTATO[tipo]}&quot; e dados do app.
+              Sem API ativa, o envio abre seu e-mail para {CONTATO_EMAIL} com assunto &quot;{assuntoEmailContato({ tipo, assunto })}&quot; e dados do app.
             </Typography>
           )}
         </Box>

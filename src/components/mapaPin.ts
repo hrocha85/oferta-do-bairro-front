@@ -1,4 +1,6 @@
 import { arteLojaPorId } from '../data/arteLoja';
+import { logoPublicoMercado } from '../data/lojaVerificacao';
+import { logoDaLoja } from '../data/logosRedes';
 import type { Mercado } from '../data/types';
 import { c, fonts, sh } from '../theme';
 
@@ -40,7 +42,7 @@ export function corPinoLoja(m: Pick<Mercado, 'id' | 'rede' | 'nome'>): string {
   return COR_POR_ARTE[arte] ?? c.navy2;
 }
 
-/** Inicial exibida dentro do pino da loja (nunca usa logos reais). */
+/** Inicial exibida dentro do pino da loja quando a rede não possui logo oficial. */
 export function inicialLoja(m: Pick<Mercado, 'rede' | 'nomeCurto' | 'nome'>): string {
   const base = (m.rede || m.nomeCurto || m.nome || '').trim().replace(PREFIXOS_GENERICOS, '').trim();
   const match = base.match(/[A-Za-zÀ-ÿ0-9]/);
@@ -57,10 +59,12 @@ export function ehCamadaPoiRuido(layer: { id: string; type?: string; 'source-lay
   return CAMADA_RUIDO_RE.test(layer.id);
 }
 
-/** Cria o elemento DOM do pino da loja (com cor da marca/rede, inicial e badge de contagem de ofertas). */
+/** Cria o elemento DOM do pino da loja (com ícone/logo oficial em círculo branco quando disponível, fallback para a inicial colorida, e badge de contagem de ofertas). */
 export function criarElementoPino({ m, ofertasCount, destaque, selecionado }: PontoMapa): HTMLButtonElement {
   const cor = corPinoLoja(m);
   const inicial = inicialLoja(m);
+  const logoRede = logoDaLoja(m);
+  const logoSrc = logoPublicoMercado(m) ?? logoRede?.icone ?? logoRede?.logo;
 
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -124,19 +128,39 @@ export function criarElementoPino({ m, ofertasCount, destaque, selecionado }: Po
   head.style.width = `${tam}px`;
   head.style.height = `${tam}px`;
   head.style.borderRadius = '50%';
-  head.style.background = cor;
-  head.style.color = c.paper;
-  head.style.fontFamily = fonts.title;
-  head.style.fontWeight = '800';
-  head.style.fontSize = selecionado ? '19px' : '16px';
-  head.style.lineHeight = '1';
+  head.style.boxSizing = 'border-box';
   head.style.border = `3px solid ${selecionado ? c.tag : c.paper}`;
   head.style.boxShadow = selecionado
     ? `0 0 0 2px ${c.navy}, ${sh.float}`
     : destaque
       ? `0 0 0 2px ${c.verde}, ${sh.raised}`
       : sh.raised;
-  head.textContent = inicial;
+
+  if (logoSrc) {
+    head.style.background = c.branco;
+    head.style.padding = '3px';
+    const img = document.createElement('img');
+    img.src = logoSrc;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'contain';
+    img.style.borderRadius = '50%';
+    img.style.display = 'block';
+    img.style.pointerEvents = 'none';
+    head.appendChild(img);
+  } else {
+    head.style.background = cor;
+    head.style.color = c.paper;
+    head.style.fontFamily = fonts.title;
+    head.style.fontWeight = '800';
+    head.style.fontSize = selecionado ? '19px' : '16px';
+    head.style.lineHeight = '1';
+    head.textContent = inicial;
+  }
 
   const badge = document.createElement('span');
   badge.className = 'odb-map-pin-badge';

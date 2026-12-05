@@ -9,6 +9,7 @@ import {
   type ImagemProdutoExterna,
 } from '../data/imagemOferta';
 import { logoPublicoMercado } from '../data/lojaVerificacao';
+import { logoDaLoja } from '../data/logosRedes';
 import type { Mercado, Oferta } from '../data/types';
 import { SeloLojaVerificada } from './SeloLojaVerificada';
 
@@ -53,7 +54,7 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   return <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none', color }} dangerouslySetInnerHTML={{ __html: icons[name] }} />;
 }
 
-/** Ilustração da loja ou logo verificado (material enviado pelo responsável). */
+/** Ilustração da loja ou logo oficial da rede / logo verificado (material enviado pelo responsável). */
 export function LojaArt({
   m,
   w,
@@ -68,15 +69,35 @@ export function LojaArt({
   mostrarSelo?: boolean;
 }) {
   const altura = h ?? w;
-  const logo = logoPublicoMercado(m);
-  if (logo) {
+  const logoVerificado = logoPublicoMercado(m);
+  const logoRede = logoVerificado ? null : logoDaLoja(m);
+  const logoSrc = logoVerificado ?? logoRede?.logo;
+  if (logoSrc) {
     return (
-      <Box component="span" sx={{ position: 'relative', display: 'inline-flex', flex: 'none', ...sx }}>
+      <Box
+        component="span"
+        sx={{
+          position: 'relative',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: 'none',
+          width: w,
+          height: altura,
+          borderRadius: '12px',
+          bgcolor: c.branco,
+          border: `1.5px solid ${c.borda}`,
+          p: '6px',
+          boxSizing: 'border-box',
+          ...sx,
+        }}
+      >
         <Box
           component="img"
-          src={logo}
+          src={logoSrc}
           alt={`Logo de ${m.nomeCurto}`}
-          sx={{ width: w, height: altura, objectFit: 'contain', borderRadius: '12px', bgcolor: '#fff', border: `1.5px solid ${c.borda}` }}
+          loading="lazy"
+          sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
         />
         {mostrarSelo && m.verificada && (
           <Box sx={{ position: 'absolute', left: -4, bottom: -6 }}>
@@ -88,6 +109,64 @@ export function LojaArt({
   }
   const name = m.arte ?? m.arteSemPlaca ?? arteLojaPorId(m.id);
   return <Art name={name} w={w} h={altura} sx={sx} forcarSvg={!m.ficticio} />;
+}
+
+/** Logo pequeno da loja em fundo branco arredondado (object-fit contain), com fallback para IconeLoja. */
+export function LogoLoja({
+  m,
+  size = 24,
+  usarIcone = true,
+  fallback = 'icone',
+  sx,
+}: {
+  m?: Mercado;
+  size?: number;
+  /** Usa a versão quadrada compacta (`icone`) quando disponível; `false` usa o logo completo. */
+  usarIcone?: boolean;
+  /** Quando não houver logo: `'icone'` mostra `IconeLoja`, `'nenhum'` não renderiza nada. */
+  fallback?: 'icone' | 'nenhum';
+  sx?: SxProps<Theme>;
+}) {
+  const logoVerificado = m ? logoPublicoMercado(m) : undefined;
+  const logoRede = m && !logoVerificado ? logoDaLoja(m) : null;
+  const src = logoVerificado ?? (usarIcone ? logoRede?.icone : logoRede?.logo);
+
+  if (src) {
+    const radius = Math.max(6, Math.round(size * 0.28));
+    const pad = size >= 32 ? '4px' : '2px';
+    return (
+      <Box
+        component="span"
+        aria-hidden="true"
+        sx={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: 'none',
+          width: size,
+          height: size,
+          borderRadius: `${radius}px`,
+          bgcolor: c.branco,
+          border: `1px solid ${c.borda}`,
+          p: pad,
+          boxSizing: 'border-box',
+          overflow: 'hidden',
+          ...sx,
+        }}
+      >
+        <Box
+          component="img"
+          src={src}
+          alt=""
+          loading="lazy"
+          sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+        />
+      </Box>
+    );
+  }
+
+  if (fallback === 'nenhum') return null;
+  return <IconeLoja size={size} />;
 }
 
 export function IconeLoja({ size = 22 }: { size?: number }) {

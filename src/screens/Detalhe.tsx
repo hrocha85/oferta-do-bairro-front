@@ -5,7 +5,9 @@ import { useAuth } from '../auth/AuthContext';
 import { AutorOferta } from '../components/AutorOferta';
 import { Tela } from '../components/Layout';
 import { AvisoResponsabilidade } from '../components/AvisoResponsabilidade';
-import { Art, FotoOferta, Icon, IconeLoja, PrecoTag, Selo, Voltar } from '../components/ui';
+import { Art, FotoOferta, Icon, IconeLoja, LogoLoja, PrecoTag, Selo, Voltar } from '../components/ui';
+import { logoPublicoMercado } from '../data/lojaVerificacao';
+import { logoDaLoja } from '../data/logosRedes';
 import { abrirContato } from '../components/contato';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
@@ -414,7 +416,41 @@ export default function Detalhe() {
                   },
                 }}
               >
-                <IconeLoja size={58} />
+                {(() => {
+                  const logoSrc = logoPublicoMercado(m) ?? logoDaLoja(m)?.logo;
+                  if (logoSrc) {
+                    return (
+                      <Box
+                        component="span"
+                        aria-hidden="true"
+                        sx={{
+                          position: 'relative',
+                          zIndex: 1,
+                          width: 82,
+                          height: 68,
+                          borderRadius: '14px',
+                          bgcolor: c.branco,
+                          border: `1.5px solid ${c.borda}`,
+                          p: '8px',
+                          boxSizing: 'border-box',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          boxShadow: sh.raised,
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={logoSrc}
+                          alt=""
+                          loading="lazy"
+                          sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+                        />
+                      </Box>
+                    );
+                  }
+                  return <IconeLoja size={58} />;
+                })()}
                 <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} viewBox="0 0 116 118" fill="none" aria-hidden="true">
                   <circle cx="58" cy="59" r="46" stroke="#fff" strokeOpacity=".14" strokeWidth="2" strokeDasharray="3 5" />
                 </svg>
@@ -567,7 +603,7 @@ export default function Detalhe() {
                 minHeight: 56,
               }}
             >
-              <IconeLoja size={26} />
+              <LogoLoja m={outraLoja} size={28} />
               <Box sx={{ flex: 1, lineHeight: 1.2, color: c.ink, minWidth: 0 }}>
                 <Box component="b" sx={{ display: 'block', color: c.navy, fontSize: 13.5 }}>
                   {outraLoja.nome}

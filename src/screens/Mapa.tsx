@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
-import { Icon, LojaArt } from '../components/ui';
+import { Icon, LogoLoja, LojaArt } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
@@ -192,6 +192,7 @@ export default function Mapa() {
                         gap: '5px',
                       }}
                     >
+                      <LogoLoja m={m} size={20} fallback="nenhum" />
                       <span>{m.nomeCurto}</span>
                       <Box component="span" sx={{ color: destaque ? c.verde : c.cinza, fontWeight: 700 }}>
                         · {distancia(distM)}

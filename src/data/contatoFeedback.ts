@@ -18,6 +18,7 @@ export const ROTULO_TIPO_CONTATO: Record<TipoContato, string> = {
 
 export interface PayloadContato {
   tipo: TipoContato;
+  assunto?: string;
   mensagem: string;
   nota?: number;
   nome?: string;
@@ -37,10 +38,18 @@ function infoDispositivo(): string {
   return linhas.join('\n');
 }
 
+export function assuntoEmailContato(p: Pick<PayloadContato, 'tipo' | 'assunto'>): string {
+  const extra = p.assunto?.trim();
+  return extra
+    ? `[Oferta do Bairro] ${extra}`
+    : `[Oferta do Bairro] ${ROTULO_TIPO_CONTATO[p.tipo]}`;
+}
+
 export function corpoEmailContato(p: PayloadContato): string {
   const tipo = ROTULO_TIPO_CONTATO[p.tipo];
   const partes = [
     `Tipo: ${tipo}`,
+    p.assunto?.trim() ? `Assunto: ${p.assunto.trim()}` : null,
     '',
     p.mensagem.trim(),
     '',
@@ -68,14 +77,14 @@ export async function enviarContatoApi(p: PayloadContato, signal?: AbortSignal):
 }
 
 export function mailtoContato(email: string, p: PayloadContato): string {
-  const assunto = encodeURIComponent(`[Oferta do Bairro] ${ROTULO_TIPO_CONTATO[p.tipo]}`);
+  const assunto = encodeURIComponent(assuntoEmailContato(p));
   const corpo = encodeURIComponent(corpoEmailContato(p));
   return `mailto:${email}?subject=${assunto}&body=${corpo}`;
 }
 
 export function linkWhatsAppContato(numeroDigits: string, p: PayloadContato): string {
   const texto = encodeURIComponent(
-    `*[Oferta do Bairro] ${ROTULO_TIPO_CONTATO[p.tipo]}*\n\n${p.mensagem.trim()}\n\n_${infoDispositivo()}_`,
+    `*${assuntoEmailContato(p)}*\n\n${p.mensagem.trim()}\n\n_${infoDispositivo()}_`,
   );
   return `https://wa.me/${numeroDigits}?text=${texto}`;
 }
