@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Card, Rating, Tab, Tabs, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { MercadoVerificacao } from '../components/MercadoVerificacao';
@@ -12,6 +12,8 @@ import { rotuloFonte } from '../data/ofertasCatalogo';
 import { abrirContato, type Acao } from '../components/contato';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
+import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
+import { ordenarOfertasPorTierImagem } from '../data/tierImagemOferta';
 import { brl, distancia } from '../data/util';
 import { c, sh } from '../theme';
 import type { IconName } from '../art/art';
@@ -27,7 +29,17 @@ export default function Mercado() {
   const [aba, setAba] = useState(0);
   const m = mercado(id);
   if (!m) return <Tela aba="/mapa"><Box sx={{ p: 3 }}><Typography variant="h2">Mercado não encontrado</Typography></Box></Tela>;
-  const os = ofertas.filter((o) => o.mercadoId === m.id);
+  const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
+  const os = useMemo(
+    () =>
+      ordenarOfertasPorTierImagem(
+        ofertas.filter((o) => o.mercadoId === m.id),
+        (a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes,
+        cat.imagensProduto,
+        ctxImagem,
+      ),
+    [ofertas, m.id, cat.imagensProduto, ctxImagem],
+  );
   const avs = cat.avaliacoes.filter((a) => a.mercadoId === m.id);
   const seguindo = e.mercadosSeguidos.includes(m.id);
   const acoes: { a: Acao; l: string; i: IconName }[] = [{ a: 'whatsapp', l: 'WhatsApp', i: 'chat' }, { a: 'ligar', l: 'Ligar', i: 'phone' }, { a: 'instagram', l: 'Instagram', i: 'insta' }, { a: 'site', l: 'Site', i: 'globe' }];
@@ -85,7 +97,14 @@ export default function Mercado() {
             )}
             {os.map((o) => (
               <Card key={o.id} data-lista-card-origem="" component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
-                <FotoOferta o={o} w={128} h={96} artW={70} imagensProduto={cat.imagensProduto} />
+                <FotoOferta
+                  o={o}
+                  w={128}
+                  h={96}
+                  artW={70}
+                  imagensProduto={cat.imagensProduto}
+                  contextoImagem={ctxImagem}
+                />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography
                     sx={{

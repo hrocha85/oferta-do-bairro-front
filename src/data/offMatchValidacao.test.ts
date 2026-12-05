@@ -9,6 +9,16 @@ import {
 } from './offMatchValidacao';
 
 describe('embalagem e quantidade', () => {
+  it('não confunde achocolatado com embalagem lata (sufixo lt)', () => {
+    expect(extrairTipoEmbalagem('Achocolatado Pó Nescau Pacote 730g')).toBe('pacote');
+    expect(
+      validarMatchOff(
+        { nome: 'Achocolatado em Pó Nescau (lata 670g)', marca: 'Nescau' },
+        { product_name: 'Achocolatado Pó Nescau Pacote 730g', quantity: '730g' },
+      ),
+    ).toBe(false);
+  });
+
   it('rejeita lata 473 ml vs 350 ml', () => {
     const ok = embalagemCompativel(
       'Cerveja Heineken (lata 473 ml)',
@@ -21,6 +31,25 @@ describe('embalagem e quantidade', () => {
     expect(extrairTipoEmbalagem('Cerveja Heineken (keg 5L)')).toBe('keg');
     expect(extrairTipoEmbalagem('CERVEJA HEINEKEN LATA 350 ML')).toBe('lata');
     expect(embalagemCompativel('Cerveja Heineken (keg 5L)', 'CERVEJA HEINEKEN LATA 350 ML')).toBe(false);
+  });
+
+  it('rejeita achocolatado genérico vs sabor intense', () => {
+    expect(
+      validarMatchOff(
+        { nome: 'Achocolatado em Pó Nescau (lata 670g)', marca: 'Nescau' },
+        { product_name: 'Achocolatado Pó Nescau Intense Lata 180g', quantity: '180g' },
+      ),
+    ).toBe(false);
+  });
+
+  it('aceita mesma linha com tolerância de tamanho (670g vs 700g)', () => {
+    expect(
+      validarMatchOff(
+        { nome: 'Achocolatado em Pó Nescau (lata 670g)', marca: 'Nescau' },
+        { product_name: 'Nescau 2.0 Achocolatado Lata', quantity: '700 g' },
+        { modo: 'mesma_linha' },
+      ),
+    ).toBe(true);
   });
 
   it('aceita mesma embalagem e volume próximo', () => {

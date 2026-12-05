@@ -1,7 +1,11 @@
 import { arteLojaPorId } from './arteLoja';
 import { fetchDadosJson } from './fetchDadosJson';
 import { abertoAgoraFromHorario } from './horarioLoja';
-import type { ImagemProdutoExterna } from './imagemOferta';
+import type {
+  ImagemProdutoExterna,
+  ManifestIaImagens,
+  TiposIlustracaoCatalogo,
+} from './imagemOferta';
 import { expandirOfertas, type LojaJson, type OfertaCompactaJson } from './ofertasCatalogo';
 import type { Mercado, Oferta } from './types';
 import { CENTRO_SANTOS, haversineM } from './util';
@@ -50,21 +54,37 @@ export interface DadosPublicosCarregados {
   mercados: Mercado[];
   ofertas: Oferta[];
   imagensProduto: Record<string, ImagemProdutoExterna>;
+  tiposIlustracao: TiposIlustracaoCatalogo;
+  manifestIa: ManifestIaImagens;
 }
 
 /** Carrega lojas, ofertas e imagens dos JSON em `public/dados`. */
 export async function buscarDadosPublicos(
   opts?: OpcoesBuscaDadosPublicos,
 ): Promise<DadosPublicosCarregados> {
-  const [lojas, compactas, imagensRaw] = await Promise.all([
+  const [lojas, compactas, imagensRaw, tiposRaw, manifestRaw] = await Promise.all([
     fetchDadosJson<LojaJson[]>(`${BASE}/lojas.json`, opts),
     fetchDadosJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`, opts),
     fetchDadosJson<ImagensJson>(`${BASE}/imagens.json`, opts).catch(() => ({ imagens: {} })),
+    fetchDadosJson<TiposIlustracaoCatalogo>(`${BASE}/tipos-ilustracao.json`, opts).catch(() => ({
+      porChave: {},
+      tipos: {},
+    })),
+    fetchDadosJson<ManifestIaImagens>('/img/ia/manifest.json', opts).catch(() => ({
+      version: 1,
+      slugs: [],
+    })),
   ]);
   const mercados = lojas.map(mapLoja);
   const ofertas = expandirOfertas(compactas);
   const imagensProduto = imagensRaw.imagens ?? {};
-  return { mercados, ofertas, imagensProduto };
+  return {
+    mercados,
+    ofertas,
+    imagensProduto,
+    tiposIlustracao: tiposRaw,
+    manifestIa: manifestRaw,
+  };
 }
 
 /** Compatível com chamadas antigas; preferir react-query (`buscarDadosPublicos`). */

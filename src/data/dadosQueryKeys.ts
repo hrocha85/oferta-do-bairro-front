@@ -1,5 +1,5 @@
+/** Chaves centralizadas para react-query (catálogo e meta). */
 export const dadosQueryKeys = {
-  meta: ['dados', 'meta'] as const,
-  publicos: ['dados', 'publicos'] as const,
   catalogo: ['catalogo'] as const,
+  meta: ['meta-dados'] as const,
 };

@@ -7,12 +7,14 @@ import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Merc
 import gamificacao from './gamificacaoPadrao.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
 import { buscarDadosPublicos, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
-import type { ImagemProdutoExterna } from './imagemOferta';
+import type { ImagemProdutoExterna, ManifestIaImagens, TiposIlustracaoCatalogo } from './imagemOferta';
 
 export interface Catalogo {
   mercados: Mercado[];
   ofertas: Oferta[];
   imagensProduto: Record<string, ImagemProdutoExterna>;
+  tiposIlustracao: TiposIlustracaoCatalogo;
+  manifestIa: ManifestIaImagens;
   colaboradores: Colaborador[];
   comentarios: Comentario[];
   avaliacoes: Avaliacao[];
@@ -53,6 +55,8 @@ export class CatalogoEstatico implements CatalogoRepository {
       mercados: externos.mercados,
       ofertas: externos.ofertas,
       imagensProduto: externos.imagensProduto,
+      tiposIlustracao: externos.tiposIlustracao,
+      manifestIa: externos.manifestIa,
     };
   }
 }
@@ -121,6 +125,8 @@ class CatalogoApi implements CatalogoRepository {
         mercados: dados.mercados ?? [],
         ofertas: dados.ofertas ?? [],
         imagensProduto: dados.imagensProduto ?? {},
+        tiposIlustracao: dados.tiposIlustracao ?? { porChave: {}, tipos: {} },
+        manifestIa: dados.manifestIa ?? { version: 1, slugs: [] },
         colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : [],
         comentarios: Array.isArray(dados.comentarios) ? dados.comentarios : [],
         avaliacoes: Array.isArray(dados.avaliacoes) ? dados.avaliacoes : [],

@@ -13,6 +13,7 @@ import { useApp } from '../data/store';
 import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
 import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
 import { tentarExibirConviteCompartilhar } from '../components/ConviteCompartilhar';
+import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -244,7 +245,15 @@ export default function Detalhe() {
                 sx={{ top: '10px !important', left: '50%', right: 'auto !important', ml: '-7px', width: '14px !important', height: '14px !important' }}
               />
               <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                <FotoOferta o={o} w={112} h={112} artW={80} grande imagensProduto={cat.imagensProduto} />
+                <FotoOferta
+                  o={o}
+                  w={112}
+                  h={112}
+                  artW={80}
+                  grande
+                  imagensProduto={cat.imagensProduto}
+                  contextoImagem={contextoImagemDoCatalogo(cat)}
+                />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography
                     sx={{
