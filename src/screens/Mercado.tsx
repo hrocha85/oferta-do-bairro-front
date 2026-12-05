@@ -28,18 +28,18 @@ export default function Mercado() {
   const nav = useNavigate();
   const [aba, setAba] = useState(0);
   const m = mercado(id);
-  if (!m) return <Tela aba="/mapa"><Box sx={{ p: 3 }}><Typography variant="h2">Mercado não encontrado</Typography></Box></Tela>;
   const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
   const os = useMemo(
     () =>
       ordenarOfertasPorTierImagem(
-        ofertas.filter((o) => o.mercadoId === m.id),
+        ofertas.filter((o) => o.mercadoId === id),
         (a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes,
         cat.imagensProduto,
         ctxImagem,
       ),
-    [ofertas, m.id, cat.imagensProduto, ctxImagem],
+    [ofertas, id, cat.imagensProduto, ctxImagem],
   );
+  if (!m) return <Tela aba="/mapa"><Box sx={{ p: 3 }}><Typography variant="h2">Mercado não encontrado</Typography></Box></Tela>;
   const avs = cat.avaliacoes.filter((a) => a.mercadoId === m.id);
   const seguindo = e.mercadosSeguidos.includes(m.id);
   const acoes: { a: Acao; l: string; i: IconName }[] = [{ a: 'whatsapp', l: 'WhatsApp', i: 'chat' }, { a: 'ligar', l: 'Ligar', i: 'phone' }, { a: 'instagram', l: 'Instagram', i: 'insta' }, { a: 'site', l: 'Site', i: 'globe' }];
