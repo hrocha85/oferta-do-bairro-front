@@ -35,7 +35,7 @@ export function CartaoOferta({
   const pct = ref != null ? Math.round(((ref - o.preco) / ref) * 100) : 0;
 
   return (
-    <Box className="skeuo-ticket">
+    <Box className="skeuo-ticket" data-lista-card-origem="">
       <Box className="skeuo-ticket-body" sx={{ '--ny': '114px' } as Record<string, string>}>
         {/* Parte amarela: etiqueta de preço */}
         <ButtonBase

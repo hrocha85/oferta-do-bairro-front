@@ -76,7 +76,7 @@ export function CampoLocalizacao({
 
   const escolher = (s: SugestaoLocal) => {
     onChange(s.rotulo);
-    onSelect({ bairro: s.rotulo, rotulo: s.rotulo, cidade: s.cidade, coords: s.coords });
+    onSelect({ bairro: s.bairro, rotulo: s.rotulo, cidade: s.cidade, coords: s.coords });
     setAberto(false);
     setSugestoes([]);
   };

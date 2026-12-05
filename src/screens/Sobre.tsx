@@ -1,4 +1,5 @@
 import { Box, Link as MuiLink, Typography } from '@mui/material';
+import { BotaoCompartilharApp } from '../components/BotaoCompartilharApp';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Tela } from '../components/Layout';
@@ -52,10 +53,15 @@ export default function Sobre() {
           </Typography>
         )}
 
+        <Box sx={{ mt: 2.5 }}>
+          <BotaoCompartilharApp variant="contained" />
+        </Box>
+
         <Box component="ul" sx={{ mt: 2.5, pl: 2.5, fontSize: 17, lineHeight: 1.6, '& a': { fontWeight: 800 } }}>
           <li><MuiLink component={Link} to="/termos">Termos de uso</MuiLink></li>
           <li><MuiLink component={Link} to="/privacidade">Política de privacidade</MuiLink></li>
           <li><MuiLink component={Link} to="/fale-conosco">Fale conosco</MuiLink></li>
+          <li><MuiLink component={Link} to="/sou-lojista">Sou lojista</MuiLink></li>
         </Box>
       </Box>
     </Tela>

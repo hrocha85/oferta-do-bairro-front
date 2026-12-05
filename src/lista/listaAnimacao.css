@@ -1,0 +1,43 @@
+@keyframes lista-check-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lista-btn-check-pop {
+  animation: lista-check-pop 320ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+@keyframes lista-nav-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-6px);
+  }
+  65% {
+    transform: translateY(2px);
+  }
+}
+
+.lista-nav-bounce {
+  animation: lista-nav-bounce 420ms cubic-bezier(0.34, 1.25, 0.6, 1);
+}
+
+.lista-fly-card-clone {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lista-fly-card-clone {
+    display: none !important;
+  }
+}

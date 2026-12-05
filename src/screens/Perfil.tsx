@@ -6,7 +6,8 @@ import { EditarPerfilDialog } from '../components/EditarPerfilDialog';
 import { rotuloBuild } from '../config/appInfo';
 import { normalizarPerfilComplementar, perfilCadastroCompleto } from '../data/perfilComplementar';
 import { NOME_ANONIMO, SeloVerificado } from '../components/AutorOferta';
-import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
+import { BotaoCompartilharApp } from '../components/BotaoCompartilharApp';
+import { PwaInstalarPerfil } from '../components/pwa/PwaInstalarPerfil';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
@@ -142,12 +143,18 @@ export default function Perfil() {
               <Button component={Link} to="/fale-conosco" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Fale conosco e feedback
               </Button>
+              <Button component={Link} to="/sou-lojista" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
+                Sou lojista
+              </Button>
               <Button component={Link} to="/sobre" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Sobre o app
               </Button>
+              <Box sx={{ mt: 1 }}>
+                <BotaoCompartilharApp />
+              </Box>
 
               <Typography sx={{ fontWeight: 700, mb: 1, mt: 2 }}>Aplicativo no celular</Typography>
-              <InstalarPwaBanner modo="perfil" />
+              <PwaInstalarPerfil />
 
               <Typography sx={{ fontWeight: 700, mt: 2, mb: 1 }}>Como mostrar seu título</Typography>
               <ToggleButtonGroup exclusive value={genero} onChange={(_, v) => v && setGenero(v)} sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}>

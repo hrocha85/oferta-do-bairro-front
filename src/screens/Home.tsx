@@ -4,13 +4,13 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
-import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Logo, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { idsOfertasApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
+import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
@@ -30,13 +30,15 @@ export default function Home() {
   const { ofertas, cat, e, mercado, colaboradores, seguindoColaborador, toggleSeguirColaborador } = useApp();
   const { isAuthenticated, openLoginModal, requireAuth } = useAuth();
   const flags = useFeatureFlags();
-  const { temLocalizacao, distanciaEfetiva } = useGeolocalizacao();
+  const { temLocalizacao, distanciaEfetiva, bairroGeocodado } = useGeolocalizacao();
+  const { rotulo: bairroCabecalho, temBairro: temBairroCabecalho } = useRotuloBairroCabecalho();
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const categoria = params.get('cat') as Categoria | null;
   const abaSeguindo = flags.seguirColaboradores && params.get('aba') === 'seguindo';
-  const temBairro = !!e.bairro.trim();
+  const temBairro = temBairroCabecalho || !!e.bairro.trim();
+  const tituloBairro = bairroGeocodado || e.bairro.trim();
   const podeOrdenarDistancia = temLocalizacao || temBairro;
   const [ordemUsuario, setOrdemUsuario] = useState<'preco' | 'recentes' | 'distancia' | null>(null);
   const ordemPadrao: 'distancia' | 'preco' = podeOrdenarDistancia ? 'distancia' : 'preco';
@@ -119,9 +121,9 @@ export default function Home() {
           <Pill
             onClick={() => nav('/boas-vindas')}
             sx={{ fontSize: 12.5, px: '12px', minHeight: 44, whiteSpace: 'nowrap' }}
-            aria-label={temBairro ? `Bairro: ${e.bairro}. Trocar bairro` : 'Informar meu bairro para melhorar a distância'}
+            aria-label={temBairro ? `Bairro: ${bairroCabecalho}. Trocar bairro` : 'Escolher local para melhorar a distância'}
           >
-            <Icon name="map" size={16} color={c.orange} /> {temBairro ? e.bairro : 'Informar meu bairro'}
+            <Icon name="map" size={16} color={c.orange} /> {bairroCabecalho}
           </Pill>
         </Box>
 
@@ -332,7 +334,7 @@ export default function Home() {
               : buscando
                 ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
                 : temBairro
-                  ? `Ofertas em ${e.bairro}`
+                  ? `Ofertas em ${tituloBairro}`
                   : temLocalizacao
                     ? `Ofertas perto de você (${lista.length})`
                     : `Todas as ofertas (${lista.length})`}
@@ -474,8 +476,6 @@ export default function Home() {
 
         {!buscando && (
           <Box sx={{ mt: 3 }}>
-            <InstalarPwaBanner />
-
             {/* Proposta de valor */}
             <Box
               sx={{

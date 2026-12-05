@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Radio, RadioGroup, TextField, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { AutorOferta } from '../components/AutorOferta';
@@ -10,7 +10,9 @@ import { abrirContato } from '../components/contato';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
-import { adicionarOfertaNaLista } from '../data/listaOferta';
+import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
+import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
+import { tentarExibirConviteCompartilhar } from '../components/ConviteCompartilhar';
 import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -46,12 +48,14 @@ export default function Detalhe() {
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
+  const { celebrarAdicaoLista } = useListaAnimacao();
   const nav = useNavigate();
   const o = oferta(id);
   const [reportar, setReportar] = useState(false);
   const [motivo, setMotivo] = useState<'acabou' | 'divergente'>('acabou');
   const [precoVisto, setPrecoVisto] = useState('');
   const [comentario, setComentario] = useState('');
+  const refCardLista = useRef<HTMLDivElement>(null);
 
   const outraOferta = useMemo(() => {
     if (!o) return undefined;
@@ -97,7 +101,18 @@ export default function Detalhe() {
     guard(
       'salvarLista',
       () => {
-        set((s) => ({ ...s, lista: adicionarOfertaNaLista(s.lista, o) }));
+        if (ofertaNaLista(e.lista, o)) {
+          avisar('Este item já está na sua lista.');
+          return;
+        }
+        const { lista, adicionou } = toggleOfertaNaLista(e.lista, o);
+        if (!adicionou) return;
+        set((s) => ({ ...s, lista }));
+        celebrarAdicaoLista({
+          nomeProduto: o.nome,
+          cardOrigem: refCardLista.current,
+          aoAdicionar: tentarExibirConviteCompartilhar,
+        });
         avisar('Adicionado à lista');
       },
       'Entre para salvar sua lista.',
@@ -140,7 +155,7 @@ export default function Detalhe() {
           <Button
             color="secondary"
             fullWidth
-            onClick={adicionarALista}
+            onClick={() => adicionarALista()}
             startIcon={<Icon name="plus" size={20} color="#fff" />}
             sx={{
               minHeight: 52,
@@ -220,7 +235,7 @@ export default function Detalhe() {
         {/* Coluna 1: Etiqueta amarela grande + Encarte da loja */}
         <Box>
           {/* Etiqueta grande amarela inclinada */}
-          <Box className="skeuo-tag-big" sx={{ mt: '4px' }}>
+          <Box ref={refCardLista} className="skeuo-tag-big" data-lista-card-origem="" sx={{ mt: '4px' }}>
             <Box className="skeuo-tag-big-shape" sx={{ p: '22px 16px 16px' }}>
               <Box
                 component="span"
@@ -448,7 +463,7 @@ export default function Detalhe() {
             <Button
               color="secondary"
               fullWidth
-              onClick={adicionarALista}
+              onClick={() => adicionarALista()}
               startIcon={<Icon name="plus" size={20} color="#fff" />}
               sx={{ minHeight: 52, fontSize: 17, borderRadius: '14px', fontFamily: fonts.title, fontWeight: 800 }}
             >

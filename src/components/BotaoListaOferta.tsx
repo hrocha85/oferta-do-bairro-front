@@ -1,9 +1,12 @@
 import { ButtonBase } from '@mui/material';
 import type { MouseEvent } from 'react';
+import { useRef } from 'react';
 import { usePermissions } from '../config/useFeatureFlag';
 import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
 import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
+import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
+import { tentarExibirConviteCompartilhar } from './ConviteCompartilhar';
 import { c, sh } from '../theme';
 import { Icon } from './ui';
 
@@ -11,6 +14,8 @@ import { Icon } from './ui';
 export function BotaoListaOferta({ o }: { o: Oferta }) {
   const { e, set, avisar } = useApp();
   const { guard } = usePermissions();
+  const { celebrarAdicaoLista, seqPopBotao } = useListaAnimacao();
+  const ref = useRef<HTMLButtonElement>(null);
   const naLista = ofertaNaLista(e.lista, o);
 
   const alternar = (ev: MouseEvent) => {
@@ -21,6 +26,14 @@ export function BotaoListaOferta({ o }: { o: Oferta }) {
       () => {
         const { lista, adicionou } = toggleOfertaNaLista(e.lista, o);
         set((s) => ({ ...s, lista }));
+        if (adicionou) {
+          celebrarAdicaoLista({
+            nomeProduto: o.nome,
+            origem: ref.current,
+            cardOrigem: ref.current?.closest('[data-lista-card-origem]') as HTMLElement | null,
+            aoAdicionar: tentarExibirConviteCompartilhar,
+          });
+        }
         avisar(adicionou ? 'Adicionado à lista' : 'Removido da lista');
       },
       'Entre para salvar sua lista.',
@@ -29,6 +42,7 @@ export function BotaoListaOferta({ o }: { o: Oferta }) {
 
   return (
     <ButtonBase
+      ref={ref}
       onClick={alternar}
       aria-pressed={naLista}
       aria-label={naLista ? `Remover ${o.nome} da lista` : `Adicionar ${o.nome} à lista`}
@@ -49,7 +63,9 @@ export function BotaoListaOferta({ o }: { o: Oferta }) {
         '&:active': { transform: 'translateY(2px)', boxShadow: sh.pressed },
       }}
     >
-      <Icon name={naLista ? 'check' : 'plus'} size={22} color="#fff" />
+      <span key={seqPopBotao} className={naLista && seqPopBotao ? 'lista-btn-check-pop' : undefined}>
+        <Icon name={naLista ? 'check' : 'plus'} size={22} color="#fff" />
+      </span>
     </ButtonBase>
   );
 }
