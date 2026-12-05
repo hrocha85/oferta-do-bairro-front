@@ -2,13 +2,29 @@ import { Box, ButtonBase, Typography, type BoxProps, type SxProps, type Theme } 
 import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c, fonts, sh } from '../theme';
-import type { Oferta } from '../data/types';
+import { arteLojaPorId, artePorCategoria } from '../data/arteLoja';
+import type { Mercado, Oferta } from '../data/types';
 
 export type SeloTamanho = 'mini' | 'compacto' | 'normal' | 'grande';
 
 /** Foto realista (quando mapeada em artPhotos) ou ilustração SVG como fallback. */
-export function Art({ name, w, h, sx, semSelo }: { name: ArtName; w: number; h?: number; sx?: SxProps<Theme>; semSelo?: boolean }) {
-  const foto = artPhotos[name];
+export function Art({
+  name,
+  w,
+  h,
+  sx,
+  semSelo,
+  forcarSvg,
+}: {
+  name: ArtName;
+  w: number;
+  h?: number;
+  sx?: SxProps<Theme>;
+  semSelo?: boolean;
+  /** Ignora fotos WebP de exemplo (lojas reais). */
+  forcarSvg?: boolean;
+}) {
+  const foto = forcarSvg ? undefined : artPhotos[name];
   if (foto) {
     const seloTam: SeloTamanho = w >= 110 ? 'normal' : w >= 70 ? 'compacto' : 'mini';
     const radius = w <= 56 ? '10px' : w <= 100 ? '12px' : '16px';
@@ -31,6 +47,12 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
 }
 
 /** Ícone genérico de lojinha de bairro (sem logos reais de redes) */
+/** Ilustração genérica de loja (sem foto de rede real). */
+export function LojaArt({ m, w, h, sx }: { m: Mercado; w: number; h?: number; sx?: SxProps<Theme> }) {
+  const name = m.arte ?? m.arteSemPlaca ?? arteLojaPorId(m.id);
+  return <Art name={name} w={w} h={h} sx={sx} forcarSvg={!m.ficticio} />;
+}
+
 export function IconeLoja({ size = 22 }: { size?: number }) {
   return (
     <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none' }}>
@@ -94,8 +116,10 @@ export function FotoOferta({ o, w, h, artW, bg, grande }: { o: Oferta; w: number
       ) : comunidadeArte ? (
         <Art name={o.arte!} w={typeof w === 'number' ? w : 160} h={h} sx={{ width: '100%', '& svg': { width: '100%', height: '100%' } }} semSelo />
       ) : o.arte ? (
-        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={110} h={96} semSelo /> : <Art name={o.arte} w={artW ?? h * 0.72} semSelo />
-      ) : null}
+        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={110} h={96} semSelo forcarSvg /> : <Art name={o.arte} w={artW ?? h * 0.72} semSelo forcarSvg />
+      ) : (
+        <Art name={artePorCategoria[o.categoria]} w={artW ?? h * 0.72} semSelo forcarSvg />
+      )}
       <Selo tipo={o.foto} grande={grande} tamanho={grande ? 'grande' : 'compacto'} />
     </Box>
   );

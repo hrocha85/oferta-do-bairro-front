@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CampoLocalizacao } from '../components/CampoLocalizacao';
 import { Tela } from '../components/Layout';
-import { Art, Icon, Voltar } from '../components/ui';
+import { Art, Icon, LojaArt, Voltar } from '../components/ui';
 import { cidadeLancamentoPermitida, reverseGeocode } from '../data/geocoding';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
@@ -100,7 +100,7 @@ export default function Onboarding() {
                 <ButtonBase key={m.id} onClick={() => toggle(m.id)} aria-pressed={sel}
                   sx={{ flexDirection: 'column', border: `2.5px solid ${sel ? c.verde : c.borda}`, bgcolor: sel ? c.verdeClaro : '#fff', borderRadius: '16px', p: { xs: '6px 4px 8px', md: '10px 6px 12px' }, textAlign: 'center', fontWeight: 700, fontSize: { xs: 17, md: 19 }, lineHeight: 1.15, position: 'relative', minHeight: { xs: 110, md: 150 }, fontFamily: 'inherit', color: c.grafite }}>
                   {sel && <Box sx={{ position: 'absolute', top: -10, right: -8, width: 28, height: 28, borderRadius: '50%', bgcolor: c.verde, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}><Icon name="check" size={18} /></Box>}
-                  <Art name={m.arte} w={74} h={62} sx={{ width: { xs: 74, md: 96 }, height: { xs: 62, md: 80 } }} />
+                  <LojaArt m={m} w={74} h={62} sx={{ width: { xs: 74, md: 96 }, height: { xs: 62, md: 80 } }} />
                   <span>{m.nomeCurto}</span>
                 </ButtonBase>
               );

@@ -23,9 +23,9 @@ export interface Mercado {
   cidadeIbge?: string;
   abertoAgora: boolean;
   horario: string;       // "até 21h" / "fecha às 21h"
-  arte: ArtName;
-  arteSemPlaca: ArtName;
-  pino: { x: number; y: number; cor?: 'verde' };
+  arte?: ArtName;
+  arteSemPlaca?: ArtName;
+  pino?: { x: number; y: number; cor?: 'verde' };
   contato: { whatsapp?: string; telefone?: string; instagram?: string; site?: string };
   /** dados inventados: links de contato não abrem de verdade */
   ficticio: boolean;
@@ -36,6 +36,8 @@ export interface Oferta {
   mercadoId: string;
   nome: string;
   preco: number;
+  /** Preço "de" do encarte, quando informado pela loja */
+  precoDe?: number;
   mediaBairro: number;
   categoria: Categoria;
   foto: TipoFoto;
@@ -44,7 +46,10 @@ export interface Oferta {
   emRevisao?: boolean;
   fotoUrl?: string;      // foto real enviada (dataURL ou URL da API)
   fonte: Fonte;
+  fonteUrl?: string;
   validade?: string;     // "30/11"
+  validadeInicio?: string; // YYYY-MM-DD
+  validadeFim?: string;    // YYYY-MM-DD
   confirmacoes: number;
   destaque?: boolean;
   criadaPeloUsuario?: boolean;

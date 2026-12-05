@@ -27,13 +27,13 @@ createRoot(document.getElementById('root')!).render(
       <CssBaseline />
       <BrowserRouter>
         <FeatureFlagsProvider>
-        <AppProvider>
-          <GeolocalizacaoProvider>
+        <GeolocalizacaoProvider>
+          <AppProvider>
             <AuthProvider>
               <App />
             </AuthProvider>
-          </GeolocalizacaoProvider>
-        </AppProvider>
+          </AppProvider>
+        </GeolocalizacaoProvider>
         </FeatureFlagsProvider>
       </BrowserRouter>
     </ThemeProvider>

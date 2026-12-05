@@ -3,7 +3,7 @@ import { Suspense, lazy, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
-import { Art, Icon } from '../components/ui';
+import { Icon, LojaArt } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
@@ -76,7 +76,7 @@ export default function Mapa() {
     [visiveis, temLocalizacao, selId],
   );
 
-  const idPadrao = temLocalizacao ? visiveis[0]?.m.id : 'boa-vizinhanca';
+  const idPadrao = visiveis[0]?.m.id;
   const sel = visiveis.find((v) => v.m.id === (selId ?? idPadrao)) ?? visiveis[0];
   const idMaisPerto = temLocalizacao ? visiveis[0]?.m.id : undefined;
 
@@ -181,7 +181,7 @@ export default function Mapa() {
 
             {sel ? (<>
               <Box sx={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <Art name={sel.m.arte} w={84} h={70} />
+                <LojaArt m={sel.m} w={84} h={70} />
                 <Box sx={{ minWidth: 0 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <Typography variant="h4" component="h2" sx={{ fontSize: 22 }}>{sel.m.nome}</Typography>
@@ -208,7 +208,7 @@ export default function Mapa() {
           {sel ? (
             <Box sx={{ p: 3, borderRadius: '20px', border: `2px solid ${c.azul}`, bgcolor: c.azulClaro }}>
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                <Art name={sel.m.arte} w={100} h={84} />
+                <LojaArt m={sel.m} w={100} h={84} />
                 <Box sx={{ flex: 1 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                     <Typography variant="h3" component="h2" sx={{ fontSize: 28, color: c.azulNoite }}>{sel.m.nome}</Typography>
@@ -263,7 +263,7 @@ export default function Mapa() {
                     '&:hover': { bgcolor: '#fff', borderColor: c.azul },
                   }}
                 >
-                  <Art name={m.arteSemPlaca} w={56} h={44} />
+                  <LojaArt m={m} w={56} h={44} />
                   <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                       <Typography sx={{ fontWeight: 700, fontSize: 18, color: c.azulNoite }}>{m.nomeCurto}</Typography>

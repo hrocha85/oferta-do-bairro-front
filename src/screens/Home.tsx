@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
@@ -97,6 +97,12 @@ export default function Home() {
 
   const buscando = !!q.trim() || !!categoria;
   const lista = filtradas;
+  const PAGE = 48;
+  const [limite, setLimite] = useState(PAGE);
+  useEffect(() => {
+    setLimite(PAGE);
+  }, [q, categoria, ordemEfetiva, abaSeguindo]);
+  const listaPagina = useMemo(() => lista.slice(0, limite), [lista, limite]);
 
   return (
     <Tela>
@@ -422,8 +428,16 @@ export default function Home() {
             )}
 
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
-              {lista.map((o) => <CartaoOferta key={o.id} o={o} />)}
+              {listaPagina.map((o) => <CartaoOferta key={o.id} o={o} />)}
             </Box>
+
+            {lista.length > limite && (
+              <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+                <Button size="compact" onClick={() => setLimite((n) => n + PAGE)}>
+                  Mostrar mais ofertas ({lista.length - limite} restantes)
+                </Button>
+              </Box>
+            )}
 
             {!lista.length && (
               <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 2 }}>

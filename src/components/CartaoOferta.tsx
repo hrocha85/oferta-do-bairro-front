@@ -4,9 +4,11 @@ import { usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
+import { precoAnterior, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
+import { BotaoListaOferta } from './BotaoListaOferta';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -19,8 +21,9 @@ export function CartaoOferta({ o }: { o: Oferta }) {
   const dei = !!e.joinhas[o.id];
   const n = confirmacoes(o);
   const distM = m ? distanciaEfetiva(m) : 0;
-  const temDesconto = o.mediaBairro > o.preco + 0.009;
-  const pct = temDesconto ? Math.round(((o.mediaBairro - o.preco) / o.mediaBairro) * 100) : 0;
+  const ref = precoAnterior(o);
+  const temDesconto = ref != null;
+  const pct = ref != null ? Math.round(((ref - o.preco) / ref) * 100) : 0;
 
   return (
     <Box className="skeuo-ticket">
@@ -64,8 +67,12 @@ export function CartaoOferta({ o }: { o: Oferta }) {
             >
               {o.nome}
             </Typography>
-            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '10px', mt: '4px', flexWrap: 'wrap' }}>
+            <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#6b5600', mt: '2px' }}>
+              {rotuloValidade(o)}
+            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
               <PrecoTag valor={o.preco} />
+              <BotaoListaOferta o={o} />
               {temDesconto && (
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px' }}>
                   <Box
@@ -79,7 +86,7 @@ export function CartaoOferta({ o }: { o: Oferta }) {
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    de {brl(o.mediaBairro)}
+                    de {brl(ref!)}
                   </Box>
                   {pct > 0 && (
                     <Box

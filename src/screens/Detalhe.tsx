@@ -7,9 +7,11 @@ import { Tela } from '../components/Layout';
 import { AvisoResponsabilidade } from '../components/AvisoResponsabilidade';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag, Selo, Voltar } from '../components/ui';
 import { abrirContato } from '../components/contato';
-import { useFeatureFlags } from '../config/useFeatureFlag';
+import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
+import { adicionarOfertaNaLista } from '../data/listaOferta';
+import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { IconName } from '../art/art';
@@ -43,6 +45,7 @@ export default function Detalhe() {
   const { requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const o = oferta(id);
   const [reportar, setReportar] = useState(false);
@@ -76,9 +79,10 @@ export default function Detalhe() {
   const seguindo = e.ofertasSeguidas.includes(o.id);
   const dei = !!e.joinhas[o.id];
   const reportado = e.reportes[o.id];
-  const economia = o.mediaBairro - o.preco;
-  const temDesconto = economia > 0.009;
-  const pct = temDesconto ? Math.round((economia / o.mediaBairro) * 100) : 0;
+  const refPreco = precoAnterior(o);
+  const economia = refPreco != null ? refPreco - o.preco : 0;
+  const temDesconto = refPreco != null;
+  const pct = refPreco != null ? Math.round((economia / refPreco) * 100) : 0;
   const comentarios = [...e.comentarios.filter((x) => x.ofertaId === o.id), ...cat.comentarios.filter((x) => x.ofertaId === o.id)];
   const fotos = comentarios.filter((x) => x.foto);
   const n = confirmacoes(o);
@@ -90,8 +94,14 @@ export default function Detalhe() {
   };
 
   const adicionarALista = () => {
-    set((s) => ({ ...s, lista: [...s.lista, { id: Date.now().toString(36), texto: o.nome, feito: false }] }));
-    avisar('Item colocado na sua lista.');
+    guard(
+      'salvarLista',
+      () => {
+        set((s) => ({ ...s, lista: adicionarOfertaNaLista(s.lista, o) }));
+        avisar('Adicionado à lista');
+      },
+      'Entre para salvar sua lista.',
+    );
   };
 
   const enviarReporte = () => {
@@ -233,7 +243,7 @@ export default function Detalhe() {
                     {o.nome}
                   </Typography>
                   <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#6b5600', mt: '4px' }}>
-                    {o.validade ? `Válido até ${o.validade}` : 'Atualizado hoje'}
+                    {rotuloValidade(o)}
                   </Typography>
                   <Box sx={{ display: 'flex', gap: '6px', mt: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                     {pct > 0 && (
@@ -307,9 +317,9 @@ export default function Detalhe() {
                   <PrecoTag valor={o.preco} xl />
                 </Box>
                 <Box sx={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px', pb: '4px' }}>
-                  {temDesconto && (
+                  {refPreco != null && (
                     <Box component="s" sx={{ fontSize: 18, fontWeight: 800, color: c.red, textDecorationThickness: '3px' }}>
-                      de {brl(o.mediaBairro)}
+                      de {brl(refPreco)}
                     </Box>
                   )}
                   <Box
@@ -568,10 +578,24 @@ export default function Detalhe() {
               <Typography component="span" sx={{ fontSize: 13.5, fontWeight: 800, width: 64, color: c.muted }}>Fonte:</Typography>
               {o.fonte === 'Comunidade' ? (
                 <Box component="span" sx={SRC}><Icon name={fonteIcon} size={18} color={c.navy} /> Comunidade</Box>
+              ) : o.fonteUrl ? (
+                <ButtonBase
+                  component="a"
+                  href={o.fonteUrl.split(' – ')[0].trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={SRC}
+                >
+                  <Icon name={fonteIcon} size={18} color={c.navy} /> {rotuloFonte(o)}
+                </ButtonBase>
               ) : (
                 <>
-                  <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'instagram', avisar)}><Icon name="insta" size={18} color={c.navy} /> Instagram</ButtonBase>
-                  <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'site', avisar)}><Icon name="globe" size={18} color={c.navy} /> Site</ButtonBase>
+                  {m.contato.instagram && (
+                    <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'instagram', avisar)}><Icon name="insta" size={18} color={c.navy} /> Instagram</ButtonBase>
+                  )}
+                  {m.contato.site && (
+                    <ButtonBase sx={SRC} onClick={() => abrirContato(m, 'site', avisar)}><Icon name="globe" size={18} color={c.navy} /> Site</ButtonBase>
+                  )}
                 </>
               )}
             </Box>
