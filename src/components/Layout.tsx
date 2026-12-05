@@ -10,6 +10,7 @@ import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../data/store';
 import { Icon, Logo, Pill } from './ui';
+import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import type { IconName } from '../art/art';
 import { c } from '../theme';
 
@@ -154,6 +155,7 @@ export function Tela({
   semFaixa: _semFaixa,
   fundo,
   fixa,
+  semAviso,
 }: {
   children: ReactNode;
   aba?: string | false;
@@ -162,6 +164,8 @@ export function Tela({
   fundo?: ReactNode;
   /** Tela que ocupa exatamente a janela (ex.: mapa): no desktop não rola a página, o conteúdo preenche o espaço abaixo do header. */
   fixa?: boolean;
+  /** Oculta o aviso padrão do Layout quando a tela já o exibe em posição específica (ex.: Detalhe). */
+  semAviso?: boolean;
 }) {
   const nav = useNavigate();
   const loc = useLocation();
@@ -206,10 +210,14 @@ export function Tela({
         }}
       >
         {children}
+        {!semAviso && !fixa && <AvisoResponsabilidade />}
       </Box>
 
       {/* Rodapé fixo opcional (ex: ações de detalhe da oferta) */}
       {rodape}
+
+      {/* Aviso em barra fixa acima da navegação para telas de altura fixa (ex.: Mapa) */}
+      {!semAviso && fixa && <AvisoResponsabilidade variante="barra" />}
 
       {/* Barra de navegação inferior (apenas no Mobile/Tablet vertical) */}
       {aba !== false && (
