@@ -190,12 +190,12 @@ export function CartaoOferta({
                     textOverflow: 'ellipsis',
                   }}
                 >
-                  e mais {outrasUnidades.length}{' '}
+                  e mais {outrasUnidades.length}
                   <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
-                    {outrasUnidades.length === 1 ? 'unidade' : 'unidades'}
+                    {outrasUnidades.length === 1 ? '\u00a0unidade' : '\u00a0unidades'}
                   </Box>
                   <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
-                    un.
+                    {'\u00a0un.'}
                   </Box>
                 </ButtonBase>
               )}
