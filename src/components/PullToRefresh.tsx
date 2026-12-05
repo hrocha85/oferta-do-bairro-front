@@ -6,6 +6,18 @@ import { useScrollMainRef } from './ScrollMainContext';
 
 const LIMIAR_PX = 72;
 const PUXADA_MAX = 120;
+export const LIMIAR_CAPTURA_PX = 8;
+
+export function decidirCapturaPonteiro(dx: number, dy: number): 'capturar' | 'cancelar' | 'aguardar' {
+  const absX = Math.abs(dx);
+  if (dy > LIMIAR_CAPTURA_PX) {
+    return dy > absX ? 'capturar' : 'cancelar';
+  }
+  if (dy < -LIMIAR_CAPTURA_PX || (absX > LIMIAR_CAPTURA_PX && absX >= dy)) {
+    return 'cancelar';
+  }
+  return 'aguardar';
+}
 
 function prefereMovimentoReduzido(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -14,7 +26,178 @@ function prefereMovimentoReduzido(): boolean {
 
 function scrollTopDe(el: HTMLElement): number {
   if (el.scrollHeight > el.clientHeight + 1) return el.scrollTop;
+  if (typeof window === 'undefined') return 0;
   return window.scrollY || document.documentElement.scrollTop || 0;
+}
+
+export interface OpcoesPullToRefresh {
+  reduzido?: boolean;
+  isAtualizando: () => boolean;
+  onAtualizar: () => Promise<void> | void;
+  onOffset: (valor: number) => void;
+}
+
+export function vincularPullToRefresh(el: HTMLElement, opcoes: OpcoesPullToRefresh): () => void {
+  const { reduzido = false, isAtualizando, onAtualizar, onOffset } = opcoes;
+  const touchActionAnterior = el.style.touchAction;
+  let puxada = 0;
+  let ativo = false;
+  let startY = 0;
+  let startX = 0;
+  let startScroll = 0;
+  let pointerId: number | null = null;
+  let pointerCapturado = false;
+
+  const noTopo = () => scrollTopDe(el) <= 0;
+
+  const atualizarTouchAction = () => {
+    // pan-x no topo (não pan-up): Safari/WebKit não implementam pan-up e
+    // caem em um valor inútil; pan-x é amplo e impede o pan vertical nativo.
+    el.style.touchAction = noTopo() ? 'pan-x' : 'pan-y';
+  };
+  atualizarTouchAction();
+
+  const reset = () => {
+    ativo = false;
+    puxada = 0;
+    pointerId = null;
+    pointerCapturado = false;
+    onOffset(0);
+  };
+
+  const comecar = (x: number, y: number, alvo: EventTarget | null) => {
+    if (isAtualizando() || !noTopo()) return false;
+    const node = alvo as HTMLElement | null;
+    if (node?.closest?.('[data-lista-fly-chip], .lista-fly-chip')) return false;
+    startY = y;
+    startX = x;
+    startScroll = scrollTopDe(el);
+    ativo = true;
+    return true;
+  };
+
+  const mover = (x: number, y: number, ev: { cancelable: boolean; preventDefault: () => void }) => {
+    if (!ativo) return;
+    const dy = y - startY;
+    const dx = Math.abs(x - startX);
+    if (dy < 0) {
+      // Dedo para cima: com touch-action pan-x no topo o browser não rola,
+      // então o JS avança a lista.
+      if (dx > Math.abs(dy)) return;
+      if (ev.cancelable) ev.preventDefault();
+      puxada = 0;
+      onOffset(0);
+      el.scrollTop = startScroll - dy;
+      if (el.scrollTop > 0) el.style.touchAction = 'pan-y';
+      return;
+    }
+    if (!noTopo() && startScroll > 0) {
+      reset();
+      return;
+    }
+    if (dy === 0) {
+      puxada = 0;
+      onOffset(0);
+      return;
+    }
+    // preventDefault desde o primeiro pixel para baixo: no iOS, esperar
+    // alguns pixels deixa o Safari assumir o gesto e ignorar o preventDefault.
+    if (dy >= dx && ev.cancelable) ev.preventDefault();
+    const dist = Math.min(PUXADA_MAX, dy * (reduzido ? 0.35 : 0.45));
+    puxada = dist;
+    onOffset(dist);
+  };
+
+  const terminar = async () => {
+    if (!ativo) return;
+    const disparar = puxada >= LIMIAR_PX;
+    reset();
+    if (disparar) await onAtualizar();
+  };
+
+  const onTouchStart = (ev: TouchEvent) => {
+    const t = ev.touches[0];
+    if (!t) return;
+    comecar(t.clientX, t.clientY, ev.target);
+  };
+
+  const onTouchMove = (ev: TouchEvent) => {
+    const t = ev.touches[0];
+    if (!t) return;
+    mover(t.clientX, t.clientY, ev);
+  };
+
+  const onTouchEnd = () => {
+    void terminar();
+  };
+
+  const onPointerDown = (ev: PointerEvent) => {
+    if (ev.pointerType === 'touch') return;
+    if (ev.pointerType === 'mouse' && ev.buttons !== 1) return;
+    if (!comecar(ev.clientX, ev.clientY, ev.target)) return;
+    pointerId = ev.pointerId;
+    pointerCapturado = false;
+  };
+
+  const onPointerMove = (ev: PointerEvent) => {
+    if (ev.pointerType === 'touch') return;
+    if (!ativo || pointerId !== ev.pointerId) return;
+    if (ev.pointerType === 'mouse' && ev.buttons !== 1) {
+      reset();
+      return;
+    }
+    if (!pointerCapturado) {
+      const decisao = decidirCapturaPonteiro(ev.clientX - startX, ev.clientY - startY);
+      if (decisao === 'aguardar') return;
+      if (decisao === 'cancelar') {
+        reset();
+        return;
+      }
+      pointerCapturado = true;
+      try {
+        el.setPointerCapture(ev.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
+    mover(ev.clientX, ev.clientY, ev);
+  };
+
+  const onPointerEnd = (ev: PointerEvent) => {
+    if (ev.pointerType === 'touch') return;
+    if (!ativo || pointerId !== ev.pointerId) return;
+    const estavaCapturado = pointerCapturado;
+    void terminar();
+    if (estavaCapturado) {
+      try {
+        el.releasePointerCapture(ev.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
+  };
+
+  el.addEventListener('scroll', atualizarTouchAction, { passive: true });
+  el.addEventListener('touchstart', onTouchStart, { passive: true });
+  el.addEventListener('touchmove', onTouchMove, { passive: false });
+  el.addEventListener('touchend', onTouchEnd);
+  el.addEventListener('touchcancel', onTouchEnd);
+  el.addEventListener('pointerdown', onPointerDown, { passive: true });
+  el.addEventListener('pointermove', onPointerMove, { passive: false });
+  el.addEventListener('pointerup', onPointerEnd);
+  el.addEventListener('pointercancel', onPointerEnd);
+  return () => {
+    el.style.touchAction = touchActionAnterior;
+    el.removeEventListener('scroll', atualizarTouchAction);
+    el.removeEventListener('touchstart', onTouchStart);
+    el.removeEventListener('touchmove', onTouchMove);
+    el.removeEventListener('touchend', onTouchEnd);
+    el.removeEventListener('touchcancel', onTouchEnd);
+    el.removeEventListener('pointerdown', onPointerDown);
+    el.removeEventListener('pointermove', onPointerMove);
+    el.removeEventListener('pointerup', onPointerEnd);
+    el.removeEventListener('pointercancel', onPointerEnd);
+  };
 }
 
 /**
@@ -33,12 +216,6 @@ export function PullToRefreshAtivo({ habilitado, children }: { habilitado?: bool
   const scrollRef = useScrollMainRef();
   const { atualizando, atualizarManualmente } = useDadosAtualizacao();
   const [offset, setOffset] = useState(0);
-  const puxada = useRef(0);
-  const ativo = useRef(false);
-  const startY = useRef(0);
-  const startX = useRef(0);
-  const startScroll = useRef(0);
-  const pointerId = useRef<number | null>(null);
   const atualizandoRef = useRef(atualizando);
   atualizandoRef.current = atualizando;
   const atualizarRef = useRef(atualizarManualmente);
@@ -48,141 +225,12 @@ export function PullToRefreshAtivo({ habilitado, children }: { habilitado?: bool
     if (!habilitado) return undefined;
     const el = scrollRef?.current;
     if (!el) return undefined;
-    const reduzido = prefereMovimentoReduzido();
-    const touchActionAnterior = el.style.touchAction;
-
-    const noTopo = () => scrollTopDe(el) <= 0;
-
-    const atualizarTouchAction = () => {
-      // pan-x no topo (não pan-up): Safari/WebKit não implementam pan-up e
-      // caem em um valor inútil; pan-x é amplo e impede o pan vertical nativo.
-      el.style.touchAction = noTopo() ? 'pan-x' : 'pan-y';
-    };
-    atualizarTouchAction();
-
-    const reset = () => {
-      ativo.current = false;
-      puxada.current = 0;
-      pointerId.current = null;
-      setOffset(0);
-    };
-
-    const comecar = (x: number, y: number, alvo: EventTarget | null) => {
-      if (atualizandoRef.current || !noTopo()) return false;
-      const node = alvo as HTMLElement | null;
-      if (node?.closest?.('[data-lista-fly-chip], .lista-fly-chip')) return false;
-      startY.current = y;
-      startX.current = x;
-      startScroll.current = scrollTopDe(el);
-      ativo.current = true;
-      return true;
-    };
-
-    const mover = (x: number, y: number, ev: { cancelable: boolean; preventDefault: () => void }) => {
-      if (!ativo.current) return;
-      const dy = y - startY.current;
-      const dx = Math.abs(x - startX.current);
-      if (dy < 0) {
-        // Dedo para cima: com touch-action pan-x no topo o browser não rola,
-        // então o JS avança a lista.
-        if (dx > Math.abs(dy)) return;
-        if (ev.cancelable) ev.preventDefault();
-        puxada.current = 0;
-        setOffset(0);
-        el.scrollTop = startScroll.current - dy;
-        if (el.scrollTop > 0) el.style.touchAction = 'pan-y';
-        return;
-      }
-      if (!noTopo() && startScroll.current > 0) {
-        reset();
-        return;
-      }
-      if (dy === 0) {
-        puxada.current = 0;
-        setOffset(0);
-        return;
-      }
-      // preventDefault desde o primeiro pixel para baixo: no iOS, esperar
-      // alguns pixels deixa o Safari assumir o gesto e ignorar o preventDefault.
-      if (dy >= dx && ev.cancelable) ev.preventDefault();
-      const dist = Math.min(PUXADA_MAX, dy * (reduzido ? 0.35 : 0.45));
-      puxada.current = dist;
-      setOffset(dist);
-    };
-
-    const terminar = async () => {
-      if (!ativo.current) return;
-      const disparar = puxada.current >= LIMIAR_PX;
-      reset();
-      if (disparar) await atualizarRef.current();
-    };
-
-    const onTouchStart = (ev: TouchEvent) => {
-      const t = ev.touches[0];
-      if (!t) return;
-      comecar(t.clientX, t.clientY, ev.target);
-    };
-
-    const onTouchMove = (ev: TouchEvent) => {
-      const t = ev.touches[0];
-      if (!t) return;
-      mover(t.clientX, t.clientY, ev);
-    };
-
-    const onTouchEnd = () => {
-      void terminar();
-    };
-
-    const onPointerDown = (ev: PointerEvent) => {
-      if (ev.pointerType === 'touch') return;
-      if (ev.pointerType === 'mouse' && ev.buttons !== 1) return;
-      if (!comecar(ev.clientX, ev.clientY, ev.target)) return;
-      try {
-        el.setPointerCapture(ev.pointerId);
-      } catch {
-        /* ignore */
-      }
-      pointerId.current = ev.pointerId;
-    };
-
-    const onPointerMove = (ev: PointerEvent) => {
-      if (ev.pointerType === 'touch') return;
-      if (!ativo.current || pointerId.current !== ev.pointerId) return;
-      mover(ev.clientX, ev.clientY, ev);
-    };
-
-    const onPointerEnd = (ev: PointerEvent) => {
-      if (ev.pointerType === 'touch') return;
-      if (!ativo.current || pointerId.current !== ev.pointerId) return;
-      void terminar();
-      try {
-        el.releasePointerCapture(ev.pointerId);
-      } catch {
-        /* ignore */
-      }
-    };
-
-    el.addEventListener('scroll', atualizarTouchAction, { passive: true });
-    el.addEventListener('touchstart', onTouchStart, { passive: true });
-    el.addEventListener('touchmove', onTouchMove, { passive: false });
-    el.addEventListener('touchend', onTouchEnd);
-    el.addEventListener('touchcancel', onTouchEnd);
-    el.addEventListener('pointerdown', onPointerDown, { passive: true });
-    el.addEventListener('pointermove', onPointerMove, { passive: false });
-    el.addEventListener('pointerup', onPointerEnd);
-    el.addEventListener('pointercancel', onPointerEnd);
-    return () => {
-      el.style.touchAction = touchActionAnterior;
-      el.removeEventListener('scroll', atualizarTouchAction);
-      el.removeEventListener('touchstart', onTouchStart);
-      el.removeEventListener('touchmove', onTouchMove);
-      el.removeEventListener('touchend', onTouchEnd);
-      el.removeEventListener('touchcancel', onTouchEnd);
-      el.removeEventListener('pointerdown', onPointerDown);
-      el.removeEventListener('pointermove', onPointerMove);
-      el.removeEventListener('pointerup', onPointerEnd);
-      el.removeEventListener('pointercancel', onPointerEnd);
-    };
+    return vincularPullToRefresh(el, {
+      reduzido: prefereMovimentoReduzido(),
+      isAtualizando: () => atualizandoRef.current,
+      onAtualizar: () => atualizarRef.current(),
+      onOffset: setOffset,
+    });
   }, [habilitado, scrollRef]);
 
   useEffect(() => {

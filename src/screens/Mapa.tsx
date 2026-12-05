@@ -3,7 +3,6 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
-import { TEXTO_AVISO_MARCAS } from '../components/AvisoResponsabilidade';
 import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Icon, LogoLoja, LojaArt } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
@@ -223,9 +222,6 @@ export default function Mapa() {
                 <Button size="compact" sx={{ flex: 1 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
                 <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
-              <Typography sx={{ fontSize: 11, color: c.muted, lineHeight: 1.3, mt: '8px' }}>
-                {TEXTO_AVISO_MARCAS}
-              </Typography>
             </>) : (
               <Typography sx={{ textAlign: 'center', py: 2, fontWeight: 700 }}>Nenhum mercado com esses filtros. Tente tirar um filtro.</Typography>
             )}
@@ -256,9 +252,6 @@ export default function Mapa() {
                 <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver todas as {sel.n} ofertas</Button>
                 <Button variant="outlined" sx={{ flex: 1, minHeight: 52 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
-              <Typography sx={{ fontSize: 11.5, color: c.muted, lineHeight: 1.35, mt: 1.5 }}>
-                {TEXTO_AVISO_MARCAS}
-              </Typography>
             </Box>
           ) : (
             <Typography sx={{ py: 3, fontWeight: 700 }}>Nenhum mercado encontrado com os filtros selecionados.</Typography>
