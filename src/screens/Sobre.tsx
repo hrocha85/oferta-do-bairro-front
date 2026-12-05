@@ -61,6 +61,7 @@ export default function Sobre() {
           <li><MuiLink component={Link} to="/termos">Termos de uso</MuiLink></li>
           <li><MuiLink component={Link} to="/privacidade">Política de privacidade</MuiLink></li>
           <li><MuiLink component={Link} to="/fale-conosco">Fale conosco</MuiLink></li>
+          <li><MuiLink component={Link} to="/sou-lojista">Sou lojista</MuiLink></li>
         </Box>
       </Box>
     </Tela>
