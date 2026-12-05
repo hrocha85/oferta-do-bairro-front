@@ -3,17 +3,19 @@
  * crie outra classe que implemente `CatalogoRepository` / `EstadoRepository`
  * (ex.: fetch('/api/ofertas')) e troque as instâncias exportadas no fim do arquivo.
  */
-import type { Avaliacao, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
+import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
 import mercados from './mock/mercados.json';
 import ofertas from './mock/ofertas.json';
 import comunidade from './mock/comunidade.json';
 import gamificacao from './mock/gamificacao.json';
 import usuario from './mock/usuario.json';
+import colaboradores from './mock/colaboradores.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
 
 export interface Catalogo {
   mercados: Mercado[];
   ofertas: Oferta[];
+  colaboradores: Colaborador[];
   comentarios: Comentario[];
   avaliacoes: Avaliacao[];
   niveis: Nivel[];
@@ -30,6 +32,7 @@ class CatalogoMock implements CatalogoRepository {
     return {
       mercados: mercados as Mercado[],
       ofertas: ofertas as Oferta[],
+      colaboradores: colaboradores as Colaborador[],
       comentarios: comunidade.comentarios as Comentario[],
       avaliacoes: comunidade.avaliacoes,
       niveis: gamificacao.niveis as Nivel[],
@@ -59,6 +62,8 @@ export function estadoInicial(): EstadoUsuario {
     comentarios: [],
     contribuicoes: [],
     mercadosAdicionados: [],
+    postagemAnonimaPadrao: false,
+    colaboradoresSeguidos: [],
   };
 }
 
@@ -84,7 +89,11 @@ class CatalogoApi implements CatalogoRepository {
   private readonly fallback = new CatalogoMock();
   async carregar(): Promise<Catalogo> {
     try {
-      return await carregarCatalogoApi();
+      const dados = await carregarCatalogoApi();
+      return {
+        ...dados,
+        colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : (colaboradores as Colaborador[]),
+      };
     } catch (err) {
       console.warn('[oferta-do-bairro] API indisponível, usando dados locais.', err);
       return this.fallback.carregar();

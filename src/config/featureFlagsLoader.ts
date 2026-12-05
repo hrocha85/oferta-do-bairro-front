@@ -14,6 +14,13 @@ export async function loadFeatureFlags(): Promise<FeatureFlags> {
     return {
       locations: Array.isArray(j.locations) ? j.locations : STATIC_FLAGS.locations,
       permissions: { ...STATIC_FLAGS.permissions, ...(j.permissions ?? {}) },
+      postagemAnonima: typeof j.postagemAnonima === 'boolean' ? j.postagemAnonima : STATIC_FLAGS.postagemAnonima,
+      seguirColaboradores: typeof j.seguirColaboradores === 'boolean' ? j.seguirColaboradores : STATIC_FLAGS.seguirColaboradores,
+      seloVerificado: typeof j.seloVerificado === 'boolean' ? j.seloVerificado : STATIC_FLAGS.seloVerificado,
+      ofertasParaColaborador:
+        typeof j.ofertasParaColaborador === 'number' && j.ofertasParaColaborador > 0
+          ? j.ofertasParaColaborador
+          : STATIC_FLAGS.ofertasParaColaborador,
     };
   } catch {
     return STATIC_FLAGS;

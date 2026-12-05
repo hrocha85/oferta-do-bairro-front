@@ -1,10 +1,14 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Logo, Pill } from '../components/ui';
+import { temSeloVerificado } from '../config/featureFlags';
+import { useFeatureFlags } from '../config/useFeatureFlag';
 import { idsOfertasApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
@@ -22,12 +26,15 @@ const CATS: { id: Categoria; nome: string; arte: ArtName }[] = [
 ];
 
 export default function Home() {
-  const { ofertas, cat, e, mercado } = useApp();
+  const { ofertas, cat, e, mercado, colaboradores, seguindoColaborador, toggleSeguirColaborador } = useApp();
+  const { isAuthenticated, openLoginModal, requireAuth } = useAuth();
+  const flags = useFeatureFlags();
   const { temLocalizacao, distanciaEfetiva } = useGeolocalizacao();
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const categoria = params.get('cat') as Categoria | null;
+  const abaSeguindo = flags.seguirColaboradores && params.get('aba') === 'seguindo';
   const temBairro = !!e.bairro.trim();
   const podeOrdenarDistancia = temLocalizacao || temBairro;
   const [ordemUsuario, setOrdemUsuario] = useState<'preco' | 'recentes' | 'distancia' | null>(null);
@@ -35,6 +42,12 @@ export default function Home() {
   const ordemEfetiva = ordemUsuario === null
     ? ordemPadrao
     : (!podeOrdenarDistancia && ordemUsuario === 'distancia' ? 'preco' : ordemUsuario);
+
+  const setAba = (seguindo: boolean) => {
+    const p = new URLSearchParams(params);
+    if (seguindo) p.set('aba', 'seguindo'); else p.delete('aba');
+    setParams(p, { replace: true });
+  };
 
   const setCat = (id: Categoria) => {
     const p = new URLSearchParams(params);
@@ -44,11 +57,19 @@ export default function Home() {
 
   const limparFiltros = () => {
     setQ('');
-    setParams(new URLSearchParams(), { replace: true });
+    const p = new URLSearchParams();
+    if (abaSeguindo) p.set('aba', 'seguindo');
+    setParams(p, { replace: true });
   };
 
   // Busca/filtro feitos pela API; sem API (ou enquanto carrega/falha) vale o filtro local.
   const idsApi = useApiQuery(`${q.trim()}|${categoria ?? ''}`, (s) => idsOfertasApi({ q, categoria }, s));
+
+  const seguidosIds = useMemo(() => e.colaboradoresSeguidos ?? [], [e.colaboradoresSeguidos]);
+  const colaboradoresSeguidos = useMemo(
+    () => colaboradores.filter((col) => seguidosIds.includes(col.id)),
+    [colaboradores, seguidosIds],
+  );
 
   const filtradas = useMemo(() => {
     let l = buscaOfertas(ofertas, cat.mercados, q);
@@ -58,6 +79,12 @@ export default function Home() {
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
     }
+    if (abaSeguindo) {
+      if (!isAuthenticated) return [];
+      const setSeguidos = new Set(seguidosIds);
+      // Ofertas anônimas nunca aparecem no feed de seguidos.
+      return l.filter((o) => !o.anonima && !o.emRevisao && !!o.autorId && setSeguidos.has(o.autorId));
+    }
     const dist = (id: string) => distanciaEfetiva(mercado(id));
     if (ordemEfetiva === 'recentes') {
       return [...l];
@@ -66,7 +93,7 @@ export default function Home() {
       return [...l].sort((a, b) => dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes);
     }
     return [...l].sort((a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes);
-  }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva, distanciaEfetiva]);
+  }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva, distanciaEfetiva, abaSeguindo, isAuthenticated, seguidosIds]);
 
   const buscando = !!q.trim() || !!categoria;
   const lista = filtradas;
@@ -238,39 +265,183 @@ export default function Home() {
           </Box>
         )}
 
+        {/* Abas Todas / Seguindo */}
+        {flags.seguirColaboradores && (
+          <Box
+            role="tablist"
+            aria-label="Feed de ofertas"
+            sx={{
+              display: 'inline-flex',
+              gap: '4px',
+              p: '4px',
+              mb: '12px',
+              borderRadius: '99px',
+              bgcolor: c.paper2,
+              boxShadow: sh.inset,
+            }}
+          >
+            {[
+              { id: 'todas', label: 'Todas as ofertas', ativo: !abaSeguindo, onClick: () => setAba(false) },
+              {
+                id: 'seguindo',
+                label: isAuthenticated && seguidosIds.length > 0 ? `Seguindo (${seguidosIds.length})` : 'Seguindo',
+                ativo: abaSeguindo,
+                onClick: () => setAba(true),
+              },
+            ].map((tab) => (
+              <ButtonBase
+                key={tab.id}
+                role="tab"
+                aria-selected={tab.ativo}
+                onClick={tab.onClick}
+                sx={{
+                  px: '16px',
+                  minHeight: 40,
+                  borderRadius: '99px',
+                  fontFamily: 'inherit',
+                  fontWeight: 800,
+                  fontSize: 14.5,
+                  color: tab.ativo ? c.branco : c.navy,
+                  background: tab.ativo ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})` : 'transparent',
+                  boxShadow: tab.ativo ? sh.pressed : 'none',
+                }}
+              >
+                {tab.label}
+              </ButtonBase>
+            ))}
+          </Box>
+        )}
+
         {/* Cabeçalho da lista de ofertas */}
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: '6px', mb: '10px', gap: '8px' }}>
           <Typography variant="sec" component="h1" sx={{ fontSize: { xs: 21, md: 24 }, lineHeight: 1.1 }}>
-            {buscando
-              ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
-              : temBairro
-                ? `Ofertas em ${e.bairro}`
-                : temLocalizacao
-                  ? `Ofertas perto de você (${lista.length})`
-                  : `Todas as ofertas (${lista.length})`}
+            {abaSeguindo
+              ? 'Ofertas de quem você segue'
+              : buscando
+                ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
+                : temBairro
+                  ? `Ofertas em ${e.bairro}`
+                  : temLocalizacao
+                    ? `Ofertas perto de você (${lista.length})`
+                    : `Todas as ofertas (${lista.length})`}
           </Typography>
           <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: c.muted, whiteSpace: 'nowrap' }}>
-            {ordemEfetiva === 'distancia' ? 'mais perto primeiro' : ordemEfetiva === 'recentes' ? 'mais recentes' : 'menor preço'}
+            {abaSeguindo
+              ? 'mais recentes'
+              : ordemEfetiva === 'distancia' ? 'mais perto primeiro' : ordemEfetiva === 'recentes' ? 'mais recentes' : 'menor preço'}
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
-          {lista.map((o) => <CartaoOferta key={o.id} o={o} />)}
-        </Box>
-
-        {!lista.length && (
-          <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, #fff, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 2 }}>
-            <Art name="cameraTag" w={140} h={105} />
-            <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 22, color: c.navy, mt: 2 }}>
-              Nenhuma oferta encontrada
+        {abaSeguindo && !isAuthenticated ? (
+          <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 1 }}>
+            <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 22, color: c.navy }}>
+              Entre para acompanhar colaboradores
             </Typography>
-            <Typography sx={{ color: c.muted, fontSize: 15.5, px: 2, mt: 0.5, maxWidth: 480, mx: 'auto' }}>
-              Não encontramos essa oferta no momento. Viu esse produto barato em algum mercado? Envie uma foto da etiqueta e ajude seus vizinhos!
+            <Typography sx={{ color: c.muted, fontSize: 15, mt: 0.75, maxWidth: 440, mx: 'auto' }}>
+              Faça login para seguir vizinhos verificados e ver aqui as ofertas recentes publicadas por eles.
             </Typography>
-            <Button variant="contained" color="secondary" onClick={() => nav('/contribuir')} sx={{ mt: 2.5, minHeight: 48, borderRadius: '24px' }} startIcon={<Icon name="plus" size={20} color="#fff" />}>
-              Contribuir com oferta
+            <Button
+              size="compact"
+              sx={{ mt: 2, minHeight: 44, borderRadius: '22px', px: 3 }}
+              onClick={() => openLoginModal({ reason: 'Entre na sua conta para seguir colaboradores e ver o feed Seguindo.' })}
+            >
+              Entrar na conta
             </Button>
           </Box>
+        ) : abaSeguindo && seguidosIds.length === 0 ? (
+          <Box sx={{ p: { xs: 2, md: 3 }, background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 1 }}>
+            <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 21, color: c.navy }}>
+              Você ainda não segue ninguém
+            </Typography>
+            <Typography sx={{ color: c.muted, fontSize: 14.5, mt: 0.5, mb: 2 }}>
+              Toque no nome de um colaborador nas ofertas ou comece seguindo vizinhos da comunidade abaixo:
+            </Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: '10px' }}>
+              {colaboradores.map((col) => {
+                const verif = temSeloVerificado(flags, col);
+                const jaSegue = seguindoColaborador(col.id);
+                return (
+                  <Box
+                    key={col.id}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      p: '10px 12px',
+                      borderRadius: '14px',
+                      bgcolor: c.paper,
+                      border: `1px solid ${c.borda}`,
+                      boxShadow: sh.raised,
+                    }}
+                  >
+                    <ButtonBase
+                      onClick={() => nav(`/colaborador/${col.id}`)}
+                      sx={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0, textAlign: 'left', borderRadius: '10px', p: '2px' }}
+                    >
+                      <Box sx={{ width: 42, height: 42, borderRadius: '50%', overflow: 'hidden', bgcolor: c.azulClaro, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Art name={col.avatarArte ?? 'avatarLucia'} w={42} semSelo />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: c.navy }} noWrap>{col.nome}</Typography>
+                          {verif && <SeloVerificado compacto />}
+                        </Box>
+                        <Typography sx={{ fontSize: 12.5, color: c.muted }}>
+                          {col.ofertasAprovadas} ofertas aprovadas · {col.seguidores} seguidores
+                        </Typography>
+                      </Box>
+                    </ButtonBase>
+                    <Button
+                      size="compact"
+                      variant={jaSegue ? 'outlined' : 'contained'}
+                      color={jaSegue ? 'success' : 'primary'}
+                      onClick={() => requireAuth(() => { toggleSeguirColaborador(col.id); }, `Entre na sua conta para seguir ${col.nome}.`)}
+                      sx={{ minHeight: 38, px: '12px', fontSize: 13, borderRadius: '19px', flex: 'none' }}
+                    >
+                      {jaSegue ? 'Seguindo' : 'Seguir'}
+                    </Button>
+                  </Box>
+                );
+              })}
+            </Box>
+          </Box>
+        ) : (
+          <>
+            {abaSeguindo && colaboradoresSeguidos.length > 0 && (
+              <Box sx={{ display: 'flex', gap: '8px', overflowX: 'auto', pb: '10px', mb: '4px' }}>
+                {colaboradoresSeguidos.map((col) => (
+                  <Chip
+                    key={col.id}
+                    label={col.nome}
+                    clickable
+                    onClick={() => nav(`/colaborador/${col.id}`)}
+                    sx={{ flex: 'none', fontWeight: 800 }}
+                  />
+                ))}
+              </Box>
+            )}
+
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
+              {lista.map((o) => <CartaoOferta key={o.id} o={o} />)}
+            </Box>
+
+            {!lista.length && (
+              <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 2 }}>
+                <Art name="cameraTag" w={140} h={105} />
+                <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 22, color: c.navy, mt: 2 }}>
+                  Nenhuma oferta encontrada
+                </Typography>
+                <Typography sx={{ color: c.muted, fontSize: 15.5, px: 2, mt: 0.5, maxWidth: 480, mx: 'auto' }}>
+                  {abaSeguindo
+                    ? 'Quem você segue ainda não publicou ofertas públicas que combinem com este filtro. Ofertas anônimas não aparecem aqui.'
+                    : 'Não encontramos essa oferta no momento. Viu esse produto barato em algum mercado? Envie uma foto da etiqueta e ajude seus vizinhos!'}
+                </Typography>
+                <Button variant="contained" color="secondary" onClick={() => nav('/contribuir')} sx={{ mt: 2.5, minHeight: 48, borderRadius: '24px' }} startIcon={<Icon name="plus" size={20} color={c.branco} />}>
+                  Contribuir com oferta
+                </Button>
+              </Box>
+            )}
+          </>
         )}
 
         {!buscando && (
