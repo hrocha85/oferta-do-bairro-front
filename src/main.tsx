@@ -19,7 +19,9 @@ import { FeatureFlagsProvider } from './config/useFeatureFlag';
 import { AppProvider } from './data/store';
 import { GeolocalizacaoProvider } from './data/geolocalizacao';
 import { AuthProvider } from './auth/AuthContext';
+import { ConviteCompartilharProvider } from './components/ConviteCompartilhar';
 import App from './App';
+import { ListaAnimacaoProvider } from './lista/ListaAnimacaoContext';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -29,9 +31,13 @@ createRoot(document.getElementById('root')!).render(
         <FeatureFlagsProvider>
         <GeolocalizacaoProvider>
           <AppProvider>
-            <AuthProvider>
-              <App />
-            </AuthProvider>
+            <ListaAnimacaoProvider>
+              <ConviteCompartilharProvider>
+                <AuthProvider>
+                  <App />
+                </AuthProvider>
+              </ConviteCompartilharProvider>
+            </ListaAnimacaoProvider>
           </AppProvider>
         </GeolocalizacaoProvider>
         </FeatureFlagsProvider>

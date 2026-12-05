@@ -12,6 +12,7 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import { BannerCookies } from './BannerCookies';
+import { IconeNavListaComContagem } from './IconeNavLista';
 import { RodapeLinks } from './RodapeLinks';
 import type { IconName } from '../art/art';
 import { c, sh } from '../theme';
@@ -121,6 +122,8 @@ function DesktopHeader({ atual }: { atual: string | false }) {
                   >
                     <Icon name="plus" size={16} color="#fff" />
                   </Box>
+                ) : a.to === '/lista' ? (
+                  <IconeNavListaComContagem count={e.lista.length} size={20} ativo={ativo} />
                 ) : (
                   <Icon name={a.icon} size={20} color={ativo ? '#fff' : c.navy} />
                 )}
@@ -172,7 +175,7 @@ export function Tela({
 }) {
   const nav = useNavigate();
   const loc = useLocation();
-  const { toast, fecharAviso } = useApp();
+  const { e, toast, fecharAviso } = useApp();
   const rotaAtual = ABAS.find((a) => a.to === loc.pathname)?.to ?? false;
   const abaAtiva = (aba !== undefined && aba !== false) ? aba : rotaAtual;
 
@@ -259,6 +262,8 @@ export function Tela({
                   >
                     <Icon name="plus" size={18} color="#fff" />
                   </Box>
+                ) : a.to === '/lista' ? (
+                  <IconeNavListaComContagem count={e.lista.length} size={24} />
                 ) : (
                   <Icon name={a.icon} size={24} />
                 )

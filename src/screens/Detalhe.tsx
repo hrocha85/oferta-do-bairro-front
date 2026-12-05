@@ -10,7 +10,9 @@ import { abrirContato } from '../components/contato';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
-import { adicionarOfertaNaLista } from '../data/listaOferta';
+import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
+import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
+import { tentarExibirConviteCompartilhar } from '../components/ConviteCompartilhar';
 import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -46,6 +48,7 @@ export default function Detalhe() {
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
+  const { celebrarAdicaoLista } = useListaAnimacao();
   const nav = useNavigate();
   const o = oferta(id);
   const [reportar, setReportar] = useState(false);
@@ -93,11 +96,22 @@ export default function Detalhe() {
     avisar(seguindo ? 'Você deixou de seguir esse item.' : 'Pronto! Vamos avisar quando esse item entrar em oferta.');
   };
 
-  const adicionarALista = () => {
+  const adicionarALista = (origem?: HTMLElement | null) => {
     guard(
       'salvarLista',
       () => {
-        set((s) => ({ ...s, lista: adicionarOfertaNaLista(s.lista, o) }));
+        if (ofertaNaLista(e.lista, o)) {
+          avisar('Este item já está na sua lista.');
+          return;
+        }
+        const { lista, adicionou } = toggleOfertaNaLista(e.lista, o);
+        if (!adicionou) return;
+        set((s) => ({ ...s, lista }));
+        celebrarAdicaoLista({
+          nomeProduto: o.nome,
+          origem: origem ?? undefined,
+          aoAdicionar: tentarExibirConviteCompartilhar,
+        });
         avisar('Adicionado à lista');
       },
       'Entre para salvar sua lista.',
@@ -140,7 +154,7 @@ export default function Detalhe() {
           <Button
             color="secondary"
             fullWidth
-            onClick={adicionarALista}
+            onClick={(ev) => adicionarALista(ev.currentTarget)}
             startIcon={<Icon name="plus" size={20} color="#fff" />}
             sx={{
               minHeight: 52,
@@ -448,7 +462,7 @@ export default function Detalhe() {
             <Button
               color="secondary"
               fullWidth
-              onClick={adicionarALista}
+              onClick={(ev) => adicionarALista(ev.currentTarget)}
               startIcon={<Icon name="plus" size={20} color="#fff" />}
               sx={{ minHeight: 52, fontSize: 17, borderRadius: '14px', fontFamily: fonts.title, fontWeight: 800 }}
             >
