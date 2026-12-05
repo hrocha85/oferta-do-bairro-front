@@ -1,6 +1,6 @@
 import { Box, ButtonBase } from '@mui/material';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { c, fonts } from '../theme';
+import { c, fonts, sh } from '../theme';
 
 const ACAO_LARGURA = 92;
 const LIMIAR_ABRIR = 36;
@@ -9,6 +9,15 @@ const LONG_PRESS_MS = 520;
 function prefereMovimentoReduzido(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function IconeOlho({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
 }
 
 function IconeLixeira({ size = 18 }: { size?: number }) {
@@ -25,10 +34,12 @@ function IconeLixeira({ size = 18 }: { size?: number }) {
 export function LinhaListaDeslizavel({
   children,
   onExcluir,
+  onIniciarSwipe,
   desabilitarDeslize,
 }: {
   children: ReactNode;
   onExcluir: () => void;
+  onIniciarSwipe?: () => void;
   /** Em viewports largas o botão de lixeira basta; deslize opcional. */
   desabilitarDeslize?: boolean;
 }) {
@@ -40,6 +51,7 @@ export function LinhaListaDeslizavel({
   const startY = useRef(0);
   const pointerId = useRef<number | null>(null);
   const eixoHorizontal = useRef(false);
+  const suprimirProximoClique = useRef(false);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reduzido = prefereMovimentoReduzido();
 
@@ -69,22 +81,20 @@ export function LinhaListaDeslizavel({
     if (desabilitarDeslize) return;
     if (ev.pointerType === 'mouse' && ev.button !== 0) return;
     const alvo = ev.target as HTMLElement;
-    if (alvo.closest('button,[role="checkbox"],a,input,textarea')) return;
+    if (alvo.closest('[role="checkbox"],[data-lista-acoes],[data-lista-excluir-icone],a,input,textarea')) return;
+    const botao = alvo.closest('button');
+    if (botao && !botao.hasAttribute('data-lista-linha-corpo')) return;
 
     pointerId.current = ev.pointerId;
     startX.current = ev.clientX;
     startY.current = ev.clientY;
     eixoHorizontal.current = false;
-    setArrastando(true);
-    try {
-      ev.currentTarget.setPointerCapture(ev.pointerId);
-    } catch {
-      /* ignore */
-    }
+    suprimirProximoClique.current = false;
 
     limparLongPress();
     longPressTimer.current = setTimeout(() => {
       longPressTimer.current = null;
+      suprimirProximoClique.current = true;
       confirmarExclusao();
     }, LONG_PRESS_MS);
   };
@@ -104,6 +114,13 @@ export function LinhaListaDeslizavel({
       }
       eixoHorizontal.current = true;
       limparLongPress();
+      onIniciarSwipe?.();
+      setArrastando(true);
+      try {
+        ev.currentTarget.setPointerCapture(ev.pointerId);
+      } catch {
+        /* ignore */
+      }
     }
 
     if (!eixoHorizontal.current) return;
@@ -121,9 +138,14 @@ export function LinhaListaDeslizavel({
     setArrastando(false);
 
     if (!eixoHorizontal.current) {
+      if (offsetAtual.current > 0) {
+        fechar();
+        suprimirProximoClique.current = true;
+      }
       return;
     }
     eixoHorizontal.current = false;
+    suprimirProximoClique.current = true;
 
     const largura = ref.current?.offsetWidth ?? 320;
     const atual = offsetAtual.current;
@@ -146,6 +168,13 @@ export function LinhaListaDeslizavel({
     fechar();
   };
 
+  const onClickCapture = (ev: React.MouseEvent) => {
+    if (!suprimirProximoClique.current) return;
+    suprimirProximoClique.current = false;
+    ev.preventDefault();
+    ev.stopPropagation();
+  };
+
   const transicao = arrastando || reduzido ? 'none' : 'transform .22s ease-out';
 
   return (
@@ -154,6 +183,8 @@ export function LinhaListaDeslizavel({
         data-lista-excluir-revelado=""
         onClick={confirmarExclusao}
         aria-label="Excluir item"
+        aria-hidden={offset === 0}
+        tabIndex={offset > 0 ? 0 : -1}
         sx={{
           position: 'absolute',
           right: 0,
@@ -163,7 +194,7 @@ export function LinhaListaDeslizavel({
           borderRadius: 0,
           flexDirection: 'column',
           gap: '2px',
-          color: '#fff',
+          color: c.branco,
           bgcolor: c.vermelho,
           fontFamily: fonts.body,
           fontSize: 11,
@@ -182,18 +213,110 @@ export function LinhaListaDeslizavel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
+        onClickCapture={onClickCapture}
         sx={{
           position: 'relative',
           zIndex: 1,
           height: '100%',
           transform: `translateX(${-offset}px)`,
           transition: transicao,
-          bgcolor: '#fffdf4',
+          bgcolor: c.paper,
           boxShadow: offset > 0 ? '2px 0 8px rgba(13,42,92,.08)' : 'none',
         }}
       >
         {children}
       </Box>
+    </Box>
+  );
+}
+
+export function AcoesInlineItemLista({
+  podeVer,
+  onVer,
+  onExcluir,
+}: {
+  podeVer: boolean;
+  onVer: () => void;
+  onExcluir: () => void;
+}) {
+  return (
+    <Box
+      data-lista-acoes=""
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        flex: 'none',
+        ml: '6px',
+        '@keyframes listaAcoesEntrar': {
+          from: { opacity: 0, transform: 'translateX(10px)' },
+          to: { opacity: 1, transform: 'translateX(0)' },
+        },
+        animation: 'listaAcoesEntrar 160ms ease-out',
+        '@media (prefers-reduced-motion: reduce)': {
+          animation: 'none',
+        },
+      }}
+    >
+      <ButtonBase
+        data-lista-acao-ver=""
+        disabled={!podeVer}
+        onClick={(ev) => {
+          ev.stopPropagation();
+          if (podeVer) onVer();
+        }}
+        aria-label="Ver produto"
+        sx={{
+          minWidth: 40,
+          minHeight: 40,
+          height: 40,
+          px: '10px',
+          borderRadius: '10px',
+          gap: '4px',
+          fontFamily: fonts.body,
+          fontSize: 12.5,
+          fontWeight: 800,
+          color: podeVer ? c.navy : c.muted,
+          bgcolor: podeVer ? c.azulClaro : c.paper2,
+          boxShadow: podeVer ? sh.pill : 'none',
+          opacity: podeVer ? 1 : 0.48,
+          whiteSpace: 'nowrap',
+          transition: 'transform .08s, opacity .12s',
+          '&:active': podeVer ? { transform: 'scale(0.96)' } : undefined,
+        }}
+      >
+        <IconeOlho size={16} />
+        Ver
+      </ButtonBase>
+
+      <ButtonBase
+        data-lista-acao-excluir=""
+        onClick={(ev) => {
+          ev.stopPropagation();
+          onExcluir();
+        }}
+        aria-label="Excluir item"
+        sx={{
+          minWidth: 40,
+          minHeight: 40,
+          height: 40,
+          px: '10px',
+          borderRadius: '10px',
+          gap: '4px',
+          fontFamily: fonts.body,
+          fontSize: 12.5,
+          fontWeight: 800,
+          color: c.branco,
+          bgcolor: c.vermelho,
+          boxShadow: sh.pill,
+          whiteSpace: 'nowrap',
+          transition: 'transform .08s',
+          '&:active': { transform: 'scale(0.96)' },
+        }}
+      >
+        <IconeLixeira size={16} />
+        Excluir
+      </ButtonBase>
     </Box>
   );
 }
