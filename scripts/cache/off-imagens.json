@@ -1,0 +1,3736 @@
+{
+  "version": 1,
+  "entries": {
+    "piracanjuba::leite-em-po-integral-instantaneo-piracanjuba-pacote-400-g": {
+      "status": "match",
+      "queriedAt": "2026-12-05T18:55:30.978Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/2439/front_pt.7.400.jpg",
+        "produtoUrl": "https://world.openfoodfacts.org/product/7898215152439/leite-em-po-integral-instantaneo-piracanjuba",
+        "license": "CC BY-SA",
+        "offNome": "Leite em pó integral instantâneo",
+        "marca": "Piracanjuba"
+      },
+      "searchTerms": "Piracanjuba piracanjuba leite po integral instantaneo"
+    },
+    "giovanna-baby::desodorante-roll-on-giovanna-baby-varias-fragrancias-promocional-pack-2x50ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:00.909Z",
+      "searchTerms": "Giovanna Baby desodorante roll-on"
+    },
+    "huggies::fralda-descartavel-huggies-maxima-protecao-varios-tamanhos-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:01.581Z",
+      "searchTerms": "Huggies fralda descartavel"
+    },
+    "italac::leite-longa-vida-italac-zero-lactose-semidesnatado-integral-tp-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:02.253Z",
+      "searchTerms": "Italac leite longa"
+    },
+    "kim::mini-coxinha-bolinha-de-queijo-kim-congelada-frango-frango-com-requeijao-pacote-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:02.926Z",
+      "searchTerms": "Kim mini coxinha"
+    },
+    "antarctica-pepsi::refrigerante-guarana-antarctica-pepsi-cola-original-ou-zero-pet-2-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:03.603Z",
+      "searchTerms": "Antarctica Pepsi refrigerante guarana"
+    },
+    "personal::papel-higienico-personal-folha-dupla-vip-30-m-ou-folha-tripla-vip3-20-m-leve-12-pague-11-rolos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:04.275Z",
+      "searchTerms": "Personal papel higienico"
+    },
+    "giovanna-baby::sabonete-vegetal-blue-classic-giovanna-baby-90-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:04.949Z",
+      "searchTerms": "Giovanna Baby sabonete vegetal"
+    },
+    "brilhante::detergente-em-po-brilhante-limpeza-total-2-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:05.621Z",
+      "searchTerms": "Brilhante detergente limpeza"
+    },
+    "furioso::energetico-furioso-pet-250ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:06.301Z",
+      "searchTerms": "Furioso energetico 250ml"
+    },
+    "toddy::biscoito-recheado-toddy-sabores-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:06.972Z",
+      "searchTerms": "Toddy biscoito recheado"
+    },
+    "di-bartolo::vinho-tinto-suave-di-bartolo-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:07.644Z",
+      "searchTerms": "Di Bartolo vinho tinto"
+    },
+    "ovos-caipiras-bandeja-com-20-unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:13:08.194Z"
+    },
+    "amstel::cerveja-lager-amstel-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:08.316Z",
+      "searchTerms": "Amstel cerveja lager"
+    },
+    "dori::confeito-disqueti-dori-1-01-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:08.987Z",
+      "searchTerms": "Dori confeito disqueti"
+    },
+    "ox::kit-shampoo-375-ml-condicionador-170-ml-tipos-ox": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:09.658Z",
+      "searchTerms": "OX shampoo condicionador"
+    },
+    "queijo-mucarela-importado-peca-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:13:10.208Z"
+    },
+    "fys::refrigerante-varios-sabores-fys-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:10.328Z",
+      "searchTerms": "Fys refrigerante varios"
+    },
+    "azuma-kirin::saque-comum-seco-azuma-kirin-garrafa-600-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:11.001Z",
+      "searchTerms": "Azuma Kirin saque comum"
+    },
+    "peito-de-frango-com-osso-resfriado-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:13:11.552Z"
+    },
+    "del-valle-frut::bebida-mista-sabores-del-valle-frut-pet-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:11.673Z",
+      "searchTerms": "Del Valle Frut bebida mista"
+    },
+    "seara::lasanha-congelada-sabores-seara-600-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:12.343Z",
+      "searchTerms": "Seara lasanha congelada"
+    },
+    "batavo::leite-em-po-instantaneo-batavo-pacote-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:13.017Z",
+      "searchTerms": "Batavo leite instantaneo"
+    },
+    "bozzano-ou-monange::desodorante-aerossol-bozzano-ou-monange-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:13.691Z",
+      "searchTerms": "Bozzano ou Monange desodorante aerossol"
+    },
+    "raid::inseticida-economica-raid-420-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:14.364Z",
+      "searchTerms": "Raid inseticida economica"
+    },
+    "jcw::lombo-tipo-canadense-fatiado-jcw-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:15.032Z",
+      "searchTerms": "JCW lombo canadense"
+    },
+    "coronita::cerveja-coronita-garrafa-210-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:15.705Z",
+      "searchTerms": "Coronita cerveja garrafa"
+    },
+    "santa-edwiges::cesta-de-natal-veneza-22-itens-santa-edwiges-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:16.382Z",
+      "searchTerms": "Santa Edwiges cesta natal"
+    },
+    "aurora::lombo-canadense-aurora-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:17.053Z",
+      "searchTerms": "Aurora lombo canadense"
+    },
+    "gatorade::isotonico-gatorade-varios-sabores-pet-500ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:17.723Z",
+      "searchTerms": "Gatorade isotonico varios"
+    },
+    "jack-daniel-s::whisky-sabores-jack-daniel-s-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:18.395Z",
+      "searchTerms": "Jack Daniel s whisky sabores"
+    },
+    "prieto::linguica-tipo-calabresa-prieto-pacote-2kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:19.067Z",
+      "searchTerms": "Prieto linguica calabresa"
+    },
+    "marilan::biscoito-wafer-sabores-marilan-70-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:19.739Z",
+      "searchTerms": "Marilan biscoito wafer"
+    },
+    "sprite::refrigerante-fanta-sprite-varios-sabores-pet-2l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:20.411Z",
+      "searchTerms": "Sprite refrigerante fanta"
+    },
+    "sublime-ou-familiar::papel-higienico-folha-dupla-sublime-ou-familiar-30-m-leve-24-pague-22": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:21.085Z",
+      "searchTerms": "Sublime ou Familiar papel higienico"
+    },
+    "personal-termolar::garrafa-termica-azul-vermelha-1-l-personal-termolar-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:21.757Z",
+      "searchTerms": "Personal Termolar garrafa termica"
+    },
+    "vanish::alvejante-pouch-vanish-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:22.429Z",
+      "searchTerms": "Vanish alvejante pouch"
+    },
+    "huggies::fralda-descartavel-rapida-absorcao-hiper-huggies-pacote-tamanhos-variados": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:23.100Z",
+      "searchTerms": "Huggies fralda descartavel"
+    },
+    "brilhante::lava-roupas-liquido-brilhante-bombona-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:23.771Z",
+      "searchTerms": "Brilhante lava-roupas liquido"
+    },
+    "santa-edwiges::panettone-recheado-santa-edwiges-com-doce-de-leite-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:24.446Z",
+      "searchTerms": "Santa Edwiges panettone recheado"
+    },
+    "lena-mix::pre-mistura-pao-frances-lena-mix-25-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:25.118Z",
+      "searchTerms": "Lena Mix pre-mistura frances"
+    },
+    "cocomix::leite-de-coco-cocomix-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:25.788Z",
+      "searchTerms": "Cocomix leite"
+    },
+    "litoral::queijo-mussarela-peca-litoral-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:26.663Z",
+      "searchTerms": "Litoral queijo mussarela"
+    },
+    "lebre::sal-para-churrasco-lebre-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:27.339Z",
+      "searchTerms": "Lebre churrasco pacote"
+    },
+    "fininha::linguica-mista-marba-fininha-pacote-215g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:28.010Z",
+      "searchTerms": "Fininha linguica mista"
+    },
+    "emporio-d-avilla::biscoito-amanteigado-varios-sabores-emporio-d-avilla-pote-250-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:28.682Z",
+      "searchTerms": "Empório D ávilla biscoito amanteigado"
+    },
+    "camil::feijao-carioca-tipo-1-camil-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:29.354Z",
+      "searchTerms": "Camil feijao carioca"
+    },
+    "nestle::cereal-matinal-snow-flakes-nestle-caixeta-800-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:30.027Z",
+      "searchTerms": "Nestlé cereal matinal"
+    },
+    "clarissima-levissima-pedra-bella::agua-mineral-sem-gas-clarissima-levissima-pedra-bella-pet-510-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:30.699Z",
+      "searchTerms": "Clarissima Levíssima Pedra Bella agua mineral"
+    },
+    "bufalo::desinfetante-fragrancias-bufalo-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:31.370Z",
+      "searchTerms": "Búfalo desinfetante"
+    },
+    "gallo::azeite-de-oliva-gallo-extra-virgem-vidro-250ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:32.044Z",
+      "searchTerms": "Gallo azeite oliva"
+    },
+    "leonoff::ice-limao-leonoff-long-neck-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:32.714Z",
+      "searchTerms": "Leonoff limao long"
+    },
+    "tramontina::banqueta-tramontina-niteroi-branca-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:33.384Z",
+      "searchTerms": "Tramontina banqueta niteroi"
+    },
+    "coca-cola::refrigerante-coca-cola-original-zero-acucar-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:34.057Z",
+      "searchTerms": "Coca-Cola refrigerante original"
+    },
+    "jcw::pepperoni-fatiado-jcw-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:34.733Z",
+      "searchTerms": "JCW pepperoni fatiado"
+    },
+    "lacta::chocolate-bis-lacta-ao-leite-100-8-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:35.406Z",
+      "searchTerms": "Lacta chocolate leite"
+    },
+    "adria::macarrao-adria-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:36.282Z",
+      "searchTerms": "Adria macarrao"
+    },
+    "finissima::pessegos-em-calda-finissima-820-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:36.954Z",
+      "searchTerms": "Finíssima pessegos calda"
+    },
+    "giovanna-baby::desodorante-aerossol-72h-fragrancias-giovanna-baby-frasco-90-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:37.628Z",
+      "searchTerms": "Giovanna Baby desodorante aerossol"
+    },
+    "coca-cola::refrigerante-coca-cola-original-ou-acucar-vidro-250-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:38.300Z",
+      "searchTerms": "Coca-Cola refrigerante original"
+    },
+    "itaiquara::mistura-para-bolo-itaiquara-varios-sabores-pouch-390g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:38.973Z",
+      "searchTerms": "Itaiquara mistura bolo"
+    },
+    "casillero-del-diablo::vinho-chileno-casillero-del-diablo-varios-tipos-garrafa-750ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:39.646Z",
+      "searchTerms": "Casillero del Diablo vinho chileno"
+    },
+    "quata::leite-uht-quata-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:40.317Z",
+      "searchTerms": "Quatá leite"
+    },
+    "nestle::chocolate-em-po-nestle-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:41.374Z",
+      "searchTerms": "Nestlé chocolate"
+    },
+    "marata::flocos-de-milho-marata-pacote-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:42.044Z",
+      "searchTerms": "Maratá flocos milho"
+    },
+    "aurora::apresuntado-fatiado-aurora-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:42.718Z",
+      "searchTerms": "Aurora apresuntado fatiado"
+    },
+    "mamao-papaia-a-granel-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:13:43.268Z"
+    },
+    "heineken::cerveja-ultimate-sem-gluten-heineken-long-neck-330-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:43.391Z",
+      "searchTerms": "Heineken cerveja ultimate"
+    },
+    "sadia::meio-da-asa-de-frango-congelado-iqf-sadia-pacote-zip-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:44.064Z",
+      "searchTerms": "Sadia meio frango"
+    },
+    "assai-marca-propria::batata-palha-tradicional-assai-marca-propria-pacote-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:44.743Z",
+      "searchTerms": "Assaí marca própria batata-palha tradicional"
+    },
+    "cristal::agua-mineral-cristal-gold-sem-gas-510-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:45.415Z",
+      "searchTerms": "Cristal agua mineral"
+    },
+    "estrela::salsicha-hot-dog-estrela-congelada-pacote-3kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:46.091Z",
+      "searchTerms": "Estrela salsicha congelada"
+    },
+    "nutrinectar::suco-misto-nutrinectar-varios-sabores-lata-290ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:46.763Z",
+      "searchTerms": "Nutrinéctar suco misto"
+    },
+    "bauducco::biscoito-bauducco-varios-sabores-pacote-80g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:47.433Z",
+      "searchTerms": "Bauducco biscoito varios"
+    },
+    "hellmann-s::maionese-hellmann-s-pote-657-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:48.106Z",
+      "searchTerms": "Hellmann s maionese pote"
+    },
+    "tnt::isotonico-sabores-tnt-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:48.780Z",
+      "searchTerms": "TNT isotonico sabores"
+    },
+    "antarctica::refrigerante-antarctica-zero-soda-limonada-lata-350ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:49.452Z",
+      "searchTerms": "Antarctica refrigerante zero"
+    },
+    "aurora::frango-a-passarinho-congelado-iqf-aurora-pacote-3-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:50.123Z",
+      "searchTerms": "Aurora frango passarinho"
+    },
+    "sadia::ave-temperada-congelada-sadia-supreme-kg": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:13:51.075Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/300/008/1581/front_pt.7.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7893000081581",
+        "license": "CC BY-SA",
+        "offNome": "Coxa De Frango Congelada Temperada Sadia Frango Fácil 800g",
+        "marca": "Sadia"
+      },
+      "searchTerms": "Sadia temperada congelada"
+    },
+    "caravelas::acucar-refinado-caravelas-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:51.745Z",
+      "searchTerms": "Caravelas acucar refinado"
+    },
+    "omo::lava-roupas-em-po-todo-ciclo-omo-caixeta-800-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:52.417Z",
+      "searchTerms": "Omo lava-roupas todo"
+    },
+    "bold::barra-de-proteina-bold-varios-sabores-unidade-60g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:53.089Z",
+      "searchTerms": "Bold barra proteina"
+    },
+    "imperador::palmito-de-acai-imperador-inteiro-vidro-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:53.773Z",
+      "searchTerms": "Imperador palmito acai"
+    },
+    "carne-suina-pernil-com-osso-fatiado-resfriada-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:13:54.323Z"
+    },
+    "monster::energetico-monster-lata-473-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:54.447Z",
+      "searchTerms": "Monster energetico lata"
+    },
+    "aurora::bacon-defumado-aurora-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:55.118Z",
+      "searchTerms": "Aurora bacon defumado"
+    },
+    "perdigao::presunto-cozido-perdigao-fatiado-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:55.789Z",
+      "searchTerms": "Perdigão presunto cozido"
+    },
+    "petra::cerveja-puro-malte-petra-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:56.864Z",
+      "searchTerms": "Petra cerveja puro"
+    },
+    "absoluto::guardanapo-de-papel-folha-simples-absoluto-50-folhas-30x10-cm": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:57.535Z",
+      "searchTerms": "Absoluto guardanapo papel"
+    },
+    "copacol::coxinha-da-asa-copacol-congelada-temperada-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:58.207Z",
+      "searchTerms": "Copacol coxinha congelada"
+    },
+    "sadia::bacon-sadia-embalado-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:58.879Z",
+      "searchTerms": "Sadia bacon embalado"
+    },
+    "petra::cerveja-petra-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:13:59.550Z",
+      "searchTerms": "Petra cerveja lata"
+    },
+    "copacol::postas-de-tilapia-congeladas-copacol-pacote-800-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:00.223Z",
+      "searchTerms": "Copacol postas tilapia"
+    },
+    "minalba::agua-mineral-natural-sem-gas-minalba-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:00.894Z",
+      "searchTerms": "Minalba agua mineral"
+    },
+    "sadia::copa-lombo-suina-sadia-congelada-bifes-pacote-800g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:01.565Z",
+      "searchTerms": "Sadia copa lombo"
+    },
+    "grano::brocolis-congelado-grano-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:02.236Z",
+      "searchTerms": "Grano brocolis congelado"
+    },
+    "keep-cooler::bebida-mista-sabores-keep-cooler-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:02.908Z",
+      "searchTerms": "Keep Cooler bebida mista"
+    },
+    "nadir::copo-americano-2010-nadir-190-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:03.585Z",
+      "searchTerms": "Nadir copo americano"
+    },
+    "guarana-antarctica::refrigerante-original-ou-zero-acucar-guarana-antarctica-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:04.257Z",
+      "searchTerms": "Guaraná Antarctica refrigerante original"
+    },
+    "skol::cerveja-skol-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:04.928Z",
+      "searchTerms": "Skol cerveja lata"
+    },
+    "baly::bebida-energetica-sabores-baly-lata-473-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:05.600Z",
+      "searchTerms": "Baly bebida energetica"
+    },
+    "bauducco::biscoito-cookies-bauducco-varios-sabores-pacote-96g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:06.271Z",
+      "searchTerms": "Bauducco biscoito cookies"
+    },
+    "smirnoff::smirnoff-ice-red-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:07.143Z",
+      "searchTerms": "Smirnoff lata"
+    },
+    "coxinha-da-asa-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:14:07.693Z"
+    },
+    "paratudo::coquetel-raizes-amargas-paratudo-garrafa-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:07.814Z",
+      "searchTerms": "Paratudo coquetel raizes"
+    },
+    "costa-sul::file-de-peixe-salmao-costa-sul-congelado-pacote-800g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:08.486Z",
+      "searchTerms": "Costa Sul file peixe"
+    },
+    "seara::lasanha-congelada-sabores-seara-caixeta-600-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:09.158Z",
+      "searchTerms": "Seara lasanha congelada"
+    },
+    "monte-paschoal::vinho-frisante-rose-frisante-branco-monte-paschoal-garrafa-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:09.831Z",
+      "searchTerms": "Monte Paschoal vinho frisante"
+    },
+    "personal-vip::papel-higienico-folha-dupla-ou-tripla-personal-vip-pacote-leve-24-e-pague-22-rolos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:10.504Z",
+      "searchTerms": "Personal VIP papel higienico"
+    },
+    "tubitos::doce-de-amendoim-pacoca-tubitos-rolha-pote-com-50x15g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:11.175Z",
+      "searchTerms": "Tubitos doce amendoim"
+    },
+    "terrinha::farofa-pronta-da-terrinha-tradicional-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:11.849Z",
+      "searchTerms": "Terrinha farofa pronta"
+    },
+    "mupy::alimento-a-base-de-soja-mupy-varios-sabores-tp-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:12.519Z",
+      "searchTerms": "Mupy alimento base"
+    },
+    "damare::creme-culinario-vegetal-damare-tp-200g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:13.190Z",
+      "searchTerms": "Damare creme culinario"
+    },
+    "la-serenissima::leite-em-po-la-serenissima-desnatado-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:13.863Z",
+      "searchTerms": "La Serenissima leite desnatado"
+    },
+    "vigor::bebida-lactea-sabor-morango-ou-vitamina-vigor-bandeja-480-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:14.534Z",
+      "searchTerms": "Vigor bebida lactea"
+    },
+    "carne-suina-lombo-pedaco-bife-cubos-resfriada-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:14:15.084Z"
+    },
+    "nescafe::cafe-soluvel-nescafe-varios-sabores-sache-40g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:15.204Z",
+      "searchTerms": "Nescafé soluvel varios"
+    },
+    "predilecta::ketchup-tradicional-ou-picante-predilecta-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:15.875Z",
+      "searchTerms": "Predilecta ketchup tradicional"
+    },
+    "aurora::linguica-calabresa-aurora-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:16.547Z",
+      "searchTerms": "Aurora linguica calabresa"
+    },
+    "perdigao::meu-menu-perdigao-congelado-fricasse-de-frango-embalagem-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:17.219Z",
+      "searchTerms": "Perdigão menu congelado"
+    },
+    "cesta-de-natal-classic-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:14:17.769Z"
+    },
+    "assai-bloom-marca-propria::lava-roupas-liquido-assai-bloom-marca-propria-galao-3-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:17.890Z",
+      "searchTerms": "Assaí Bloom marca própria lava-roupas liquido"
+    },
+    "sbp::multi-inseticida-aerossol-tipos-sbp-frasco-450-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:18.563Z",
+      "searchTerms": "SBP multi-inseticida aerossol"
+    },
+    "esfrelux::vassoura-com-cabo-esfrelux-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:19.236Z",
+      "searchTerms": "Esfrelux vassoura cabo"
+    },
+    "gallo::azeite-de-oliva-tipo-unico-gallo-vidro-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:19.910Z",
+      "searchTerms": "Gallo azeite oliva"
+    },
+    "sadia::pizza-congelada-sadia-sabores-440-g-460-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:20.583Z",
+      "searchTerms": "Sadia pizza congelada"
+    },
+    "friboi::hamburguer-bovino-friboi-congelado-caixeta-36x56g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:21.258Z",
+      "searchTerms": "Friboi hamburguer bovino"
+    },
+    "mestre-pao::pao-de-alho-tradicional-mestre-pao-310-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:21.930Z",
+      "searchTerms": "Mestre Pão alho tradicional"
+    },
+    "condor::vassoura-com-cabo-madri-condor-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:22.602Z",
+      "searchTerms": "Condor vassoura cabo"
+    },
+    "qualita::palmito-pupunha-inteiro-qualita-270-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:23.274Z",
+      "searchTerms": "Qualitá palmito pupunha"
+    },
+    "pom-pom::fralda-descartavel-protek-hiper-varios-tamanhos-pom-pom-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:23.945Z",
+      "searchTerms": "Pom Pom fralda descartavel"
+    },
+    "coca-cola::refrigerante-coca-cola-original-sem-acucar-pet-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:24.619Z",
+      "searchTerms": "Coca-Cola refrigerante original"
+    },
+    "kicaldo::feijao-carioca-tipo-1-kicaldo-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:25.293Z",
+      "searchTerms": "Kicaldo feijao carioca"
+    },
+    "intimus::absorvente-noturno-com-abas-gel-tipos-intimus-pacote-45-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:25.965Z",
+      "searchTerms": "Intimus absorvente noturno"
+    },
+    "ype::lava-loucas-liquido-ype-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:26.639Z",
+      "searchTerms": "Ypê lava-loucas liquido"
+    },
+    "johnson-s::sabonete-johnson-s-80-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:27.309Z",
+      "searchTerms": "Johnson s sabonete"
+    },
+    "perdigao::peru-temperado-congelado-perdigao-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:27.979Z",
+      "searchTerms": "Perdigão peru temperado"
+    },
+    "kopatex::pano-de-copa-kopatex-decorado-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:28.648Z",
+      "searchTerms": "Kopatex pano copa"
+    },
+    "dolly::refrigerante-dolly-sabores-2-litros": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:29.319Z",
+      "searchTerms": "Dolly refrigerante sabores"
+    },
+    "seara::tekitos-formatos-seara-275-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:29.994Z",
+      "searchTerms": "Seara tekitos formatos"
+    },
+    "aurora::vinho-cabernet-sauvignon-merlot-aurora-garrafa-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:30.664Z",
+      "searchTerms": "Aurora vinho cabernet"
+    },
+    "stella-d-oro::molho-de-tomate-stella-d-oro-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:31.334Z",
+      "searchTerms": "Stella d Oro molho tomate"
+    },
+    "reserva::carne-bovina-acem-sem-osso-resfriada-reserva-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:32.209Z",
+      "searchTerms": "Reserva carne bovina"
+    },
+    "soya::oleo-de-girassol-soya-pet-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:32.879Z",
+      "searchTerms": "Soya oleo girassol"
+    },
+    "batavo::sobremesa-pudim-batavo-180-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:33.551Z",
+      "searchTerms": "Batavo sobremesa pudim"
+    },
+    "aurora::file-de-peixe-tilapia-aurora-congelado-pacote-800g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:34.224Z",
+      "searchTerms": "Aurora file peixe"
+    },
+    "fanta::fanta-laranja-ou-uva-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:34.896Z",
+      "searchTerms": "Fanta laranja lata"
+    },
+    "protex::sabonete-antibacteriano-protex-85-g-leve-8-pague-menos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:35.570Z",
+      "searchTerms": "Protex sabonete antibacteriano"
+    },
+    "eisenbahn::cerveja-pale-ale-ipa-eisenbahn-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:36.241Z",
+      "searchTerms": "Eisenbahn cerveja pale"
+    },
+    "damare::creme-de-leite-damare-leve-tp-200g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:36.915Z",
+      "searchTerms": "Damare creme leite"
+    },
+    "toddy::biscoito-cookies-toddy-baunilha-malhado-pacote-133g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:37.587Z",
+      "searchTerms": "Toddy biscoito cookies"
+    },
+    "coca-cola::coca-cola-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:38.350Z",
+      "searchTerms": "Coca-Cola lata"
+    },
+    "garoto::bombons-sortidos-garoto-220-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:39.022Z",
+      "searchTerms": "Garoto bombons sortidos"
+    },
+    "tnt::bebida-isotonica-sabores-tnt-pet-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:39.695Z",
+      "searchTerms": "TNT bebida isotonica"
+    },
+    "aliatta::queijo-mussarela-fatiado-aliatta-150-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:40.392Z",
+      "searchTerms": "Aliatta queijo mussarela"
+    },
+    "tenys-pe::desodorante-em-po-tenys-pe-baurel-varios-tipos-frasco-100g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:41.063Z",
+      "searchTerms": "Tenys Pé desodorante baurel"
+    },
+    "delicia::margarina-com-ou-sem-sal-delicia-pote-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:41.736Z",
+      "searchTerms": "Delícia margarina pote"
+    },
+    "porto-alegre::biscoito-porto-alegre-champagne-pacote-150g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:42.408Z",
+      "searchTerms": "Porto Alegre biscoito champagne"
+    },
+    "praianinha::cachaca-praianinha-garrafa-970-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:43.081Z",
+      "searchTerms": "Praianinha cachaca garrafa"
+    },
+    "supremo::desinfetante-fragrancias-supremo-galao-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:43.756Z",
+      "searchTerms": "Supremo desinfetante galao"
+    },
+    "jussara-ou-parmalat::leite-longa-vida-integral-jussara-ou-parmalat-tp-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:44.427Z",
+      "searchTerms": "Jussara ou Parmalat leite longa"
+    },
+    "sadia::costelinha-suina-fresca-sadia-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:45.098Z",
+      "searchTerms": "Sadia costelinha suina"
+    },
+    "amstel::cerveja-ultra-sem-gluten-amstel-long-neck-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:45.772Z",
+      "searchTerms": "Amstel cerveja ultra"
+    },
+    "ype::limpador-multiuso-classico-ype-pack-4x500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:46.443Z",
+      "searchTerms": "Ypê limpador multiuso"
+    },
+    "tomate-salada-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:14:46.993Z"
+    },
+    "orloff::vodka-orloff-garrafa-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:47.114Z",
+      "searchTerms": "Orloff vodka garrafa"
+    },
+    "nestle::farinha-lactea-nestle-lata-360g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:47.785Z",
+      "searchTerms": "Nestlé farinha lactea"
+    },
+    "seara::iscas-de-frango-empanadas-tradicional-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:48.456Z",
+      "searchTerms": "Seara iscas frango"
+    },
+    "sukita::refrigerante-sukita-laranja-uva-lata-350ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:49.127Z",
+      "searchTerms": "Sukita refrigerante laranja"
+    },
+    "cheetos::salgadinho-lua-parmesao-cheetos-143-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:49.800Z",
+      "searchTerms": "Cheetos salgadinho parmesao"
+    },
+    "perdigao::salame-italiano-perdigao-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:50.474Z",
+      "searchTerms": "Perdigão salame italiano"
+    },
+    "3-coracoes::cafe-tradicional-extraforte-vacuo-almofada-3-coracoes-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:51.146Z",
+      "searchTerms": "3 Corações cafe tradicional"
+    },
+    "alliz::frango-congelado-alliz-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:51.816Z",
+      "searchTerms": "Alliz frango congelado"
+    },
+    "omo::lava-roupas-liquido-lavagem-perfeita-omo-bombona-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:52.487Z",
+      "searchTerms": "Omo lava-roupas liquido"
+    },
+    "quata::queijo-coalho-tradicional-quata-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:53.156Z",
+      "searchTerms": "Quatá queijo coalho"
+    },
+    "piaceri::xarope-maca-verde-morango-piaceri-garrafa-590-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:53.829Z",
+      "searchTerms": "Piaceri xarope maca"
+    },
+    "cabare::bebida-alcoolica-mista-cabare-varios-sabores-garrafa-275ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:54.502Z",
+      "searchTerms": "Cabaré bebida alcoolica"
+    },
+    "sebella::oleo-vegetal-sebella-fry-balde-14-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:55.174Z",
+      "searchTerms": "Sebella oleo vegetal"
+    },
+    "ox::kit-shampoo-condicionador-ox-varios-tipos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:55.848Z",
+      "searchTerms": "OX shampoo condicionador"
+    },
+    "cheetos::salgadinho-sabor-requeijao-onda-cheetos-pacote-250-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:56.518Z",
+      "searchTerms": "Cheetos salgadinho sabor"
+    },
+    "stella-d-oro::mostarda-amarela-stella-d-oro-3-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:57.192Z",
+      "searchTerms": "Stella d Oro mostarda amarela"
+    },
+    "lar::filezinho-de-frango-empanado-congelado-lar-1-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:57.863Z",
+      "searchTerms": "Lar filezinho frango"
+    },
+    "moca::leite-condensado-moca-lata-395-g-gratis-15": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:58.536Z",
+      "searchTerms": "Moça leite condensado"
+    },
+    "heinz::molho-de-tomate-sache-tradicional-heinz-240-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:59.206Z",
+      "searchTerms": "Heinz molho tomate"
+    },
+    "rezende::linguica-mista-defumada-fininha-rezende-pacote-215-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:14:59.880Z",
+      "searchTerms": "Rezende linguica mista"
+    },
+    "eisenbahn::cerveja-pilsen-eisenbahn-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:00.551Z",
+      "searchTerms": "Eisenbahn cerveja pilsen"
+    },
+    "aliatta::suco-de-uva-integral-aliatta-vidro-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:01.223Z",
+      "searchTerms": "Aliatta suco integral"
+    },
+    "auroggets::empanado-de-frango-sabores-auroggets-pacote-900-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:01.895Z",
+      "searchTerms": "Auroggets empanado frango"
+    },
+    "c-vale::file-de-tilapia-c-vale-congelado-pacote-2kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:02.570Z",
+      "searchTerms": "C.Vale file tilapia"
+    },
+    "gillette-venus::aparelho-descartavel-tipos-gillette-venus-cartela-4-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:03.242Z",
+      "searchTerms": "Gillette Venus aparelho descartavel"
+    },
+    "marinex-vedda::conjunto-de-potes-de-vidro-quadrados-marinex-vedda-kit-2-potes": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:03.914Z",
+      "searchTerms": "Marinex Vedda conjunto potes"
+    },
+    "melitta::filtro-de-papel-102-103-aroma-max-melitta-30-un": {
+      "status": "error",
+      "queriedAt": "2026-12-05T19:15:04.845Z",
+      "error": "OFF HTTP 404",
+      "searchTerms": "Melitta filtro papel"
+    },
+    "ovos-brancos-bandeja-20-un": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:15:05.395Z"
+    },
+    "varandas::cesta-de-natal-ouro-21-itens-varandas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:05.516Z",
+      "searchTerms": "Varandas cesta natal"
+    },
+    "heineken::cerveja-heineken-lager-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:06.189Z",
+      "searchTerms": "Heineken cerveja lager"
+    },
+    "tommy::panettone-tommy-com-gotas-de-chocolate-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:06.860Z",
+      "searchTerms": "Tommy panettone gotas"
+    },
+    "sbp::repelente-eletrico-liquido-45-noites-tipos-sbp-caixeta-1-aparelho-1-refil-32-9-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:07.531Z",
+      "searchTerms": "SBP repelente eletrico"
+    },
+    "fugini::molho-de-tomate-fugini-tradicional-pouch-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:08.202Z",
+      "searchTerms": "Fugini molho tomate"
+    },
+    "da-barra::acucar-refinado-da-barra-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:08.874Z",
+      "searchTerms": "da Barra acucar refinado"
+    },
+    "eisenbahn::cerveja-pilsen-unfiltered-eisenbahn-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:09.544Z",
+      "searchTerms": "Eisenbahn cerveja pilsen"
+    },
+    "italac::manteiga-com-sal-italac-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:10.214Z",
+      "searchTerms": "Italac manteiga"
+    },
+    "giovanna-baby::sabonete-vegetal-giovanna-baby-varias-fragrancias-unidade-90g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:10.885Z",
+      "searchTerms": "Giovanna Baby sabonete vegetal"
+    },
+    "itaipava::cerveja-itaipava-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:11.555Z",
+      "searchTerms": "Itaipava cerveja lata"
+    },
+    "casa-perfume::limpador-perfumado-varias-fragrancias-casa-perfume-frasco-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:12.230Z",
+      "searchTerms": "Casa Perfume limpador perfumado"
+    },
+    "budweiser::cerveja-budweiser-long-neck-com-330ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:12.901Z",
+      "searchTerms": "Budweiser cerveja long"
+    },
+    "mezzani::pao-de-alho-mezzani-calabresa-tradicional-pacote-310g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:13.775Z",
+      "searchTerms": "Mezzani alho calabresa"
+    },
+    "ducoco::coco-ralado-ducoco-pacote-100g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:14.448Z",
+      "searchTerms": "Ducoco ralado pacote"
+    },
+    "piracanjuba::leite-condensado-semidesnatado-piracanjuba-tp-395-g": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:15:15.479Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/2002/front_en.8.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898215152002",
+        "license": "CC BY-SA",
+        "offNome": "leite condensado Piracanjuba",
+        "marca": "Piracanjuba"
+      },
+      "searchTerms": "Piracanjuba leite condensado"
+    },
+    "cotonetes-johnson-s::hastes-flexiveis-cotonetes-johnson-s-caixeta-75-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:16.153Z",
+      "searchTerms": "Cotonetes Johnson s hastes flexiveis"
+    },
+    "norcau::creme-chantilly-norcau-tp-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:16.825Z",
+      "searchTerms": "Norcau creme chantilly"
+    },
+    "quero::ketchup-quero-picante-tradicional-pet-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:17.496Z",
+      "searchTerms": "Quero ketchup picante"
+    },
+    "vigor::maionese-vigor-pouch-200g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:18.171Z",
+      "searchTerms": "Vigor maionese pouch"
+    },
+    "johnson-s::sabonete-fragrancias-johnson-s-80-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:18.843Z",
+      "searchTerms": "Johnson s sabonete"
+    },
+    "seara::pizza-congelada-sabores-seara-caixeta-380-440-460-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:19.514Z",
+      "searchTerms": "Seara pizza congelada"
+    },
+    "albaruska::arroz-albaruska-agulhinha-tipo-1-pacote-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:20.186Z",
+      "searchTerms": "Albaruska arroz agulhinha"
+    },
+    "menina::leite-de-coco-menina-vidro-200ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:20.859Z",
+      "searchTerms": "Menina leite coco"
+    },
+    "colgate::creme-dental-original-ou-total-colgate-220-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:21.535Z",
+      "searchTerms": "Colgate creme dental"
+    },
+    "yoki::farofa-de-mandioca-temperada-yoki-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:22.207Z",
+      "searchTerms": "Yoki farofa mandioca"
+    },
+    "batavo::manteiga-extra-batavo-com-sal-pote-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:22.879Z",
+      "searchTerms": "Batavo manteiga extra"
+    },
+    "garibaldi::suco-de-uva-garibaldi-integral-branco-integral-tinto-garrafa-1-5l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:23.550Z",
+      "searchTerms": "Garibaldi suco integral"
+    },
+    "nescau::achocolatado-em-po-nescau-pacote-2-01kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:24.220Z",
+      "searchTerms": "Nescau achocolatado pacote"
+    },
+    "brilhante::lava-roupas-liquido-limpeza-total-refil-brilhante-refil-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:24.891Z",
+      "searchTerms": "Brilhante lava-roupas liquido"
+    },
+    "perdigao::salsicha-hot-dog-perdigao-resfriada-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:25.561Z",
+      "searchTerms": "Perdigão salsicha resfriada"
+    },
+    "varandas::cesta-de-natal-prata-18-itens-varandas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:26.234Z",
+      "searchTerms": "Varandas cesta natal"
+    },
+    "pilao::cafe-soluvel-pilao-sache-40g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:26.905Z",
+      "searchTerms": "Pilão cafe soluvel"
+    },
+    "seara::lasanha-bolonhesa-protein-seara-350-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:27.781Z",
+      "searchTerms": "Seara lasanha bolonhesa"
+    },
+    "pitu::aguardente-pitu-965-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:28.450Z",
+      "searchTerms": "Pitú aguardente"
+    },
+    "alcatra-com-maminha-bovina-resfriada-peca-cry-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:15:29.000Z"
+    },
+    "mabel::biscoito-rosquinha-mabel-varios-sabores-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:29.121Z",
+      "searchTerms": "Mabel biscoito rosquinha"
+    },
+    "bovmeat::hamburguer-bovmeat-carne-bovina-aves-caixeta-36x56g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:29.793Z",
+      "searchTerms": "Bovmeat hamburguer carne"
+    },
+    "qualita::requeijao-qualita-tradicional-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:30.466Z",
+      "searchTerms": "Qualitá requeijao tradicional"
+    },
+    "cusquena::cerveja-varios-tipos-cusquena-long-neck-330-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:31.138Z",
+      "searchTerms": "Cusqueña cerveja varios"
+    },
+    "nescau::achocolatado-em-po-nescau-730-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:32.101Z",
+      "searchTerms": "Nescau achocolatado"
+    },
+    "le-violetera::azeite-espanhol-extra-virgem-le-violetera-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:32.775Z",
+      "searchTerms": "Le Violetera azeite espanhol"
+    },
+    "aurora::batata-pre-frita-congelada-aurora-pacote-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:33.447Z",
+      "searchTerms": "Aurora batata pre-frita"
+    },
+    "perdigao::tender-bolinha-perdigao-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:34.118Z",
+      "searchTerms": "Perdigão tender bolinha"
+    },
+    "topform::copo-descartavel-topform-100-un-de-180-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:34.790Z",
+      "searchTerms": "Topform copo descartavel"
+    },
+    "friboi::jerked-beef-friboi-dianteiro-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:35.464Z",
+      "searchTerms": "Friboi jerked beef"
+    },
+    "oliveira::doce-de-leite-oliveira-pote-900-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:36.137Z",
+      "searchTerms": "Oliveira doce leite"
+    },
+    "bigfral::roupa-intima-bigfral-moviment-varios-tamanhos-pacote-16-unidades": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:36.810Z",
+      "searchTerms": "Bigfral roupa intima"
+    },
+    "seara::coxinha-de-frango-empanada-congelada-seara-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:37.482Z",
+      "searchTerms": "Seara coxinha frango"
+    },
+    "toddy::achocolatado-em-po-toddy-pote-370-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:38.154Z",
+      "searchTerms": "Toddy achocolatado pote"
+    },
+    "seara::empanado-de-frango-recheado-levissimo-presunto-e-queijo-seara-110-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:38.824Z",
+      "searchTerms": "Seara empanado frango"
+    },
+    "sadia::linguica-calabresa-curada-sadia-2-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:39.495Z",
+      "searchTerms": "Sadia linguica calabresa"
+    },
+    "jack-daniel-s::whisky-jack-daniel-s-garrafa-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:40.166Z",
+      "searchTerms": "Jack Daniel s whisky garrafa"
+    },
+    "mococa::mistura-para-creme-de-leite-mococa-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:40.837Z",
+      "searchTerms": "Mococa mistura creme"
+    },
+    "rock-s::gin-tradicional-strawberry-rock-s-garrafa-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:41.509Z",
+      "searchTerms": "Rock s tradicional strawberry"
+    },
+    "marba::mortadela-marba-marbinha-peca-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:42.180Z",
+      "searchTerms": "Marba mortadela marbinha"
+    },
+    "divine::chocolate-em-barra-ao-leite-sabores-divine-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:42.854Z",
+      "searchTerms": "Divine chocolate barra"
+    },
+    "white-horse::whisky-escoces-white-horse-1-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:43.526Z",
+      "searchTerms": "White Horse whisky escoces"
+    },
+    "sadia::steak-de-frango-sadia-congelado-unidade-100g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:44.196Z",
+      "searchTerms": "Sadia steak frango"
+    },
+    "vigor::leite-fermentado-vigor-pack-450g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:44.869Z",
+      "searchTerms": "Vigor leite fermentado"
+    },
+    "white-horse::whisky-escoces-white-horse-garrafa-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:45.540Z",
+      "searchTerms": "White Horse whisky escoces"
+    },
+    "maturatta::entrecote-bovino-resfriado-maturatta-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:46.215Z",
+      "searchTerms": "Maturatta entrecote bovino"
+    },
+    "supremo::agua-sanitaria-supremo-galao-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:46.886Z",
+      "searchTerms": "Supremo agua sanitaria"
+    },
+    "bulnez::limpador-multiuso-bulnez-alcool-bicarbonato-frasco-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:47.556Z",
+      "searchTerms": "Bulnez limpador multiuso"
+    },
+    "yopro::bebida-lactea-yopro-15g-proteinas-varios-sabores-tp-250ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:48.227Z",
+      "searchTerms": "YoPro bebida lactea"
+    },
+    "leao::cha-matte-leao-caixeta-250g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:48.903Z",
+      "searchTerms": "Leão matte caixeta"
+    },
+    "picinin::arroz-branco-tipo-1-picinin-pacote-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:49.574Z",
+      "searchTerms": "Picinin arroz branco"
+    },
+    "cepera::maionese-cepera-verde-pet-200g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:50.256Z",
+      "searchTerms": "Cepêra maionese verde"
+    },
+    "vitalia::vinagre-de-alcool-vitalia-colorido-branco-frasco-750ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:50.927Z",
+      "searchTerms": "Vitalia vinagre alcool"
+    },
+    "friboi::linguica-de-costela-bovina-congelada-maturatta-friboi-pacote-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:51.598Z",
+      "searchTerms": "Friboi linguica costela"
+    },
+    "lar::tirinhas-de-frango-empanado-congelado-lar-1-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:52.272Z",
+      "searchTerms": "Lar tirinhas frango"
+    },
+    "yoki::milho-para-pipoca-yoki-premium-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:53.146Z",
+      "searchTerms": "Yoki milho pipoca"
+    },
+    "skala::creme-de-tratamento-para-cabelo-varios-tipos-skala-pote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:53.818Z",
+      "searchTerms": "Skala creme tratamento"
+    },
+    "heineken::cerveja-ultimate-sem-gluten-heineken-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:54.489Z",
+      "searchTerms": "Heineken cerveja ultimate"
+    },
+    "dai::alho-triturado-dai-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:55.161Z",
+      "searchTerms": "Dai alho triturado"
+    },
+    "mococa::mistura-de-creme-de-leite-mococa-tp-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:55.830Z",
+      "searchTerms": "Mococa mistura creme"
+    },
+    "above::sabonete-extreme-black-cream-original-above-pack-6x75-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:56.503Z",
+      "searchTerms": "Above sabonete extreme"
+    },
+    "sanol::tapete-higienico-dog-sanol-30-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:57.176Z",
+      "searchTerms": "Sanol tapete higienico"
+    },
+    "panco::rosquinha-de-coco-panco-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:57.845Z",
+      "searchTerms": "Panco rosquinha coco"
+    },
+    "sadia::lombo-suino-congelado-sadia-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:58.517Z",
+      "searchTerms": "Sadia lombo suino"
+    },
+    "itaipava::cerveja-itaipava-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:59.188Z",
+      "searchTerms": "Itaipava cerveja lata"
+    },
+    "melitta::cafe-melitta-sabor-da-fazenda-vacuo-almofada-caixeta-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:15:59.860Z",
+      "searchTerms": "Melitta cafe sabor"
+    },
+    "nestle::cereal-matinal-nestle-varios-sabores-sache-120g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:00.534Z",
+      "searchTerms": "Nestlé cereal matinal"
+    },
+    "sorriso::creme-dental-sorriso-70-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:01.204Z",
+      "searchTerms": "Sorriso creme dental"
+    },
+    "namorado::arroz-branco-longo-fino-tipo-1-namorado-pacote-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:01.879Z",
+      "searchTerms": "Namorado arroz branco"
+    },
+    "panco::pao-de-forma-panco-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:02.549Z",
+      "searchTerms": "Panco forma"
+    },
+    "seara::hamburguer-bovino-angus-gourmet-seara-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:03.221Z",
+      "searchTerms": "Seara hamburguer bovino"
+    },
+    "bauducco::panettone-bauducco-com-frutas-ou-gotas-de-chocolate-908-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:03.894Z",
+      "searchTerms": "Bauducco panettone frutas"
+    },
+    "friboi::hamburguer-friboi-congelado-carne-bovina-e-de-frango-caixeta-36x56g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:04.566Z",
+      "searchTerms": "Friboi hamburguer congelado"
+    },
+    "fanta::refrigerante-fanta-laranja-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:05.237Z",
+      "searchTerms": "Fanta refrigerante laranja"
+    },
+    "bulnez::sabonete-bulnez-varias-fragrancias-unidade-80g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:05.910Z",
+      "searchTerms": "Bulnez sabonete"
+    },
+    "brilhante::lava-roupas-em-po-tipos-brilhante-caixeta-1-6-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:06.579Z",
+      "searchTerms": "Brilhante lava-roupas caixeta"
+    },
+    "giovanna-baby::desodorante-aerossol-giovanna-baby-varias-fragrancias-pack-2x150ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:07.252Z",
+      "searchTerms": "Giovanna Baby desodorante aerossol"
+    },
+    "grano::alho-grano-congelado-inteiro-picado-pacote-1-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:07.929Z",
+      "searchTerms": "Grano alho congelado"
+    },
+    "abacate-quilo": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:16:08.479Z"
+    },
+    "lacta::chocolate-em-barra-sabores-lacta-145-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:08.599Z",
+      "searchTerms": "Lacta chocolate barra"
+    },
+    "quata::leite-longa-vida-integral-com-tampa-quata-1-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:09.275Z",
+      "searchTerms": "Quatá leite longa"
+    },
+    "lider::chopp-de-vinho-lider-garrafa-600-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:09.949Z",
+      "searchTerms": "Líder chopp vinho"
+    },
+    "uau::limpador-multiuso-fragrancias-uau-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:10.625Z",
+      "searchTerms": "UAU limpador multiuso"
+    },
+    "dolce-gusto::cafe-em-capsulas-dolce-gusto-varios-tipos-caixeta-70g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:11.295Z",
+      "searchTerms": "Dolce Gusto cafe capsulas"
+    },
+    "oq::agua-de-coco-integral-oq-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:11.967Z",
+      "searchTerms": "OQ agua coco"
+    },
+    "amazonia::polpa-de-acai-original-amazonia-balde-3-6-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:12.639Z",
+      "searchTerms": "Amazônia polpa acai"
+    },
+    "coca-cola::refrigerante-original-coca-cola-pet-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:13.309Z",
+      "searchTerms": "Coca-Cola refrigerante original"
+    },
+    "massa-leve::massa-para-pastel-quadrada-massa-leve-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:13.984Z",
+      "searchTerms": "Massa Leve pastel quadrada"
+    },
+    "antarctica::guarana-antarctica-tradicional-ou-zero-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:14.656Z",
+      "searchTerms": "Antarctica guarana tradicional"
+    },
+    "aurora::salame-italiano-fatiado-aurora-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:15.327Z",
+      "searchTerms": "Aurora salame italiano"
+    },
+    "hellmann-s::maionese-hellmann-s-pet-657-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:15.998Z",
+      "searchTerms": "Hellmann s maionese"
+    },
+    "personal-vip::papel-higienico-personal-vip-folha-dupla-30m-pacote-12-rolos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:16.672Z",
+      "searchTerms": "Personal Vip papel higienico"
+    },
+    "seara::linguica-toscana-seara-pacote-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:17.343Z",
+      "searchTerms": "Seara linguica toscana"
+    },
+    "fuji::saque-soft-fuji-garrafa-740-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:18.014Z",
+      "searchTerms": "Fuji saque soft"
+    },
+    "cabare::coquetel-fire-varios-sabores-cabare-garrafa-780-ml-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:18.684Z",
+      "searchTerms": "Cabaré coquetel fire"
+    },
+    "essassim::massa-para-pastel-em-rolo-essassim-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:19.357Z",
+      "searchTerms": "Essassim massa pastel"
+    },
+    "frimesa::bisteca-suina-congelada-frimesa-kg-no-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:20.029Z",
+      "searchTerms": "Frimesa bisteca suina"
+    },
+    "assai-chef-marca-propria::massa-para-pastel-em-rolo-assai-chef-marca-propria-pacote-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:20.703Z",
+      "searchTerms": "Assaí Chef marca própria massa pastel"
+    },
+    "st-isabel::oleo-misto-de-soja-e-oliva-st-isabel-vidro-500ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:21.376Z",
+      "searchTerms": "St. Isabel oleo misto"
+    },
+    "condessa::hamburguer-condessa-congelado-de-carne-bovina-caixeta-36x56g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:22.046Z",
+      "searchTerms": "Condessa hamburguer congelado"
+    },
+    "toddy::biscoito-recheado-toddy-varios-sabores-pacote-100g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:22.718Z",
+      "searchTerms": "Toddy biscoito recheado"
+    },
+    "fornevel-harald::recheio-confeiteiro-branco-fornevel-harald-1-01-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:23.395Z",
+      "searchTerms": "Fornevel Harald recheio confeiteiro"
+    },
+    "dona-benta::mistura-para-bolo-sabores-dona-benta-450-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:24.069Z",
+      "searchTerms": "Dona Benta mistura bolo"
+    },
+    "sazon::caldo-sazon-varios-sabores-caixeta-32-5g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:24.739Z",
+      "searchTerms": "Sazón caldo varios"
+    },
+    "tres-coroas::farinha-de-trigo-tres-coroas-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:25.413Z",
+      "searchTerms": "Três Coroas farinha trigo"
+    },
+    "uva-branca-sem-semente-bandeja-500-g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:16:25.966Z"
+    },
+    "ype::amaciante-fragrancias-ype-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:26.086Z",
+      "searchTerms": "Ypê amaciante"
+    },
+    "seda::kit-shampoo-300-ml-condicionador-190-ml-seda": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:26.758Z",
+      "searchTerms": "Seda shampoo condicionador"
+    },
+    "leonoff::vodka-leonoff-garrafa-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:27.431Z",
+      "searchTerms": "Leonoff vodka garrafa"
+    },
+    "smirnoff-ice::bebida-alcoolica-mista-varios-sabores-smirnoff-ice-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:28.103Z",
+      "searchTerms": "Smirnoff Ice bebida alcoolica"
+    },
+    "toddynho-ou-levinho::bebida-lactea-sabor-chocolate-uht-toddynho-ou-levinho-tp-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:28.780Z",
+      "searchTerms": "Toddynho ou Levinho bebida lactea"
+    },
+    "heineken::cerveja-heineken-keg-5l": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:16:29.806Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/604/550/6873/front_en.12.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896045506873",
+        "license": "CC BY-SA",
+        "offNome": "CERVEJA HEINEKEN LATA 350 ML",
+        "marca": "Heineken"
+      },
+      "searchTerms": "Heineken cerveja"
+    },
+    "heineken::cerveja-original-zero-heineken-long-neck-250-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:30.485Z",
+      "searchTerms": "Heineken cerveja original"
+    },
+    "toucinho::paleta-ou-pernil-suino-com-osso-bandeja-toucinho-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:31.158Z",
+      "searchTerms": "Toucinho paleta pernil"
+    },
+    "bulnez::maca-bulnez-pacote-850g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:31.828Z",
+      "searchTerms": "Bulnez maca pacote"
+    },
+    "one-drink::energetico-long-one-drink-pet-2l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:32.499Z",
+      "searchTerms": "One Drink energetico long"
+    },
+    "schin::refrigerante-itubaina-schin-long-neck-355-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:33.173Z",
+      "searchTerms": "Schin refrigerante itubaina"
+    },
+    "bem-brasil::aneis-de-cebola-bem-brasil-pacote-1-05-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:33.846Z",
+      "searchTerms": "Bem Brasil aneis cebola"
+    },
+    "qualita::queijo-prato-qualita-pedaco-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:34.520Z",
+      "searchTerms": "Qualitá queijo prato"
+    },
+    "friboi::hamburguer-bovino-de-costela-congelado-maturatta-friboi-pacote-180-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:35.191Z",
+      "searchTerms": "Friboi hamburguer bovino"
+    },
+    "nobre-kim::pao-tipo-brioche-para-hamburguer-nobre-kim-pacote-280-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:35.875Z",
+      "searchTerms": "Nobre Kim brioche hamburguer"
+    },
+    "itaipava::cerveja-pilsen-itaipava-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:36.547Z",
+      "searchTerms": "Itaipava cerveja pilsen"
+    },
+    "vincenza::panettone-vincenza-com-frutas-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:37.218Z",
+      "searchTerms": "Vincenza panettone frutas"
+    },
+    "costa-sul::lombo-de-bacalhau-costa-sul-congelado-dessalgado-caixeta-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:37.889Z",
+      "searchTerms": "Costa Sul lombo bacalhau"
+    },
+    "gallo::azeite-de-oliva-extravirgem-gallo-ancestral-400-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:38.560Z",
+      "searchTerms": "Gallo azeite oliva"
+    },
+    "qualita::panettone-qualita-com-frutas-ou-gotas-de-chocolate-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:39.231Z",
+      "searchTerms": "Qualitá panettone frutas"
+    },
+    "floriani::macarrao-com-ovos-floriani-espaguete-parafuso-pena-pacote-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:39.902Z",
+      "searchTerms": "Floriani macarrao ovos"
+    },
+    "neve::papel-higienico-folha-dupla-30-m-neve-pacote-12-rolos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:40.573Z",
+      "searchTerms": "Neve papel higienico"
+    },
+    "assim::lava-roupas-em-po-triplacao-assim-caixeta-2-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:41.246Z",
+      "searchTerms": "Assim lava-roupas triplacao"
+    },
+    "marajoara::bebida-lactea-marajoara-chocotynho-tp-150ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:41.917Z",
+      "searchTerms": "Marajoara bebida lactea"
+    },
+    "fazenda::iogurte-natural-sabores-fazenda-170-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:42.587Z",
+      "searchTerms": "Fazenda iogurte natural"
+    },
+    "colgate::escova-dental-pro-cuidado-colgate-cartela-2-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:43.259Z",
+      "searchTerms": "Colgate escova dental"
+    },
+    "panco::bolo-panco-sabores-exceto-chocoboy-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:43.930Z",
+      "searchTerms": "Panco bolo sabores"
+    },
+    "salsaretti::extrato-de-tomate-concentrado-sabores-salsaretti-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:44.601Z",
+      "searchTerms": "Salsaretti extrato tomate"
+    },
+    "seara::big-tekitos-congelado-sabores-seara-900-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:45.274Z",
+      "searchTerms": "Seara tekitos congelado"
+    },
+    "giovanna-baby::locao-hidratante-blue-classic-giovanna-baby-frasco-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:45.947Z",
+      "searchTerms": "Giovanna Baby locao hidratante"
+    },
+    "carne-bovina-moida-chuletao-congelada-pacote-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:16:46.498Z"
+    },
+    "perdigao::linguica-de-carne-suina-perdigao-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:46.619Z",
+      "searchTerms": "Perdigão linguica carne"
+    },
+    "bauducco::biscoito-recheado-bauducco-varios-sabores-pacote-140g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:47.291Z",
+      "searchTerms": "Bauducco biscoito recheado"
+    },
+    "sadia::filezinho-sassami-sadia-empanado-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:47.961Z",
+      "searchTerms": "Sadia filezinho sassami"
+    },
+    "seara::salame-tipo-italiano-gourmet-peca-seara-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:48.640Z",
+      "searchTerms": "Seara salame italiano"
+    },
+    "beats::beats-senses-long-neck-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:49.313Z",
+      "searchTerms": "Beats senses long"
+    },
+    "guarana-antarctica::refrigerante-guarana-antarctica-original-zero-pet-2l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:49.986Z",
+      "searchTerms": "Guaraná Antarctica refrigerante original"
+    },
+    "seara::file-de-peito-de-frango-congelado-seara-bandeja-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:50.657Z",
+      "searchTerms": "Seara file peito"
+    },
+    "adria::macarrao-com-ovos-adria-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:51.331Z",
+      "searchTerms": "Adria macarrao ovos"
+    },
+    "ducoco::agua-de-coco-ducoco-tp-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:52.003Z",
+      "searchTerms": "Ducoco agua"
+    },
+    "lombo-canadense-tradicional-defumado-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:16:52.553Z"
+    },
+    "panco::bisnaguinha-panco-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:52.673Z",
+      "searchTerms": "Panco bisnaguinha pacote"
+    },
+    "seara::filezinho-de-frango-empanado-seara-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:53.343Z",
+      "searchTerms": "Seara filezinho frango"
+    },
+    "bulnez::agua-mineral-bulnez-sem-gas-sem-gas-pet-510ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:54.014Z",
+      "searchTerms": "Bulnez agua mineral"
+    },
+    "corona::cerveja-corona-sunbrew-sem-alcool-lata-350ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:54.684Z",
+      "searchTerms": "Corona cerveja sunbrew"
+    },
+    "vinicola-alianca::suco-de-uva-integral-tinto-ou-branco-vinicola-alianca-vidro-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:55.358Z",
+      "searchTerms": "Vinícola Aliança suco integral"
+    },
+    "limpol::detergente-liquido-fragrancias-limpol-frasco-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:56.031Z",
+      "searchTerms": "Limpol detergente liquido"
+    },
+    "kellogg-s::cereal-matinal-sucrilhos-kellogg-s-original-caixeta-800g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:56.704Z",
+      "searchTerms": "Kellogg s cereal matinal"
+    },
+    "dom-tapparo::bebida-alcoolica-varios-sabores-dom-tapparo-garrafa-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:57.376Z",
+      "searchTerms": "Dom Tápparo bebida alcoolica"
+    },
+    "johnson-s::sabonete-liquido-granado-fragrancias-refil-johnson-s-refil-250-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:58.049Z",
+      "searchTerms": "Johnson s sabonete liquido"
+    },
+    "pocos-de-caldas::requeijao-cremoso-tradicional-e-light-pocos-de-caldas-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:58.720Z",
+      "searchTerms": "Poços de Caldas requeijao cremoso"
+    },
+    "onion::salgadinho-onion-cebola-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:16:59.391Z",
+      "searchTerms": "Onion salgadinho cebola"
+    },
+    "michelob::cerveja-michelob-ultra-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:00.069Z",
+      "searchTerms": "Michelob cerveja ultra"
+    },
+    "visconti::panettone-visconti-com-frutas-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:00.741Z",
+      "searchTerms": "Visconti panettone frutas"
+    },
+    "stella-artois::cerveja-stella-artois-pure-gold-long-neck-330-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:01.416Z",
+      "searchTerms": "Stella Artois cerveja pure"
+    },
+    "lar::file-de-peito-de-frango-congelado-lar-kg-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:02.085Z",
+      "searchTerms": "Lar file peito"
+    },
+    "pao-frances-tradicional-mini-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:17:02.636Z"
+    },
+    "seara::panelinhas-congeladas-sabores-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:02.757Z",
+      "searchTerms": "Seara panelinhas congeladas"
+    },
+    "contini::coquetel-branco-contini-garrafa-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:03.428Z",
+      "searchTerms": "Contini coquetel branco"
+    },
+    "amstel::cerveja-lager-amstel-lata-473-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:04.099Z",
+      "searchTerms": "Amstel cerveja lager"
+    },
+    "nestle::bombom-especialidades-nestle-220-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:04.772Z",
+      "searchTerms": "Nestlé bombom especialidades"
+    },
+    "bobina-extrusa-30x38-500-un": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:17:05.322Z"
+    },
+    "quero::molho-de-tomate-quero-tradicional-sache-240-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:05.443Z",
+      "searchTerms": "Quero molho tomate"
+    },
+    "aliatta::carvao-premium-aliatta-4-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:06.113Z",
+      "searchTerms": "Aliatta carvao premium"
+    },
+    "frescca::agua-mineral-frescca-pet-1-5-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:06.784Z",
+      "searchTerms": "Frescca agua mineral"
+    },
+    "seleta::cachaca-ouro-seleta-garrafa-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:07.458Z",
+      "searchTerms": "Seleta cachaca ouro"
+    },
+    "xeque-mate::bebida-alcoolica-mista-xeque-mate-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:08.128Z",
+      "searchTerms": "Xeque Mate bebida alcoolica"
+    },
+    "qualy::margarina-qualy-pote-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:08.799Z",
+      "searchTerms": "Qualy margarina pote"
+    },
+    "amstel::cerveja-amstel-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:09.673Z",
+      "searchTerms": "Amstel cerveja lata"
+    },
+    "italac::leite-longa-vida-zero-lactose-semidesnatado-italac-tp-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:10.344Z",
+      "searchTerms": "Italac leite longa"
+    },
+    "brilhante::lava-roupas-em-po-limpeza-total-cuidado-poderoso-brilhante-caixeta-700-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:11.015Z",
+      "searchTerms": "Brilhante lava-roupas limpeza"
+    },
+    "kellogg-s::cereal-matinal-kellogg-s-chocolate-economico": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:11.686Z",
+      "searchTerms": "Kellogg s cereal matinal"
+    },
+    "qualita::bebida-lactea-qualita-160-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:12.359Z",
+      "searchTerms": "Qualitá bebida lactea"
+    },
+    "omo::lava-roupas-liquido-refil-omo-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:13.029Z",
+      "searchTerms": "Omo lava-roupas liquido"
+    },
+    "quata::queijo-tipo-coalho-tradicional-ou-com-oregano-quata-pacote-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:13.701Z",
+      "searchTerms": "Quatá queijo coalho"
+    },
+    "assai-marca-propria::bisnaguinha-assai-marca-propria-pacote-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:14.372Z",
+      "searchTerms": "Assaí marca própria bisnaguinha pacote"
+    },
+    "mupy::alimento-a-base-de-soja-varios-sabores-mupy-tp-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:15.044Z",
+      "searchTerms": "Mupy alimento base"
+    },
+    "friboi::carne-bovina-alcatra-com-maminha-friboi-resfriada-kg-na-peca": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:15.717Z",
+      "searchTerms": "Friboi carne bovina"
+    },
+    "costa-sul::camarao-descascado-costa-sul-iqf-congelado-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:16.390Z",
+      "searchTerms": "Costa Sul camarao descascado"
+    },
+    "rezende::pizza-congelada-sabores-rezende-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:17.064Z",
+      "searchTerms": "Rezende pizza congelada"
+    },
+    "santana::feirinha-de-potes-plasticos-santana-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:17.735Z",
+      "searchTerms": "Santana feirinha potes"
+    },
+    "pessego-nacional-a-granel-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:17:18.285Z"
+    },
+    "damare::chocolate-em-po-damare-50-cacau-pacote-1-010kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:18.406Z",
+      "searchTerms": "Damare chocolate cacau"
+    },
+    "nestle::sorvete-tradicional-sabores-nestle-pote-1-5-l": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:17:19.350Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/997/580/2466/front_en.9.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7899975802466",
+        "license": "CC BY-SA",
+        "offNome": "Sorvete Chocolate Tradicional Nestlé Pote 1,5l",
+        "marca": "NESTL"
+      },
+      "searchTerms": "Nestlé sorvete tradicional"
+    },
+    "nita::farinha-de-trigo-tipo-1-nita-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:20.352Z",
+      "searchTerms": "Nita farinha trigo"
+    },
+    "stella-d-oro::milho-verde-stella-d-oro-170-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:21.024Z",
+      "searchTerms": "Stella d Oro milho-verde d oro"
+    },
+    "sol::cerveja-original-zero-sol-long-neck-330-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:21.694Z",
+      "searchTerms": "Sol cerveja original"
+    },
+    "sakeish::saque-soft-sakeish-garrafa-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:22.367Z",
+      "searchTerms": "Sakeish saque soft"
+    },
+    "vitarella::biscoito-sabores-vitarella-350-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:23.036Z",
+      "searchTerms": "Vitarella biscoito sabores"
+    },
+    "sensodyne::creme-dental-sensodyne-varios-tipos-tubo-90g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:23.706Z",
+      "searchTerms": "Sensodyne creme dental"
+    },
+    "smirnoff::smirnoff-ice-red-garrafa-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:24.378Z",
+      "searchTerms": "Smirnoff garrafa"
+    },
+    "perdigao::lasanha-perdigao-bolonhesa-caixeta-350g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:25.051Z",
+      "searchTerms": "Perdigão lasanha bolonhesa"
+    },
+    "duralex::prato-raso-de-vidro-duralex-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:25.723Z",
+      "searchTerms": "Duralex prato raso"
+    },
+    "moema::cerveja-moema-pilsen-lata-350ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:26.397Z",
+      "searchTerms": "Moema cerveja pilsen"
+    },
+    "adria::torrada-adria-varios-tipos-pacote-142g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:27.069Z",
+      "searchTerms": "Adria torrada varios"
+    },
+    "limao-taiti-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:17:27.619Z"
+    },
+    "seara::hamburguer-bovino-texas-burger-seara-672-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:27.739Z",
+      "searchTerms": "Seara hamburguer bovino"
+    },
+    "san-martin::vinho-san-martin-bordo-tinto-suave-bordo-tinto-seco-garrafa-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:28.411Z",
+      "searchTerms": "San Martin vinho bordo"
+    },
+    "johnson-s::hastes-flexiveis-johnson-s-caixeta-75-unidades": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:29.083Z",
+      "searchTerms": "Johnson s hastes flexiveis"
+    },
+    "sadia::presunto-cozido-sadia-fatiado-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:29.957Z",
+      "searchTerms": "Sadia presunto cozido"
+    },
+    "bic::isqueiro-mini-leve-4-pague-3-bic-lv4-pg3": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:30.627Z",
+      "searchTerms": "Bic isqueiro mini"
+    },
+    "aliatta::palmito-de-pupunha-inteiro-aliatta-vidro-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:31.297Z",
+      "searchTerms": "Aliatta palmito pupunha"
+    },
+    "aliatta::fralda-infantil-premium-aliatta-pacote-tamanhos-variados": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:31.969Z",
+      "searchTerms": "Aliatta fralda infantil"
+    },
+    "aurora::batata-pre-frita-aurora-congelada-pacote-2kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:32.641Z",
+      "searchTerms": "Aurora batata pre-frita"
+    },
+    "hot-cracker::biscoito-recheado-hot-cracker-sabores-100-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:33.311Z",
+      "searchTerms": "Hot Cracker biscoito recheado"
+    },
+    "perdigao::linguica-tipo-calabresa-perdigao-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:33.981Z",
+      "searchTerms": "Perdigão linguica calabresa"
+    },
+    "varandas::cesta-de-natal-diamante-15-itens-varandas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:34.655Z",
+      "searchTerms": "Varandas cesta natal"
+    },
+    "rancheiro::biscoito-rancheiro-maizena-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:35.327Z",
+      "searchTerms": "Rancheiro biscoito maizena"
+    },
+    "cepera::ketchup-molho-de-mostarda-cepera-tradicional-pet-1-010kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:35.999Z",
+      "searchTerms": "Cepêra ketchup molho"
+    },
+    "quero::maionese-quero-pet-495g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:36.674Z",
+      "searchTerms": "Quero maionese 495g"
+    },
+    "51::cachaca-com-casco-51-garrafa-965-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:37.346Z",
+      "searchTerms": "51 cachaca casco"
+    },
+    "rosa-branca::farinha-de-trigo-rosa-branca-tipo-1-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:38.019Z",
+      "searchTerms": "Rosa Branca farinha trigo"
+    },
+    "lacta::chocolate-em-tablete-lacta-sabores-80-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:38.688Z",
+      "searchTerms": "Lacta chocolate tablete"
+    },
+    "ad-oro::ave-millenium-temperada-congelada-ad-oro-kg-na-peca": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:39.359Z",
+      "searchTerms": "Ad oro millenium temperada"
+    },
+    "mccain::batata-pre-frita-tradicional-congelada-mccain-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:40.032Z",
+      "searchTerms": "McCain batata pre-frita"
+    },
+    "vody-r::coquetel-vody-r-garrafa-950-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:40.705Z",
+      "searchTerms": "Vody R coquetel garrafa"
+    },
+    "budweiser::cerveja-budweiser-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:41.374Z",
+      "searchTerms": "Budweiser cerveja lata"
+    },
+    "barbear::aparelho-de-barbear-bic-soleil-varios-tipos-blister-2-unidades": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:42.046Z",
+      "searchTerms": "Barbear aparelho soleil"
+    },
+    "refriko::refrigerante-guarana-laranja-tubaina-refriko-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:42.718Z",
+      "searchTerms": "Refrikó refrigerante guarana"
+    },
+    "la-violetera::azeitona-verde-la-violetera-fatiada-80-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:43.389Z",
+      "searchTerms": "La Violetera azeitona verde"
+    },
+    "reserva::carne-bovina-paleta-sem-osso-resfriada-reserva-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:44.260Z",
+      "searchTerms": "Reserva carne bovina"
+    },
+    "pepsi::refrigerante-pepsi-varios-sabores-zero-lata-350ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:44.932Z",
+      "searchTerms": "Pepsi refrigerante varios"
+    },
+    "rexona::desodorante-roll-on-varias-fragrancias-rexona-frasco-50-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:45.603Z",
+      "searchTerms": "Rexona desodorante roll-on"
+    },
+    "scala::cream-cheese-scala-1-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:46.274Z",
+      "searchTerms": "Scala cream cheese"
+    },
+    "tiss::refrigerante-varios-sabores-tiss-pet-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:46.945Z",
+      "searchTerms": "Tiss refrigerante varios"
+    },
+    "friboi::baby-beef-ou-bife-ancho-bovino-resfriado-maturatta-friboi-kg-pc-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:47.617Z",
+      "searchTerms": "Friboi baby beef"
+    },
+    "guaraviton::refresco-guaraviton-acai-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:48.287Z",
+      "searchTerms": "Guaraviton refresco acai"
+    },
+    "tirolez::requeijao-cremoso-tradicional-tirolez-pote-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:48.956Z",
+      "searchTerms": "Tirolez requeijao cremoso"
+    },
+    "stella-d-oro::milho-verde-ou-ervilha-stella-d-oro-lata-170-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:49.632Z",
+      "searchTerms": "Stella d Oro milho verde"
+    },
+    "fort-ou-brasileiro::cafe-moido-tradicional-extra-forte-fort-ou-brasileiro-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:50.303Z",
+      "searchTerms": "Fort ou Brasileiro cafe moido"
+    },
+    "ekma::molho-de-tomate-refogado-pizza-ekma-1-7-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:50.975Z",
+      "searchTerms": "Ekma molho tomate"
+    },
+    "coamo::margarina-coamo-sem-sal-com-sal-balde-14-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:51.649Z",
+      "searchTerms": "Coamo margarina balde"
+    },
+    "yoki::batata-palha-yoki-190-195-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:52.324Z",
+      "searchTerms": "Yoki batata palha"
+    },
+    "nutry::barra-de-cereais-nutry-varios-sabores-unidade-22g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:52.998Z",
+      "searchTerms": "Nutry barra cereais"
+    },
+    "plufi-nut::pao-de-forma-fatiado-plufi-nut-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:53.669Z",
+      "searchTerms": "Plufi Nut forma fatiado"
+    },
+    "seara::linguica-suina-congelada-sabores-seara-600-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:54.339Z",
+      "searchTerms": "Seara linguica suina"
+    },
+    "qualidy::alimento-para-caes-tipos-qualidy-saco-10-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:55.013Z",
+      "searchTerms": "Qualidy alimento caes"
+    },
+    "ype::amaciante-de-roupas-fragrancias-ype-galao-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:55.686Z",
+      "searchTerms": "Ypê amaciante roupas"
+    },
+    "ballena::licor-com-tequila-sabores-ballena-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:56.361Z",
+      "searchTerms": "Ballena licor tequila"
+    },
+    "listerine::antisseptico-bucal-listerine-varios-tipos-frasco-500ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:17:57.035Z",
+      "searchTerms": "Listerine antisseptico bucal"
+    },
+    "bauducco::pao-de-mel-bauducco-180-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:00.388Z",
+      "searchTerms": "Bauducco"
+    },
+    "intimus::absorvente-em-gel-intimus-seca-suave-com-abas-pacote-42-unidades": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:01.060Z",
+      "searchTerms": "Intimus absorvente seca"
+    },
+    "qualita::ave-natalina-congelada-qualita-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:01.731Z",
+      "searchTerms": "Qualitá natalina congelada"
+    },
+    "ovomaltine::creme-crocante-ovomaltine-260-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:02.401Z",
+      "searchTerms": "Ovomaltine creme crocante"
+    },
+    "ameixa-seca-sem-caroco-100-g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:02.951Z"
+    },
+    "omo::lava-roupas-em-po-lavanderia-profissional-omo-pacote-5-6-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:03.072Z",
+      "searchTerms": "Omo lava-roupas lavanderia"
+    },
+    "yai::cha-verde-varios-sabores-yai-tp-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:03.743Z",
+      "searchTerms": "Yaí verde varios"
+    },
+    "garibaldi::espumante-vero-varios-tipos-garibaldi-garrafa-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:04.414Z",
+      "searchTerms": "Garibaldi espumante vero"
+    },
+    "tixan-ype::lava-roupas-em-po-tixan-ype-caixa-1-6-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:05.087Z",
+      "searchTerms": "Tixan Ypê lava-roupas caixa"
+    },
+    "seara::empanado-de-frango-seara-chicken-supreme-caixeta-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:05.760Z",
+      "searchTerms": "Seara empanado frango"
+    },
+    "life-clean::papel-aluminio-life-clean-30-cm-x-100-m": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:06.437Z",
+      "searchTerms": "Life Clean papel aluminio"
+    },
+    "fugini::milho-verde-fugini-pouch-170g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:07.119Z",
+      "searchTerms": "Fugini milho verde"
+    },
+    "reserva::carne-bovina-miolo-da-alcatra-resfriada-reserva-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:07.992Z",
+      "searchTerms": "Reserva carne bovina"
+    },
+    "friboi::carne-bovina-fraldinha-resfriada-friboi-kg-na-peca": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:08.664Z",
+      "searchTerms": "Friboi carne bovina"
+    },
+    "campo-belo::azeitona-verde-campo-belo-fatiada-vidro-160g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:09.338Z",
+      "searchTerms": "Campo Belo azeitona verde"
+    },
+    "pilao::cafe-torrado-e-moido-pilao-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:10.007Z",
+      "searchTerms": "Pilão cafe torrado"
+    },
+    "parana::palito-de-dente-de-madeira-parana-200-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:10.679Z",
+      "searchTerms": "Paraná palito dente"
+    },
+    "maguary::bebida-mista-maguary-fruit-shoot-varios-sabores-tp-150ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:11.351Z",
+      "searchTerms": "Maguary bebida mista"
+    },
+    "assim::sabao-em-pedaco-neutro-assim-pack-5x160-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:12.023Z",
+      "searchTerms": "Assim sabao pedaco"
+    },
+    "sol::cerveja-sem-gluten-sol-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:12.695Z",
+      "searchTerms": "Sol cerveja gluten"
+    },
+    "heineken::cerveja-heineken-lata-473-ml": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:18:13.628Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/604/550/6873/front_en.12.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896045506873",
+        "license": "CC BY-SA",
+        "offNome": "CERVEJA HEINEKEN LATA 350 ML",
+        "marca": "Heineken"
+      },
+      "searchTerms": "Heineken cerveja lata"
+    },
+    "copacol::file-de-peito-de-frango-iqf-copacol-congelado-pacote-800g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:14.298Z",
+      "searchTerms": "Copacol file peito"
+    },
+    "kisabor::flocao-de-milho-kisabor-pacote-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:14.968Z",
+      "searchTerms": "Kisabor flocao milho"
+    },
+    "romanato::panettone-romanato-com-frutas-ou-gotas-de-chocolate-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:15.640Z",
+      "searchTerms": "Romanato panettone frutas"
+    },
+    "perdigao::chester-temperado-congelado-perdigao-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:16.310Z",
+      "searchTerms": "Perdigão chester temperado"
+    },
+    "castelo::vinagre-de-alcool-castelo-limao-frasco-750ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:16.980Z",
+      "searchTerms": "Castelo vinagre alcool"
+    },
+    "bulnez::biscoito-bulnez-varios-sabores-pacote-270g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:17.651Z",
+      "searchTerms": "Bulnez biscoito varios"
+    },
+    "bauducco::biscoito-champanhe-bauducco-150-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:18.321Z",
+      "searchTerms": "Bauducco biscoito champanhe"
+    },
+    "veneza::panettone-veneza-com-frutas-ou-gotas-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:18.991Z",
+      "searchTerms": "Veneza panettone frutas"
+    },
+    "friboi::contrafile-bovino-resfriado-maturatta-friboi-kg-pc-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:19.663Z",
+      "searchTerms": "Friboi contrafile bovino"
+    },
+    "bulnez::pao-de-forma-bulnez-tradicional-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:20.333Z",
+      "searchTerms": "Bulnez forma tradicional"
+    },
+    "sadia::bisteca-suina-congelada-sadia-kg-pc-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:21.004Z",
+      "searchTerms": "Sadia bisteca suina"
+    },
+    "catupiry::requeijao-bisnaga-catupiry-1-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:21.677Z",
+      "searchTerms": "Catupiry requeijao bisnaga"
+    },
+    "frutap-patati-patata::leite-fermentado-sabor-tradicional-ou-morango-frutap-patati-patata-pack-6x75-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:22.351Z",
+      "searchTerms": "Frutap Patati Patatá leite fermentado"
+    },
+    "seara::presunto-cozido-peca-seara-kg": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:18:23.276Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/427/4765/front_pt.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904274765",
+        "license": "CC BY-SA",
+        "offNome": "Presunto Cozido - Seara",
+        "marca": "Seara"
+      },
+      "searchTerms": "Seara presunto cozido"
+    },
+    "perdigao::meu-menu-perdigao-congelado-carne-moida-embalagem-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:23.948Z",
+      "searchTerms": "Perdigão menu congelado"
+    },
+    "pescador::atum-solido-pescador-ao-natural-oleo-lata-98g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:24.619Z",
+      "searchTerms": "Pescador atum solido"
+    },
+    "perdigao::salsicha-hot-dog-perdigao-a-granel-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:25.289Z",
+      "searchTerms": "Perdigão salsicha granel"
+    },
+    "copa-lombo-ou-barriga-suinas-resfriadas-corte-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:25.839Z"
+    },
+    "seven-boys::pao-de-forma-tradicional-seven-boys-pacote-450-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:25.963Z",
+      "searchTerms": "Seven Boys forma tradicional"
+    },
+    "veja::limpador-perfumado-veja-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:26.638Z",
+      "searchTerms": "Veja limpador perfumado"
+    },
+    "cereja-importada-100-g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:27.189Z"
+    },
+    "marilan::biscoito-marilan-pit-stop-original-pao-na-chapa-pacote-137g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:27.314Z",
+      "searchTerms": "Marilan biscoito stop"
+    },
+    "uai::batata-pre-frita-congelada-uai-2-kg": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:18:28.245Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/892/156/7411/front_en.6.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898921567411",
+        "license": "CC BY-SA",
+        "offNome": "Batata Frita Airfryer - Uai",
+        "marca": "Uai"
+      },
+      "searchTerms": "Uai batata pre-frita"
+    },
+    "heineken::cerveja-sleek-heineken-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:28.920Z",
+      "searchTerms": "Heineken cerveja sleek"
+    },
+    "contrafile-bovino-peca-a-vacuo-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:29.470Z"
+    },
+    "downy::amaciante-de-roupas-concentrado-tipos-downy-galao-3-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:29.589Z",
+      "searchTerms": "Downy amaciante roupas"
+    },
+    "montana::miolo-da-alcatra-montana-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:30.261Z",
+      "searchTerms": "Montana miolo alcatra"
+    },
+    "smirnoff-ice::bebida-alcoolica-mista-original-smirnoff-ice-long-neck-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:30.933Z",
+      "searchTerms": "Smirnoff Ice bebida alcoolica"
+    },
+    "tenys-pe::desodorante-jato-seco-tenys-pe-baurel-varios-tipos-frasco-92g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:31.604Z",
+      "searchTerms": "Tenys Pé desodorante jato"
+    },
+    "danone::manteiga-extra-com-ou-sem-sal-danone-tablete-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:32.279Z",
+      "searchTerms": "Danone manteiga extra"
+    },
+    "bulnez::milho-verde-bulnez-lata-170g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:32.952Z",
+      "searchTerms": "Bulnez milho verde"
+    },
+    "omo::lava-roupas-liquido-lavagem-perfeita-refil-omo-refil-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:33.623Z",
+      "searchTerms": "Omo lava-roupas liquido"
+    },
+    "pomarola::molho-de-tomate-pomarola-tradicional-pouch-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:34.294Z",
+      "searchTerms": "Pomarola molho tomate"
+    },
+    "pamplona::linguica-calabresa-pamplona-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:34.964Z",
+      "searchTerms": "Pamplona linguica calabresa"
+    },
+    "comfort::amaciante-concentrado-comfort-3-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:35.636Z",
+      "searchTerms": "Comfort amaciante concentrado"
+    },
+    "puro-malte::cerveja-puro-malte-pilsen-lata-269ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:36.307Z",
+      "searchTerms": "Puro Malte cerveja pilsen"
+    },
+    "pao-de-queijo-tradicional-coquetel-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:36.857Z"
+    },
+    "abobora-japonesa-cabotia-quilo": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:36.857Z"
+    },
+    "serramar::queijo-minas-frescal-peca-serramar-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:36.977Z",
+      "searchTerms": "Serramar queijo minas"
+    },
+    "fatia-hungara-varios-sabores-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:37.528Z"
+    },
+    "pantene::kit-shampoo-350-ml-condicionador-175-ml-varios-tipos-pantene": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:37.970Z",
+      "searchTerms": "Pantene shampoo condicionador"
+    },
+    "costela-bovina-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:38.520Z"
+    },
+    "massaleve::massa-fresca-capeletti-carne-massaleve-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:38.640Z",
+      "searchTerms": "Massaleve fresca capeletti"
+    },
+    "bauducco::panettone-ou-chocottone-bauducco-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:39.314Z",
+      "searchTerms": "Bauducco panettone chocottone"
+    },
+    "smirnoff-ice::bebida-alcoolica-mista-varios-sabores-smirnoff-ice-long-neck-275-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:39.983Z",
+      "searchTerms": "Smirnoff Ice bebida alcoolica"
+    },
+    "catupiry::requeijao-catupiry-tradicional-pote-com-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:40.653Z",
+      "searchTerms": "Catupiry requeijao tradicional"
+    },
+    "prodasa::biscoito-prodasa-coquinho-pacote-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:41.323Z",
+      "searchTerms": "Prodasa biscoito coquinho"
+    },
+    "smirnoff::vodka-nacional-smirnoff-garrafa-1-75-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:41.992Z",
+      "searchTerms": "Smirnoff vodka nacional"
+    },
+    "seven-boys::bisnaguinha-tradicional-ou-vitaminada-seven-boys-pacote-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:42.664Z",
+      "searchTerms": "Seven Boys bisnaguinha tradicional"
+    },
+    "chaleira-eletrica-chic-1-8-l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:43.214Z"
+    },
+    "heineken::cerveja-original-zero-heineken-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:43.335Z",
+      "searchTerms": "Heineken cerveja original"
+    },
+    "schramm::pessego-em-calda-extra-schramm-lata-450-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:44.006Z",
+      "searchTerms": "Schramm pessego calda"
+    },
+    "la-preferida::coco-ralado-adocado-la-preferida-800-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:44.678Z",
+      "searchTerms": "La Preferida coco ralado"
+    },
+    "nescau-nestle::achocolatado-em-po-lata-leve-350-g-e-pague-330-g-nescau-nestle-lata-350-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:45.350Z",
+      "searchTerms": "Nescau Nestlé achocolatado lata"
+    },
+    "hellmann-s::maionese-regular-tamanho-familia-hellmann-s-657-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:46.027Z",
+      "searchTerms": "Hellmann s maionese regular"
+    },
+    "seara::marmita-sabores-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:46.696Z",
+      "searchTerms": "Seara marmita sabores"
+    },
+    "seda::mascara-de-tratamento-capilar-seda-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:47.365Z",
+      "searchTerms": "Seda mascara tratamento"
+    },
+    "marilan::biscoito-tortinhas-marilan-varios-sabores-pacote-140g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:48.037Z",
+      "searchTerms": "Marilan biscoito tortinhas"
+    },
+    "wienbier-55::cerveja-wienbier-55-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:48.709Z",
+      "searchTerms": "Wienbier 55 cerveja lata"
+    },
+    "cheiro-verde-maco": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:18:49.259Z"
+    },
+    "varandas::cesta-de-natal-bronze-11-itens-varandas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:49.385Z",
+      "searchTerms": "Varandas cesta natal"
+    },
+    "seara::coxinha-da-asa-de-frango-congelada-seara-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:50.057Z",
+      "searchTerms": "Seara coxinha frango"
+    },
+    "colgate-plax::antisseptico-bucal-colgate-plax-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:50.728Z",
+      "searchTerms": "Colgate Plax antisseptico bucal"
+    },
+    "amelia::chantilly-chanty-mix-amelia-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:51.600Z",
+      "searchTerms": "Amélia chantilly chanty"
+    },
+    "seara::pizza-air-fryer-congelada-sabores-seara-220-250-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:52.270Z",
+      "searchTerms": "Seara pizza fryer"
+    },
+    "intimus::absorvente-gel-com-abas-intimus-32-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:52.939Z",
+      "searchTerms": "Intimus absorvente abas"
+    },
+    "forno-de-minas::pao-de-queijo-forno-de-minas-30-anos-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:53.611Z",
+      "searchTerms": "Forno de Minas queijo anos"
+    },
+    "top::pao-de-queijo-sabor-mineiro-congelado-top-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:54.282Z",
+      "searchTerms": "Top queijo sabor"
+    },
+    "tixan-ype::lava-roupas-liquido-tixan-ype-3-litros-gratis-300-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:54.953Z",
+      "searchTerms": "Tixan Ypê lava-roupas liquido"
+    },
+    "cabare::cachaca-prata-cabare-garrafa-700-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:55.623Z",
+      "searchTerms": "Cabaré cachaca prata"
+    },
+    "bauducco::biscoito-wafer-bauducco-varios-sabores-pacote-140g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:56.496Z",
+      "searchTerms": "Bauducco biscoito wafer"
+    },
+    "perdigao::linguica-toscana-na-brasa-perdigao-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:57.165Z",
+      "searchTerms": "Perdigão linguica toscana"
+    },
+    "aurora::suco-sabores-aurora-tp-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:57.838Z",
+      "searchTerms": "Aurora suco sabores"
+    },
+    "seven-boys::panettone-seven-boys-com-gotas-ou-frutas-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:58.522Z",
+      "searchTerms": "Seven Boys panettone gotas"
+    },
+    "barilla::lasanha-com-ovos-barilla-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:59.194Z",
+      "searchTerms": "Barilla lasanha ovos"
+    },
+    "mccain::batata-pre-frita-mccain-congelada-crinkle-pacote-1-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:18:59.866Z",
+      "searchTerms": "McCain batata pre-frita"
+    },
+    "dr-oetker::essencia-dr-oetker-baunilha-vidro-30-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:00.537Z",
+      "searchTerms": "Dr. Oetker essencia baunilha"
+    },
+    "skol::pack-cerveja-skol-15-un-de-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:01.209Z",
+      "searchTerms": "Skol cerveja"
+    },
+    "ovo-branco-grande-cinta-bandeja-60-unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:01.759Z"
+    },
+    "perdigao::meu-menu-perdigao-congelado-feijoada-embalagem-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:01.879Z",
+      "searchTerms": "Perdigão menu congelado"
+    },
+    "camil::arroz-branco-t1-camil-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:02.552Z",
+      "searchTerms": "Camil arroz branco"
+    },
+    "velho-barreiro::cachaca-velho-barreiro-garrafa-910-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:03.224Z",
+      "searchTerms": "Velho Barreiro cachaca garrafa"
+    },
+    "fleischmann::creme-tipo-chantilly-fleischmann-tp-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:03.895Z",
+      "searchTerms": "Fleischmann creme chantilly"
+    },
+    "carmelita::oleo-composto-carmelita-tradicional-lata-500ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:04.566Z",
+      "searchTerms": "Carmelita oleo composto"
+    },
+    "vale-fertil::azeitona-verde-fatiada-ou-sem-caroco-vale-fertil-pouch-120-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:05.238Z",
+      "searchTerms": "Vale Fértil azeitona verde"
+    },
+    "brasileiro-fort::cafe-tradicional-extra-forte-vacuo-almofada-stand-pack-brasileiro-fort-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:05.908Z",
+      "searchTerms": "Brasileiro Fort cafe tradicional"
+    },
+    "pioneiro::suco-nectar-laranja-pioneiro-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:06.588Z",
+      "searchTerms": "Pioneiro suco nectar"
+    },
+    "batata-lavada-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:07.138Z"
+    },
+    "ducoco::agua-de-coco-ducoco-tp-1-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:07.258Z",
+      "searchTerms": "Ducoco agua"
+    },
+    "imperio::cerveja-imperio-ultra-long-neck-com-275ml": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:19:08.186Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/891/594/9957/front_en.6.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898915949957",
+        "license": "CC BY-SA",
+        "offNome": "Cerveja Imperio Ultra - Império - Império - Império - Império - Império - Império - Império",
+        "marca": "Império"
+      },
+      "searchTerms": "Império cerveja ultra"
+    },
+    "maturatta::carne-bovina-file-de-costela-maturatta-congelada-kg-na-peca": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:08.858Z",
+      "searchTerms": "Maturatta carne bovina"
+    },
+    "pilao::cafe-tradicional-ou-extraforte-vacuo-pouch-pilao-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:09.529Z",
+      "searchTerms": "Pilão cafe tradicional"
+    },
+    "amstel::cerveja-ultra-sem-gluten-amstel-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:10.200Z",
+      "searchTerms": "Amstel cerveja ultra"
+    },
+    "yoki::batata-palha-yoki-tradicional-105-g-ou-extrafina-100-g-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:10.871Z",
+      "searchTerms": "Yoki batata palha"
+    },
+    "marilan::biscoito-marilan-teens-choco-biscuit-ao-leite-pacote-54g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:11.833Z",
+      "searchTerms": "Marilan biscoito teens"
+    },
+    "suprema::removedor-suprema-tradicional-frasco-1l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:12.505Z",
+      "searchTerms": "Suprema removedor tradicional"
+    },
+    "dover-roll::saco-para-lixo-banheiro-dover-roll-50-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:13.180Z",
+      "searchTerms": "Dover Roll saco lixo"
+    },
+    "apti::macarrao-instantaneo-sabores-apti-pacote-70-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:13.851Z",
+      "searchTerms": "Apti macarrao instantaneo"
+    },
+    "val::molho-de-tomate-val-tradicional-pouch-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:14.521Z",
+      "searchTerms": "Val molho tomate"
+    },
+    "pampers::fralda-super-sequinha-m-pampers-pacote": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:15.193Z",
+      "searchTerms": "Pampers fralda super"
+    },
+    "maturatta::linguica-de-costela-bovina-maturatta-congelada-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:16.164Z",
+      "searchTerms": "Maturatta linguica costela"
+    },
+    "copobras::pote-plastico-termico-com-tampa-copobras-50-un-de-180-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:16.834Z",
+      "searchTerms": "Copobras pote plastico"
+    },
+    "friboi::jerked-beef-friboi-traseiro-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:17.504Z",
+      "searchTerms": "Friboi jerked beef"
+    },
+    "cepera::ketchup-big-tradicional-cepera-3-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:18.174Z",
+      "searchTerms": "Cepêra ketchup tradicional"
+    },
+    "mccain::batata-palito-tradicional-congelada-mccain-pacote-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:18.847Z",
+      "searchTerms": "McCain batata palito"
+    },
+    "deuttner::polenta-congelada-deuttner-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:19.518Z",
+      "searchTerms": "Deuttner polenta congelada"
+    },
+    "italakinho::bebida-lactea-de-morango-uht-italakinho-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:20.192Z",
+      "searchTerms": "Italakinho bebida lactea"
+    },
+    "nescau::achocolatado-em-po-nescau-lata-670g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:20.865Z",
+      "searchTerms": "Nescau achocolatado lata"
+    },
+    "wienbier-55::cerveja-puro-malte-wienbier-55-lata-473-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:21.537Z",
+      "searchTerms": "Wienbier 55 cerveja puro"
+    },
+    "frimesa::linguica-toscana-frimesa-congelada-pacote-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:22.210Z",
+      "searchTerms": "Frimesa linguica toscana"
+    },
+    "ruffles::batata-frita-ruffles-tubo-134-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:22.883Z",
+      "searchTerms": "Ruffles batata frita"
+    },
+    "italac::queijo-mussarela-fatiado-italac-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:23.553Z",
+      "searchTerms": "Italac queijo mussarela"
+    },
+    "yoki::farofa-de-mandioca-tradicional-yoki-pacote-800-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:24.225Z",
+      "searchTerms": "Yoki farofa mandioca"
+    },
+    "bulnez::panetone-bulnez-frutas-chocolate-caixeta-400g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:24.896Z",
+      "searchTerms": "Bulnez panetone frutas"
+    },
+    "urca::desinfetante-urca-varias-fragrancias-frasco-2l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:25.569Z",
+      "searchTerms": "Urca desinfetante frasco"
+    },
+    "bulnez::carvao-vegetal-bulnez-pacote-8kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:26.238Z",
+      "searchTerms": "Bulnez carvao vegetal"
+    },
+    "seara::file-ou-filezinho-de-frango-congelados-seara-zip-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:26.909Z",
+      "searchTerms": "Seara file filezinho"
+    },
+    "mili::toalha-de-papel-mili-pacote-3-rolos-de-200-folhas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:27.581Z",
+      "searchTerms": "Mili toalha papel"
+    },
+    "elege::leite-fermentado-sabores-elege-480-g-6-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:28.252Z",
+      "searchTerms": "Elegê leite fermentado"
+    },
+    "omo::lava-roupas-liquido-tipos-omo-galao-3-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:28.925Z",
+      "searchTerms": "Omo lava-roupas liquido"
+    },
+    "nita::farinha-de-trigo-pastel-especial-nita-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:29.597Z",
+      "searchTerms": "Nita farinha trigo"
+    },
+    "hellmans::maionese-tradicional-hellmans-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:30.273Z",
+      "searchTerms": "Hellmans maionese tradicional"
+    },
+    "paulista::requeijao-copo-tradicional-paulista-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:30.946Z",
+      "searchTerms": "Paulista requeijao copo"
+    },
+    "seara::chicken-crispy-congelado-sabores-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:31.617Z",
+      "searchTerms": "Seara chicken crispy"
+    },
+    "snob::toalha-de-papel-snob-360-folhas-pacote-3-rolos": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:32.288Z",
+      "searchTerms": "Snob toalha papel"
+    },
+    "piracanjuba::leite-condensado-piracanjuba-semidesnatado-tp-395g": {
+      "status": "match",
+      "queriedAt": "2026-12-05T19:19:33.319Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/2002/front_en.8.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898215152002",
+        "license": "CC BY-SA",
+        "offNome": "leite condensado Piracanjuba",
+        "marca": "Piracanjuba"
+      },
+      "searchTerms": "Piracanjuba leite condensado"
+    },
+    "baly::suplemento-alimentar-baly-kids-varios-sabores-lata-220ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:33.992Z",
+      "searchTerms": "Baly suplemento alimentar"
+    },
+    "aurora::auroggets-aurora-kids-tradicional-pacote-275g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:34.663Z",
+      "searchTerms": "Aurora auroggets kids"
+    },
+    "stella-d-oro::maionese-sache-stella-d-oro-caixa-144-un-de-7-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:35.335Z",
+      "searchTerms": "Stella d Oro maionese sache"
+    },
+    "sadia::frango-a-passarinho-sadia-congelado-pacote-1kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:36.007Z",
+      "searchTerms": "Sadia frango passarinho"
+    },
+    "seara::linguica-calabresa-reta-seara-2-5-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:36.679Z",
+      "searchTerms": "Seara linguica calabresa"
+    },
+    "nestle::bebida-lactea-nestle-varios-sabores-garrafa-280ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:37.351Z",
+      "searchTerms": "Nestlé bebida lactea"
+    },
+    "colgate::pack-creme-dental-colgate-total-3-un-de-90-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:38.025Z",
+      "searchTerms": "Colgate creme dental"
+    },
+    "adria::biscoito-cracker-adria-varios-tipos-pacote-170g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:38.900Z",
+      "searchTerms": "Adria biscoito cracker"
+    },
+    "antarctica::guarana-antarctica-ou-guarana-antarctica-zero-pet-1-5-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:39.571Z",
+      "searchTerms": "Antarctica guarana zero"
+    },
+    "aurora::salsicha-hot-dog-aurora-3-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:40.447Z",
+      "searchTerms": "Aurora salsicha"
+    },
+    "skyy::vodka-skyy-980-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:41.120Z",
+      "searchTerms": "Skyy vodka"
+    },
+    "costa-sul::camarao-costa-sul-congelado-descascado-cozido-45-80-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:41.792Z",
+      "searchTerms": "Costa Sul camarao congelado"
+    },
+    "qualita::leite-longa-vida-integral-qualita-1-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:42.464Z",
+      "searchTerms": "Qualitá leite longa"
+    },
+    "carolina::bebida-lactea-sabores-carolina-1-250-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:43.136Z",
+      "searchTerms": "Carolina bebida lactea"
+    },
+    "dualis::margarina-dualis-com-sal-pote-com-500g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:43.810Z",
+      "searchTerms": "Dualís margarina pote"
+    },
+    "pedra-90::cachaca-pedra-90-pet-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:44.480Z",
+      "searchTerms": "Pedra 90 cachaca"
+    },
+    "ovos-brancos-extra-bandeja-20-un": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:45.030Z"
+    },
+    "listerine::enxaguante-bucal-fragrancias-listerine-frasco-500-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:45.152Z",
+      "searchTerms": "Listerine enxaguante bucal"
+    },
+    "stella-d-oro::milho-verde-stella-d-oro-lata-170-g-peso-drenado": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:45.825Z",
+      "searchTerms": "Stella D Oro milho-verde lata"
+    },
+    "varandas::cesta-de-natal-cristal-5-itens-varandas": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:46.495Z",
+      "searchTerms": "Varandas cesta natal"
+    },
+    "sadia::linguica-toscana-resfriada-sadia-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:47.166Z",
+      "searchTerms": "Sadia linguica toscana"
+    },
+    "peito-de-frango-sem-osso-e-sem-pele-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:47.716Z"
+    },
+    "salsaretti::passata-rustica-salsaretti-vidro-680-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:47.835Z",
+      "searchTerms": "Salsaretti passata rustica"
+    },
+    "colosso-marca-da-casa::pizza-da-casa-semi-pronta-colosso-marca-da-casa-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:48.507Z",
+      "searchTerms": "Colosso marca da casa pizza semi"
+    },
+    "nestle::biscoito-recheado-choco-biscuit-chocolate-nestle-78-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:49.177Z",
+      "searchTerms": "Nestlé biscoito recheado"
+    },
+    "johnson-s::sabonete-johnson-s-varias-fragrancias-unidade-80g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:49.849Z",
+      "searchTerms": "Johnson s sabonete johnson s"
+    },
+    "pega-bem::carvao-pega-bem-2-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:50.519Z",
+      "searchTerms": "Pega Bem carvao"
+    },
+    "aurora::auroggets-aurora-congelado-varios-tipos-pacote-900g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:51.189Z",
+      "searchTerms": "Aurora auroggets congelado"
+    },
+    "ninho::leite-em-po-ninho-integral-integral-instantaneo-pacote-975g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:51.859Z",
+      "searchTerms": "Ninho leite integral"
+    },
+    "carne-bovina-costela-reserva-resfriada-quadrada-ripa-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:52.410Z"
+    },
+    "picanha-bovina-especial-resfriada-a-vacuo-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:52.410Z"
+    },
+    "seara::mac-cheese-sabores-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:52.532Z",
+      "searchTerms": "Seara cheese sabores"
+    },
+    "brocolis-ninja-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:53.082Z"
+    },
+    "seara::lasanha-air-fryer-sabores-seara-300-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:53.202Z",
+      "searchTerms": "Seara lasanha fryer"
+    },
+    "tnt::energetico-original-focus-zero-acucar-tnt-lata-473-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:53.872Z",
+      "searchTerms": "TNT energetico original"
+    },
+    "herbissimo::desodorante-aerossol-herbissimo-varias-fragrancias-frasco-150ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:54.544Z",
+      "searchTerms": "Herbíssimo desodorante aerossol"
+    },
+    "vinho-portugues-tinto-governador-douro-750-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:19:55.098Z"
+    },
+    "hellmann-s::maionese-hellmann-s-tradicional-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:55.220Z",
+      "searchTerms": "Hellmann s maionese hellmann s"
+    },
+    "life-clean::filme-pvc-life-clean-28-cm-30-m": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:55.890Z",
+      "searchTerms": "Life Clean filme"
+    },
+    "eisenbahn::cerveja-varios-tipos-eisenbahn-long-neck-355-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:56.560Z",
+      "searchTerms": "Eisenbahn cerveja varios"
+    },
+    "nestle::creme-de-leite-nestle-tp-200-g-gratis-10": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:57.230Z",
+      "searchTerms": "Nestlé creme leite"
+    },
+    "candura::agua-sanitaria-candura-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:57.903Z",
+      "searchTerms": "Candura agua sanitaria"
+    },
+    "amstel::cerveja-sleek-amstel-lata-350-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:58.575Z",
+      "searchTerms": "Amstel cerveja sleek"
+    },
+    "rancheiro::biscoito-rancheiro-cream-cracker-pacote-600g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:59.247Z",
+      "searchTerms": "Rancheiro biscoito cream"
+    },
+    "baby-soft::amaciante-para-roupas-varios-tipos-baby-soft-bombona-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:19:59.920Z",
+      "searchTerms": "Baby Soft amaciante roupas"
+    },
+    "vanish::kit-tira-manchas-em-po-vanish-pack-2x400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:00.590Z",
+      "searchTerms": "Vanish tira-manchas 2x400"
+    },
+    "apti::fermento-biologico-apti-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:01.263Z",
+      "searchTerms": "Apti fermento biologico"
+    },
+    "qualita::acai-qualita-1-02-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:01.933Z",
+      "searchTerms": "Qualitá acai"
+    },
+    "itambe::iogurte-itambe-varios-sabores-zero-garrafa-1-15kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:02.607Z",
+      "searchTerms": "Itambé iogurte varios"
+    },
+    "rexona::desodorante-aerossol-varias-fragrancias-rexona-tubo-200-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:03.277Z",
+      "searchTerms": "Rexona desodorante aerossol"
+    },
+    "vigor::iogurte-vigor-morango-vitamina-de-frutas-garrafa-1-150kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:03.947Z",
+      "searchTerms": "Vigor iogurte morango"
+    },
+    "kopatex::pano-de-copa-kopatex-vies-unidade": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:04.627Z",
+      "searchTerms": "Kopatex pano copa"
+    },
+    "huggies::toalha-umedecida-huggies-tripla-protecao-pacote-120-unidades": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:05.299Z",
+      "searchTerms": "Huggies toalha umedecida"
+    },
+    "cachaca-51-com-casco-garrafa-965ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:05.849Z"
+    },
+    "original::cerveja-original-lata-269-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:05.971Z",
+      "searchTerms": "Original cerveja lata"
+    },
+    "pamplona::linguica-tipo-toscana-congelada-pamplona-pacote-4-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:06.643Z",
+      "searchTerms": "Pamplona linguica toscana"
+    },
+    "lacta::chocolate-bisao-sabores-lacta-pacote-201-6-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:07.315Z",
+      "searchTerms": "Lacta chocolate bisao"
+    },
+    "yoki::farofa-de-mandioca-yoki-temperada-400-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:07.985Z",
+      "searchTerms": "Yoki farofa mandioca"
+    },
+    "stella-d-oro::mostarda-5-g-ou-ketchup-7-g-stella-d-oro-caixa-144-un": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:08.657Z",
+      "searchTerms": "Stella d Oro mostarda ketchup"
+    },
+    "leao::cha-ice-tea-pessego-limao-leao-450-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:09.328Z",
+      "searchTerms": "Leão pessego limao"
+    },
+    "comfort::amaciante-de-roupas-comfort-1-litro": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:09.998Z",
+      "searchTerms": "Comfort amaciante roupas"
+    },
+    "mccain::batata-airfryer-mccain-congelada-fininhas-pacote-1-2kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:10.669Z",
+      "searchTerms": "McCain batata airfryer"
+    },
+    "aurora::linguica-toscana-aurora-congelada-pacote-700g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:11.340Z",
+      "searchTerms": "Aurora linguica toscana"
+    },
+    "frooty::acai-super-cremoso-frooty-pote-1-5-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:12.012Z",
+      "searchTerms": "Frooty acai super"
+    },
+    "marilan::biscoito-amanteigado-marilan-varios-sabores-pacote-280g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:12.686Z",
+      "searchTerms": "Marilan biscoito amanteigado"
+    },
+    "reserva::carne-bovina-ponta-de-peito-sem-osso-resfriada-reserva-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:13.565Z",
+      "searchTerms": "Reserva carne bovina"
+    },
+    "aurora::espumante-aurora-750-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:14.236Z",
+      "searchTerms": "Aurora espumante"
+    },
+    "kim::bolo-kim-varios-sabores-pacote-250g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:14.909Z",
+      "searchTerms": "Kim bolo varios"
+    },
+    "nestle::creme-de-leite-nestle-zero-lactose-tp-200-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:15.582Z",
+      "searchTerms": "Nestlé creme leite"
+    },
+    "dove::desodorante-roll-on-varias-fragrancias-dove-frasco-50-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:16.257Z",
+      "searchTerms": "Dove desodorante roll-on"
+    },
+    "qualita::atum-ralado-qualita-ao-natural-170-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:16.930Z",
+      "searchTerms": "Qualitá atum ralado"
+    },
+    "seara::linguica-gourmet-cuiabana-ou-com-queijo-coalho-seara-500-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:17.602Z",
+      "searchTerms": "Seara linguica gourmet"
+    },
+    "qualimar::camarao-descascado-qualimar-congelado-eviscerado-35-55-pacote-300g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:18.274Z",
+      "searchTerms": "Qualimar camarao descascado"
+    },
+    "coamo::margarina-coamo-com-sal-balde-14-5kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:18.945Z",
+      "searchTerms": "Coamo margarina balde"
+    },
+    "dai-alimentos::goma-de-tapioca-pronta-dai-alimentos-pacote-1-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:19.616Z",
+      "searchTerms": "Dai Alimentos goma tapioca"
+    },
+    "friboi-ou-frigol::contra-file-bovino-resfriado-a-vacuo-friboi-ou-frigol-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:20.288Z",
+      "searchTerms": "Friboi ou Frigol contra file"
+    },
+    "gran-villa::conhaque-gran-villa-pet-910-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:20.959Z",
+      "searchTerms": "Gran Villa conhaque"
+    },
+    "coca-cola::refrigerante-coca-cola-tradicional-ou-zero-acucar-pet-2-l": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:21.629Z",
+      "searchTerms": "Coca-Cola refrigerante tradicional"
+    },
+    "vigor::iogurte-viv-natural-sabores-vigor-150-g": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:22.303Z",
+      "searchTerms": "Vigor iogurte natural"
+    },
+    "vitaliu::oleo-de-soja-vitaliu-pet-900-ml": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:22.975Z",
+      "searchTerms": "Vitaliu oleo soja"
+    },
+    "seara::mortadela-defumada-gourmet-peca-seara-kg": {
+      "status": "nomatch",
+      "queriedAt": "2026-12-05T19:20:23.652Z",
+      "searchTerms": "Seara mortadela defumada"
+    },
+    "agriao-un-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "agua-mineral-minalba-s-gas-lt-269ml-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "alface-americana-140g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "alface-crespa-un-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "ameixa-bandeja-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "ameixa-s-caroco-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "aperitivo-de-frios-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "az-rivoli-verde-c-caroco-doy-pack-200g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "batata-bolinha-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "beb-lacta-nesquik-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "bebida-lactea-piracanjuba-zero-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "bisc-bauducco-cookies-96g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "biscoito-tucs-din-bacon-100g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "bombom-lacta-favoritos-250-6g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "brocolis-ninja-bandeja-180g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "cafe-com-aromas-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "caldo-po-sazon-bacon-32-5g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "capeletti-com-recheio-de-frango-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "capeletti-recheado-com-queijo-m-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "cerv-heineken-lt-zero-alcool-350ml-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "cerv-schornstein-kakao-ipa-473ml-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "choc-nestle-duo-80g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "chocolate-hersheys-77g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "copa-sadia-100-g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "couve-flor-250g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "cream-cheese-polenghi-light-150-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "creme-ricota-galbani-200g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "ervilha-partida-yoki-500g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "far-mandioca-kisabor-torrada-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "farofa-yoki-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "file-de-salmao-cong-seara-500g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "file-mignon-peca-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "flan-caramelo-carolina-180g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "flan-frutas-vermelhas-car-180g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "inhame-do-norte-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "iog-batavo-pense-zero-pedacos-morango-450g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "iog-molico-polpa-morango-360g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "iog-nestle-chamyto-go-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "iogurte-nestle-laranja-cenoura-mel-160g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "kit-yakissoba-350g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "leite-ferm-bob-esponja-morango-6x80g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "lentilha-tipo-1-camil-pacote-50-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "melancia-bola-und-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "milho-verde-bandeja-700g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "mist-bolo-dna-benta-fu-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "morango-bandeja-200g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "nissin-88g-carne-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "oig-nestle-natural-mel-160g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "pao-panco-forma-500g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "peito-frango-embutido-sadia-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "pepino-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "pessego-nacional-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "pipoca-micro-kisabor-bacon-100g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "po-gelatina-oetker-amora-20g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "presunto-de-file-mignon-fatiado-sadia-180g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "presunto-magro-perdigao-fat-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "qjo-mussarela-ralada-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "qjo-reino-piracanjuba-pedaco-200g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "racao-whiskas-peixe-500g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "refr-po-tang-manga-18g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "refri-pepsi-600ml-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "req-galbani-cremoso-190g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "sab-lux-botanicals-flor-de-lotus-85g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "salame-perdigao-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "sazon-alho-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "sorvete-nestle-moca-trio-1-5l-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "suco-verde-detox-polpanorte-100g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "temp-sazon-frango-60g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "temp-sazon-massas-60g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "tempero-sazon-saladas6-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "uva-s-semente-thompson-500g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    },
+    "yoki-farofa-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-05T19:20:24.203Z"
+    }
+  }
+}

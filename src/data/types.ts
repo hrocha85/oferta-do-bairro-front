@@ -34,6 +34,8 @@ export interface Mercado {
   verificada?: boolean;
   /** Logo enviado pelo responsável; exibido publicamente só com `verificada`. */
   logoUrl?: string;
+  /** Nome da rede (ex.: Atacadão) para agrupar ofertas iguais entre unidades. */
+  rede?: string;
 }
 
 export interface MercadoPatch {
@@ -73,6 +75,10 @@ export interface Oferta {
   /** oferta postada por usuário: fica em revisão até um moderador aprovar */
   emRevisao?: boolean;
   fotoUrl?: string;      // foto real enviada (dataURL ou URL da API)
+  /** Foto do encarte/site da loja (não usa selo ilustrativo). */
+  imagemLojaUrl?: string;
+  marca?: string;
+  unidade?: string;
   fonte: Fonte;
   fonteUrl?: string;
   validade?: string;     // "30/11"

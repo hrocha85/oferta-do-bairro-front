@@ -1,4 +1,4 @@
-import { artePorCategoria } from './arteLoja';
+import { inferirCategoriaIlustracao } from './categoriaIlustracao';
 import { hojeIsoSP, isoParaDdMm } from './tempoSP';
 import type { Categoria, Fonte, Mercado, Oferta, TipoFoto } from './types';
 
@@ -13,6 +13,7 @@ export interface LojaJson {
   contato: Mercado['contato'];
   cidadeIbge?: string;
   ficticio?: boolean;
+  rede?: string;
 }
 
 export interface OfertaCompactaJson {
@@ -33,6 +34,8 @@ export interface OfertaCompactaJson {
   unidade?: string;
   marca?: string;
   observacao?: string;
+  imagemUrl?: string;
+  imagemLojaUrl?: string;
 }
 
 export function ofertaVigente(o: Pick<Oferta, 'validadeInicio' | 'validadeFim' | 'emRevisao'>): boolean {
@@ -65,6 +68,9 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
     const fonte = (row.fonte === 'Instagram' || row.fonte === 'Site' || row.fonte === 'Comunidade'
       ? row.fonte
       : 'Site') as Fonte;
+    const ilust = inferirCategoriaIlustracao(row.nome, row.marca);
+    const arte = ilust.confiante ? ilust.arte : 'produto';
+    const imagemLoja = row.imagemLojaUrl ?? row.imagemUrl;
     for (const mercadoId of ids) {
       out.push({
         id: `${row.id}__${mercadoId}`,
@@ -75,7 +81,10 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
         mediaBairro: row.mediaBairro,
         categoria: row.categoria,
         foto,
-        arte: artePorCategoria[row.categoria],
+        arte,
+        marca: row.marca,
+        unidade: row.unidade,
+        imagemLojaUrl: imagemLoja,
         fonte,
         fonteUrl: row.fonteUrl,
         validade: row.validade,

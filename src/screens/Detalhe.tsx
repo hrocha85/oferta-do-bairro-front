@@ -229,7 +229,7 @@ export default function Detalhe() {
                 sx={{ top: '10px !important', left: '50%', right: 'auto !important', ml: '-7px', width: '14px !important', height: '14px !important' }}
               />
               <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                <FotoOferta o={o} w={112} h={112} artW={80} grande />
+                <FotoOferta o={o} w={112} h={112} artW={80} grande imagensProduto={cat.imagensProduto} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography
                     sx={{
