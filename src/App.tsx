@@ -11,6 +11,7 @@ import Colaborador from './screens/Colaborador';
 import Termos from './screens/Termos';
 import Privacidade from './screens/Privacidade';
 import FaleConosco from './screens/FaleConosco';
+import SouLojista from './screens/SouLojista';
 import Sobre from './screens/Sobre';
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
       <Route path="/termos" element={<Termos />} />
       <Route path="/privacidade" element={<Privacidade />} />
       <Route path="/fale-conosco" element={<FaleConosco />} />
+      <Route path="/sou-lojista" element={<SouLojista />} />
       <Route path="/sobre" element={<Sobre />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

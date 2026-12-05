@@ -143,6 +143,9 @@ export default function Perfil() {
               <Button component={Link} to="/fale-conosco" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Fale conosco e feedback
               </Button>
+              <Button component={Link} to="/sou-lojista" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
+                Sou lojista
+              </Button>
               <Button component={Link} to="/sobre" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Sobre o app
               </Button>
