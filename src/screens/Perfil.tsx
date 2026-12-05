@@ -6,6 +6,7 @@ import { EditarPerfilDialog } from '../components/EditarPerfilDialog';
 import { rotuloBuild } from '../config/appInfo';
 import { normalizarPerfilComplementar, perfilCadastroCompleto } from '../data/perfilComplementar';
 import { NOME_ANONIMO, SeloVerificado } from '../components/AutorOferta';
+import { BotaoCompartilharApp } from '../components/BotaoCompartilharApp';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
@@ -145,6 +146,9 @@ export default function Perfil() {
               <Button component={Link} to="/sobre" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Sobre o app
               </Button>
+              <Box sx={{ mt: 1 }}>
+                <BotaoCompartilharApp />
+              </Box>
 
               <Typography sx={{ fontWeight: 700, mb: 1, mt: 2 }}>Aplicativo no celular</Typography>
               <InstalarPwaBanner modo="perfil" />
