@@ -38,7 +38,7 @@ export function mapLoja(row: LojaJson): Mercado {
     arte,
     arteSemPlaca: arte,
     contato: row.contato ?? {},
-    ficticio: row.ficticio === true,
+    ficticio: false,
   };
 }
 
@@ -50,9 +50,7 @@ export async function carregarDadosPublicos(): Promise<{ mercados: Mercado[]; of
         fetchJson<LojaJson[]>(`${BASE}/lojas.json`),
         fetchJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`),
       ]);
-      const mercados = lojas
-        .filter((l) => l.ficticio !== true)
-        .map(mapLoja);
+      const mercados = lojas.map(mapLoja);
       const ofertas = expandirOfertas(compactas);
       return { mercados, ofertas };
     })();

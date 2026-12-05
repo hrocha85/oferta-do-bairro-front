@@ -20,7 +20,7 @@ export interface Mercado {
   lat?: number;
   lng?: number;
   endereco: string;
-  /** código IBGE do município; ausente = Santos (dados de exemplo) */
+  /** código IBGE do município; ausente = Santos */
   cidadeIbge?: string;
   abertoAgora: boolean;
   horario: string;       // "até 21h" / "fecha às 21h"

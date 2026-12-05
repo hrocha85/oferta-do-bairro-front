@@ -26,10 +26,10 @@ export default function Colaborador() {
   } = useApp();
 
   const ehProprio = id === 'usuario-atual';
-  const colMock = colaborador(id);
+  const colCatalogo = colaborador(id);
 
   const perfil: ColaboradorTipo | null = useMemo(() => {
-    if (colMock) return colMock;
+    if (colCatalogo) return colCatalogo;
     if (ehProprio && user) {
       const aprovadas = ofertas.filter((o) => o.autorId === 'usuario-atual' && !o.anonima && !o.emRevisao).length;
       return {
@@ -44,7 +44,7 @@ export default function Colaborador() {
       };
     }
     return null;
-  }, [colMock, ehProprio, user, ofertas]);
+  }, [colCatalogo, ehProprio, user, ofertas]);
 
   const ofertasPublicas = useMemo(() => {
     if (!perfil) return [];

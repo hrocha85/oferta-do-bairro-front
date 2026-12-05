@@ -1,14 +1,15 @@
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Typography } from '@mui/material';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
 import { useGeolocalizacao } from './geolocalizacao';
+import { invalidarCacheDadosPublicos } from './dadosPublicos';
 import { ofertaVigente } from './ofertasCatalogo';
 import { mesclarMercado } from './lojaVerificacao';
 import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
 import { distanciaMercadoM } from './util';
-import { c } from '../theme';
+import { c, fonts } from '../theme';
 
 interface Ctx {
   cat: Catalogo;
@@ -46,14 +47,48 @@ function CarregandoCatalogo() {
   );
 }
 
+function ErroCatalogo({ mensagem, tentando, onTentar }: { mensagem: string; tentando: boolean; onTentar: () => void }) {
+  return (
+    <Box sx={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, bgcolor: c.paper, px: 3, textAlign: 'center' }}>
+      <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 24, color: c.navy }}>
+        Não foi possível carregar as ofertas
+      </Typography>
+      <Typography sx={{ fontSize: 16, color: c.muted, maxWidth: 420 }}>{mensagem}</Typography>
+      <Button size="compact" onClick={onTentar} disabled={tentando} sx={{ minHeight: 48, px: 3 }}>
+        {tentando ? 'Tentando…' : 'Tentar de novo'}
+      </Button>
+    </Box>
+  );
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [cat, setCat] = useState<Catalogo | null>(null);
+  const [erroCat, setErroCat] = useState<string | null>(null);
+  const [carregandoCat, setCarregandoCat] = useState(true);
   const [e, setE] = useState<EstadoUsuario>(() => estadoRepo.carregar());
   const [toast, setToast] = useState<string | null>(null);
   const flags = useFeatureFlags();
   const { coords } = useGeolocalizacao();
 
-  useEffect(() => { catalogoRepo.carregar().then(setCat); }, []);
+  const recarregarCatalogo = useCallback(() => {
+    setCarregandoCat(true);
+    setErroCat(null);
+    invalidarCacheDadosPublicos();
+    catalogoRepo
+      .carregar()
+      .then((dados) => {
+        setCat(dados);
+        setErroCat(null);
+      })
+      .catch((err) => {
+        console.error('[oferta-do-bairro] Falha ao carregar catálogo', err);
+        setCat(null);
+        setErroCat('Verifique sua conexão e tente novamente. Se o problema continuar, os dados podem estar sendo atualizados.');
+      })
+      .finally(() => setCarregandoCat(false));
+  }, []);
+
+  useEffect(() => { recarregarCatalogo(); }, [recarregarCatalogo]);
   useEffect(() => { estadoRepo.salvar(e); }, [e]);
 
   const set = useCallback((fn: (e: EstadoUsuario) => EstadoUsuario) => setE(fn), []);
@@ -128,6 +163,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [cat, e, toast, set, pontuar, avisar, flags, coords]);
 
+  if (erroCat && !cat) {
+    return <ErroCatalogo mensagem={erroCat} tentando={carregandoCat} onTentar={recarregarCatalogo} />;
+  }
   if (!value) return <CarregandoCatalogo />;
   return <C.Provider value={value}>{children}</C.Provider>;
 }

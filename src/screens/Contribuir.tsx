@@ -182,7 +182,7 @@ export default function Contribuir() {
       arteSemPlaca: cat.mercados[0]?.arteSemPlaca,
       pino: { x: 195, y: 360 },
       contato: {},
-      ficticio: true,
+      ficticio: false,
     };
     set((s) => ({ ...s, mercadosAdicionados: [novaLoja, ...(s.mercadosAdicionados ?? [])] }));
     setMercadoId(novaLoja.id);

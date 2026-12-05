@@ -42,7 +42,7 @@ export default function Detalhe() {
   const { id = '' } = useParams();
   const app = useApp();
   const { oferta, ofertas, mercado, e, set, toggleJoinha, confirmacoes, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
-  const { requireAuth } = useAuth();
+  const { user, requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
@@ -114,7 +114,8 @@ export default function Detalhe() {
   const comentar = () => {
     const t = comentario.trim();
     if (!t) return;
-    set((s) => ({ ...s, comentarios: [{ id: Date.now().toString(36), ofertaId: o.id, autor: app.cat.usuario.nome, texto: t, quando: 'agora' }, ...s.comentarios] }));
+    const autor = user?.nome?.trim() || 'Colaborador';
+    set((s) => ({ ...s, comentarios: [{ id: Date.now().toString(36), ofertaId: o.id, autor, texto: t, quando: 'agora' }, ...s.comentarios] }));
     pontuar({ tipo: 'comentario', titulo: `Comentário: ${o.nome}`, detalhe: m.nomeCurto, pontos: cat.pontos.comentario });
     setComentario('');
     avisar('Comentário publicado.');
@@ -627,6 +628,12 @@ export default function Detalhe() {
             <Typography variant="sec" component="h2" sx={{ fontSize: 20 }}>Fotos da comunidade</Typography>
             <Typography sx={{ fontSize: 13.5, color: c.navy, fontWeight: 800 }}>{fotos.length} {fotos.length === 1 ? 'foto' : 'fotos'}</Typography>
           </Box>
+
+          {!comentarios.length && (
+            <Typography sx={{ color: c.muted, fontSize: 15, fontWeight: 700, mt: 1.5 }}>
+              Ainda não há fotos nem comentários nesta oferta. Seja o primeiro a contar como está na loja.
+            </Typography>
+          )}
 
           {comentarios.map((k, i) => (
             <Box
