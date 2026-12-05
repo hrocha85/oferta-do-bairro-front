@@ -58,11 +58,12 @@ export function ListaAnimacaoProvider({ children }: { children: ReactNode }) {
 
   const celebrarAdicaoLista = useCallback(({ nomeProduto, origem, aoAdicionar }: CelebrarOpts) => {
     registrarItemAdicionadoNaLista();
-    vibrarLeve();
-    setSeqPopBotao((s) => s + 1);
     aoAdicionar?.();
 
     if (prefereMovimentoReduzido()) return;
+
+    vibrarLeve();
+    setSeqPopBotao((s) => s + 1);
 
     const alvo = obterAlvoNavegacaoLista();
     const from = origem?.getBoundingClientRect();
