@@ -1,5 +1,5 @@
-import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography } from '@mui/material';
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography, useMediaQuery, type Theme } from '@mui/material';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
@@ -24,11 +24,19 @@ export default function Mapa() {
   const { guard } = usePermissions();
   const nav = useNavigate();
   const [selId, setSelId] = useState<string | null>(null);
+  const [selSeq, setSelSeq] = useState(0);
   const [ate1kmUsuario, setAte1kmUsuario] = useState<boolean | null>(null);
   const [aberto, setAberto] = useState(false);
   const [categoria, setCategoria] = useState<Categoria | null>(null);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [q, setQ] = useState('');
+  const isCompacto = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
+  const chipRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+
+  const selecionarLoja = useCallback((id: string) => {
+    setSelId(id);
+    setSelSeq((s) => s + 1);
+  }, []);
 
   // Sem permissão: mantém "Até 1 km" ativo (comportamento atual em Santos).
   // Com permissão: ativa por padrão só se houver loja dentro de 1 km, evitando tela vazia se o usuário estiver longe.
@@ -66,20 +74,27 @@ export default function Mapa() {
     return lista.sort((a, b) => a.distM - b.distM || b.n - a.n);
   }, [cat.mercados, ofertas, categoria, q, ate1km, aberto, contagemApi, e.contribuicoes, distanciaEfetiva]);
 
-  const centroMapa = coords ?? CENTRO_SANTOS;
-  const pontosMapa = useMemo(
-    () =>
-      visiveis.map(({ m }, idx) => ({
-        m,
-        destaque: temLocalizacao && idx === 0,
-        selecionado: selId === m.id,
-      })),
-    [visiveis, temLocalizacao, selId],
-  );
-
   const idPadrao = visiveis[0]?.m.id;
   const sel = visiveis.find((v) => v.m.id === (selId ?? idPadrao)) ?? visiveis[0];
   const idMaisPerto = temLocalizacao ? visiveis[0]?.m.id : undefined;
+
+  const centroMapa = coords ?? CENTRO_SANTOS;
+  const pontosMapa = useMemo(
+    () =>
+      visiveis.map(({ m, n }, idx) => ({
+        m,
+        ofertasCount: n,
+        destaque: temLocalizacao && idx === 0,
+        selecionado: sel?.m.id === m.id,
+      })),
+    [visiveis, temLocalizacao, sel?.m.id],
+  );
+
+  useEffect(() => {
+    if (!sel?.m.id) return;
+    const chipEl = chipRefs.current.get(sel.m.id);
+    chipEl?.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [sel?.m.id]);
 
   return (
     <Tela fixa>
@@ -98,7 +113,9 @@ export default function Mapa() {
               usuario={coords}
               pontos={pontosMapa}
               mercadoSelecionadoId={sel?.m.id}
-              onSelecionar={setSelId}
+              selecaoSeq={selSeq}
+              paddingInferior={isCompacto ? 248 : 28}
+              onSelecionar={selecionarLoja}
             />
           </Suspense>
 
@@ -153,8 +170,13 @@ export default function Mapa() {
                   return (
                     <ButtonBase
                       key={m.id}
+                      ref={(el: HTMLButtonElement | null) => {
+                        if (el) chipRefs.current.set(m.id, el);
+                        else chipRefs.current.delete(m.id);
+                      }}
                       role="listitem"
-                      onClick={() => setSelId(m.id)}
+                      aria-pressed={ativo}
+                      onClick={() => selecionarLoja(m.id)}
                       sx={{
                         flex: 'none',
                         px: '10px',
@@ -250,7 +272,7 @@ export default function Mapa() {
               return (
                 <ButtonBase
                   key={m.id}
-                  onClick={() => setSelId(m.id)}
+                  onClick={() => selecionarLoja(m.id)}
                   sx={{
                     p: 2,
                     borderRadius: '16px',
