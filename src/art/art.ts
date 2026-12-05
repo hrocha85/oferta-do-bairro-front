@@ -52,6 +52,36 @@ export const art = {
 "medalLocked_b_box": "<svg width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 46 46\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"23\" cy=\"23\" r=\"21\" fill=\"#fff\" stroke=\"#C9CED6\" stroke-width=\"4\"/><g opacity=\".45\"><path d=\"M12 18 l11 -6 l11 6 v12 l-11 6 l-11 -6z\" fill=\"#E8C08A\" stroke=\"#7A4E22\" stroke-width=\"2.2\"/><path d=\"M12 18 l11 6 l11 -6 M23 24 v12\" stroke=\"#7A4E22\" stroke-width=\"2\"/></g><g transform=\"translate(29 29)\"><circle cx=\"7\" cy=\"7\" r=\"8\" fill=\"#4A5563\"/><rect x=\"3\" y=\"6\" width=\"8\" height=\"6\" rx=\"1\" fill=\"#fff\"/><path d=\"M4.5 6 v-1.5 a2.5 2.5 0 0 1 5 0 v1.5\" stroke=\"#fff\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>"
 } as const;
 export type ArtName = keyof typeof art;
+
+/** Fotos realistas (WebP em public/img/) mapeadas por chave de arte; chaves ausentes usam o SVG acima como fallback. */
+export const artPhotos: Partial<Record<ArtName, string>> = {
+  // Onboarding / comunidade
+  phoneIg: '/img/onboarding-celular.webp',
+  neighbors: '/img/onboarding-vizinhos.webp',
+  // Lojas / mercados
+  storeOrange: '/img/loja-boa-vizinhanca.webp',
+  storeOrangePlain: '/img/loja-boa-vizinhanca.webp',
+  storeGreen: '/img/loja-pe-de-fruta.webp',
+  storeGreenPlain: '/img/loja-pe-de-fruta.webp',
+  storeBlue: '/img/loja-dona-cida.webp',
+  storeBluePlain: '/img/loja-dona-cida.webp',
+  storeRed: '/img/loja-tres-irmaos.webp',
+  storeRedPlain: '/img/loja-tres-irmaos.webp',
+  // Categorias
+  hortifruti: '/img/cat-hortifruti.webp',
+  acougue: '/img/cat-acougue.webp',
+  limpeza: '/img/cat-limpeza.webp',
+  mercearia: '/img/cat-mercearia.webp',
+  // Produtos
+  rice: '/img/arroz-5kg.webp',
+  banana: '/img/banana-prata.webp',
+  coffeeSmall: '/img/cafe-500g.webp',
+  coffee: '/img/cafe-500g.webp',
+  beans: '/img/feijao-carioca-1kg.webp',
+  chicken: '/img/peito-frango.webp',
+  tomato: '/img/tomate-kg.webp',
+};
+
 export const icons = {
 "home": "<svg width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 15 L16 4 L28 15 V28 H20 V20 H12 V28 H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>",
 "map": "<svg width=\"100%\" height=\"100%\" preserveAspectRatio=\"xMidYMid meet\" viewBox=\"0 0 32 32\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 29 C8 20 6 16 6 12 a10 10 0 0 1 20 0 c0 4 -2 8 -10 17z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"12\" r=\"4\" fill=\"currentColor\"/></svg>",
