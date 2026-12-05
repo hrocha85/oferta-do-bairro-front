@@ -4,6 +4,9 @@ import { c } from '../theme';
 export const TEXTO_AVISO_RESPONSABILIDADE =
   'Imagens de produtos meramente ilustrativas. Preços e ofertas vêm das lojas e dos usuários, que respondem pelo que publicam. Confira sempre na loja: vale o preço praticado por ela. Sem vínculo com as lojas e marcas citadas.';
 
+export const TEXTO_AVISO_MARCAS =
+  'Marcas e logotipos exibidos pertencem aos seus titulares e servem apenas para identificar a loja de cada oferta. O Ofertas do Bairro não tem vínculo, parceria ou patrocínio com nenhuma rede. Confira sempre o preço na loja.';
+
 type VarianteAviso = 'rodape' | 'barra' | 'inline';
 
 function InfoIcon({ size = 15 }: { size?: number }) {
@@ -46,17 +49,30 @@ export function AvisoResponsabilidade({
         <Box sx={{ mt: '2px', flex: 'none', display: 'flex' }}>
           <InfoIcon size={15} />
         </Box>
-        <Typography
-          sx={{
-            fontSize: { xs: 12, md: 12.5 },
-            fontWeight: 700,
-            lineHeight: 1.32,
-            color: '#5b6477',
-            overflowWrap: 'break-word',
-          }}
-        >
-          {TEXTO_AVISO_RESPONSABILIDADE}
-        </Typography>
+        <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <Typography
+            sx={{
+              fontSize: { xs: 12, md: 12.5 },
+              fontWeight: 700,
+              lineHeight: 1.32,
+              color: '#5b6477',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {TEXTO_AVISO_RESPONSABILIDADE}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: { xs: 11.5, md: 12 },
+              fontWeight: 600,
+              lineHeight: 1.32,
+              color: '#5b6477',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {TEXTO_AVISO_MARCAS}
+          </Typography>
+        </Box>
       </Box>
     );
   }
@@ -94,17 +110,30 @@ export function AvisoResponsabilidade({
         <Box sx={{ mt: '2px', flex: 'none', display: 'flex' }}>
           <InfoIcon size={14} />
         </Box>
-        <Typography
-          sx={{
-            fontSize: compacta ? { xs: 11.5, md: 12 } : { xs: 11.5, md: 12.5 },
-            fontWeight: 700,
-            lineHeight: 1.3,
-            color: '#5b6477',
-            overflowWrap: 'break-word',
-          }}
-        >
-          {TEXTO_AVISO_RESPONSABILIDADE}
-        </Typography>
+        <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px' }}>
+          <Typography
+            sx={{
+              fontSize: compacta ? { xs: 11.5, md: 12 } : { xs: 11.5, md: 12.5 },
+              fontWeight: 700,
+              lineHeight: 1.3,
+              color: '#5b6477',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {TEXTO_AVISO_RESPONSABILIDADE}
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: compacta ? { xs: 11, md: 11.5 } : { xs: 11, md: 12 },
+              fontWeight: 600,
+              lineHeight: 1.3,
+              color: '#5b6477',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {TEXTO_AVISO_MARCAS}
+          </Typography>
+        </Box>
       </Box>
     </Box>
   );

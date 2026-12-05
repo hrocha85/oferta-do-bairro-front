@@ -1,7 +1,8 @@
 import { Box, Button, ButtonBase, Card, Rating, Tab, Tabs, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
+import { TEXTO_AVISO_MARCAS } from '../components/AvisoResponsabilidade';
 import { MercadoVerificacao } from '../components/MercadoVerificacao';
 import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Tela } from '../components/Layout';
@@ -84,6 +85,36 @@ export default function Mercado() {
           <Button sx={{ gridColumn: { xs: 'span 2', sm: 'span 1' }, height: 68, borderRadius: '14px', fontSize: 19 }} startIcon={<Icon name="route" size={28} />} onClick={() => abrirContato(m, 'rota', avisar)}>Traçar rota</Button>
         </Box>
         <MercadoVerificacao m={m} />
+        <Box
+          component="aside"
+          aria-label="Aviso sobre marcas e logotipos"
+          sx={{
+            mt: '12px',
+            p: '10px 12px',
+            borderRadius: '12px',
+            bgcolor: c.paper,
+            border: `1px solid ${c.borda}`,
+          }}
+        >
+          <Typography sx={{ fontSize: 12, color: c.muted, lineHeight: 1.35, fontWeight: 600 }}>
+            {TEXTO_AVISO_MARCAS}
+          </Typography>
+          <Box sx={{ mt: '6px' }}>
+            <Box
+              component={Link}
+              to={`/fale-conosco?tipo=sou_loja&assunto=${encodeURIComponent(`Remoção de logo — ${m.nome}`)}`}
+              sx={{
+                fontSize: 12,
+                fontWeight: 700,
+                color: c.muted,
+                textDecoration: 'underline',
+                '&:hover': { color: c.navy },
+              }}
+            >
+              Sou dessa loja e quero remover o logo
+            </Box>
+          </Box>
+        </Box>
         <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="fullWidth" sx={{ mt: { xs: '16px', md: '24px' } }}>
           <Tab label={`Ofertas ativas (${os.length})`} />
           <Tab label="Avaliações da comunidade" />
@@ -96,7 +127,12 @@ export default function Mercado() {
               </Typography>
             )}
             {os.map((o) => (
-              <Card key={o.id} data-lista-card-origem="" component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
+              <Card key={o.id} data-lista-card-origem="" sx={{ position: 'relative', p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
+                <ButtonBase
+                  onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')}
+                  aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
+                  sx={{ position: 'absolute', inset: 0, zIndex: 1, borderRadius: 'inherit' }}
+                />
                 <FotoOferta
                   o={o}
                   w={128}
@@ -121,7 +157,9 @@ export default function Mercado() {
                   </Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', my: '2px' }}>
                     <Preco v={brl(o.preco)} size={30} />
-                    <BotaoListaOferta o={o} />
+                    <Box sx={{ position: 'relative', zIndex: 2 }}>
+                      <BotaoListaOferta o={o} />
+                    </Box>
                   </Box>
                   <Typography sx={{ fontSize: 15, color: c.cinza }}>{rotuloFonte(o)}</Typography>
                 </Box>

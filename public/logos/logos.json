@@ -1,0 +1,190 @@
+{
+  "geradoEm": "2026-12-05T19:36:00-03:00",
+  "fuso": "America/Sao_Paulo",
+  "totalRedesNoApp": 10,
+  "observacaoEmpoio": "Empório Varandas está no JSON com rede=Varandas, mas tem logo próprio; incluído como variante varandas-emporio.",
+  "logos": [
+    {
+      "redeId": "assai",
+      "nome": "Assaí",
+      "arquivo": "assai.svg",
+      "arquivoIcone": "assai-icone.webp",
+      "fonteUrl": "https://commons.wikimedia.org/wiki/File:Assa%C3%AD_Atacadista_logo_2024.svg",
+      "fonteArquivo": "https://www.assai.com.br/sites/all/themes/assai_2024/logo.svg",
+      "paginaWikimedia": "https://commons.wikimedia.org/wiki/File:Assa%C3%AD_Atacadista_logo_2024.svg",
+      "tipoFonte": "wikimedia",
+      "licencaOuNota": "PD-textlogo no Wikimedia (File:Assaí Atacadista logo 2024.svg). Arte oficial; a página do Commons cita o SVG do site assai.com.br. O SVG do site usa o wordmark branco (cabeçalho escuro); a versão do Commons (e o apple-touch-icon oficial, fundo branco com texto vermelho) é a adequada para fundo claro. Ícone: apple-touch-icon oficial 180×180.",
+      "confianca": "alta",
+      "lojaIds": [
+        "assai-santos",
+        "assai-santos-ana-costa",
+        "assai-sao-vicente"
+      ],
+      "iconeNota": "Ícone quadrado oficial (apple-touch-icon do site)."
+    },
+    {
+      "redeId": "atacadao",
+      "nome": "Atacadão",
+      "arquivo": "atacadao.svg",
+      "arquivoIcone": "atacadao-icone.webp",
+      "fonteUrl": "https://commons.wikimedia.org/wiki/File:Atacad%C3%A3o_logo.svg",
+      "paginaWikimedia": "https://commons.wikimedia.org/wiki/File:Atacad%C3%A3o_logo.svg",
+      "tipoFonte": "wikimedia",
+      "licencaOuNota": "PD-textlogo no Wikimedia (File:Atacadão logo.svg), autor Atacadão. O mesmo “A” laranja com faixas verdes aparece no favicon oficial de atacadao.com.br. Ícone: recorte do símbolo A a partir do SVG oficial (o wordmark é largo demais para o pino). Conferido visualmente; não é o logo do Assaí nem de outra bandeira Carrefour.",
+      "confianca": "alta",
+      "lojaIds": [
+        "atacadao-santos",
+        "atacadao-santos-porto",
+        "atacadao-sao-vicente"
+      ],
+      "iconeNota": "Símbolo A oficial recortado do SVG; o og:image do site era uma campanha de aniversário e não foi usado."
+    },
+    {
+      "redeId": "extra",
+      "nome": "Extra",
+      "arquivo": "extra.webp",
+      "fonteUrl": "https://static.gpa.digital/images/ex/logo-ex-new.png",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Logo atual “extra MERCADO” do cabeçalho de extramercado.com.br (alt=\"Logo Extra Mercado\"). Não usei o SVG de 2005 do Wikimedia (Extra Hipermercado, sem a palavra MERCADO e com a folha um pouco diferente), que está desatualizado. Não confundir com Extrabom. O logo já é quadrado, serve também no pino.",
+      "confianca": "alta",
+      "lojaIds": [
+        "extra-santos-macuco",
+        "extra-santos-pedro-lessa",
+        "extra-santos-aquario",
+        "extra-santos-fatima",
+        "extra-santos-pedreira",
+        "extra-santos-bernardino",
+        "extra-santos-afonso-pena",
+        "extra-santos-nebias",
+        "extra-sao-vicente-wilson",
+        "extra-sao-vicente-marginal"
+      ]
+    },
+    {
+      "redeId": "fort-atacadista",
+      "nome": "Fort Atacadista",
+      "arquivo": "fort-atacadista.webp",
+      "arquivoIcone": "fort-atacadista-icone.webp",
+      "fonteUrl": "https://edge.osuper.com.br/viQE1R4TKgKpAKCC4UFS8mMlqck=/600x0/smart/https://osuper-ecommerce-fortatacadista.s3.sa-east-1.amazonaws.com/79c02faf-fortcompactada400.png",
+      "paginaWikimedia": "https://commons.wikimedia.org/wiki/File:Logo-fort.webp",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Logo compacto atual hospedado no site oficial fortatacadista.com.br (arquivo fortcompactada400.png). A mesma marca (mais antiga e menor) está no Wikimedia como File:Logo-fort.webp, PD-textlogo, origem no PNG oficial de 2018. Ícone: recorte do paralelogramo “Fort” a partir do logo oficial (o apple-touch do site era um recorte baixo e mal enquadrado, não usei).",
+      "confianca": "alta",
+      "lojaIds": [
+        "fort-santos"
+      ]
+    },
+    {
+      "redeId": "colosso",
+      "nome": "Colosso",
+      "arquivo": "colosso.webp",
+      "arquivoIcone": "colosso-icone.webp",
+      "fonteUrl": "https://www.supermercadocolosso.com.br/assets/colosso-logo-jucjOkss.webp",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Logo oficial declarado no JSON-LD do site supermercadocolosso.com.br (Organization.logo) e usado também como favicon (800×800). Ícone: monograma (sol e ondas no “H”) recortado do mesmo arquivo, para o pino — o wordmark inteiro fica ilegível em 36 px.",
+      "confianca": "alta",
+      "lojaIds": [
+        "colosso-zona-noroeste",
+        "colosso-pompeia"
+      ]
+    },
+    {
+      "redeId": "varandas",
+      "nome": "Varandas",
+      "arquivo": "varandas.webp",
+      "arquivoIcone": "varandas-icone.webp",
+      "fonteUrl": "https://supermercadovarandas.com.br/institucional/img/logo.png",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Logo oficial da página institucional supermercadovarandas.com.br/institucional (img/logo.png). Ícone: losango verde com o carrinho, recortado do mesmo arquivo. Atenção: a loja Empório Varandas (emporio-varandas-embare) tem marca própria (ver variante).",
+      "confianca": "alta",
+      "lojaIds": [
+        "varandas-campo-grande",
+        "varandas-saboo",
+        "varandas-alexandre-martins",
+        "varandas-marape",
+        "varandas-afonso-pena"
+      ]
+    },
+    {
+      "redeId": "varandas-emporio",
+      "nome": "Empório Varandas",
+      "arquivo": "varandas-emporio.webp",
+      "arquivoIcone": "varandas-emporio-icone.webp",
+      "fonteUrl": "https://supermercadovarandas.com.br/institucional/img/logoemporio.png",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Marca própria do Empório, no mesmo site institucional (img/logoemporio.png), distinta do logo do Supermercado Varandas. No JSON a rede ainda é “Varandas”; use este arquivo só na loja emporio-varandas-embare, para não mostrar o logo errado. Ícone: losango com espiga, garrafa e taça, recortado do logo oficial.",
+      "confianca": "alta",
+      "lojaIds": [
+        "emporio-varandas-embare"
+      ],
+      "varianteDe": "varandas"
+    },
+    {
+      "redeId": "rede-krill",
+      "nome": "Rede Krill",
+      "arquivo": "rede-krill.webp",
+      "fonteUrl": "https://apps.apple.com/br/app/rede-krill-multibenef%C3%ADcios/id6450845806",
+      "fonteArquivo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d4/64/51/d46451eb-2934-7728-256a-b27fcb6fed00/AppIcon-0-0-1x_U007epad-0-1-85-220.png/1024x1024bb.png",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Ícone oficial do app Rede Krill Multibenefícios (App Store e o mesmo desenho no Google Play). Confere com o favicon/apple-touch de lojasredekrill.com.br (mesmo wordmark “KRILL” azul/vermelho com órbita amarela), que só existia em 35×35. Fundo azul-marinho faz parte do ícone oficial. Já é quadrado, serve no pino. Não recortei o wordmark para não inventar um fundo.",
+      "confianca": "alta",
+      "lojaIds": [
+        "krill-radio-clube",
+        "krill-nova-cintra",
+        "krill-gonzaga",
+        "krill-uniao",
+        "krill-frei-gaspar",
+        "krill-almeida-rocha-1",
+        "krill-almeida-rocha-2"
+      ]
+    },
+    {
+      "redeId": "babaloo",
+      "nome": "Babaloo",
+      "arquivo": "babaloo.webp",
+      "fonteUrl": "https://www.mercadobabaloo.com.br/arquivos_index/logo.png",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Logo do cabeçalho do site oficial mercadobabaloo.com.br (arquivos_index/logo.png). Resolução original 160×151 (um pouco baixa, mas é o arquivo oficial). Quase quadrado, serve no pino. Não confundir com o Mercado Babaloo do Rio (Instagram @babaloomercado).",
+      "confianca": "alta",
+      "lojaIds": [
+        "babaloo-marape",
+        "babaloo-boqueirao"
+      ]
+    },
+    {
+      "redeId": "viva-la-fruta",
+      "nome": "Viva la Fruta",
+      "arquivo": "viva-la-fruta.webp",
+      "fonteUrl": "https://linktr.ee/VivaLaFrutaSantos",
+      "fonteArquivo": "https://ugc.production.linktr.ee/dPEFcZHpQcChENoNUwMw_0H1Of35C20L30L0j",
+      "tipoFonte": "site-oficial",
+      "licencaOuNota": "Selo oficial enviado pela loja no Linktree oficial (linktr.ee/VivaLaFrutaSantos), o hub de links da marca (mesmos endereços das lojas de Santos). Não encontrei site próprio com logo em SVG/PNG de cabeçalho. Fundo branco fora do círculo foi tornado transparente na normalização. Já é redondo, serve no pino. Confiança alta no desenho; a fonte é o perfil oficial da loja, não o Wikimedia.",
+      "confianca": "alta",
+      "lojaIds": [
+        "vivalafruta-santos-nebias",
+        "vivalafruta-santos-boqueirao"
+      ]
+    }
+  ],
+  "faltando": [
+    {
+      "redeId": "mini-extra",
+      "nome": "Mini Extra",
+      "motivo": "Não encontrei o logo oficial em Wikimedia Commons nem no site Extra Mercado (extramercado.com.br e a página Nossas Lojas usam só o logo “extra MERCADO”). Há arquivos em sites de terceiros (logodownload.org), mas não usei — um logo errado ou antigo seria pior do que nenhum. Mini Extra é formato distinto do Extra; não substituir pelo logo Extra Mercado. 7 lojas no app.",
+      "lojaIds": [
+        "mini-extra-santos-nebias",
+        "mini-extra-santos-henrique-soler",
+        "mini-extra-santos-comendador-martins",
+        "mini-extra-santos-oswaldo-cochrane",
+        "mini-extra-santos-amador-bueno",
+        "mini-extra-santos-castro-alves",
+        "mini-extra-sao-vicente-frei-gaspar"
+      ],
+      "tentativas": [
+        "https://commons.wikimedia.org (só o logo Extra 2005, sem Mini)",
+        "https://www.extramercado.com.br/ e /nossas-lojas (logo Extra Mercado apenas)",
+        "caminhos estáticos GPA tipo /images/ex/logo-mini-extra.png e /images/mx/ (404)"
+      ]
+    }
+  ]
+}

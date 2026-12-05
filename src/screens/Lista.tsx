@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
-import { Art, Icon, IconeLoja } from '../components/ui';
+import { Art, Icon, LogoLoja } from '../components/ui';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { ItemLista, Mercado } from '../data/types';
@@ -378,7 +378,7 @@ export default function Lista() {
           pr: '16px',
         }}
       >
-        <IconeLoja size={20} />
+        <LogoLoja m={m} size={24} />
         {podeTrocar ? (
           <ButtonBase
             onClick={() => setSeletorUnidade({

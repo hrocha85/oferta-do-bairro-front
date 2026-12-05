@@ -1,4 +1,5 @@
 import { Box, Button, ButtonBase, Drawer, Typography } from '@mui/material';
+import { LogoLoja } from '../components/ui';
 import type { Mercado } from '../data/types';
 import { distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -112,6 +113,7 @@ function OpcaoUnidadeLinha({
       }}
     >
       <Box sx={{ display: 'flex', width: '100%', alignItems: 'center', gap: '8px' }}>
+        <LogoLoja m={m} size={24} />
         <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 16, color: c.navy, flex: 1 }}>
           {m.nomeCurto}
         </Typography>
