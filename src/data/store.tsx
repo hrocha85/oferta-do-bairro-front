@@ -1,8 +1,13 @@
+import { Box, CircularProgress, Typography } from '@mui/material';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
+import { useGeolocalizacao } from './geolocalizacao';
+import { ofertaVigente } from './ofertasCatalogo';
 import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
+import { distanciaMercadoM } from './util';
+import { c } from '../theme';
 
 interface Ctx {
   cat: Catalogo;
@@ -31,11 +36,21 @@ export const useApp = () => { const v = useContext(C); if (!v) throw new Error('
 let seq = Date.now();
 const novoId = () => (seq++).toString(36);
 
+function CarregandoCatalogo() {
+  return (
+    <Box sx={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, bgcolor: c.paper }}>
+      <CircularProgress color="primary" aria-label="Carregando ofertas" />
+      <Typography sx={{ fontWeight: 700, color: c.navy }}>Carregando ofertas do bairro…</Typography>
+    </Box>
+  );
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [cat, setCat] = useState<Catalogo | null>(null);
   const [e, setE] = useState<EstadoUsuario>(() => estadoRepo.carregar());
   const [toast, setToast] = useState<string | null>(null);
   const flags = useFeatureFlags();
+  const { coords } = useGeolocalizacao();
 
   useEffect(() => { catalogoRepo.carregar().then(setCat); }, []);
   useEffect(() => { estadoRepo.salvar(e); }, [e]);
@@ -49,11 +64,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx | null>(() => {
     if (!cat) return null;
+    const ordenarMercados = (lista: Mercado[]) =>
+      [...lista].sort(
+        (a, b) => distanciaMercadoM(a, coords) - distanciaMercadoM(b, coords) || a.nome.localeCompare(b.nome, 'pt-BR'),
+      );
     // Só lojas/ofertas de cidades habilitadas nas feature flags
-    const mercados = [...(e.mercadosAdicionados ?? []), ...cat.mercados].filter((m) => cidadeAtiva(flags, m.cidadeIbge));
+    const mercados = ordenarMercados(
+      [...(e.mercadosAdicionados ?? []), ...cat.mercados].filter((m) => cidadeAtiva(flags, m.cidadeIbge)),
+    );
     const idsOk = new Set(mercados.map((m) => m.id));
-    const catAtual: Catalogo = { ...cat, mercados, ofertas: cat.ofertas.filter((o) => idsOk.has(o.mercadoId)) };
-    const ofertas = [...e.contribuicoes, ...cat.ofertas].filter((o) => idsOk.has(o.mercadoId));
+    const ofertasCatalogo = cat.ofertas.filter((o) => idsOk.has(o.mercadoId) && ofertaVigente(o));
+    const catAtual: Catalogo = { ...cat, mercados, ofertas: ofertasCatalogo };
+    const contrib = e.contribuicoes.filter((o) => idsOk.has(o.mercadoId));
+    const ofertas = [...contrib, ...ofertasCatalogo];
     const colaboradores = cat.colaboradores ?? [];
     const seguidosSet = new Set(e.colaboradoresSeguidos ?? []);
     const mercado = (id: string) => mercados.find((m) => m.id === id);
@@ -99,8 +122,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       fecharAviso: () => setToast(null),
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },
     };
-  }, [cat, e, toast, set, pontuar, avisar, flags]);
+  }, [cat, e, toast, set, pontuar, avisar, flags, coords]);
 
-  if (!value) return null;
+  if (!value) return <CarregandoCatalogo />;
   return <C.Provider value={value}>{children}</C.Provider>;
 }

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
-import { Art, FotoOferta, Icon, Pill, Preco, Voltar } from '../components/ui';
+import { FotoOferta, Icon, LojaArt, Pill, Preco, Voltar } from '../components/ui';
+import { rotuloFonte } from '../data/ofertasCatalogo';
 import { abrirContato, type Acao } from '../components/contato';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
@@ -39,7 +40,7 @@ export default function Mercado() {
             </Pill>
           </Box>
           <Box sx={{ display: 'flex', gap: { xs: '16px', md: '24px' }, alignItems: 'center', mt: { xs: '12px', md: '18px' } }}>
-            <Art name={m.arte} w={116} h={96} />
+            <LojaArt m={m} w={116} h={96} />
             <Box>
               <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 25, md: 32 } }}>{m.nome}</Typography>
               <Typography sx={{ fontSize: 18, mt: '2px' }}><Box component="b" sx={{ color: m.abertoAgora ? c.verde : c.vermelho }}>{m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {m.horario}</Typography>
@@ -65,7 +66,7 @@ export default function Mercado() {
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>
                   <Preco v={brl(o.preco)} size={30} sx={{ my: '2px' }} />
-                  <Typography sx={{ fontSize: 15, color: c.cinza }}>{o.fonte === 'Comunidade' ? 'Enviada por um vizinho' : `Fonte: ${o.fonte}`}</Typography>
+                  <Typography sx={{ fontSize: 15, color: c.cinza }}>{rotuloFonte(o)}</Typography>
                 </Box>
               </Card>
             ))}

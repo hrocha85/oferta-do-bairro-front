@@ -11,6 +11,7 @@ import gamificacao from './mock/gamificacao.json';
 import usuario from './mock/usuario.json';
 import colaboradores from './mock/colaboradores.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
+import { carregarDadosPublicos } from './dadosPublicos';
 
 export interface Catalogo {
   mercados: Mercado[];
@@ -40,6 +41,25 @@ class CatalogoMock implements CatalogoRepository {
       pontos: gamificacao.pontos,
       usuario: usuario.usuario as Usuario,
     };
+  }
+}
+
+/** Catálogo real em `/public/dados` quando a API está offline; cai no mock se o fetch falhar. */
+class CatalogoEstatico implements CatalogoRepository {
+  private readonly fallback = new CatalogoMock();
+
+  async carregar(): Promise<Catalogo> {
+    try {
+      const [base, externos] = await Promise.all([this.fallback.carregar(), carregarDadosPublicos()]);
+      return {
+        ...base,
+        mercados: externos.mercados,
+        ofertas: externos.ofertas,
+      };
+    } catch (err) {
+      console.warn('[oferta-do-bairro] Dados públicos indisponíveis, usando mocks.', err);
+      return this.fallback.carregar();
+    }
   }
 }
 
@@ -101,5 +121,5 @@ class CatalogoApi implements CatalogoRepository {
   }
 }
 
-export const catalogoRepo: CatalogoRepository = apiAtiva ? new CatalogoApi() : new CatalogoMock();
+export const catalogoRepo: CatalogoRepository = apiAtiva ? new CatalogoApi() : new CatalogoEstatico();
 export const estadoRepo: EstadoRepository = new EstadoLocalStorage();
