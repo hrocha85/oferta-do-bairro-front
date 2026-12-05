@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
+import { useFeatureFlags } from '../config/useFeatureFlag';
+import { cidadeAtiva } from '../config/featureFlags';
 import type { Atividade, EstadoUsuario, Mercado, Oferta } from './types';
 
 interface Ctx {
@@ -28,6 +30,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [cat, setCat] = useState<Catalogo | null>(null);
   const [e, setE] = useState<EstadoUsuario>(() => estadoRepo.carregar());
   const [toast, setToast] = useState<string | null>(null);
+  const flags = useFeatureFlags();
 
   useEffect(() => { catalogoRepo.carregar().then(setCat); }, []);
   useEffect(() => { estadoRepo.salvar(e); }, [e]);
@@ -41,9 +44,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx | null>(() => {
     if (!cat) return null;
-    const mercados = [...(e.mercadosAdicionados ?? []), ...cat.mercados];
-    const catAtual: Catalogo = mercados.length === cat.mercados.length ? cat : { ...cat, mercados };
-    const ofertas = [...e.contribuicoes, ...cat.ofertas];
+    // Só lojas/ofertas de cidades habilitadas nas feature flags
+    const mercados = [...(e.mercadosAdicionados ?? []), ...cat.mercados].filter((m) => cidadeAtiva(flags, m.cidadeIbge));
+    const idsOk = new Set(mercados.map((m) => m.id));
+    const catAtual: Catalogo = { ...cat, mercados, ofertas: cat.ofertas.filter((o) => idsOk.has(o.mercadoId)) };
+    const ofertas = [...e.contribuicoes, ...cat.ofertas].filter((o) => idsOk.has(o.mercadoId));
     const mercado = (id: string) => mercados.find((m) => m.id === id);
     const oferta = (id: string) => ofertas.find((o) => o.id === id);
     const toggleJoinha = (o: Oferta) => {
@@ -69,7 +74,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       fecharAviso: () => setToast(null),
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },
     };
-  }, [cat, e, toast, set, pontuar, avisar]);
+  }, [cat, e, toast, set, pontuar, avisar, flags]);
 
   if (!value) return null;
   return <C.Provider value={value}>{children}</C.Provider>;

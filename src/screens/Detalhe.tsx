@@ -457,9 +457,9 @@ export default function Detalhe() {
           >
             <Box sx={{ display: 'flex', flex: 'none' }} aria-hidden="true">
               {[
-                { l: 'M', bg: '#e2700a' },
+                { l: 'M', bg: 'var(--orange-3)' },
                 { l: 'R', bg: '#2a6fd0' },
-                { l: 'J', bg: '#1f8a4c' },
+                { l: 'J', bg: 'var(--green)' },
               ].map((av, idx) => (
                 <Box
                   key={av.l}

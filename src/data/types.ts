@@ -18,6 +18,8 @@ export interface Mercado {
   lat?: number;
   lng?: number;
   endereco: string;
+  /** código IBGE do município; ausente = Santos (dados de exemplo) */
+  cidadeIbge?: string;
   abertoAgora: boolean;
   horario: string;       // "até 21h" / "fecha às 21h"
   arte: ArtName;
@@ -37,6 +39,8 @@ export interface Oferta {
   categoria: Categoria;
   foto: TipoFoto;
   arte?: ArtName;        // ilustração (IA ou comunidade de exemplo)
+  /** oferta postada por usuário: fica em revisão até um moderador aprovar */
+  emRevisao?: boolean;
   fotoUrl?: string;      // foto real enviada (dataURL ou URL da API)
   fonte: Fonte;
   validade?: string;     // "30/11"

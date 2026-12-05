@@ -1,7 +1,7 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, Icon } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
@@ -174,7 +174,7 @@ function Pino({
 export default function Mapa() {
   const { cat, ofertas, e, avisar } = useApp();
   const { coords, temLocalizacao, status: statusGeo, solicitar, distanciaEfetiva } = useGeolocalizacao();
-  const { requireAuth } = useAuth();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const [selId, setSelId] = useState<string | null>(null);
   const [ate1kmUsuario, setAte1kmUsuario] = useState<boolean | null>(null);
@@ -305,7 +305,7 @@ export default function Mapa() {
           </Box>
 
           {/* Card Flutuante Inferior (apenas no Mobile) */}
-          <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 5, background: 'linear-gradient(180deg, #fffcf5, #f4efe2)', borderRadius: '24px 24px 0 0', boxShadow: '0 -1px 0 #fff inset, 0 -6px 20px rgba(13,42,92,.22)', p: '10px 16px 14px' }}>
+          <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 5, background: 'linear-gradient(180deg, var(--paper), #f4efe2)', borderRadius: '24px 24px 0 0', boxShadow: '0 -1px 0 #fff inset, 0 -6px 20px rgba(13,42,92,.22)', p: '10px 16px 14px' }}>
             <Box sx={{ width: 56, height: 6, borderRadius: 3, bgcolor: '#C9D0DA', mx: 'auto', mb: '8px' }} />
 
             {/* Lista horizontal de lojas ordenadas por distância */}
@@ -372,7 +372,7 @@ export default function Mapa() {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', gap: '10px', mt: '10px' }}>
-                <Button size="compact" sx={{ flex: 1 }} onClick={() => requireAuth(() => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
+                <Button size="compact" sx={{ flex: 1 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
                 <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
             </>) : (
@@ -401,7 +401,7 @@ export default function Mapa() {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, mt: 3 }}>
-                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => requireAuth(() => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver todas as {sel.n} ofertas</Button>
+                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver todas as {sel.n} ofertas</Button>
                 <Button variant="outlined" sx={{ flex: 1, minHeight: 52 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
             </Box>

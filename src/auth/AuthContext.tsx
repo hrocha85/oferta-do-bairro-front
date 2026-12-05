@@ -6,6 +6,8 @@ export interface AuthUser {
   email: string;
   foto?: string;
   provedor: 'google' | 'email';
+  /** Nível de acesso; ausente = 'cadastrado'. Virá da API. */
+  nivel?: import('../config/featureFlags').UserLevel;
 }
 
 interface OpenLoginOptions {

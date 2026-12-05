@@ -12,8 +12,10 @@ import '@fontsource/nunito/latin-800.css';
 import '@fontsource/caveat/latin-500.css';
 import '@fontsource/caveat/latin-600.css';
 import '@fontsource/caveat/latin-700.css';
+import './theme/theme.css';
 import './skeuo.css';
 import { theme } from './theme';
+import { FeatureFlagsProvider } from './config/useFeatureFlag';
 import { AppProvider } from './data/store';
 import { GeolocalizacaoProvider } from './data/geolocalizacao';
 import { AuthProvider } from './auth/AuthContext';
@@ -24,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
+        <FeatureFlagsProvider>
         <AppProvider>
           <GeolocalizacaoProvider>
             <AuthProvider>
@@ -31,6 +34,7 @@ createRoot(document.getElementById('root')!).render(
             </AuthProvider>
           </GeolocalizacaoProvider>
         </AppProvider>
+        </FeatureFlagsProvider>
       </BrowserRouter>
     </ThemeProvider>
   </StrictMode>,

@@ -1,7 +1,7 @@
 import { Box, Button, ButtonBase, Card, Rating, Tab, Tabs, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, FotoOferta, Icon, Pill, Preco, Voltar } from '../components/ui';
 import { abrirContato, type Acao } from '../components/contato';
@@ -15,7 +15,7 @@ const ACT = { display: 'flex', flexDirection: 'column', alignItems: 'center', ju
 export default function Mercado() {
   const { id = '' } = useParams();
   const { mercado, ofertas, cat, e, set, avisar } = useApp();
-  const { requireAuth } = useAuth();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const [aba, setAba] = useState(0);
   const m = mercado(id);
@@ -27,7 +27,7 @@ export default function Mercado() {
 
   return (
     <Tela aba="/mapa">
-      <Box sx={{ background: `linear-gradient(180deg, #fffcf5, ${c.paper2})`, boxShadow: sh.card, p: { xs: '10px 16px 16px', md: '20px 32px 24px' } }}>
+      <Box sx={{ background: `linear-gradient(180deg, var(--paper), ${c.paper2})`, boxShadow: sh.card, p: { xs: '10px 16px 16px', md: '20px 32px 24px' } }}>
         <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Voltar fundo="#fff" />
@@ -58,7 +58,7 @@ export default function Mercado() {
         {aba === 0 ? (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
             {os.map((o) => (
-              <Card key={o.id} component={ButtonBase} onClick={() => requireAuth(() => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
+              <Card key={o.id} component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
                 <FotoOferta o={o} w={128} h={96} artW={70} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>

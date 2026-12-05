@@ -1,6 +1,6 @@
 import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
@@ -12,7 +12,7 @@ import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 export function CartaoOferta({ o }: { o: Oferta }) {
   const { mercado, e, toggleJoinha, confirmacoes } = useApp();
   const { distanciaEfetiva } = useGeolocalizacao();
-  const { requireAuth } = useAuth();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const m = mercado(o.mercadoId);
   const dei = !!e.joinhas[o.id];
@@ -27,7 +27,7 @@ export function CartaoOferta({ o }: { o: Oferta }) {
         {/* Parte amarela: etiqueta de preço */}
         <ButtonBase
           className="skeuo-tag"
-          onClick={() => requireAuth(() => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')}
+          onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')}
           aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
           sx={{
             width: '100%',
