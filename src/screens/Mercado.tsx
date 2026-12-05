@@ -57,7 +57,7 @@ export default function Mercado() {
           </Box>
         </Box>
       </Box>
-      <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, mt: { xs: '14px', md: '24px' }, pb: 5 }}>
+      <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%', minWidth: 0, boxSizing: 'border-box', px: { xs: '18px', md: '32px' }, mt: { xs: '14px', md: '24px' }, pb: 5 }}>
         <Button
           fullWidth
           size="compact"
@@ -77,17 +77,29 @@ export default function Mercado() {
           <Tab label="Avaliações da comunidade" />
         </Tabs>
         {aba === 0 ? (
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
             {!os.length && (
               <Typography sx={{ color: c.cinza, py: 3, gridColumn: '1 / -1', textAlign: 'center', fontWeight: 700 }}>
                 Esta loja ainda não tem ofertas ativas no momento. Volte em breve ou contribua com uma foto da etiqueta.
               </Typography>
             )}
             {os.map((o) => (
-              <Card key={o.id} data-lista-card-origem="" component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
+              <Card key={o.id} data-lista-card-origem="" component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
                 <FotoOferta o={o} w={128} h={96} artW={70} imagensProduto={cat.imagensProduto} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>
+                  <Typography
+                    sx={{
+                      fontWeight: 700,
+                      fontSize: 19,
+                      lineHeight: 1.2,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {o.nome}
+                  </Typography>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', my: '2px' }}>
                     <Preco v={brl(o.preco)} size={30} />
                     <BotaoListaOferta o={o} />
@@ -98,7 +110,7 @@ export default function Mercado() {
             ))}
           </Box>
         ) : (
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
             {!avs.length && <Typography sx={{ color: c.cinza, py: 3, gridColumn: '1 / -1', textAlign: 'center' }}>Ainda não há avaliações. Seja a primeira pessoa a avaliar!</Typography>}
             {avs.map((a) => (
               <Card key={a.id} sx={{ p: '16px', borderRadius: '16px', bgcolor: '#fff' }}>
