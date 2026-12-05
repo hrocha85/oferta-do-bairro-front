@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Badge, Box } from '@mui/material';
 import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
 import { c } from '../theme';
@@ -13,13 +14,26 @@ export function IconeNavListaComContagem({
   size?: number;
   ativo?: boolean;
 }) {
-  const { navListaPulsando } = useListaAnimacao();
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+  const { navListaPulsando, alvoListaPulsando, seqBounceLista } = useListaAnimacao();
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el) return;
+
+    const devePulsar = navListaPulsando && alvoListaPulsando === el;
+    el.classList.remove('lista-nav-bounce');
+    if (devePulsar) {
+      void el.offsetWidth;
+      el.classList.add('lista-nav-bounce');
+    }
+  }, [navListaPulsando, alvoListaPulsando, seqBounceLista]);
 
   return (
     <Box
+      ref={spanRef}
       component="span"
       data-lista-nav-target=""
-      className={navListaPulsando ? 'lista-nav-bounce' : undefined}
       sx={{ display: 'inline-flex', position: 'relative', lineHeight: 0 }}
     >
       <Badge
