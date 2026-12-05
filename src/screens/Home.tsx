@@ -4,7 +4,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
-import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Logo, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
@@ -469,8 +468,6 @@ export default function Home() {
 
         {!buscando && (
           <Box sx={{ mt: 3 }}>
-            <InstalarPwaBanner />
-
             {/* Proposta de valor */}
             <Box
               sx={{

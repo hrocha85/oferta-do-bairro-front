@@ -3,12 +3,19 @@ import { Link } from 'react-router-dom';
 import { TEXTO_BANNER_COOKIES, VERSAO_TERMOS } from '../config/termosTextos';
 import { useApp } from '../data/store';
 import { c, sh } from '../theme';
+import { setPwaChromeBlocker } from './pwa/pwaChromeGate';
+import { useEffect } from 'react';
 
 const CHAVE_SESSAO = 'oferta-do-bairro:cookies-ok';
 
 export function BannerCookies() {
   const { e, set } = useApp();
   const jaAceitou = e.termosAceitosVersao === VERSAO_TERMOS || sessionStorage.getItem(CHAVE_SESSAO) === VERSAO_TERMOS;
+
+  useEffect(() => {
+    setPwaChromeBlocker('cookies', !jaAceitou);
+    return () => setPwaChromeBlocker('cookies', false);
+  }, [jaAceitou]);
 
   if (jaAceitou) return null;
 

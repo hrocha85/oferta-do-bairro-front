@@ -12,6 +12,7 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import { BannerCookies } from './BannerCookies';
+import { PwaInstallPrompt } from './pwa/PwaInstallPrompt';
 import { IconeNavListaComContagem } from './IconeNavLista';
 import { RodapeLinks } from './RodapeLinks';
 import type { IconName } from '../art/art';
@@ -284,6 +285,7 @@ export function Tela({
       />
 
       <BannerCookies />
+      <PwaInstallPrompt />
     </Box>
   );
 }
