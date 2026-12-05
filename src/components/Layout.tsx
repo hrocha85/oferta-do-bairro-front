@@ -193,8 +193,8 @@ export function Tela({
         background: `radial-gradient(120% 60% at 50% 0, #fbf9f3 0, ${c.bg} 60%)`,
         display: 'flex',
         flexDirection: 'column',
-        height: { xs: '100dvh', md: fixa ? '100dvh' : 'auto' },
-        overflow: { xs: 'hidden', md: fixa ? 'hidden' : 'visible' },
+        height: '100dvh',
+        overflow: 'hidden',
         position: 'relative',
       }}
     >
@@ -214,12 +214,13 @@ export function Tela({
           display: 'flex',
           flexDirection: 'column',
           minHeight: 0,
-          overflowY: { xs: 'auto', md: fixa ? 'hidden' : 'visible' },
-          overflowX: { xs: 'hidden', md: fixa ? 'hidden' : 'visible' },
+          overflowY: fixa ? 'hidden' : 'auto',
+          overflowX: 'hidden',
           position: 'relative',
           zIndex: 1,
-          overscrollBehavior: { xs: 'contain', md: 'auto' },
-          touchAction: { xs: 'pan-y', md: 'auto' },
+          overscrollBehavior: 'none',
+          touchAction: 'pan-y',
+          WebkitOverflowScrolling: 'touch',
         }}
       >
         {children}
