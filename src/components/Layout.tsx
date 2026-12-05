@@ -28,6 +28,7 @@ export const ABAS: { to: string; label: string; icon: IconName }[] = [
 /** Cabeçalho exibido exclusivamente em telas maiores (tablets horizontais e desktops) */
 function DesktopHeader({ atual }: { atual: string | false }) {
   const nav = useNavigate();
+  const { e } = useApp();
   const { rotulo: bairroRotulo, temBairro } = useRotuloBairroCabecalho();
 
   return (
