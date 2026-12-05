@@ -6,6 +6,7 @@ import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
 import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
+import { AutorOferta } from './AutorOferta';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -137,6 +138,30 @@ export function CartaoOferta({ o }: { o: Oferta }) {
               {distancia(distM)}
             </Box>
           </Box>
+
+          {(o.anonima || o.autorId || o.emRevisao) && (
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
+              {(o.anonima || o.autorId) ? <AutorOferta o={o} compacto /> : <span />}
+              {o.emRevisao && (
+                <Box
+                  component="span"
+                  sx={{
+                    fontSize: 11,
+                    fontWeight: 800,
+                    color: c.laranjaTexto,
+                    bgcolor: c.laranjaClaro,
+                    border: `1px solid ${c.laranja}`,
+                    borderRadius: '99px',
+                    px: '7px',
+                    py: '1.5px',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  Em revisão
+                </Box>
+              )}
+            </Box>
+          )}
 
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', mt: '9px' }}>
             <Button

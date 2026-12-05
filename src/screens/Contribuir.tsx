@@ -1,8 +1,9 @@
-import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, MenuItem, TextField, Typography } from '@mui/material';
+import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, MenuItem, Radio, RadioGroup, TextField, Typography } from '@mui/material';
 import { useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { usePermissions } from '../config/useFeatureFlag';
+import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
+import { NOME_ANONIMO } from '../components/AutorOferta';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
@@ -38,9 +39,10 @@ function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: b
 }
 
 export default function Contribuir() {
-  const { cat, set, pontuar, avisar } = useApp();
+  const { cat, e, set, pontuar, avisar } = useApp();
   const { coords } = useGeolocalizacao();
   const { user, openLoginModal } = useAuth();
+  const flags = useFeatureFlags();
   const { can, guard } = usePermissions();
   const podePostar = can('postarOferta');
   const nav = useNavigate();
@@ -50,6 +52,8 @@ export default function Contribuir() {
   const [produto, setProduto] = useState('');
   const [preco, setPreco] = useState('');
   const [categoria, setCategoria] = useState<Categoria>('mercearia');
+  const [publicarAnonimo, setPublicarAnonimo] = useState<boolean>(!!e.postagemAnonimaPadrao);
+  const [salvarPadrao, setSalvarPadrao] = useState<boolean>(false);
   const [aceite, setAceite] = useState(false);
   const [modalLoja, setModalLoja] = useState(false);
   const [nomeLoja, setNomeLoja] = useState('');
@@ -66,8 +70,28 @@ export default function Contribuir() {
     try { setFoto(await reduzir(f)); setPasso(2); } catch { avisar('Não deu para abrir essa foto. Tente outra.'); }
   };
   const executarPublicacao = () => {
-    const o: Oferta = { id: 'u-' + Date.now().toString(36), mercadoId, nome: produto.trim(), preco: valor, mediaBairro: valor, categoria, foto: 'comunidade', fotoUrl: foto ?? undefined, fonte: 'Comunidade', confirmacoes: 0, criadaPeloUsuario: true, emRevisao: true };
-    set((s) => ({ ...s, contribuicoes: [o, ...s.contribuicoes] }));
+    const anonima = flags.postagemAnonima && publicarAnonimo;
+    const o: Oferta = {
+      id: 'u-' + Date.now().toString(36),
+      mercadoId,
+      nome: produto.trim(),
+      preco: valor,
+      mediaBairro: valor,
+      categoria,
+      foto: 'comunidade',
+      fotoUrl: foto ?? undefined,
+      fonte: 'Comunidade',
+      confirmacoes: 0,
+      criadaPeloUsuario: true,
+      emRevisao: true,
+      autorId: 'usuario-atual',
+      anonima,
+    };
+    set((s) => ({
+      ...s,
+      contribuicoes: [o, ...s.contribuicoes],
+      ...(flags.postagemAnonima && salvarPadrao ? { postagemAnonimaPadrao: anonima } : {}),
+    }));
     pontuar({ tipo: 'foto', titulo: `Foto da etiqueta: ${o.nome}`, detalhe: m.nomeCurto, pontos: cat.pontos.foto });
     avisar(`Oferta enviada para revisão! +${cat.pontos.foto} pontos.`);
     nav(`/oferta/${o.id}`, { replace: true });
@@ -184,12 +208,59 @@ export default function Contribuir() {
         </Passo>
 
         <Passo n={3} ativo={passo === 3} feito={false} titulo="Publicar">
-          <FormControlLabel sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 18, pt: '8px' } }}
-            control={<Checkbox checked={aceite} onChange={(ev) => setAceite(ev.target.checked)} sx={{ '& svg': { fontSize: 34 } }} />}
-            label="Li o aviso abaixo. A foto fica pública e eu respondo pelo que envio." />
-          <Typography sx={{ fontSize: 14, fontWeight: 700, color: c.azulNoite, bgcolor: c.azulClaro, borderLeft: `3px solid ${c.laranja}`, borderRadius: '8px', px: '10px', py: '8px', mt: 1, lineHeight: 1.35 }}>
-            Ao publicar, você se responsabiliza pela oferta e pela foto enviadas.
+          {flags.postagemAnonima && (
+            <Box sx={{ mt: 1.5, p: '12px', borderRadius: '14px', bgcolor: c.paper, border: `1.5px solid ${c.borda}` }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.navy, mb: '6px' }}>
+                Como você quer aparecer nesta oferta?
+              </Typography>
+              <RadioGroup
+                value={publicarAnonimo ? 'anonimo' : 'perfil'}
+                onChange={(ev) => setPublicarAnonimo(ev.target.value === 'anonimo')}
+              >
+                <FormControlLabel
+                  value="perfil"
+                  control={<Radio />}
+                  sx={{ alignItems: 'flex-start', m: 0, py: '4px', '& .MuiFormControlLabel-label': { pt: '6px' } }}
+                  label={
+                    <Box>
+                      <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.grafite, lineHeight: 1.2 }}>
+                        Com meu perfil (nome e foto)
+                      </Typography>
+                      <Typography sx={{ fontSize: 13.5, color: c.cinza }}>
+                        Exibe {user?.nome ?? 'seu nome'} e sua foto; outros vizinhos podem ver seu perfil público.
+                      </Typography>
+                    </Box>
+                  }
+                />
+                <FormControlLabel
+                  value="anonimo"
+                  control={<Radio />}
+                  sx={{ alignItems: 'flex-start', m: 0, py: '4px', '& .MuiFormControlLabel-label': { pt: '6px' } }}
+                  label={
+                    <Box>
+                      <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.grafite, lineHeight: 1.2 }}>
+                        Publicar como anônimo
+                      </Typography>
+                      <Typography sx={{ fontSize: 13.5, color: c.cinza }}>
+                        Aparece publicamente como “{NOME_ANONIMO}” e não entra em feeds de seguidores.
+                      </Typography>
+                    </Box>
+                  }
+                />
+              </RadioGroup>
+              <FormControlLabel
+                sx={{ mt: '4px', '& .MuiFormControlLabel-label': { fontSize: 14.5, fontWeight: 700, color: c.azulNoite } }}
+                control={<Checkbox size="small" checked={salvarPadrao} onChange={(ev) => setSalvarPadrao(ev.target.checked)} />}
+                label="Salvar esta escolha como padrão no meu Perfil (alterável depois)"
+              />
+            </Box>
+          )}
+          <Typography sx={{ fontSize: 14, fontWeight: 700, color: c.azulNoite, bgcolor: c.azulClaro, borderLeft: `3px solid ${c.laranja}`, borderRadius: '8px', px: '10px', py: '8px', mt: 1.25, lineHeight: 1.35 }}>
+            Consentimento: o ID do autor fica guardado para moderação (mesmo em ofertas anônimas), e você responde pelo que publica. Toda oferta passa por revisão antes de ir ao ar.
           </Typography>
+          <FormControlLabel sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 17, pt: '8px' } }}
+            control={<Checkbox checked={aceite} onChange={(ev) => setAceite(ev.target.checked)} sx={{ '& svg': { fontSize: 34 } }} />}
+            label="Concordo: a foto fica pública, meu ID fica registrado para moderação e eu respondo pelo que posto." />
           <Button fullWidth sx={{ mt: 1 }} disabled={!aceite || !foto || !passo2ok} onClick={publicar}>Publicar oferta</Button>
         </Passo>
 

@@ -1,4 +1,5 @@
 import type { ArtName } from '../art/art';
+import type { UserLevel } from '../config/featureFlags';
 
 export type Categoria = 'hortifruti' | 'acougue' | 'limpeza' | 'mercearia';
 export type Fonte = 'Instagram' | 'Site' | 'Comunidade';
@@ -47,6 +48,24 @@ export interface Oferta {
   confirmacoes: number;
   destaque?: boolean;
   criadaPeloUsuario?: boolean;
+  /** ID interno do autor (sempre guardado para moderação, inclusive em ofertas anônimas). */
+  autorId?: string;
+  /** Oferta anônima: exibe "Colaborador anônimo" publicamente e nunca entra em feeds de seguidos. */
+  anonima?: boolean;
+}
+
+export interface Colaborador {
+  id: string;
+  nome: string;
+  foto?: string;
+  avatarArte?: ArtName;
+  bairro?: string;
+  nivel: UserLevel;
+  ofertasAprovadas: number;
+  rejeicoesRecentes: number;
+  /** Promovido manualmente por moderador para nível colaborador. */
+  verificadoManual?: boolean;
+  seguidores: number;
 }
 
 export interface Avaliacao { id: string; mercadoId: string; autor: string; nota: number; texto: string; quando: string }
@@ -77,4 +96,8 @@ export interface EstadoUsuario {
   comentarios: Comentario[];
   contribuicoes: Oferta[];
   mercadosAdicionados?: Mercado[];
+  /** Escolha padrão do usuário ao postar ofertas (true = anônimo; false = com perfil). */
+  postagemAnonimaPadrao?: boolean;
+  /** IDs de colaboradores públicos seguidos pelo usuário. */
+  colaboradoresSeguidos?: string[];
 }

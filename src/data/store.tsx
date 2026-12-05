@@ -2,14 +2,19 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
-import type { Atividade, EstadoUsuario, Mercado, Oferta } from './types';
+import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
 
 interface Ctx {
   cat: Catalogo;
   e: EstadoUsuario;
   ofertas: Oferta[];                 // catálogo + contribuições do usuário
+  colaboradores: Colaborador[];
   mercado: (id: string) => Mercado | undefined;
   oferta: (id: string) => Oferta | undefined;
+  colaborador: (id?: string) => Colaborador | undefined;
+  seguindoColaborador: (id: string) => boolean;
+  seguidoresColaborador: (c: Colaborador) => number;
+  toggleSeguirColaborador: (id: string) => boolean;
   confirmacoes: (o: Oferta) => number;
   set: (fn: (e: EstadoUsuario) => EstadoUsuario) => void;
   pontuar: (a: Omit<Atividade, 'id' | 'quando'>) => void;
@@ -49,8 +54,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const idsOk = new Set(mercados.map((m) => m.id));
     const catAtual: Catalogo = { ...cat, mercados, ofertas: cat.ofertas.filter((o) => idsOk.has(o.mercadoId)) };
     const ofertas = [...e.contribuicoes, ...cat.ofertas].filter((o) => idsOk.has(o.mercadoId));
+    const colaboradores = cat.colaboradores ?? [];
+    const seguidosSet = new Set(e.colaboradoresSeguidos ?? []);
     const mercado = (id: string) => mercados.find((m) => m.id === id);
     const oferta = (id: string) => ofertas.find((o) => o.id === id);
+    const colaborador = (id?: string) => (id ? colaboradores.find((c) => c.id === id) : undefined);
+    const seguindoColaborador = (id: string) => seguidosSet.has(id);
+    const seguidoresColaborador = (col: Colaborador) => col.seguidores + (seguidosSet.has(col.id) ? 1 : 0);
+    const toggleSeguirColaborador = (id: string) => {
+      if (!flags.seguirColaboradores) return false;
+      const col = colaborador(id);
+      if (!col) return false;
+      const jaSegue = seguidosSet.has(id);
+      setE((s) => {
+        const lista = s.colaboradoresSeguidos ?? [];
+        const proxima = jaSegue ? lista.filter((x) => x !== id) : [...lista, id];
+        return { ...s, colaboradoresSeguidos: proxima };
+      });
+      setToast(jaSegue ? `Você deixou de seguir ${col.nome}.` : `Agora você segue ${col.nome}.`);
+      return !jaSegue;
+    };
     const toggleJoinha = (o: Oferta) => {
       const tem = !!e.joinhas[o.id];
       const m = mercado(o.mercadoId);
@@ -69,7 +92,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return !tem;
     };
     return {
-      cat: catAtual, e, ofertas, mercado, oferta, set, pontuar, toggleJoinha, toast, avisar,
+      cat: catAtual, e, ofertas, colaboradores, mercado, oferta, colaborador,
+      seguindoColaborador, seguidoresColaborador, toggleSeguirColaborador,
+      set, pontuar, toggleJoinha, toast, avisar,
       confirmacoes: (o) => o.confirmacoes + (e.joinhas[o.id] ? 1 : 0),
       fecharAviso: () => setToast(null),
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },

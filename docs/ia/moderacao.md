@@ -12,4 +12,10 @@ Decisão: `aprovar`, `rejeitar` ou `escalar para humano`, sempre com **motivo** 
 Em dúvida, escale (nunca aprove na dúvida).
 
 **Nunca publique dados pessoais** (nome, telefone, endereço residencial, rostos, placas). Remova ou rejeite.
-Registre: id da oferta, decisão, motivo, data e quem decidiu (IA/humano).
+
+## Postagens anônimas
+- A moderação vê o **autor real** (`autorId`) de todas as ofertas anônimas para fins de responsabilização, histórico de rejeições recentes (regra do nível `colaborador`) e prevenção de abuso/spam.
+- **Nunca revelar publicamente** o nome, foto, `autorId` ou qualquer dado que identifique o autor de uma oferta marcada como anônima — publicamente ela deve aparecer sempre como **"Colaborador anônimo"**.
+- Ofertas anônimas nunca devem ser incluídas em feeds de seguidores nem vinculadas ao perfil público do autor.
+
+Registre: id da oferta, `autorId` interno, decisão, motivo, data e quem decidiu (IA/humano).

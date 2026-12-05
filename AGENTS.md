@@ -29,6 +29,9 @@ Vite + React 19 + TypeScript, MUI/Emotion, react-router-dom, PWA (vite-plugin-pw
   "Imagens de produtos meramente ilustrativas. Preços e ofertas vêm das lojas e dos usuários, que respondem pelo que publicam. Confira sempre na loja: vale o preço praticado por ela. Sem vínculo com as lojas e marcas citadas."
 - Imagens são ilustrativas; **nunca** usar logos reais de lojas.
 - Toda oferta postada por usuário vai para **revisão** (`emRevisao`).
+- Postagem anônima: usuário escolhe publicar com perfil (nome+foto) ou anônimo (pode salvar padrão no Perfil). Oferta anônima exibe **"Colaborador anônimo"** publicamente, guarda o `autorId` internamente apenas para moderação (nunca revelar publicamente), nunca aparece em feeds de seguidos e autores anônimos não podem ser seguidos.
+- Selo **"Verificado"**: exibido em perfis e ofertas públicas de usuários nível `colaborador` (quando `seloVerificado` ativa). Regra de promoção a `colaborador`: automática após `N` ofertas aprovadas sem rejeições recentes (`N` = `ofertasParaColaborador` nas flags, padrão `10`) ou manual por moderador.
+- Perfil público de colaborador (`/colaborador/:id`) e botão Seguir/Seguindo (exige login) + aba "Seguindo" na Home (controlados por `seguirColaboradores`).
 - Somente usuários cadastrados adicionam lojas.
 - Área de lançamento: **apenas Santos e São Vicente** (flags).
 - Parte legal: **HR Rocha Consultoria**; **sem endereço** em Termos/Política.
@@ -39,6 +42,7 @@ Vite + React 19 + TypeScript, MUI/Emotion, react-router-dom, PWA (vite-plugin-pw
 - Cidades: Santos 3548500 e São Vicente 3551009 (enabled); Guarujá 3518701 e Praia Grande 3541000 (desabilitadas). Para adicionar, inclua em `locations` com `enabled: false`/`true`. Lojas têm `cidadeIbge` (padrão Santos); lojas/ofertas de cidades desabilitadas são filtradas em `data/store.tsx`.
 - Níveis: `visitante`, `cadastrado`, `colaborador`, `moderador`, `admin`. Permissões: `verOfertas`, `verDetalhe`, `salvarLista`, `postarOferta`, `adicionarLoja`, `moderar`, `gerenciarFlags`.
   - visitante: só `verOfertas` (lista; detalhe/salvar pedem login). cadastrado e colaborador: todas exceto `moderar`/`gerenciarFlags`. moderador: + `moderar`. admin: tudo.
+- Comunidade e perfil: `postagemAnonima` (`true`), `seguirColaboradores` (`true`), `seloVerificado` (`true`) e `ofertasParaColaborador` (padrão `10`). Helpers: `ehColaborador(flags, dados)` e `temSeloVerificado(flags, dados)`.
 - Hooks: `usePermission(perm)`, `usePermissions()` (`can`, `guard(perm, acao, motivo)`), `useUserLevel()` (deslogado = visitante, logado = cadastrado ou `user.nivel`), `useFeatureFlags()`.
 - API futura: `loadFeatureFlags()` lê `VITE_FLAGS_URL`; sem URL ou com erro usa `STATIC_FLAGS`.
 

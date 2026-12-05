@@ -1,22 +1,28 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useAuth } from '../auth/AuthContext';
+import { NOME_ANONIMO, SeloVerificado } from '../components/AutorOferta';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
+import { temSeloVerificado } from '../config/featureFlags';
+import { useFeatureFlags } from '../config/useFeatureFlag';
 import { useApp } from '../data/store';
 import type { Conquista } from '../data/types';
 import { nivelAtual, pontosFmt } from '../data/util';
 import { c } from '../theme';
 
 export default function Perfil() {
-  const { cat, e, resetar, avisar } = useApp();
+  const { cat, e, set, resetar, avisar } = useApp();
   const { user, openLoginModal, logout } = useAuth();
+  const flags = useFeatureFlags();
   const [conquista, setConquista] = useState<Conquista | null>(null);
   const [genero, setGenero] = useState(cat.usuario.genero);
   const { idx, atual, prox, progresso, faltam } = nivelAtual(cat.niveis, e.pontos);
   const titulo = (n: typeof atual) => (genero === 'f' ? n.feminino : n.masculino);
   const faixa = (n: typeof atual) => (n.max === null ? `${pontosFmt(n.min)}+ pts` : `${pontosFmt(n.min)} a ${pontosFmt(n.max)} pts`);
+  const verificado = temSeloVerificado(flags, { nivel: user?.nivel });
+  const padraoAnonimo = !!e.postagemAnonimaPadrao;
 
   return (
     <Tela>
@@ -37,7 +43,10 @@ export default function Perfil() {
                 <Box sx={{ position: 'absolute', right: -6, bottom: -4 }}><Art name={`medal_${atual.id}`} w={38} /></Box>
               </Box>
               <Box sx={{ flex: 1 }}>
-                <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{user ? user.nome : cat.usuario.nome}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{user ? user.nome : cat.usuario.nome}</Typography>
+                  {verificado && <SeloVerificado />}
+                </Box>
                 {user && <Typography sx={{ fontSize: 15, color: c.cinza }}>{user.email}</Typography>}
                 <Typography sx={{ fontWeight: 700, fontSize: 19, color: c.laranjaTexto }}>Nível {idx + 1} · {titulo(atual)}</Typography>
                 <Preco v={`${pontosFmt(e.pontos)} pontos`} size={28} sx={{ mt: '2px' }} />
@@ -98,6 +107,29 @@ export default function Perfil() {
               <ToggleButtonGroup exclusive value={genero} onChange={(_, v) => v && setGenero(v)} sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}>
                 <ToggleButton value="f">Forma feminina</ToggleButton><ToggleButton value="m">Forma masculina</ToggleButton>
               </ToggleButtonGroup>
+
+              {flags.postagemAnonima && (
+                <Box sx={{ mt: 2 }}>
+                  <Typography sx={{ fontWeight: 700, mb: 1 }}>Padrão ao publicar ofertas</Typography>
+                  <ToggleButtonGroup
+                    exclusive
+                    value={padraoAnonimo ? 'anonimo' : 'perfil'}
+                    onChange={(_, v) => {
+                      if (!v) return;
+                      const anonimo = v === 'anonimo';
+                      set((s) => ({ ...s, postagemAnonimaPadrao: anonimo }));
+                      avisar(anonimo ? 'Padrão atualizado: publicar como anônimo.' : 'Padrão atualizado: publicar com seu perfil.');
+                    }}
+                    sx={{ display: 'flex', bgcolor: c.azulClaro, borderRadius: '16px', p: '4px' }}
+                  >
+                    <ToggleButton value="perfil">Com meu perfil</ToggleButton>
+                    <ToggleButton value="anonimo">Anônimo</ToggleButton>
+                  </ToggleButtonGroup>
+                  <Typography sx={{ fontSize: 13.5, color: c.cinza, mt: '6px', lineHeight: 1.35 }}>
+                    Ofertas anônimas aparecem como “{NOME_ANONIMO}”. O ID do autor fica guardado para moderação e você pode alterar a opção ao publicar.
+                  </Typography>
+                </Box>
+              )}
               <Typography sx={{ fontSize: 15, color: c.cinza, mt: 1.5 }}>Pontos, níveis e selos não valem dinheiro.</Typography>
               {user ? (
                 <Button

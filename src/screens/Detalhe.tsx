@@ -1,10 +1,13 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Radio, RadioGroup, TextField, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import { AutorOferta } from '../components/AutorOferta';
 import { Tela } from '../components/Layout';
 import { AvisoResponsabilidade } from '../components/AvisoResponsabilidade';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag, Selo, Voltar } from '../components/ui';
 import { abrirContato } from '../components/contato';
+import { useFeatureFlags } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import { brl, distancia, norm } from '../data/util';
@@ -36,7 +39,9 @@ const SRC = {
 export default function Detalhe() {
   const { id = '' } = useParams();
   const app = useApp();
-  const { oferta, ofertas, mercado, e, set, toggleJoinha, confirmacoes, cat, avisar, pontuar } = app;
+  const { oferta, ofertas, mercado, e, set, toggleJoinha, confirmacoes, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
+  const { requireAuth } = useAuth();
+  const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
   const nav = useNavigate();
   const o = oferta(id);
@@ -534,8 +539,31 @@ export default function Detalhe() {
             </ButtonBase>
           )}
 
-          {/* Fonte, Contato e Reporte */}
+          {/* Fonte, Autor, Contato e Reporte */}
           <Box sx={{ mt: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {(o.anonima || o.autorId) && (
+              <Box sx={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                <Typography component="span" sx={{ fontSize: 13.5, fontWeight: 800, width: 64, color: c.muted }}>Autor:</Typography>
+                <AutorOferta o={o} />
+                {flags.seguirColaboradores && !o.anonima && o.autorId && o.autorId !== 'usuario-atual' && colaborador(o.autorId) && (() => {
+                  const col = colaborador(o.autorId)!;
+                  const jaSegue = seguindoColaborador(col.id);
+                  return (
+                    <Button
+                      variant={jaSegue ? 'outlined' : 'contained'}
+                      color={jaSegue ? 'success' : 'primary'}
+                      size="compact"
+                      aria-pressed={jaSegue}
+                      onClick={() => requireAuth(() => { toggleSeguirColaborador(col.id); }, `Entre na sua conta para seguir ${col.nome}.`)}
+                      sx={{ minHeight: 36, px: '12px', fontSize: 13, borderRadius: '18px' }}
+                    >
+                      {jaSegue ? 'Seguindo' : 'Seguir'}
+                    </Button>
+                  );
+                })()}
+              </Box>
+            )}
+
             <Box sx={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
               <Typography component="span" sx={{ fontSize: 13.5, fontWeight: 800, width: 64, color: c.muted }}>Fonte:</Typography>
               {o.fonte === 'Comunidade' ? (

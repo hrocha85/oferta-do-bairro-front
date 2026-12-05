@@ -7,6 +7,7 @@ import Lista from './screens/Lista';
 import Contribuir from './screens/Contribuir';
 import Perfil from './screens/Perfil';
 import Mercado from './screens/Mercado';
+import Colaborador from './screens/Colaborador';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
       <Route path="/contribuir" element={<Contribuir />} />
       <Route path="/perfil" element={<Perfil />} />
       <Route path="/mercado/:id" element={<Mercado />} />
+      <Route path="/colaborador/:id" element={<Colaborador />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

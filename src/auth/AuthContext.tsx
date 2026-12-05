@@ -39,6 +39,7 @@ function loadStoredUser(): AuthUser | null {
         email: parsed.email,
         foto: typeof parsed.foto === 'string' ? parsed.foto : undefined,
         provedor: parsed.provedor === 'google' ? 'google' : 'email',
+        nivel: parsed.nivel,
       };
     }
   } catch {
