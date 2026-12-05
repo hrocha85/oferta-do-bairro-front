@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, InputBase, Snackbar, ToggleButton, ToggleButtonGroup, Typography, useMediaQuery } from '@mui/material';
-import { useCallback, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
@@ -8,7 +8,7 @@ import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { ItemLista, Mercado } from '../data/types';
 import { brl, distancia } from '../data/util';
-import { BotaoExcluirItemLista, LinhaListaDeslizavel } from '../lista/LinhaListaDeslizavel';
+import { AcoesInlineItemLista, BotaoExcluirItemLista, LinhaListaDeslizavel } from '../lista/LinhaListaDeslizavel';
 import { opcoesUnidadeGrupoLista, resolverLinhasLista, type LinhaListaResolvida } from '../lista/resolverLinhaLista';
 import { SeletorUnidadeLista } from '../lista/SeletorUnidadeLista';
 import { c, fonts, sh } from '../theme';
@@ -17,12 +17,157 @@ function precoCurto(v: number) {
   return v.toFixed(2).replace('.', ',');
 }
 
+function LinhaPad({
+  l,
+  nomeMercado,
+  mostrarMercado,
+  acoesAbertas,
+  onToggleAcoes,
+  onMarcar,
+  onVer,
+  onExcluir,
+}: {
+  l: LinhaListaResolvida;
+  nomeMercado?: string;
+  mostrarMercado?: boolean;
+  acoesAbertas: boolean;
+  onToggleAcoes: () => void;
+  onMarcar: () => void;
+  onVer: () => void;
+  onExcluir: () => void;
+}) {
+  const sub = l.avisoUnidade ?? (mostrarMercado && nomeMercado ? nomeMercado : l.nota);
+  const subCor = l.avisoUnidade ? c.laranjaTexto : c.muted;
+
+  return (
+    <Box
+      data-lista-item-id={l.item.id}
+      sx={{
+        height: 48,
+        display: 'flex',
+        alignItems: 'center',
+        pr: acoesAbertas ? '10px' : '16px',
+        pl: '6px',
+        position: 'relative',
+      }}
+    >
+      {/* Checkbox manuscrito com área de toque 44x44 */}
+      <ButtonBase
+        onClick={onMarcar}
+        role="checkbox"
+        aria-checked={l.item.feito}
+        aria-label={`${l.item.feito ? 'Desmarcar' : 'Marcar'} ${l.item.texto}`}
+        sx={{
+          width: 44,
+          height: 44,
+          borderRadius: '10px',
+          flex: 'none',
+          display: 'grid',
+          placeItems: 'center',
+        }}
+      >
+        <span className={`skeuo-pad-cb${l.item.feito ? ' is-done' : ''}`} />
+      </ButtonBase>
+
+      {/* Texto manuscrito Caveat + preço */}
+      <ButtonBase
+        data-lista-linha-corpo=""
+        onClick={onToggleAcoes}
+        aria-expanded={acoesAbertas}
+        sx={{
+          flex: 1,
+          minHeight: 44,
+          pl: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          textAlign: 'left',
+          fontFamily: fonts.hand,
+          color: l.item.feito ? c.muted : c.azul,
+          borderRadius: '8px',
+          minWidth: 0,
+        }}
+      >
+        <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+          <Box
+            component="span"
+            sx={{
+              fontFamily: fonts.hand,
+              fontWeight: 600,
+              fontSize: 26,
+              lineHeight: 1,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              ...(l.item.feito && {
+                textDecoration: 'line-through',
+                textDecorationThickness: '2px',
+                textDecorationColor: 'rgba(200,50,31,.8)',
+              }),
+            }}
+          >
+            {l.item.texto}
+          </Box>
+          {!acoesAbertas && sub && !l.item.feito && (
+            <Box
+              component="span"
+              sx={{
+                fontFamily: fonts.body,
+                fontSize: 11,
+                fontWeight: 700,
+                color: subCor,
+                whiteSpace: 'nowrap',
+                flex: 'none',
+                display: { xs: l.avisoUnidade ? 'inline' : 'none', sm: 'inline' },
+              }}
+            >
+              · {sub}
+            </Box>
+          )}
+        </Box>
+        {!acoesAbertas && (
+          <Box
+            component="span"
+            sx={{
+              fontFamily: fonts.hand,
+              fontSize: 25,
+              fontWeight: 700,
+              lineHeight: 1,
+              flex: 'none',
+              whiteSpace: 'nowrap',
+              ...(l.item.feito && {
+                textDecoration: 'line-through',
+                textDecorationThickness: '2px',
+                textDecorationColor: 'rgba(200,50,31,.8)',
+              }),
+            }}
+          >
+            {l.melhor ? precoCurto(l.melhor.preco) : '—'}
+          </Box>
+        )}
+      </ButtonBase>
+
+      {acoesAbertas ? (
+        <AcoesInlineItemLista
+          podeVer={!!l.melhor}
+          onVer={onVer}
+          onExcluir={onExcluir}
+        />
+      ) : (
+        <BotaoExcluirItemLista onClick={onExcluir} />
+      )}
+    </Box>
+  );
+}
+
 export default function Lista() {
   const { e, set, ofertas, mercado, cat, avisar } = useApp();
   const { distanciaEfetiva, temLocalizacao } = useGeolocalizacao();
   const { guard } = usePermissions();
   const nav = useNavigate();
   const [novo, setNovo] = useState('');
+  const [itemAcoesId, setItemAcoesId] = useState<string | null>(null);
   const [snackExcluido, setSnackExcluido] = useState(false);
   const undoLista = useRef<{ item: ItemLista; index: number } | null>(null);
   const desktopLargo = useMediaQuery('(min-width:900px)');
@@ -99,6 +244,7 @@ export default function Lista() {
     set((s) => ({ ...s, lista: s.lista.filter((i) => !i.feito) }));
 
   const excluirItem = useCallback((id: string) => {
+    setItemAcoesId((atual) => (atual === id ? null : atual));
     set((s) => {
       const index = s.lista.findIndex((i) => i.id === id);
       if (index < 0) return s;
@@ -107,6 +253,39 @@ export default function Lista() {
     });
     setSnackExcluido(true);
   }, [set]);
+
+  const toggleAcoesItem = useCallback((id: string) => {
+    setItemAcoesId((atual) => (atual === id ? null : id));
+  }, []);
+
+  const verItem = useCallback((ofertaId: string) => {
+    setItemAcoesId(null);
+    guard('verDetalhe', () => nav(`/oferta/${ofertaId}`), 'Entre para ver os detalhes desta oferta.');
+  }, [guard, nav]);
+
+  const fecharAcoes = useCallback(() => setItemAcoesId(null), []);
+
+  useEffect(() => {
+    if (!itemAcoesId) return;
+    const onPointerDown = (ev: PointerEvent) => {
+      const alvo = ev.target as HTMLElement | null;
+      if (!alvo) return;
+      const itemEl = alvo.closest('[data-lista-item-id]');
+      const naLinhaAtiva = itemEl?.getAttribute('data-lista-item-id') === itemAcoesId;
+      if (naLinhaAtiva && !alvo.closest('[role="checkbox"]')) return;
+      if (alvo.closest('[data-lista-linha-corpo]')) return;
+      setItemAcoesId(null);
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setItemAcoesId(null);
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [itemAcoesId]);
 
   const desfazerExclusao = useCallback(() => {
     const u = undoLista.current;
@@ -153,124 +332,28 @@ export default function Lista() {
     avisar('Lista pronta para compartilhar.');
   };
 
-  const LinhaPad = ({ l, mostrarMercado, onExcluir }: { l: LinhaListaResolvida; mostrarMercado?: boolean; onExcluir: () => void }) => {
-    const m = l.melhor && mercado(l.melhor.mercadoId);
-    const sub = l.avisoUnidade ?? (mostrarMercado && m ? m.nomeCurto : l.nota);
-    const subCor = l.avisoUnidade ? c.laranjaTexto : c.muted;
+  const renderLinha = (l: LinhaListaResolvida, mostrarMercado?: boolean) => {
+    const m = l.melhor ? mercado(l.melhor.mercadoId) : undefined;
     return (
-      <Box
-        sx={{
-          height: 48,
-          display: 'flex',
-          alignItems: 'center',
-          pr: '16px',
-          pl: '6px',
-          position: 'relative',
-        }}
+      <LinhaListaDeslizavel
+        key={l.item.id}
+        onExcluir={() => excluirItem(l.item.id)}
+        onIniciarSwipe={fecharAcoes}
+        desabilitarDeslize={desktopLargo}
       >
-        {/* Checkbox manuscrito com área de toque 44x44 */}
-        <ButtonBase
-          onClick={() => marcar(l.item.id)}
-          role="checkbox"
-          aria-checked={l.item.feito}
-          aria-label={`${l.item.feito ? 'Desmarcar' : 'Marcar'} ${l.item.texto}`}
-          sx={{
-            width: 44,
-            height: 44,
-            borderRadius: '10px',
-            flex: 'none',
-            display: 'grid',
-            placeItems: 'center',
-          }}
-        >
-          <span className={`skeuo-pad-cb${l.item.feito ? ' is-done' : ''}`} />
-        </ButtonBase>
-
-        {/* Texto manuscrito Caveat + preço */}
-        <ButtonBase
-          onClick={() => l.melhor && guard('verDetalhe', () => nav(`/oferta/${l.melhor!.id}`), 'Entre para ver os detalhes desta oferta.')}
-          disabled={!l.melhor}
-          sx={{
-            flex: 1,
-            minHeight: 44,
-            pl: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '8px',
-            textAlign: 'left',
-            fontFamily: fonts.hand,
-            color: l.item.feito ? '#7d8bb4' : '#1d3a8a',
-            borderRadius: '8px',
-            minWidth: 0,
-          }}
-        >
-          <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-            <Box
-              component="span"
-              sx={{
-                fontFamily: fonts.hand,
-                fontWeight: 600,
-                fontSize: 26,
-                lineHeight: 1,
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                ...(l.item.feito && {
-                  textDecoration: 'line-through',
-                  textDecorationThickness: '2px',
-                  textDecorationColor: 'rgba(200,50,31,.8)',
-                }),
-              }}
-            >
-              {l.item.texto}
-            </Box>
-            {sub && !l.item.feito && (
-              <Box
-                component="span"
-                sx={{
-                  fontFamily: fonts.body,
-                  fontSize: 11,
-                  fontWeight: 700,
-                  color: subCor,
-                  whiteSpace: 'nowrap',
-                  flex: 'none',
-                  display: { xs: l.avisoUnidade ? 'inline' : 'none', sm: 'inline' },
-                }}
-              >
-                · {sub}
-              </Box>
-            )}
-          </Box>
-          <Box
-            component="span"
-            sx={{
-              fontFamily: fonts.hand,
-              fontSize: 25,
-              fontWeight: 700,
-              lineHeight: 1,
-              flex: 'none',
-              whiteSpace: 'nowrap',
-              ...(l.item.feito && {
-                textDecoration: 'line-through',
-                textDecorationThickness: '2px',
-                textDecorationColor: 'rgba(200,50,31,.8)',
-              }),
-            }}
-          >
-            {l.melhor ? precoCurto(l.melhor.preco) : '—'}
-          </Box>
-        </ButtonBase>
-        <BotaoExcluirItemLista onClick={onExcluir} />
-      </Box>
+        <LinhaPad
+          l={l}
+          nomeMercado={m?.nomeCurto}
+          mostrarMercado={mostrarMercado}
+          acoesAbertas={itemAcoesId === l.item.id}
+          onToggleAcoes={() => toggleAcoesItem(l.item.id)}
+          onMarcar={() => marcar(l.item.id)}
+          onVer={() => l.melhor && verItem(l.melhor.id)}
+          onExcluir={() => excluirItem(l.item.id)}
+        />
+      </LinhaListaDeslizavel>
     );
   };
-
-  const LinhaComExclusao = ({ l, mostrarMercado }: { l: LinhaListaResolvida; mostrarMercado?: boolean }) => (
-    <LinhaListaDeslizavel onExcluir={() => excluirItem(l.item.id)} desabilitarDeslize={desktopLargo}>
-      <LinhaPad l={l} mostrarMercado={mostrarMercado} onExcluir={() => excluirItem(l.item.id)} />
-    </LinhaListaDeslizavel>
-  );
 
   const CabecalhoGrupo = ({
     m,
@@ -394,7 +477,11 @@ export default function Lista() {
             <ToggleButtonGroup
               exclusive
               value={e.visaoLista}
-              onChange={(_, v) => v && set((s) => ({ ...s, visaoLista: v }))}
+              onChange={(_, v) => {
+                if (!v) return;
+                setItemAcoesId(null);
+                set((s) => ({ ...s, visaoLista: v }));
+              }}
               aria-label="Agrupar a lista"
               sx={{ display: 'flex', mb: '14px' }}
             >
@@ -469,10 +556,10 @@ export default function Lista() {
                     ? grupos.map(({ m, ls, redeKey, tituloRede }) => (
                         <Box key={m?.id ?? '_'}>
                           <CabecalhoGrupo m={m} ls={ls} redeKey={redeKey} tituloRede={tituloRede} />
-                          {ls.map((l) => <LinhaComExclusao key={l.item.id} l={l} />)}
+                          {ls.map((l) => renderLinha(l))}
                         </Box>
                       ))
-                    : linhas.map((l) => <LinhaComExclusao key={l.item.id} l={l} mostrarMercado />)}
+                    : linhas.map((l) => renderLinha(l, true))}
 
                   {/* Linha inline para escrever novo item */}
                   <Box
