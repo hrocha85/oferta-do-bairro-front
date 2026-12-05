@@ -11,14 +11,14 @@ import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
 import { buscaOfertas } from '../data/util';
-import { c } from '../theme';
+import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
 
-const CATS: { id: Categoria; nome: string; arte: ArtName; bg: string }[] = [
-  { id: 'hortifruti', nome: 'Hortifrúti', arte: 'hortifruti', bg: '#E7F5E2' },
-  { id: 'acougue', nome: 'Açougue', arte: 'acougue', bg: '#FDE7E7' },
-  { id: 'limpeza', nome: 'Limpeza', arte: 'limpeza', bg: '#E3F1FC' },
-  { id: 'mercearia', nome: 'Mercearia', arte: 'mercearia', bg: '#FFF3D6' },
+const CATS: { id: Categoria; nome: string; arte: ArtName }[] = [
+  { id: 'hortifruti', nome: 'Hortifrúti', arte: 'hortifruti' },
+  { id: 'acougue', nome: 'Açougue', arte: 'acougue' },
+  { id: 'limpeza', nome: 'Limpeza', arte: 'limpeza' },
+  { id: 'mercearia', nome: 'Mercearia', arte: 'mercearia' },
 ];
 
 export default function Home() {
@@ -54,7 +54,6 @@ export default function Home() {
     let l = buscaOfertas(ofertas, cat.mercados, q);
     if (categoria) l = l.filter((o) => o.categoria === categoria);
     if (idsApi) {
-      // contribuições do usuário só existem no aparelho: continuam sendo filtradas localmente
       const minhas = new Set(e.contribuicoes.map((o) => o.id));
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
@@ -74,21 +73,21 @@ export default function Home() {
 
   return (
     <Tela>
-      <Box sx={{ px: { xs: '14px', sm: '24px', md: '32px' }, py: { xs: 0, md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', mx: 'auto' }}>
+      <Box sx={{ px: { xs: '16px', sm: '24px', md: '32px' }, py: { xs: '8px', md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', mx: 'auto' }}>
         {/* Cabeçalho no mobile */}
-        <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mt: '6px', mb: '8px', gap: '8px' }}>
-          <Logo size={22} />
+        <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mb: '12px', gap: '8px' }}>
+          <Logo size={20} />
           <Pill
             onClick={() => nav('/boas-vindas')}
-            sx={{ bgcolor: c.azulClaro, color: c.azulNoite, fontSize: 14, px: '10px', py: '4px', minHeight: 36, whiteSpace: 'nowrap' }}
+            sx={{ fontSize: 12.5, px: '12px', minHeight: 44, whiteSpace: 'nowrap' }}
             aria-label={temBairro ? `Bairro: ${e.bairro}. Trocar bairro` : 'Informar meu bairro para melhorar a distância'}
           >
-            <Icon name="map" size={18} /> {temBairro ? e.bairro : 'Informar meu bairro'}
+            <Icon name="map" size={16} color={c.orange} /> {temBairro ? e.bairro : 'Informar meu bairro'}
           </Pill>
         </Box>
 
-        {/* Barra de Busca + Filtros compactos */}
-        <Box sx={{ mb: '8px' }}>
+        {/* Barra de Busca afundada (relevo interno) */}
+        <Box sx={{ mb: '10px' }}>
           <InputBase
             value={q}
             onChange={(ev) => {
@@ -102,60 +101,60 @@ export default function Home() {
             type="search"
             fullWidth
             inputProps={{ 'aria-label': 'O que você quer comprar hoje?', enterKeyHint: 'search' }}
-            startAdornment={<InputAdornment position="start"><Icon name="search" size={24} color={c.azul} /></InputAdornment>}
+            startAdornment={<InputAdornment position="start"><Icon name="search" size={20} color={c.navy} /></InputAdornment>}
             endAdornment={
               q ? (
                 <InputAdornment position="end">
-                  <ButtonBase onClick={() => { setQ(''); const p = new URLSearchParams(params); p.delete('q'); setParams(p, { replace: true }); }} sx={{ p: '4px', borderRadius: '50%', color: c.cinza }} aria-label="Limpar busca">
-                    <Icon name="x" size={20} />
+                  <ButtonBase
+                    onClick={() => { setQ(''); const p = new URLSearchParams(params); p.delete('q'); setParams(p, { replace: true }); }}
+                    sx={{ minWidth: 44, minHeight: 44, borderRadius: '50%', color: c.muted }}
+                    aria-label="Limpar busca"
+                  >
+                    <Icon name="x" size={18} />
                   </ButtonBase>
                 </InputAdornment>
               ) : null
             }
             sx={{
-              bgcolor: '#fff',
-              border: `2px solid ${c.azul}`,
-              borderRadius: '16px',
-              height: { xs: 48, md: 56 },
-              px: '12px',
-              fontSize: { xs: 17, md: 19 },
-              boxShadow: '0 2px 8px rgba(20, 80, 180, 0.06)',
+              background: 'linear-gradient(180deg, #eceae2, #fbfaf6 40%)',
+              boxShadow: sh.inset,
+              borderRadius: '14px',
+              height: { xs: 48, md: 52 },
+              px: '14px',
+              fontSize: { xs: 15, md: 16 },
+              fontWeight: 700,
+              color: c.ink,
               '& .MuiInputAdornment-root': { mr: '8px' },
               '& input': { p: 0, textOverflow: 'ellipsis' },
               '& input::-webkit-search-cancel-button': { display: 'none' },
-              '& input::placeholder': { color: c.cinza, opacity: 0.9 },
+              '& input::placeholder': { color: '#7b8498', opacity: 1 },
             }}
           />
 
-          {/* Filtros de categoria e ordenação em linha compacta */}
+          {/* Filtros de categoria e ordenação */}
           <Box
             role="group"
             aria-label="Filtros e ordenação"
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: '6px',
-              mt: '8px',
+              gap: '8px',
+              mt: '10px',
               overflowX: 'auto',
-              pb: '2px',
+              py: '4px',
+              px: '2px',
               scrollbarWidth: 'none',
               '&::-webkit-scrollbar': { display: 'none' },
             }}
           >
             {podeOrdenarDistancia && (
               <Chip
+                icon={<Icon name="map" size={15} color={ordemEfetiva === 'distancia' ? '#fff' : c.navy} />}
                 label="Mais perto"
                 clickable
                 onClick={() => setOrdemUsuario('distancia')}
                 aria-pressed={ordemEfetiva === 'distancia'}
-                sx={{
-                  flex: 'none',
-                  bgcolor: ordemEfetiva === 'distancia' ? c.azulNoite : '#fff',
-                  color: ordemEfetiva === 'distancia' ? '#fff' : c.grafite,
-                  border: `1.5px solid ${ordemEfetiva === 'distancia' ? c.azulNoite : c.borda}`,
-                  height: 34,
-                  fontSize: 14,
-                }}
+                sx={{ flex: 'none' }}
               />
             )}
             <Chip
@@ -163,28 +162,14 @@ export default function Home() {
               clickable
               onClick={() => setOrdemUsuario('preco')}
               aria-pressed={ordemEfetiva === 'preco'}
-              sx={{
-                flex: 'none',
-                bgcolor: ordemEfetiva === 'preco' ? c.azulNoite : '#fff',
-                color: ordemEfetiva === 'preco' ? '#fff' : c.grafite,
-                border: `1.5px solid ${ordemEfetiva === 'preco' ? c.azulNoite : c.borda}`,
-                height: 34,
-                fontSize: 14,
-              }}
+              sx={{ flex: 'none' }}
             />
             <Chip
               label="Mais recentes"
               clickable
               onClick={() => setOrdemUsuario('recentes')}
               aria-pressed={ordemEfetiva === 'recentes'}
-              sx={{
-                flex: 'none',
-                bgcolor: ordemEfetiva === 'recentes' ? c.azulNoite : '#fff',
-                color: ordemEfetiva === 'recentes' ? '#fff' : c.grafite,
-                border: `1.5px solid ${ordemEfetiva === 'recentes' ? c.azulNoite : c.borda}`,
-                height: 34,
-                fontSize: 14,
-              }}
+              sx={{ flex: 'none' }}
             />
             {CATS.map((k) => {
               const on = categoria === k.id;
@@ -195,14 +180,7 @@ export default function Home() {
                   clickable
                   onClick={() => setCat(k.id)}
                   aria-pressed={on}
-                  sx={{
-                    flex: 'none',
-                    bgcolor: on ? c.azul : k.bg,
-                    color: on ? '#fff' : c.grafite,
-                    border: `1.5px solid ${on ? c.azul : 'transparent'}`,
-                    height: 34,
-                    fontSize: 14,
-                  }}
+                  sx={{ flex: 'none' }}
                 />
               );
             })}
@@ -211,55 +189,58 @@ export default function Home() {
                 label="Limpar"
                 clickable
                 onClick={limparFiltros}
-                sx={{
-                  flex: 'none',
-                  bgcolor: '#fff',
-                  color: c.azulNoite,
-                  border: `1.5px solid ${c.azul}`,
-                  height: 34,
-                  fontSize: 14,
-                }}
+                sx={{ flex: 'none', color: c.red }}
               />
             )}
           </Box>
         </Box>
 
-        {/* Banner compacto opcional para informar bairro */}
+        {/* Banner laranja elevado para informar bairro */}
         {!temBairro && (
           <Box
             sx={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: '8px',
-              bgcolor: c.laranjaClaro,
-              border: `1.5px solid ${c.laranja}`,
+              gap: '10px',
+              background: `linear-gradient(180deg, #ffa447, ${c.orange} 55%, ${c.orange3})`,
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,50,0,.2), 0 2px 0 #b85a05, 0 8px 14px rgba(184,90,5,.25)',
               borderRadius: '14px',
               px: '12px',
-              py: '7px',
-              mb: '10px',
+              py: '10px',
+              mt: '6px',
+              mb: '12px',
+              color: '#fff',
+              textShadow: '0 -1px 0 rgba(120,50,0,.4)',
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-              <Icon name="map" size={18} color={c.laranjaTexto} />
-              <Typography sx={{ fontSize: 14, color: c.grafite, lineHeight: 1.2 }}>
-                Informe seu bairro para ver a distância exata.
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+              <Icon name="map" size={22} color="#fff" />
+              <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#fff', lineHeight: 1.2 }}>
+                Informe seu bairro para ver a distância exata
               </Typography>
             </Box>
             <Button
+              variant="outlined"
               size="compact"
-              color="secondary"
               onClick={() => nav('/boas-vindas')}
-              sx={{ flex: 'none', minHeight: 34, py: '4px', px: '10px', fontSize: 14, borderRadius: '10px', whiteSpace: 'nowrap' }}
+              sx={{
+                flex: 'none',
+                minHeight: 44,
+                px: '14px',
+                fontSize: 13.5,
+                borderRadius: '22px',
+                whiteSpace: 'nowrap',
+              }}
             >
-              Informar meu bairro
+              Informar
             </Button>
           </Box>
         )}
 
-        {/* Lista de Ofertas imediatamente visível */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mb: '8px' }}>
-          <Typography variant="sec" component="h1" sx={{ fontSize: { xs: 20, md: 24 }, lineHeight: 1.15 }}>
+        {/* Cabeçalho da lista de ofertas */}
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', mt: '6px', mb: '10px', gap: '8px' }}>
+          <Typography variant="sec" component="h1" sx={{ fontSize: { xs: 21, md: 24 }, lineHeight: 1.1 }}>
             {buscando
               ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
               : temBairro
@@ -268,24 +249,26 @@ export default function Home() {
                   ? `Ofertas perto de você (${lista.length})`
                   : `Todas as ofertas (${lista.length})`}
           </Typography>
-          <Typography sx={{ fontSize: 14, color: c.cinza }}>
-            {ordemEfetiva === 'distancia' ? 'Mais perto' : ordemEfetiva === 'recentes' ? 'Mais recentes' : 'Menor preço'}
+          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: c.muted, whiteSpace: 'nowrap' }}>
+            {ordemEfetiva === 'distancia' ? 'mais perto primeiro' : ordemEfetiva === 'recentes' ? 'mais recentes' : 'menor preço'}
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '10px', md: '16px' } }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
           {lista.map((o) => <CartaoOferta key={o.id} o={o} />)}
         </Box>
 
         {!lista.length && (
-          <Box sx={{ textAlign: 'center', py: 4, bgcolor: c.azulClaro, borderRadius: '22px', mt: 2, border: `1.5px solid ${c.borda}` }}>
+          <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, #fff, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 2 }}>
             <Art name="cameraTag" w={140} h={105} />
-            <Typography sx={{ fontWeight: 800, fontSize: 22, color: c.azulNoite, mt: 2 }}>Nenhuma oferta encontrada</Typography>
-            <Typography sx={{ color: c.cinza, fontSize: 17, px: 3, mt: 0.5, maxWidth: 500, mx: 'auto' }}>
+            <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 22, color: c.navy, mt: 2 }}>
+              Nenhuma oferta encontrada
+            </Typography>
+            <Typography sx={{ color: c.muted, fontSize: 15.5, px: 2, mt: 0.5, maxWidth: 480, mx: 'auto' }}>
               Não encontramos essa oferta no momento. Viu esse produto barato em algum mercado? Envie uma foto da etiqueta e ajude seus vizinhos!
             </Typography>
-            <Button variant="contained" color="secondary" onClick={() => nav('/contribuir')} sx={{ mt: 2.5, minHeight: 48, borderRadius: '99px' }} startIcon={<Icon name="plus" size={22} />}>
-              Contribuir com oferta (+15 pts)
+            <Button variant="contained" color="secondary" onClick={() => nav('/contribuir')} sx={{ mt: 2.5, minHeight: 48, borderRadius: '24px' }} startIcon={<Icon name="plus" size={20} color="#fff" />}>
+              Contribuir com oferta
             </Button>
           </Box>
         )}
@@ -294,42 +277,42 @@ export default function Home() {
           <Box sx={{ mt: 3 }}>
             <InstalarPwaBanner />
 
-            {/* Hero / Proposta de valor movido para o final */}
+            {/* Proposta de valor */}
             <Box
               sx={{
-                bgcolor: c.azulClaro,
-                borderRadius: { xs: '20px', md: '24px' },
-                border: `1.5px solid ${c.borda}`,
-                p: { xs: '18px 16px', md: '28px 32px' },
-                mt: 2.5,
+                background: `linear-gradient(180deg, #fff, ${c.paper2})`,
+                boxShadow: sh.card,
+                borderRadius: { xs: '18px', md: '22px' },
+                p: { xs: '16px', md: '24px 28px' },
+                mt: 2,
               }}
             >
-              <Typography variant="h2" component="h2" sx={{ fontSize: { xs: 22, md: 28 }, color: c.azulNoite, mb: '6px' }}>
+              <Typography variant="h2" component="h2" sx={{ fontSize: { xs: 21, md: 26 }, color: c.navy, mb: '6px' }}>
                 Economize nos mercados da sua vizinhança
               </Typography>
-              <Typography sx={{ fontSize: { xs: 16, md: 18 }, color: c.cinza, lineHeight: 1.35, mb: '14px' }}>
+              <Typography sx={{ fontSize: { xs: 14.5, md: 16 }, color: c.muted, lineHeight: 1.35, mb: '14px' }}>
                 Preços reais dos mercados locais reunidos e <b>confirmados pelos vizinhos</b>. Preços informativos: confirme na loja.
               </Typography>
               <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: '10px' }}>
-                <Box sx={{ bgcolor: '#fff', p: '12px', borderRadius: '14px', border: `1px solid ${c.borda}`, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Box sx={{ color: c.azul, display: 'flex', bgcolor: c.azulClaro, p: '8px', borderRadius: '10px' }}><Icon name="home" size={22} /></Box>
+                <Box sx={{ bgcolor: c.paper, p: '12px', borderRadius: '14px', boxShadow: sh.raised, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Box sx={{ color: c.navy, display: 'flex', bgcolor: c.azulClaro, p: '8px', borderRadius: '10px' }}><Icon name="home" size={20} color={c.navy} /></Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.azulNoite, lineHeight: 1.1 }}>Mercados Locais</Typography>
-                    <Typography sx={{ fontSize: 13, color: c.cinza }}>Perto de você</Typography>
+                    <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 16, color: c.navy, lineHeight: 1.1 }}>Mercados Locais</Typography>
+                    <Typography sx={{ fontSize: 12.5, color: c.muted }}>Perto de você</Typography>
                   </Box>
                 </Box>
-                <Box sx={{ bgcolor: '#fff', p: '12px', borderRadius: '14px', border: `1px solid ${c.borda}`, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Box sx={{ color: c.verde, display: 'flex', bgcolor: c.verdeClaro, p: '8px', borderRadius: '10px' }}><Icon name="check" size={22} /></Box>
+                <Box sx={{ bgcolor: c.paper, p: '12px', borderRadius: '14px', boxShadow: sh.raised, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Box sx={{ color: c.green, display: 'flex', bgcolor: c.verdeClaro, p: '8px', borderRadius: '10px' }}><Icon name="check" size={20} color={c.green} /></Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.azulNoite, lineHeight: 1.1 }}>Joinha Real</Typography>
-                    <Typography sx={{ fontSize: 13, color: c.cinza }}>Confirmado por vizinhos</Typography>
+                    <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 16, color: c.navy, lineHeight: 1.1 }}>Joinha Real</Typography>
+                    <Typography sx={{ fontSize: 12.5, color: c.muted }}>Confirmado por vizinhos</Typography>
                   </Box>
                 </Box>
-                <Box sx={{ bgcolor: '#fff', p: '12px', borderRadius: '14px', border: `1px solid ${c.borda}`, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Box sx={{ color: c.laranjaTexto, display: 'flex', bgcolor: c.laranjaClaro, p: '8px', borderRadius: '10px' }}><Icon name="plus" size={22} /></Box>
+                <Box sx={{ bgcolor: c.paper, p: '12px', borderRadius: '14px', boxShadow: sh.raised, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Box sx={{ color: c.orange3, display: 'flex', bgcolor: c.laranjaClaro, p: '8px', borderRadius: '10px' }}><Icon name="plus" size={20} color={c.orange3} /></Box>
                   <Box>
-                    <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.azulNoite, lineHeight: 1.1 }}>Colaborativo</Typography>
-                    <Typography sx={{ fontSize: 13, color: c.cinza }}>Envie & ganhe pts</Typography>
+                    <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 16, color: c.navy, lineHeight: 1.1 }}>Colaborativo</Typography>
+                    <Typography sx={{ fontSize: 12.5, color: c.muted }}>Feito pela vizinhança</Typography>
                   </Box>
                 </Box>
               </Box>

@@ -2,9 +2,9 @@ import {
   Alert,
   Box,
   Button,
+  ButtonBase,
   Dialog,
   DialogContent,
-  DialogTitle,
   Divider,
   IconButton,
   TextField,
@@ -13,8 +13,8 @@ import {
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { AuthUser } from '../auth/AuthContext';
 import { useApp } from '../data/store';
-import { c } from '../theme';
-import { Icon } from './ui';
+import { c, fonts, sh } from '../theme';
+import { Icon, LogoBadge } from './ui';
 
 interface GoogleCredentialResponse {
   credential?: string;
@@ -91,22 +91,22 @@ function loadGoogleIdentityScript(): Promise<void> {
 
 function GoogleLogo() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
       <path
-        fill="#4285F4"
-        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"
+        fill="#EA4335"
+        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
       />
       <path
-        fill="#34A853"
-        d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"
+        fill="#4285F4"
+        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
       />
       <path
         fill="#FBBC05"
-        d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.38-2.29V6.61H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.1z"
+        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
       />
       <path
-        fill="#EA4335"
-        d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z"
+        fill="#34A853"
+        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
       />
     </svg>
   );
@@ -140,6 +140,7 @@ export function LoginModal({
       setMostrarAvisoConfig(false);
       setGsiErro('');
       setErroEmail('');
+      setMostrarEmail(false);
       return;
     }
     if (!googleClientId) {
@@ -181,8 +182,8 @@ export function LoginModal({
             theme: 'outline',
             size: 'large',
             text: 'signin_with',
-            shape: 'rectangular',
-            width: Math.min(360, gsiContainerRef.current.offsetWidth || 320),
+            shape: 'pill',
+            width: Math.min(340, gsiContainerRef.current.offsetWidth || 300),
             locale: 'pt-BR',
           });
         }
@@ -229,6 +230,32 @@ export function LoginModal({
     });
   };
 
+  const gbtnSx = {
+    mt: '18px',
+    width: '100%',
+    minHeight: 52,
+    borderRadius: '26px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '12px',
+    fontFamily: fonts.body,
+    fontWeight: 700,
+    fontSize: 16,
+    color: '#3c4043',
+    background: 'linear-gradient(180deg, #fff, #f4f4f2)',
+    border: '1px solid #dadce0',
+    boxShadow: '0 1px 0 #fff inset, 0 2px 0 rgba(60,64,67,.15), 0 6px 10px rgba(60,64,67,.15)',
+    transition: 'transform .08s, box-shadow .08s',
+    '&:hover': {
+      background: 'linear-gradient(180deg, #fff, #f8f8f6)',
+    },
+    '&:active': {
+      transform: 'translateY(3px)',
+      boxShadow: sh.pressed,
+    },
+  } as const;
+
   return (
     <Dialog
       open={open}
@@ -239,30 +266,60 @@ export function LoginModal({
       slotProps={{
         paper: {
           sx: {
-            borderRadius: '22px',
-            p: { xs: 0.5, sm: 1 },
+            position: 'relative',
+            borderRadius: '24px',
+            p: '26px 22px 20px',
+            textAlign: 'center',
+            background: 'linear-gradient(180deg, #fffefa, #f6f1e2)',
+            boxShadow: `inset 0 2px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.6), 0 0 0 1px rgba(13,42,92,.25), ${sh.float}`,
           },
         },
       }}
     >
-      <DialogTitle
-        id="login-modal-title"
+      <IconButton
+        onClick={onClose}
+        aria-label="Fechar login"
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          pb: 1,
+          position: 'absolute',
+          right: 12,
+          top: 12,
+          width: 44,
+          height: 44,
+          borderRadius: '50%',
+          color: c.navy,
+          background: 'linear-gradient(180deg, #ffffff, #f0ecdf)',
+          boxShadow: sh.raised,
+          '&:active': {
+            transform: 'translateY(3px)',
+            boxShadow: sh.pressed,
+          },
         }}
       >
-        <span>Entrar no Oferta do Bairro</span>
-        <IconButton onClick={onClose} aria-label="Fechar login" sx={{ color: c.cinza }}>
-          <Icon name="x" size={22} />
-        </IconButton>
-      </DialogTitle>
+        <Icon name="x" size={18} color={c.navy} />
+      </IconButton>
 
-      <DialogContent sx={{ pt: '4px !important' }}>
-        <Typography sx={{ fontSize: 17, color: c.cinza, mb: 2 }}>
-          {reason || 'Entre rapidinho para continuar e aproveitar todos os recursos da comunidade.'}
+      <DialogContent sx={{ p: 0, overflow: 'visible' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'center', mb: '12px' }}>
+          <LogoBadge size={64} fontSize={24} />
+        </Box>
+
+        <Typography
+          id="login-modal-title"
+          component="h2"
+          sx={{
+            fontFamily: fonts.title,
+            fontWeight: 800,
+            fontSize: 23,
+            lineHeight: 1.05,
+            color: c.navy,
+            textShadow: '0 1px 0 #fff',
+          }}
+        >
+          Entre para salvar sua lista
+        </Typography>
+
+        <Typography sx={{ fontSize: 14.5, color: '#4a5570', mt: '8px', lineHeight: 1.35, fontWeight: 700 }}>
+          {reason || 'Guarde suas ofertas e confirme preços com os vizinhos.'}
         </Typography>
 
         {/* Prioridade: Login social com Google */}
@@ -272,66 +329,43 @@ export function LoginModal({
               ref={gsiContainerRef}
               sx={{
                 width: '100%',
+                mt: '18px',
                 display: gsiPronto ? 'flex' : 'none',
                 justifyContent: 'center',
                 minHeight: 48,
               }}
             />
             {!gsiPronto && (
-              <Button
-                fullWidth
-                variant="outlined"
-                onClick={handleGoogleFallbackClick}
-                startIcon={<GoogleLogo />}
-                sx={{
-                  minHeight: 60,
-                  fontSize: 19,
-                  fontWeight: 700,
-                  bgcolor: '#fff',
-                  color: c.grafite,
-                  border: `2px solid ${c.borda}`,
-                  '&:hover': { bgcolor: c.azulClaro, borderColor: c.azul },
-                }}
-              >
-                Entrar com Google
-              </Button>
+              <ButtonBase onClick={handleGoogleFallbackClick} sx={gbtnSx}>
+                <GoogleLogo />
+                <span>Entrar com Google</span>
+              </ButtonBase>
             )}
           </Box>
         ) : (
           <Box>
-            <Button
-              fullWidth
-              variant="outlined"
-              onClick={handleGoogleFallbackClick}
-              startIcon={<GoogleLogo />}
-              sx={{
-                minHeight: 60,
-                fontSize: 19,
-                fontWeight: 700,
-                bgcolor: '#fff',
-                color: c.grafite,
-                border: `2px solid ${c.borda}`,
-                '&:hover': { bgcolor: c.azulClaro, borderColor: c.azul },
-              }}
-            >
-              Entrar com Google
-            </Button>
-            <Alert
-              severity={mostrarAvisoConfig ? 'warning' : 'info'}
-              sx={{ mt: 1.25, borderRadius: '14px', fontSize: 15, alignItems: 'center' }}
-            >
-              Login em configuração — o acesso com Google será ativado em breve. Você já pode entrar com e-mail abaixo.
-            </Alert>
+            <ButtonBase onClick={handleGoogleFallbackClick} sx={gbtnSx}>
+              <GoogleLogo />
+              <span>Entrar com Google</span>
+            </ButtonBase>
+            {mostrarAvisoConfig && (
+              <Alert
+                severity="info"
+                sx={{ mt: 1.5, borderRadius: '14px', fontSize: 13.5, textAlign: 'left', alignItems: 'center' }}
+              >
+                Login com Google em configuração — você já pode entrar com e-mail abaixo.
+              </Alert>
+            )}
           </Box>
         )}
 
         {gsiErro && (
-          <Alert severity="warning" sx={{ mt: 1.25, borderRadius: '14px', fontSize: 15 }}>
+          <Alert severity="warning" sx={{ mt: 1.5, borderRadius: '14px', fontSize: 13.5, textAlign: 'left' }}>
             {gsiErro}
           </Alert>
         )}
 
-        <Divider sx={{ my: 2.25, color: c.cinza, fontSize: 15 }}>ou</Divider>
+        <Divider sx={{ my: 1.75, color: c.muted, fontSize: 13, fontWeight: 700 }}>ou</Divider>
 
         {/* Opção secundária: E-mail */}
         {!mostrarEmail ? (
@@ -340,12 +374,12 @@ export function LoginModal({
             variant="outlined"
             size="compact"
             onClick={() => setMostrarEmail(true)}
-            sx={{ fontSize: 17 }}
+            sx={{ fontSize: 15 }}
           >
             Entrar com e-mail
           </Button>
         ) : (
-          <Box component="form" onSubmit={handleEmailSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+          <Box component="form" onSubmit={handleEmailSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, textAlign: 'left' }}>
             <TextField
               label="Seu e-mail"
               type="email"
@@ -373,6 +407,28 @@ export function LoginModal({
             </Button>
           </Box>
         )}
+
+        <Box sx={{ mt: '10px' }}>
+          <ButtonBase
+            onClick={onClose}
+            sx={{
+              minHeight: 44,
+              px: 2,
+              borderRadius: '12px',
+              fontSize: 14.5,
+              fontWeight: 800,
+              color: c.navy,
+              textDecoration: 'underline',
+              textUnderlineOffset: '3px',
+            }}
+          >
+            Agora não
+          </ButtonBase>
+        </Box>
+
+        <Typography sx={{ mt: '6px', fontSize: 11.5, color: '#7b8498', lineHeight: 1.35, fontWeight: 700 }}>
+          Ao entrar, você concorda com os Termos de uso e a Política de privacidade.
+        </Typography>
       </DialogContent>
     </Dialog>
   );

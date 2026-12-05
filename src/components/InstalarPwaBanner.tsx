@@ -1,7 +1,7 @@
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Icon } from './ui';
-import { c } from '../theme';
+import { c, sh } from '../theme';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -154,8 +154,9 @@ export function InstalarPwaBanner({ modo = 'banner' }: { modo?: 'banner' | 'perf
           mb: '12px',
           p: '14px',
           borderRadius: '18px',
-          bgcolor: c.laranjaClaro,
-          border: `2px solid ${c.laranja}`,
+          background: `linear-gradient(180deg, #fff8eb, ${c.paper2})`,
+          boxShadow: sh.card,
+          border: `1.5px solid rgba(247, 134, 30, 0.45)`,
           display: 'flex',
           flexDirection: 'column',
           gap: '10px',

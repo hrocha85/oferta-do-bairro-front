@@ -1,14 +1,14 @@
-import { Box, Button, ButtonBase, Card, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
 import { brl, distancia } from '../data/util';
-import { c } from '../theme';
-import { Art, FotoOferta, Icon, Preco } from './ui';
+import { c, fonts, sh } from '../theme';
+import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 
-/** Cartão de oferta da Home: foto com selo, preço grande e botão Valeu! (Joinha) */
+/** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
 export function CartaoOferta({ o }: { o: Oferta }) {
   const { mercado, e, toggleJoinha, confirmacoes } = useApp();
   const { distanciaEfetiva } = useGeolocalizacao();
@@ -18,25 +18,164 @@ export function CartaoOferta({ o }: { o: Oferta }) {
   const dei = !!e.joinhas[o.id];
   const n = confirmacoes(o);
   const distM = m ? distanciaEfetiva(m) : 0;
+  const temDesconto = o.mediaBairro > o.preco + 0.009;
+  const pct = temDesconto ? Math.round(((o.mediaBairro - o.preco) / o.mediaBairro) * 100) : 0;
+
   return (
-    <Card sx={{ p: '12px' }}>
-      <ButtonBase onClick={() => requireAuth(() => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ display: 'flex', gap: '12px', width: '100%', justifyContent: 'flex-start', textAlign: 'left', borderRadius: '12px', fontFamily: 'inherit', alignItems: 'flex-start' }} aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}>
-        <FotoOferta o={o} w={128} h={104} artW={74} />
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>
-          <Preco v={brl(o.preco)} size={32} sx={{ my: '3px' }} />
-          <Typography sx={{ fontSize: 17, color: c.cinza }}>{m?.nomeCurto} · {distancia(distM)}</Typography>
-        </Box>
-      </ButtonBase>
-      <Box sx={{ display: 'flex', gap: '10px', mt: '10px', alignItems: 'center' }}>
-        <Button color="success" size="compact" sx={{ flex: 1.3, px: '8px', whiteSpace: 'nowrap', ...(dei && { bgcolor: c.verdeClaro, color: c.verde, border: `2.5px solid ${c.verde}`, '&:hover': { bgcolor: c.verdeClaro } }) }}
-          aria-pressed={dei} onClick={() => toggleJoinha(o)} startIcon={dei ? <Icon name="check" size={24} /> : <Art name="thumbs" w={24} />}>
-          {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
-        </Button>
-        <Box sx={{ flex: 1, fontSize: 16, lineHeight: 1.15, color: c.verde, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <Icon name="check" size={22} /> {n} {n === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'}
+    <Box className="skeuo-ticket">
+      <Box className="skeuo-ticket-body" sx={{ '--ny': '114px' } as Record<string, string>}>
+        {/* Parte amarela: etiqueta de preço */}
+        <ButtonBase
+          className="skeuo-tag"
+          onClick={() => requireAuth(() => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')}
+          aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
+          sx={{
+            width: '100%',
+            height: 114,
+            px: '12px',
+            pt: '12px',
+            pb: '10px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+            textAlign: 'left',
+            gap: '12px',
+            fontFamily: 'inherit',
+          }}
+        >
+          <span className="skeuo-hole" aria-hidden="true" />
+          <FotoOferta o={o} w={88} h={84} artW={62} />
+          <Box sx={{ flex: 1, minWidth: 0, pr: '14px' }}>
+            <Typography
+              sx={{
+                fontFamily: fonts.title,
+                fontWeight: 700,
+                fontSize: 17,
+                color: c.ink,
+                lineHeight: 1.08,
+                mt: '1px',
+                textShadow: '0 1px 0 rgba(255,255,255,.5)',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
+              {o.nome}
+            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '10px', mt: '4px', flexWrap: 'wrap' }}>
+              <PrecoTag valor={o.preco} />
+              {temDesconto && (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px' }}>
+                  <Box
+                    component="s"
+                    sx={{
+                      fontSize: 12.5,
+                      fontWeight: 800,
+                      color: c.red,
+                      textDecorationThickness: '2px',
+                      lineHeight: 1.1,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    de {brl(o.mediaBairro)}
+                  </Box>
+                  {pct > 0 && (
+                    <Box
+                      component="span"
+                      sx={{
+                        display: 'inline-block',
+                        alignSelf: 'flex-start',
+                        bgcolor: c.red,
+                        color: '#fff',
+                        fontSize: 11,
+                        fontWeight: 800,
+                        px: '6px',
+                        py: '2px',
+                        borderRadius: '6px',
+                        lineHeight: 1.1,
+                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.4), 0 1px 1px rgba(0,0,0,.25)',
+                      }}
+                    >
+                      −{pct}%
+                    </Box>
+                  )}
+                </Box>
+              )}
+            </Box>
+          </Box>
+        </ButtonBase>
+
+        {/* Parte inferior creme: mercado, distância, botão Valeu! e confirmações */}
+        <Box className="skeuo-stub" sx={{ px: '12px', pt: '10px', pb: '12px' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 800, fontSize: 13.5, color: c.navy, minWidth: 0 }}>
+              <IconeLoja size={22} />
+              <Box component="span" sx={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {m?.nome ?? m?.nomeCurto}
+              </Box>
+            </Box>
+            <Box
+              component="span"
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                height: 25,
+                px: '9px',
+                borderRadius: '12px',
+                fontSize: 12.5,
+                fontWeight: 800,
+                color: c.navy,
+                flex: 'none',
+                background: 'linear-gradient(180deg, #eef3fb, #d9e4f5)',
+                boxShadow: sh.pill,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Icon name="map" size={13} color={c.navy} />
+              {distancia(distM)}
+            </Box>
+          </Box>
+
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', mt: '9px' }}>
+            <Button
+              color="success"
+              size="compact"
+              aria-pressed={dei}
+              onClick={() => toggleJoinha(o)}
+              startIcon={dei ? <Icon name="check" size={18} color="#fff" /> : <Art name="thumbs" w={20} />}
+              sx={{
+                minHeight: 44,
+                px: '14px',
+                fontSize: 14.5,
+                whiteSpace: 'nowrap',
+                flex: 'none',
+              }}
+            >
+              {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
+            </Button>
+
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                color: c.green,
+                fontWeight: 800,
+                fontSize: 13,
+                lineHeight: 1.15,
+                textAlign: 'left',
+              }}
+            >
+              <Icon name="check" size={18} color={c.green} />
+              <span>
+                {n} {n === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'}
+              </span>
+            </Box>
+          </Box>
         </Box>
       </Box>
-    </Card>
+    </Box>
   );
 }

@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
-import { c } from '../theme';
+import { c, fonts, sh } from '../theme';
 
-const PASSO = { flex: 1, bgcolor: c.azulClaro, borderRadius: { xs: '18px', md: '20px' }, p: { xs: '10px 10px 12px', md: '16px' }, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '4px' } as const;
-const NUM = { width: { xs: 30, md: 34 }, height: { xs: 30, md: 34 }, borderRadius: '50%', bgcolor: c.azul, color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: { xs: 18, md: 20 } } as const;
+const PASSO = { flex: 1, background: `linear-gradient(180deg, #fff, ${c.paper2})`, boxShadow: sh.card, borderRadius: { xs: '18px', md: '20px' }, p: { xs: '12px', md: '16px' }, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '6px' } as const;
+const NUM = { width: { xs: 30, md: 34 }, height: { xs: 30, md: 34 }, borderRadius: '50%', background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`, color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: { xs: 16, md: 18 }, boxShadow: 'inset 0 1px 0 rgba(255,255,255,.5), 0 2px 4px rgba(184,90,5,.3)' } as const;
 
 export default function Onboarding() {
   const { e, set, cat, avisar } = useApp();
@@ -56,7 +56,7 @@ export default function Onboarding() {
           </Button>
 
           <Typography variant="sec" component="h2" sx={{ mt: '14px', mb: '8px', fontSize: 21 }}>
-            Mercados favoritos <Box component="span" sx={{ fontFamily: 'Atkinson Hyperlegible', fontWeight: 400, fontSize: 18, color: c.cinza }}>(opcional, até 3)</Box>
+            Mercados favoritos <Box component="span" sx={{ fontFamily: fonts.body, fontWeight: 600, fontSize: 15, color: c.muted }}>(opcional, até 3)</Box>
           </Typography>
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: { xs: '10px', md: '16px' } }} role="group" aria-label="Mercados favoritos">
             {opcoes.map((m) => {

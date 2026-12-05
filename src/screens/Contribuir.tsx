@@ -8,7 +8,7 @@ import { useApp } from '../data/store';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import type { Categoria, Mercado, Oferta } from '../data/types';
 import { CENTRO_SANTOS, brl } from '../data/util';
-import { c } from '../theme';
+import { c, sh } from '../theme';
 
 /** Reduz a foto para caber no localStorage (lado maior 640 px, JPEG). */
 async function reduzir(file: File): Promise<string> {
@@ -26,7 +26,7 @@ const NUM = (ativo: boolean, feito: boolean) => ({ width: 36, height: 36, border
 
 function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: boolean; feito: boolean; titulo: string; sub?: ReactNode; children?: ReactNode }) {
   return (
-    <Box component="section" aria-current={ativo ? 'step' : undefined} sx={{ border: ativo ? `3px solid ${c.azul}` : `2px solid ${c.borda}`, borderRadius: ativo ? '20px' : '18px', p: '10px 12px', mt: ativo ? '10px' : '8px', bgcolor: '#fff' }}>
+    <Box component="section" aria-current={ativo ? 'step' : undefined} sx={{ border: ativo ? `2px solid ${c.orange}` : 'none', borderRadius: ativo ? '18px' : '16px', p: '12px 14px', mt: ativo ? '12px' : '10px', background: `linear-gradient(180deg, #fff, ${c.paper2})`, boxShadow: sh.card }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: ativo ? '10px' : '12px' }}>
         <Box sx={NUM(ativo, feito)}>{feito ? <Icon name="check" size={22} /> : n}</Box>
         <Box><Typography sx={{ fontWeight: 700, fontSize: ativo ? 20 : 19 }}>{titulo}</Typography>{sub && !ativo && <Typography sx={{ fontSize: 16, color: c.cinza }}>{sub}</Typography>}</Box>

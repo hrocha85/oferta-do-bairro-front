@@ -7,10 +7,10 @@ import { Art, FotoOferta, Icon, Pill, Preco, Voltar } from '../components/ui';
 import { abrirContato, type Acao } from '../components/contato';
 import { useApp } from '../data/store';
 import { brl, distancia } from '../data/util';
-import { c } from '../theme';
+import { c, sh } from '../theme';
 import type { IconName } from '../art/art';
 
-const ACT = { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', border: `2px solid ${c.azul}`, borderRadius: '14px', height: 68, fontWeight: 700, fontSize: 16, color: c.azulNoite, bgcolor: '#fff', fontFamily: 'inherit' } as const;
+const ACT = { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', borderRadius: '14px', minHeight: 64, fontWeight: 800, fontSize: 14.5, color: c.navy, background: 'linear-gradient(180deg, #ffffff, #f0ecdf)', boxShadow: sh.raised, textShadow: '0 1px 0 #fff', fontFamily: 'inherit', transition: 'transform .08s, box-shadow .08s', '&:active': { transform: 'translateY(3px)', boxShadow: sh.pressed } } as const;
 
 export default function Mercado() {
   const { id = '' } = useParams();
@@ -27,7 +27,7 @@ export default function Mercado() {
 
   return (
     <Tela aba="/mapa">
-      <Box sx={{ bgcolor: c.azulClaro, p: { xs: '8px 16px 14px', md: '20px 32px 24px' }, borderBottom: { md: `1.5px solid ${c.borda}` } }}>
+      <Box sx={{ background: `linear-gradient(180deg, #fffcf5, ${c.paper2})`, boxShadow: sh.card, p: { xs: '10px 16px 16px', md: '20px 32px 24px' } }}>
         <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <Voltar fundo="#fff" />
