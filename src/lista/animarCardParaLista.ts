@@ -43,6 +43,9 @@ export function animarCardParaLista(
 ): { duracaoMs: number; cancelar: () => void } {
   const rect = card.getBoundingClientRect();
   const alvoRect = alvo.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0 || alvoRect.width <= 0 || alvoRect.height <= 0) {
+    return { duracaoMs: 0, cancelar: () => {} };
+  }
 
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
