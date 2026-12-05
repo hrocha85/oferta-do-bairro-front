@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "atualizadoEm": "2026-12-05T21:56:10.818Z",
+  "atualizadoEm": "2026-12-05T22:07:48.326Z",
   "porChave": {
     "giovanna-baby::desodorante-roll-on-giovanna-baby-varias-fragrancias-promocional-pack-2x50ml": "desodorante-roll-on",
     "huggies::fralda-descartavel-huggies-maxima-protecao-varios-tamanhos-pacote": "fralda-infantil-pacote",
@@ -95,7 +95,6 @@
     "keep-cooler::bebida-mista-sabores-keep-cooler-275-ml": "cat-bebida",
     "nadir::copo-americano-2010-nadir-190-ml": "produto-generico",
     "guarana-antarctica::refrigerante-original-ou-zero-acucar-guarana-antarctica-lata-350-ml": "refrigerante-lata-350ml",
-    "skol::cerveja-skol-lata-269-ml": "cerveja-lata",
     "baly::bebida-energetica-sabores-baly-lata-473-ml": "cat-bebida",
     "bauducco::biscoito-cookies-bauducco-varios-sabores-pacote-96g": "confeito-pacote",
     "smirnoff::smirnoff-ice-red-lata-269-ml": "cat-mercearia",
@@ -184,7 +183,6 @@
     "marinex-vedda::conjunto-de-potes-de-vidro-quadrados-marinex-vedda-kit-2-potes": "produto-generico",
     "melitta::filtro-de-papel-102-103-aroma-max-melitta-30-un": "produto-generico",
     "ovos-brancos-bandeja-20-un": "ovo-cartela",
-    "varandas::cesta-de-natal-ouro-21-itens-varandas": "cesta-natal",
     "heineken::cerveja-heineken-lager-lata-350-ml": "cerveja-lata",
     "tommy::panettone-tommy-com-gotas-de-chocolate-400-g": "panettone-caixa",
     "sbp::repelente-eletrico-liquido-45-noites-tipos-sbp-caixeta-1-aparelho-1-refil-32-9-ml": "aparelho-barbear-descartavel",
@@ -208,7 +206,6 @@
     "garibaldi::suco-de-uva-garibaldi-integral-branco-integral-tinto-garrafa-1-5l": "suco-pet",
     "nescau::achocolatado-em-po-nescau-pacote-2-01kg": "refrigerante-lata-350ml",
     "brilhante::lava-roupas-liquido-limpeza-total-refil-brilhante-refil-900-ml": "lava-roupas-liquido-frasco",
-    "varandas::cesta-de-natal-prata-18-itens-varandas": "cesta-natal",
     "pilao::cafe-soluvel-pilao-sache-40g": "cafe-soluvel-frasco",
     "seara::lasanha-bolonhesa-protein-seara-350-g": "whey-pote",
     "pitu::aguardente-pitu-965-ml": "cat-bebida",
@@ -249,11 +246,13 @@
     "heineken::cerveja-ultimate-sem-gluten-heineken-lata-350-ml": "cerveja-lata",
     "dai::alho-triturado-dai-200-g": "produto-generico",
     "mococa::mistura-de-creme-de-leite-mococa-tp-200-g": "leite-uht-1l",
+    "ameixa-seca-sem-caroco-100-g": "produto-generico",
     "above::sabonete-extreme-black-cream-original-above-pack-6x75-g": "sabonete-barra",
     "sanol::tapete-higienico-dog-sanol-30-un": "racao-cachorro-pacote",
     "panco::rosquinha-de-coco-panco-500-g": "produto-generico",
     "itaipava::cerveja-itaipava-lata-269-ml": "cerveja-lata",
     "melitta::cafe-melitta-sabor-da-fazenda-vacuo-almofada-caixeta-500g": "cafe-torra-moida-pacote",
+    "skol::cerveja-skol-lata-269-ml": "cerveja-lata",
     "nestle::cereal-matinal-nestle-varios-sabores-sache-120g": "produto-generico",
     "sorriso::creme-dental-sorriso-70-g": "produto-generico",
     "namorado::arroz-branco-longo-fino-tipo-1-namorado-pacote-5-kg": "arroz-pacote-1kg",
@@ -393,7 +392,6 @@
     "aurora::batata-pre-frita-aurora-congelada-pacote-2kg": "cat-hortifruti",
     "hot-cracker::biscoito-recheado-hot-cracker-sabores-100-g": "biscoito-recheado-pacote",
     "perdigao::linguica-tipo-calabresa-perdigao-400-g": "linguica-calabresa",
-    "varandas::cesta-de-natal-diamante-15-itens-varandas": "cesta-natal",
     "rancheiro::biscoito-rancheiro-maizena-pacote-300g": "confeito-pacote",
     "cepera::ketchup-molho-de-mostarda-cepera-tradicional-pet-1-010kg": "ketchup-squeeze",
     "quero::maionese-quero-pet-495g": "maionese-pote",
@@ -430,7 +428,6 @@
     "bauducco::pao-de-mel-bauducco-180-g": "produto-generico",
     "intimus::absorvente-em-gel-intimus-seca-suave-com-abas-pacote-42-unidades": "absorvente-pacote",
     "qualita::ave-natalina-congelada-qualita-kg": "cat-congelado",
-    "ameixa-seca-sem-caroco-100-g": "produto-generico",
     "omo::lava-roupas-em-po-lavanderia-profissional-omo-pacote-5-6-kg": "lava-roupas-liquido-frasco",
     "yai::cha-verde-varios-sabores-yai-tp-1-l": "cha-caixa",
     "garibaldi::espumante-vero-varios-tipos-garibaldi-garrafa-750-ml": "espumante-garrafa",
@@ -500,7 +497,6 @@
     "marilan::biscoito-tortinhas-marilan-varios-sabores-pacote-140g": "confeito-pacote",
     "wienbier-55::cerveja-wienbier-55-lata-350-ml": "cerveja-lata",
     "cheiro-verde-maco": "produto-generico",
-    "varandas::cesta-de-natal-bronze-11-itens-varandas": "cesta-natal",
     "seara::coxinha-da-asa-de-frango-congelada-seara-pacote-1-kg": "coxinha-congelada",
     "colgate-plax::antisseptico-bucal-colgate-plax-500-ml": "produto-generico",
     "amelia::chantilly-chanty-mix-amelia-1-l": "produto-generico",
@@ -577,7 +573,6 @@
     "ovos-brancos-extra-bandeja-20-un": "ovo-cartela",
     "listerine::enxaguante-bucal-fragrancias-listerine-frasco-500-ml": "cat-bebida",
     "stella-d-oro::milho-verde-stella-d-oro-lata-170-g-peso-drenado": "milho-verde-lata",
-    "varandas::cesta-de-natal-cristal-5-itens-varandas": "cesta-natal",
     "sadia::linguica-toscana-resfriada-sadia-kg": "linguica-toscana",
     "peito-de-frango-sem-osso-e-sem-pele-kg": "peito-frango-pacote",
     "salsaretti::passata-rustica-salsaretti-vidro-680-g": "produto-generico",
@@ -644,16 +639,19 @@
     "ameixa-bandeja-unidade": "produto-generico",
     "ameixa-s-caroco-kg": "produto-generico",
     "aperitivo-de-frios-kg": "produto-generico",
+    "arroz-camil-t1-2k-unidade": "arroz-pacote-1kg",
     "az-rivoli-verde-c-caroco-doy-pack-200g-unidade": "produto-generico",
     "batata-bolinha-kg": "batata",
     "beb-lacta-nesquik-unidade": "produto-generico",
     "bebida-lactea-piracanjuba-zero-unidade": "cat-bebida",
     "bisc-bauducco-cookies-96g-unidade": "confeito-pacote",
     "biscoito-tucs-din-bacon-100g-unidade": "bacon-pacote",
+    "bolo-panco-coco-300g-unidade": "produto-generico",
     "bombom-lacta-favoritos-250-6g-unidade": "chocolate-barra",
     "brocolis-ninja-bandeja-180g-unidade": "produto-generico",
     "cafe-com-aromas-unidade": "cafe-torra-moida-pacote",
     "caldo-po-sazon-bacon-32-5g-unidade": "bacon-pacote",
+    "capeletti-carne-massa-leve-400-unidade": "cat-acougue",
     "capeletti-com-recheio-de-frango-unidade": "cat-acougue",
     "capeletti-recheado-com-queijo-m-unidade": "produto-generico",
     "cerv-heineken-lt-zero-alcool-350ml-unidade": "produto-generico",
@@ -661,6 +659,7 @@
     "choc-nestle-duo-80g-unidade": "produto-generico",
     "chocolate-hersheys-77g-unidade": "chocolate-barra",
     "copa-sadia-100-g-unidade": "produto-generico",
+    "costela-suina-fresca-kg": "costela-pacote",
     "couve-flor-250g-unidade": "produto-generico",
     "cream-cheese-polenghi-light-150-unidade": "produto-generico",
     "creme-ricota-galbani-200g-unidade": "produto-generico",
@@ -675,31 +674,42 @@
     "iog-batavo-pense-zero-pedacos-morango-450g-unidade": "produto-generico",
     "iog-molico-polpa-morango-360g-unidade": "polpa-frutas-congelada",
     "iog-nestle-chamyto-go-unidade": "produto-generico",
+    "iogurte-natural-fazenda-coco-170g-unidade": "iogurte-pote",
     "iogurte-nestle-laranja-cenoura-mel-160g-unidade": "laranja",
     "kit-yakissoba-350g-unidade": "produto-generico",
     "leite-ferm-bob-esponja-morango-6x80g-unidade": "leite-po-pacote",
     "lentilha-tipo-1-camil-pacote-50-unidade": "produto-generico",
+    "maionese-hellmanns-tradicional-500g-unidade": "maionese-pote",
     "melancia-bola-und-unidade": "produto-generico",
     "milho-verde-bandeja-700g-unidade": "milho-verde-lata",
+    "miolo-alcatra-kg": "produto-generico",
     "mist-bolo-dna-benta-fu-unidade": "produto-generico",
+    "molho-tom-heinz-trad-300g-unidade": "produto-generico",
     "morango-bandeja-200g-unidade": "produto-generico",
     "nissin-88g-carne-unidade": "cat-acougue",
     "oig-nestle-natural-mel-160g-unidade": "produto-generico",
     "pao-panco-forma-500g-unidade": "pao-forma-pacote",
     "peito-frango-embutido-sadia-kg": "peito-frango-pacote",
+    "peito-frango-s-osso-kg": "peito-frango-pacote",
     "pepino-kg": "produto-generico",
     "pessego-nacional-kg": "produto-generico",
     "pipoca-micro-kisabor-bacon-100g-unidade": "bacon-pacote",
+    "pizza-colosso-unidade": "pizza-congelada",
     "po-gelatina-oetker-amora-20g-unidade": "gelatina-po-sachet",
     "presunto-de-file-mignon-fatiado-sadia-180g-unidade": "presunto-fatiado",
     "presunto-magro-perdigao-fat-kg": "presunto-fatiado",
+    "pudim-leite-batavo-200g-unidade": "pudim-po-caixa",
     "qjo-mussarela-ralada-kg": "produto-generico",
     "qjo-reino-piracanjuba-pedaco-200g-unidade": "produto-generico",
+    "queijo-minas-frescal-serramar-kg": "queijo-mussarela-peca",
     "racao-whiskas-peixe-500g-unidade": "racao-gato-pacote",
     "refr-po-tang-manga-18g-unidade": "produto-generico",
+    "refresco-acai-guaraviton-500ml-unidade": "produto-generico",
     "refri-pepsi-600ml-unidade": "produto-generico",
+    "refrigerante-guarana-antarctica-2l-unidade": "cat-bebida",
+    "refrigerante-guarana-antarctica-zero-2l-unidade": "cat-bebida",
     "req-galbani-cremoso-190g-unidade": "produto-generico",
-    "sab-lux-botanicals-flor-de-lotus-85g-unidade": "produto-generico",
+    "requeijao-paulista-tradicional-180g-unidade": "requeijao-pote",
     "salame-perdigao-kg": "produto-generico",
     "sazon-alho-unidade": "produto-generico",
     "sorvete-nestle-moca-trio-1-5l-unidade": "sorvete-pote",
@@ -708,182 +718,21 @@
     "temp-sazon-massas-60g-unidade": "produto-generico",
     "tempero-sazon-saladas6-unidade": "produto-generico",
     "uva-s-semente-thompson-500g-unidade": "produto-generico",
+    "vinho-di-bartolo-tinto-suave-750ml-unidade": "vinho-tinto-garrafa",
     "yoki-farofa-unidade": "produto-generico"
   },
   "tipos": {
-    "absorvente-pacote": {
-      "nome": "Absorvente",
-      "descricaoPrompt": "feminine pads pack slim, no text",
-      "categoria": "higiene",
-      "quantidadeProdutos": 3
-    },
-    "acucar-pacote-1kg": {
-      "nome": "Açúcar pacote 1 kg",
-      "descricaoPrompt": "sugar bag one kilo white panel",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 3
-    },
-    "agua-mineral-pet-15l": {
-      "nome": "Água mineral PET 1,5 L",
-      "descricaoPrompt": "clear water bottle 1.5L with simple cap, no label text",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 1
-    },
-    "alface": {
-      "nome": "Alface",
-      "descricaoPrompt": "fresh lettuce head, produce section, unbranded",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 2
-    },
-    "alvejante-pouch": {
-      "nome": "Alvejante pouch",
-      "descricaoPrompt": "bleach or stain remover stand pouch",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 1
-    },
-    "amaciante-frasco": {
-      "nome": "Amaciante",
-      "descricaoPrompt": "fabric softener bottle pastel unbranded",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 6
-    },
-    "aparelho-barbear-descartavel": {
-      "nome": "Aparelho de barbear",
-      "descricaoPrompt": "disposable razors pack card, generic",
-      "categoria": "higiene",
-      "quantidadeProdutos": 3
-    },
-    "apresuntado-fatiado": {
-      "nome": "Apresuntado fatiado",
-      "descricaoPrompt": "ham product slices pack, unbranded",
-      "categoria": "frios",
-      "quantidadeProdutos": 8
-    },
-    "arroz-pacote-1kg": {
-      "nome": "Arroz pacote 1 kg",
-      "descricaoPrompt": "rice bag one kilo generic",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 3
-    },
-    "atum-lata": {
-      "nome": "Atum lata",
-      "descricaoPrompt": "tuna fish can short round, no label",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "azeite-vidro": {
-      "nome": "Azeite vidro",
-      "descricaoPrompt": "olive oil glass bottle dark, plain label",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 4
-    },
-    "bacon-pacote": {
-      "nome": "Bacon",
-      "descricaoPrompt": "bacon strips in generic vacuum pack, no logo",
-      "categoria": "acougue",
-      "quantidadeProdutos": 5
-    },
-    "batata": {
-      "nome": "Batata",
-      "descricaoPrompt": "raw potatoes in a small heap, unbranded produce",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 3
-    },
-    "biscoito-cream-cracker-pacote": {
-      "nome": "Biscoito cream cracker",
-      "descricaoPrompt": "saltine style crackers wrapped stack",
-      "categoria": "doces",
-      "quantidadeProdutos": 2
-    },
-    "biscoito-recheado-pacote": {
-      "nome": "Biscoito recheado",
-      "descricaoPrompt": "sandwich cookies with cream filling in plain plastic tray bag",
-      "categoria": "doces",
-      "quantidadeProdutos": 5
-    },
-    "biscoito-wafer-pacote": {
-      "nome": "Biscoito wafer",
-      "descricaoPrompt": "wafer cookies pack long slim, no branding",
-      "categoria": "doces",
-      "quantidadeProdutos": 2
-    },
-    "cachaca-garrafa": {
-      "nome": "Cachaça garrafa",
-      "descricaoPrompt": "cachaca bottle traditional, no readable text",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 7
-    },
-    "cafe-capsula": {
-      "nome": "Cápsula de café",
-      "descricaoPrompt": "coffee capsules in generic blister pack",
-      "categoria": "cafe",
-      "quantidadeProdutos": 1
-    },
-    "cafe-soluvel-frasco": {
-      "nome": "Café solúvel frasco",
-      "descricaoPrompt": "instant coffee glass jar with plain cap",
-      "categoria": "cafe",
-      "quantidadeProdutos": 2
-    },
-    "cafe-torra-moida-pacote": {
-      "nome": "Café torrado moído",
-      "descricaoPrompt": "ground coffee vacuum brick bag, no brand",
-      "categoria": "cafe",
-      "quantidadeProdutos": 7
-    },
-    "camarão-congelado": {
-      "nome": "Camarão congelado",
-      "descricaoPrompt": "frozen shrimp in unbranded plastic bag",
-      "categoria": "congelados",
-      "quantidadeProdutos": 3
-    },
-    "carne-moida-pacote": {
-      "nome": "Carne moída pacote",
-      "descricaoPrompt": "unbranded vacuum tray of ground beef in supermarket wrap",
-      "categoria": "acougue",
-      "quantidadeProdutos": 1
-    },
-    "cat-acougue": {
-      "nome": "Produto açougue genérico",
-      "descricaoPrompt": "raw meat tray generic butcher",
-      "categoria": "acougue",
-      "quantidadeProdutos": 23
+    "produto-generico": {
+      "nome": "Produto genérico",
+      "descricaoPrompt": "generic grocery product pack with blank label",
+      "categoria": "outros",
+      "quantidadeProdutos": 188
     },
     "cat-bebida": {
       "nome": "Bebida genérica",
       "descricaoPrompt": "generic beverage bottle on shelf",
       "categoria": "bebidas",
-      "quantidadeProdutos": 34
-    },
-    "cat-congelado": {
-      "nome": "Congelado genérico",
-      "descricaoPrompt": "frozen food box with frost effect plain",
-      "categoria": "congelados",
-      "quantidadeProdutos": 13
-    },
-    "cat-hortifruti": {
-      "nome": "Produto hortifrúti genérico",
-      "descricaoPrompt": "mixed fresh produce items unbranded",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 8
-    },
-    "cat-limpeza": {
-      "nome": "Limpeza genérica",
-      "descricaoPrompt": "household cleaner bottle generic",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 1
-    },
-    "cat-mercearia": {
-      "nome": "Mercearia genérica",
-      "descricaoPrompt": "pantry grocery pouch bag plain",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 4
-    },
-    "cebola": {
-      "nome": "Cebola",
-      "descricaoPrompt": "yellow onions loose, grocery produce, no labels",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 2
+      "quantidadeProdutos": 36
     },
     "cerveja-lata": {
       "nome": "Cerveja lata",
@@ -891,29 +740,11 @@
       "categoria": "bebidas-alcool",
       "quantidadeProdutos": 28
     },
-    "cerveja-long-neck": {
-      "nome": "Cerveja long neck",
-      "descricaoPrompt": "beer long neck glass bottle brown, no label",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 10
-    },
-    "cesta-natal": {
-      "nome": "Cesta natalina",
-      "descricaoPrompt": "christmas gift basket assorted groceries wrapped cellophane",
-      "categoria": "bazar",
-      "quantidadeProdutos": 7
-    },
-    "cha-caixa": {
-      "nome": "Chá caixa",
-      "descricaoPrompt": "tea beverage carton, generic",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 1
-    },
-    "chocolate-barra": {
-      "nome": "Chocolate barra",
-      "descricaoPrompt": "chocolate bar in foil wrapper plain color",
-      "categoria": "doces",
-      "quantidadeProdutos": 11
+    "cat-acougue": {
+      "nome": "Produto açougue genérico",
+      "descricaoPrompt": "raw meat tray generic butcher",
+      "categoria": "acougue",
+      "quantidadeProdutos": 24
     },
     "confeito-pacote": {
       "nome": "Confeito pacote",
@@ -921,185 +752,11 @@
       "categoria": "doces",
       "quantidadeProdutos": 19
     },
-    "costela-pacote": {
-      "nome": "Costela",
-      "descricaoPrompt": "beef ribs in unbranded butcher tray",
-      "categoria": "acougue",
-      "quantidadeProdutos": 6
-    },
-    "coxinha-congelada": {
-      "nome": "Salgado congelado",
-      "descricaoPrompt": "frozen savory snacks bag croquettes",
+    "cat-congelado": {
+      "nome": "Congelado genérico",
+      "descricaoPrompt": "frozen food box with frost effect plain",
       "categoria": "congelados",
-      "quantidadeProdutos": 3
-    },
-    "desinfetante-frasco": {
-      "nome": "Desinfetante",
-      "descricaoPrompt": "disinfectant bottle with label area empty",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 3
-    },
-    "desodorante-aerossol": {
-      "nome": "Desodorante aerossol",
-      "descricaoPrompt": "aerosol deodorant can tall, no logo",
-      "categoria": "higiene",
-      "quantidadeProdutos": 5
-    },
-    "desodorante-roll-on": {
-      "nome": "Desodorante roll-on",
-      "descricaoPrompt": "roll on deodorant small bottle spherical head",
-      "categoria": "higiene",
-      "quantidadeProdutos": 3
-    },
-    "desodorante-stick": {
-      "nome": "Desodorante stick",
-      "descricaoPrompt": "stick deodorant tube twist up generic",
-      "categoria": "higiene",
-      "quantidadeProdutos": 2
-    },
-    "detergente-liquido-frasco": {
-      "nome": "Detergente líquido",
-      "descricaoPrompt": "dish soap bottle with pump plain",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 1
-    },
-    "detergente-po-caixa": {
-      "nome": "Detergente em pó",
-      "descricaoPrompt": "laundry powder box large with handle blank",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 1
-    },
-    "empanado-congelado": {
-      "nome": "Empanado congelado",
-      "descricaoPrompt": "breaded chicken product bag frozen",
-      "categoria": "congelados",
-      "quantidadeProdutos": 3
-    },
-    "energetico-lata": {
-      "nome": "Energético lata",
-      "descricaoPrompt": "energy drink slim can, no logo",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 1
-    },
-    "energetico-pet": {
-      "nome": "Energético PET",
-      "descricaoPrompt": "energy drink plastic bottle, unbranded",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 2
-    },
-    "ervilha-lata": {
-      "nome": "Ervilha lata",
-      "descricaoPrompt": "peas canned food tin plain",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "escova-dental": {
-      "nome": "Escova dental",
-      "descricaoPrompt": "toothbrush in clear blister simple colors",
-      "categoria": "higiene",
-      "quantidadeProdutos": 1
-    },
-    "espumante-garrafa": {
-      "nome": "Espumante garrafa",
-      "descricaoPrompt": "sparkling wine bottle with foil neck, generic",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 3
-    },
-    "extrato-tomate-lata": {
-      "nome": "Extrato de tomate",
-      "descricaoPrompt": "tomato paste small can or tube generic",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "farinha-trigo-pacote": {
-      "nome": "Farinha de trigo",
-      "descricaoPrompt": "wheat flour paper bag small, unbranded",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 3
-    },
-    "feijao-pacote-1kg": {
-      "nome": "Feijão pacote 1 kg",
-      "descricaoPrompt": "dry beans plastic bag 1kg, no text",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "file-frango-pacote": {
-      "nome": "Filé de frango",
-      "descricaoPrompt": "chicken fillets in unbranded foam tray with film",
-      "categoria": "acougue",
-      "quantidadeProdutos": 3
-    },
-    "fralda-infantil-pacote": {
-      "nome": "Fralda infantil",
-      "descricaoPrompt": "diapers jumbo bag with count on plain sticker area",
-      "categoria": "higiene",
-      "quantidadeProdutos": 5
-    },
-    "gelatina-po-sachet": {
-      "nome": "Gelatina pó",
-      "descricaoPrompt": "powder dessert sachet small, generic colors",
-      "categoria": "doces",
-      "quantidadeProdutos": 1
-    },
-    "gin-garrafa": {
-      "nome": "Gin garrafa",
-      "descricaoPrompt": "gin bottle with plain label panel",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 1
-    },
-    "hamburguer-congelado": {
-      "nome": "Hambúrguer congelado",
-      "descricaoPrompt": "frozen beef patties stack in box",
-      "categoria": "congelados",
-      "quantidadeProdutos": 6
-    },
-    "inseticida-aerossol": {
-      "nome": "Inseticida aerossol",
-      "descricaoPrompt": "insecticide aerosol can with plain shield graphic",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 2
-    },
-    "iogurte-pote": {
-      "nome": "Iogurte pote",
-      "descricaoPrompt": "yogurt cup with foil lid, plain",
-      "categoria": "laticinios",
-      "quantidadeProdutos": 4
-    },
-    "isotonico-pet": {
-      "nome": "Isotônico PET",
-      "descricaoPrompt": "sports drink bottle, no text",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 2
-    },
-    "ketchup-squeeze": {
-      "nome": "Ketchup squeeze",
-      "descricaoPrompt": "ketchup upside down bottle, no logo",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 4
-    },
-    "kit-shampoo-condicionador": {
-      "nome": "Kit shampoo condicionador",
-      "descricaoPrompt": "two hair care bottles bundled, unbranded",
-      "categoria": "higiene",
-      "quantidadeProdutos": 4
-    },
-    "laranja": {
-      "nome": "Laranja",
-      "descricaoPrompt": "oranges loose on produce display, no packaging",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 5
-    },
-    "lasanha-congelada": {
-      "nome": "Lasanha congelada",
-      "descricaoPrompt": "frozen lasagna tray in cardboard sleeve blank",
-      "categoria": "congelados",
-      "quantidadeProdutos": 4
-    },
-    "lava-roupas-liquido-bombona": {
-      "nome": "Lava-roupas líquido bombona",
-      "descricaoPrompt": "large liquid detergent jerrycan with tap",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 2
+      "quantidadeProdutos": 13
     },
     "lava-roupas-liquido-frasco": {
       "nome": "Lava-roupas líquido frasco",
@@ -1107,11 +764,53 @@
       "categoria": "limpeza",
       "quantidadeProdutos": 12
     },
-    "leite-po-pacote": {
-      "nome": "Leite em pó pacote",
-      "descricaoPrompt": "powdered milk bag or pouch, no brand",
+    "chocolate-barra": {
+      "nome": "Chocolate barra",
+      "descricaoPrompt": "chocolate bar in foil wrapper plain color",
+      "categoria": "doces",
+      "quantidadeProdutos": 11
+    },
+    "cerveja-long-neck": {
+      "nome": "Cerveja long neck",
+      "descricaoPrompt": "beer long neck glass bottle brown, no label",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 10
+    },
+    "maionese-pote": {
+      "nome": "Maionese",
+      "descricaoPrompt": "mayonnaise jar plastic white, unbranded",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 10
+    },
+    "queijo-mussarela-peca": {
+      "nome": "Queijo mussarela peça",
+      "descricaoPrompt": "mozzarella cheese wheel chunk wrapped, no logo",
+      "categoria": "frios",
+      "quantidadeProdutos": 10
+    },
+    "refrigerante-lata-350ml": {
+      "nome": "Refrigerante lata 350 ml",
+      "descricaoPrompt": "plain aluminum soda can 350ml, no logo or text",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 9
+    },
+    "requeijao-pote": {
+      "nome": "Requeijão",
+      "descricaoPrompt": "cream cheese tub round plastic, generic",
       "categoria": "laticinios",
-      "quantidadeProdutos": 6
+      "quantidadeProdutos": 9
+    },
+    "apresuntado-fatiado": {
+      "nome": "Apresuntado fatiado",
+      "descricaoPrompt": "ham product slices pack, unbranded",
+      "categoria": "frios",
+      "quantidadeProdutos": 8
+    },
+    "cat-hortifruti": {
+      "nome": "Produto hortifrúti genérico",
+      "descricaoPrompt": "mixed fresh produce items unbranded",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 8
     },
     "leite-uht-1l": {
       "nome": "Leite UHT 1 L",
@@ -1119,107 +818,29 @@
       "categoria": "laticinios",
       "quantidadeProdutos": 8
     },
-    "limao": {
-      "nome": "Limão",
-      "descricaoPrompt": "lemons loose, fresh produce, no brand",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 3
+    "sabonete-barra": {
+      "nome": "Sabonete barra",
+      "descricaoPrompt": "bar soap wrapped rectangle pastel wrapper no text",
+      "categoria": "higiene",
+      "quantidadeProdutos": 8
     },
-    "linguica-calabresa": {
-      "nome": "Linguiça calabresa",
-      "descricaoPrompt": "calabresa sausage link coil, unbranded butcher pack",
+    "cachaca-garrafa": {
+      "nome": "Cachaça garrafa",
+      "descricaoPrompt": "cachaca bottle traditional, no readable text",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 7
+    },
+    "cafe-torra-moida-pacote": {
+      "nome": "Café torrado moído",
+      "descricaoPrompt": "ground coffee vacuum brick bag, no brand",
+      "categoria": "cafe",
+      "quantidadeProdutos": 7
+    },
+    "costela-pacote": {
+      "nome": "Costela",
+      "descricaoPrompt": "beef ribs in unbranded butcher tray",
       "categoria": "acougue",
-      "quantidadeProdutos": 3
-    },
-    "linguica-toscana": {
-      "nome": "Linguiça toscana",
-      "descricaoPrompt": "coiled fresh pork sausage toscana style in plain butcher wrap",
-      "categoria": "acougue",
-      "quantidadeProdutos": 5
-    },
-    "maca": {
-      "nome": "Maçã",
-      "descricaoPrompt": "red apples loose, produce, no branding",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 2
-    },
-    "macarrao-instantaneo-copo": {
-      "nome": "Macarrão instantâneo copo",
-      "descricaoPrompt": "instant noodles cup with foil lid, generic",
-      "categoria": "massas",
-      "quantidadeProdutos": 1
-    },
-    "macarrao-pacote-seco": {
-      "nome": "Macarrão seco pacote",
-      "descricaoPrompt": "dry spaghetti plastic package window, no text",
-      "categoria": "massas",
-      "quantidadeProdutos": 1
-    },
-    "maionese-pote": {
-      "nome": "Maionese",
-      "descricaoPrompt": "mayonnaise jar plastic white, unbranded",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 9
-    },
-    "mamao": {
-      "nome": "Mamão",
-      "descricaoPrompt": "papaya fruit whole, unbranded produce",
-      "categoria": "hortifruti",
-      "quantidadeProdutos": 1
-    },
-    "manteiga-pote": {
-      "nome": "Manteiga pote",
-      "descricaoPrompt": "butter tub round with lid, no text",
-      "categoria": "laticinios",
-      "quantidadeProdutos": 4
-    },
-    "margarina-pote": {
-      "nome": "Margarina pote",
-      "descricaoPrompt": "margarine tub plastic, plain label",
-      "categoria": "laticinios",
-      "quantidadeProdutos": 4
-    },
-    "milho-verde-lata": {
-      "nome": "Milho verde lata",
-      "descricaoPrompt": "corn can generic with pull tab",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 5
-    },
-    "molho-tomate-pouch": {
-      "nome": "Molho de tomate pouch",
-      "descricaoPrompt": "tomato sauce stand-up pouch, blank",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 6
-    },
-    "mortadela-peca": {
-      "nome": "Mortadela peça",
-      "descricaoPrompt": "mortadella sausage log vacuum pack",
-      "categoria": "frios",
-      "quantidadeProdutos": 2
-    },
-    "mostarda-pote": {
-      "nome": "Mostarda",
-      "descricaoPrompt": "mustard squeeze bottle yellow, plain",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "multiuso-spray": {
-      "nome": "Limpador multiuso spray",
-      "descricaoPrompt": "all purpose cleaner trigger spray bottle",
-      "categoria": "limpeza",
-      "quantidadeProdutos": 5
-    },
-    "oleo-girassol-pet": {
-      "nome": "Óleo girassol PET",
-      "descricaoPrompt": "sunflower oil bottle generic",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "oleo-soja-pet": {
-      "nome": "Óleo de soja PET",
-      "descricaoPrompt": "soybean oil plastic bottle with handle blank",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 5
+      "quantidadeProdutos": 7
     },
     "ovo-cartela": {
       "nome": "Ovos cartela",
@@ -1233,41 +854,119 @@
       "categoria": "padaria",
       "quantidadeProdutos": 7
     },
-    "pao-forma-pacote": {
-      "nome": "Pão de forma",
-      "descricaoPrompt": "sliced bread loaf in clear bag with tie",
-      "categoria": "padaria",
-      "quantidadeProdutos": 5
-    },
-    "pao-frances-saco": {
-      "nome": "Pão francês saco",
-      "descricaoPrompt": "bag of small french bread rolls paper bag",
-      "categoria": "padaria",
-      "quantidadeProdutos": 2
-    },
     "peito-frango-pacote": {
       "nome": "Peito de frango",
       "descricaoPrompt": "plain tray of chicken breast fillets in clear wrap, no logo",
       "categoria": "acougue",
+      "quantidadeProdutos": 7
+    },
+    "vinho-tinto-garrafa": {
+      "nome": "Vinho tinto garrafa",
+      "descricaoPrompt": "red wine bottle 750ml with plain neck label area",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 7
+    },
+    "amaciante-frasco": {
+      "nome": "Amaciante",
+      "descricaoPrompt": "fabric softener bottle pastel unbranded",
+      "categoria": "limpeza",
       "quantidadeProdutos": 6
     },
-    "picanha-pacote": {
-      "nome": "Picanha",
-      "descricaoPrompt": "picanha beef cut on foam tray with clear film, generic",
-      "categoria": "acougue",
-      "quantidadeProdutos": 1
+    "hamburguer-congelado": {
+      "nome": "Hambúrguer congelado",
+      "descricaoPrompt": "frozen beef patties stack in box",
+      "categoria": "congelados",
+      "quantidadeProdutos": 6
+    },
+    "leite-po-pacote": {
+      "nome": "Leite em pó pacote",
+      "descricaoPrompt": "powdered milk bag or pouch, no brand",
+      "categoria": "laticinios",
+      "quantidadeProdutos": 6
+    },
+    "molho-tomate-pouch": {
+      "nome": "Molho de tomate pouch",
+      "descricaoPrompt": "tomato sauce stand-up pouch, blank",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 6
     },
     "pizza-congelada": {
       "nome": "Pizza congelada",
       "descricaoPrompt": "frozen pizza box round image area blank",
       "categoria": "congelados",
+      "quantidadeProdutos": 6
+    },
+    "suco-pet": {
+      "nome": "Suco PET",
+      "descricaoPrompt": "fruit juice plastic bottle, no readable label",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 6
+    },
+    "bacon-pacote": {
+      "nome": "Bacon",
+      "descricaoPrompt": "bacon strips in generic vacuum pack, no logo",
+      "categoria": "acougue",
       "quantidadeProdutos": 5
     },
-    "polpa-frutas-congelada": {
-      "nome": "Polpa de fruta",
-      "descricaoPrompt": "frozen fruit pulp brick pack plain",
-      "categoria": "congelados",
-      "quantidadeProdutos": 2
+    "biscoito-recheado-pacote": {
+      "nome": "Biscoito recheado",
+      "descricaoPrompt": "sandwich cookies with cream filling in plain plastic tray bag",
+      "categoria": "doces",
+      "quantidadeProdutos": 5
+    },
+    "desodorante-aerossol": {
+      "nome": "Desodorante aerossol",
+      "descricaoPrompt": "aerosol deodorant can tall, no logo",
+      "categoria": "higiene",
+      "quantidadeProdutos": 5
+    },
+    "fralda-infantil-pacote": {
+      "nome": "Fralda infantil",
+      "descricaoPrompt": "diapers jumbo bag with count on plain sticker area",
+      "categoria": "higiene",
+      "quantidadeProdutos": 5
+    },
+    "iogurte-pote": {
+      "nome": "Iogurte pote",
+      "descricaoPrompt": "yogurt cup with foil lid, plain",
+      "categoria": "laticinios",
+      "quantidadeProdutos": 5
+    },
+    "laranja": {
+      "nome": "Laranja",
+      "descricaoPrompt": "oranges loose on produce display, no packaging",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 5
+    },
+    "linguica-toscana": {
+      "nome": "Linguiça toscana",
+      "descricaoPrompt": "coiled fresh pork sausage toscana style in plain butcher wrap",
+      "categoria": "acougue",
+      "quantidadeProdutos": 5
+    },
+    "milho-verde-lata": {
+      "nome": "Milho verde lata",
+      "descricaoPrompt": "corn can generic with pull tab",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 5
+    },
+    "multiuso-spray": {
+      "nome": "Limpador multiuso spray",
+      "descricaoPrompt": "all purpose cleaner trigger spray bottle",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 5
+    },
+    "oleo-soja-pet": {
+      "nome": "Óleo de soja PET",
+      "descricaoPrompt": "soybean oil plastic bottle with handle blank",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 5
+    },
+    "pao-forma-pacote": {
+      "nome": "Pão de forma",
+      "descricaoPrompt": "sliced bread loaf in clear bag with tie",
+      "categoria": "padaria",
+      "quantidadeProdutos": 5
     },
     "presunto-fatiado": {
       "nome": "Presunto fatiado",
@@ -1275,23 +974,419 @@
       "categoria": "frios",
       "quantidadeProdutos": 5
     },
-    "produto-generico": {
-      "nome": "Produto genérico",
-      "descricaoPrompt": "generic grocery product pack with blank label",
-      "categoria": "outros",
-      "quantidadeProdutos": 185
+    "arroz-pacote-1kg": {
+      "nome": "Arroz pacote 1 kg",
+      "descricaoPrompt": "rice bag one kilo generic",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 4
+    },
+    "azeite-vidro": {
+      "nome": "Azeite vidro",
+      "descricaoPrompt": "olive oil glass bottle dark, plain label",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 4
+    },
+    "cat-mercearia": {
+      "nome": "Mercearia genérica",
+      "descricaoPrompt": "pantry grocery pouch bag plain",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 4
+    },
+    "ketchup-squeeze": {
+      "nome": "Ketchup squeeze",
+      "descricaoPrompt": "ketchup upside down bottle, no logo",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 4
+    },
+    "kit-shampoo-condicionador": {
+      "nome": "Kit shampoo condicionador",
+      "descricaoPrompt": "two hair care bottles bundled, unbranded",
+      "categoria": "higiene",
+      "quantidadeProdutos": 4
+    },
+    "lasanha-congelada": {
+      "nome": "Lasanha congelada",
+      "descricaoPrompt": "frozen lasagna tray in cardboard sleeve blank",
+      "categoria": "congelados",
+      "quantidadeProdutos": 4
+    },
+    "manteiga-pote": {
+      "nome": "Manteiga pote",
+      "descricaoPrompt": "butter tub round with lid, no text",
+      "categoria": "laticinios",
+      "quantidadeProdutos": 4
+    },
+    "margarina-pote": {
+      "nome": "Margarina pote",
+      "descricaoPrompt": "margarine tub plastic, plain label",
+      "categoria": "laticinios",
+      "quantidadeProdutos": 4
+    },
+    "vodka-garrafa": {
+      "nome": "Vodka garrafa",
+      "descricaoPrompt": "vodka clear bottle tall, unbranded",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 4
+    },
+    "whisky-garrafa": {
+      "nome": "Whisky garrafa",
+      "descricaoPrompt": "whisky glass bottle square shoulders, blank label",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 4
+    },
+    "absorvente-pacote": {
+      "nome": "Absorvente",
+      "descricaoPrompt": "feminine pads pack slim, no text",
+      "categoria": "higiene",
+      "quantidadeProdutos": 3
+    },
+    "acucar-pacote-1kg": {
+      "nome": "Açúcar pacote 1 kg",
+      "descricaoPrompt": "sugar bag one kilo white panel",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 3
+    },
+    "aparelho-barbear-descartavel": {
+      "nome": "Aparelho de barbear",
+      "descricaoPrompt": "disposable razors pack card, generic",
+      "categoria": "higiene",
+      "quantidadeProdutos": 3
+    },
+    "batata": {
+      "nome": "Batata",
+      "descricaoPrompt": "raw potatoes in a small heap, unbranded produce",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 3
+    },
+    "camarão-congelado": {
+      "nome": "Camarão congelado",
+      "descricaoPrompt": "frozen shrimp in unbranded plastic bag",
+      "categoria": "congelados",
+      "quantidadeProdutos": 3
+    },
+    "coxinha-congelada": {
+      "nome": "Salgado congelado",
+      "descricaoPrompt": "frozen savory snacks bag croquettes",
+      "categoria": "congelados",
+      "quantidadeProdutos": 3
+    },
+    "desinfetante-frasco": {
+      "nome": "Desinfetante",
+      "descricaoPrompt": "disinfectant bottle with label area empty",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 3
+    },
+    "desodorante-roll-on": {
+      "nome": "Desodorante roll-on",
+      "descricaoPrompt": "roll on deodorant small bottle spherical head",
+      "categoria": "higiene",
+      "quantidadeProdutos": 3
+    },
+    "empanado-congelado": {
+      "nome": "Empanado congelado",
+      "descricaoPrompt": "breaded chicken product bag frozen",
+      "categoria": "congelados",
+      "quantidadeProdutos": 3
+    },
+    "espumante-garrafa": {
+      "nome": "Espumante garrafa",
+      "descricaoPrompt": "sparkling wine bottle with foil neck, generic",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 3
+    },
+    "farinha-trigo-pacote": {
+      "nome": "Farinha de trigo",
+      "descricaoPrompt": "wheat flour paper bag small, unbranded",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 3
+    },
+    "file-frango-pacote": {
+      "nome": "Filé de frango",
+      "descricaoPrompt": "chicken fillets in unbranded foam tray with film",
+      "categoria": "acougue",
+      "quantidadeProdutos": 3
+    },
+    "limao": {
+      "nome": "Limão",
+      "descricaoPrompt": "lemons loose, fresh produce, no brand",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 3
+    },
+    "linguica-calabresa": {
+      "nome": "Linguiça calabresa",
+      "descricaoPrompt": "calabresa sausage link coil, unbranded butcher pack",
+      "categoria": "acougue",
+      "quantidadeProdutos": 3
+    },
+    "sake-garrafa": {
+      "nome": "Saquê garrafa",
+      "descricaoPrompt": "sake bottle ceramic look generic",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 3
+    },
+    "salsicha-hot-dog": {
+      "nome": "Salsicha hot dog",
+      "descricaoPrompt": "hot dog sausages in plain plastic sleeve, no text",
+      "categoria": "acougue",
+      "quantidadeProdutos": 3
+    },
+    "tilapia-postas": {
+      "nome": "Postas de tilápia",
+      "descricaoPrompt": "tilapia fish fillet portions in plain frozen tray",
+      "categoria": "acougue",
+      "quantidadeProdutos": 3
+    },
+    "whey-pote": {
+      "nome": "Whey protein pote",
+      "descricaoPrompt": "protein powder tub wide, blank label",
+      "categoria": "laticinios",
+      "quantidadeProdutos": 3
+    },
+    "alface": {
+      "nome": "Alface",
+      "descricaoPrompt": "fresh lettuce head, produce section, unbranded",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 2
+    },
+    "biscoito-cream-cracker-pacote": {
+      "nome": "Biscoito cream cracker",
+      "descricaoPrompt": "saltine style crackers wrapped stack",
+      "categoria": "doces",
+      "quantidadeProdutos": 2
+    },
+    "biscoito-wafer-pacote": {
+      "nome": "Biscoito wafer",
+      "descricaoPrompt": "wafer cookies pack long slim, no branding",
+      "categoria": "doces",
+      "quantidadeProdutos": 2
+    },
+    "cafe-soluvel-frasco": {
+      "nome": "Café solúvel frasco",
+      "descricaoPrompt": "instant coffee glass jar with plain cap",
+      "categoria": "cafe",
+      "quantidadeProdutos": 2
+    },
+    "cebola": {
+      "nome": "Cebola",
+      "descricaoPrompt": "yellow onions loose, grocery produce, no labels",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 2
+    },
+    "cesta-natal": {
+      "nome": "Cesta natalina",
+      "descricaoPrompt": "christmas gift basket assorted groceries wrapped cellophane",
+      "categoria": "bazar",
+      "quantidadeProdutos": 2
+    },
+    "desodorante-stick": {
+      "nome": "Desodorante stick",
+      "descricaoPrompt": "stick deodorant tube twist up generic",
+      "categoria": "higiene",
+      "quantidadeProdutos": 2
+    },
+    "energetico-pet": {
+      "nome": "Energético PET",
+      "descricaoPrompt": "energy drink plastic bottle, unbranded",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 2
+    },
+    "inseticida-aerossol": {
+      "nome": "Inseticida aerossol",
+      "descricaoPrompt": "insecticide aerosol can with plain shield graphic",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 2
+    },
+    "isotonico-pet": {
+      "nome": "Isotônico PET",
+      "descricaoPrompt": "sports drink bottle, no text",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 2
+    },
+    "lava-roupas-liquido-bombona": {
+      "nome": "Lava-roupas líquido bombona",
+      "descricaoPrompt": "large liquid detergent jerrycan with tap",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 2
+    },
+    "maca": {
+      "nome": "Maçã",
+      "descricaoPrompt": "red apples loose, produce, no branding",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 2
+    },
+    "mortadela-peca": {
+      "nome": "Mortadela peça",
+      "descricaoPrompt": "mortadella sausage log vacuum pack",
+      "categoria": "frios",
+      "quantidadeProdutos": 2
+    },
+    "pao-frances-saco": {
+      "nome": "Pão francês saco",
+      "descricaoPrompt": "bag of small french bread rolls paper bag",
+      "categoria": "padaria",
+      "quantidadeProdutos": 2
+    },
+    "polpa-frutas-congelada": {
+      "nome": "Polpa de fruta",
+      "descricaoPrompt": "frozen fruit pulp brick pack plain",
+      "categoria": "congelados",
+      "quantidadeProdutos": 2
     },
     "pudim-po-caixa": {
       "nome": "Pudim pó",
       "descricaoPrompt": "pudding mix box small unbranded",
       "categoria": "doces",
+      "quantidadeProdutos": 2
+    },
+    "refrigerante-pet-2l": {
+      "nome": "Refrigerante PET 2 L",
+      "descricaoPrompt": "large plastic soda bottle 2 liter, blank label area",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 2
+    },
+    "sorvete-pote": {
+      "nome": "Sorvete pote",
+      "descricaoPrompt": "ice cream tub round with lid blank",
+      "categoria": "congelados",
+      "quantidadeProdutos": 2
+    },
+    "torrada-pacote": {
+      "nome": "Torrada pacote",
+      "descricaoPrompt": "rusk toast slices bag plain",
+      "categoria": "padaria",
+      "quantidadeProdutos": 2
+    },
+    "agua-mineral-pet-15l": {
+      "nome": "Água mineral PET 1,5 L",
+      "descricaoPrompt": "clear water bottle 1.5L with simple cap, no label text",
+      "categoria": "bebidas",
       "quantidadeProdutos": 1
     },
-    "queijo-mussarela-peca": {
-      "nome": "Queijo mussarela peça",
-      "descricaoPrompt": "mozzarella cheese wheel chunk wrapped, no logo",
-      "categoria": "frios",
-      "quantidadeProdutos": 9
+    "alvejante-pouch": {
+      "nome": "Alvejante pouch",
+      "descricaoPrompt": "bleach or stain remover stand pouch",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 1
+    },
+    "atum-lata": {
+      "nome": "Atum lata",
+      "descricaoPrompt": "tuna fish can short round, no label",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "cafe-capsula": {
+      "nome": "Cápsula de café",
+      "descricaoPrompt": "coffee capsules in generic blister pack",
+      "categoria": "cafe",
+      "quantidadeProdutos": 1
+    },
+    "carne-moida-pacote": {
+      "nome": "Carne moída pacote",
+      "descricaoPrompt": "unbranded vacuum tray of ground beef in supermarket wrap",
+      "categoria": "acougue",
+      "quantidadeProdutos": 1
+    },
+    "cat-limpeza": {
+      "nome": "Limpeza genérica",
+      "descricaoPrompt": "household cleaner bottle generic",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 1
+    },
+    "cha-caixa": {
+      "nome": "Chá caixa",
+      "descricaoPrompt": "tea beverage carton, generic",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 1
+    },
+    "detergente-liquido-frasco": {
+      "nome": "Detergente líquido",
+      "descricaoPrompt": "dish soap bottle with pump plain",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 1
+    },
+    "detergente-po-caixa": {
+      "nome": "Detergente em pó",
+      "descricaoPrompt": "laundry powder box large with handle blank",
+      "categoria": "limpeza",
+      "quantidadeProdutos": 1
+    },
+    "energetico-lata": {
+      "nome": "Energético lata",
+      "descricaoPrompt": "energy drink slim can, no logo",
+      "categoria": "bebidas",
+      "quantidadeProdutos": 1
+    },
+    "ervilha-lata": {
+      "nome": "Ervilha lata",
+      "descricaoPrompt": "peas canned food tin plain",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "escova-dental": {
+      "nome": "Escova dental",
+      "descricaoPrompt": "toothbrush in clear blister simple colors",
+      "categoria": "higiene",
+      "quantidadeProdutos": 1
+    },
+    "extrato-tomate-lata": {
+      "nome": "Extrato de tomate",
+      "descricaoPrompt": "tomato paste small can or tube generic",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "feijao-pacote-1kg": {
+      "nome": "Feijão pacote 1 kg",
+      "descricaoPrompt": "dry beans plastic bag 1kg, no text",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "gelatina-po-sachet": {
+      "nome": "Gelatina pó",
+      "descricaoPrompt": "powder dessert sachet small, generic colors",
+      "categoria": "doces",
+      "quantidadeProdutos": 1
+    },
+    "gin-garrafa": {
+      "nome": "Gin garrafa",
+      "descricaoPrompt": "gin bottle with plain label panel",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 1
+    },
+    "macarrao-instantaneo-copo": {
+      "nome": "Macarrão instantâneo copo",
+      "descricaoPrompt": "instant noodles cup with foil lid, generic",
+      "categoria": "massas",
+      "quantidadeProdutos": 1
+    },
+    "macarrao-pacote-seco": {
+      "nome": "Macarrão seco pacote",
+      "descricaoPrompt": "dry spaghetti plastic package window, no text",
+      "categoria": "massas",
+      "quantidadeProdutos": 1
+    },
+    "mamao": {
+      "nome": "Mamão",
+      "descricaoPrompt": "papaya fruit whole, unbranded produce",
+      "categoria": "hortifruti",
+      "quantidadeProdutos": 1
+    },
+    "mostarda-pote": {
+      "nome": "Mostarda",
+      "descricaoPrompt": "mustard squeeze bottle yellow, plain",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "oleo-girassol-pet": {
+      "nome": "Óleo girassol PET",
+      "descricaoPrompt": "sunflower oil bottle generic",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 1
+    },
+    "picanha-pacote": {
+      "nome": "Picanha",
+      "descricaoPrompt": "picanha beef cut on foam tray with clear film, generic",
+      "categoria": "acougue",
+      "quantidadeProdutos": 1
     },
     "racao-cachorro-pacote": {
       "nome": "Ração cachorro",
@@ -1305,41 +1400,11 @@
       "categoria": "pet",
       "quantidadeProdutos": 1
     },
-    "refrigerante-lata-350ml": {
-      "nome": "Refrigerante lata 350 ml",
-      "descricaoPrompt": "plain aluminum soda can 350ml, no logo or text",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 9
-    },
-    "refrigerante-pet-2l": {
-      "nome": "Refrigerante PET 2 L",
-      "descricaoPrompt": "large plastic soda bottle 2 liter, blank label area",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 2
-    },
-    "requeijao-pote": {
-      "nome": "Requeijão",
-      "descricaoPrompt": "cream cheese tub round plastic, generic",
-      "categoria": "laticinios",
-      "quantidadeProdutos": 8
-    },
-    "sabonete-barra": {
-      "nome": "Sabonete barra",
-      "descricaoPrompt": "bar soap wrapped rectangle pastel wrapper no text",
-      "categoria": "higiene",
-      "quantidadeProdutos": 8
-    },
     "sabonete-liquido-refil": {
       "nome": "Sabonete líquido refil",
       "descricaoPrompt": "liquid soap refill pouch standing",
       "categoria": "higiene",
       "quantidadeProdutos": 1
-    },
-    "sake-garrafa": {
-      "nome": "Saquê garrafa",
-      "descricaoPrompt": "sake bottle ceramic look generic",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 3
     },
     "sal-pacote-1kg": {
       "nome": "Sal pacote",
@@ -1347,47 +1412,17 @@
       "categoria": "mercearia",
       "quantidadeProdutos": 1
     },
-    "salsicha-hot-dog": {
-      "nome": "Salsicha hot dog",
-      "descricaoPrompt": "hot dog sausages in plain plastic sleeve, no text",
-      "categoria": "acougue",
-      "quantidadeProdutos": 3
-    },
-    "sorvete-pote": {
-      "nome": "Sorvete pote",
-      "descricaoPrompt": "ice cream tub round with lid blank",
-      "categoria": "congelados",
-      "quantidadeProdutos": 2
-    },
     "suco-caixa-1l": {
       "nome": "Suco caixa 1 L",
       "descricaoPrompt": "juice tetra pak one liter, blank front",
       "categoria": "bebidas",
       "quantidadeProdutos": 1
     },
-    "suco-pet": {
-      "nome": "Suco PET",
-      "descricaoPrompt": "fruit juice plastic bottle, no readable label",
-      "categoria": "bebidas",
-      "quantidadeProdutos": 6
-    },
-    "tilapia-postas": {
-      "nome": "Postas de tilápia",
-      "descricaoPrompt": "tilapia fish fillet portions in plain frozen tray",
-      "categoria": "acougue",
-      "quantidadeProdutos": 3
-    },
     "tomate": {
       "nome": "Tomate fresco",
       "descricaoPrompt": "fresh red tomatoes loose on a produce scale tray, no branding",
       "categoria": "hortifruti",
       "quantidadeProdutos": 1
-    },
-    "torrada-pacote": {
-      "nome": "Torrada pacote",
-      "descricaoPrompt": "rusk toast slices bag plain",
-      "categoria": "padaria",
-      "quantidadeProdutos": 2
     },
     "vinagre-frasco": {
       "nome": "Vinagre frasco",
@@ -1400,30 +1435,6 @@
       "descricaoPrompt": "white wine bottle clear glass, no branding",
       "categoria": "bebidas-alcool",
       "quantidadeProdutos": 1
-    },
-    "vinho-tinto-garrafa": {
-      "nome": "Vinho tinto garrafa",
-      "descricaoPrompt": "red wine bottle 750ml with plain neck label area",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 6
-    },
-    "vodka-garrafa": {
-      "nome": "Vodka garrafa",
-      "descricaoPrompt": "vodka clear bottle tall, unbranded",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 4
-    },
-    "whey-pote": {
-      "nome": "Whey protein pote",
-      "descricaoPrompt": "protein powder tub wide, blank label",
-      "categoria": "laticinios",
-      "quantidadeProdutos": 3
-    },
-    "whisky-garrafa": {
-      "nome": "Whisky garrafa",
-      "descricaoPrompt": "whisky glass bottle square shoulders, blank label",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 4
     }
   }
 }

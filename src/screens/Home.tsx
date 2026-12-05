@@ -140,7 +140,7 @@ export default function Home() {
   return (
     <Tela>
       <PullToRefreshAtivo habilitado>
-      <Box sx={{ px: { xs: '16px', sm: '24px', md: '32px' }, py: { xs: '8px', md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', mx: 'auto' }}>
+      <Box sx={{ px: { xs: '16px', sm: '24px', md: '32px' }, py: { xs: '8px', md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', minWidth: 0, boxSizing: 'border-box', mx: 'auto' }}>
         {/* Cabeçalho no mobile */}
         <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mb: '12px', gap: '8px' }}>
           <Logo size={20} />
@@ -401,7 +401,7 @@ export default function Home() {
                 Ainda não há colaboradores verificados para seguir. Quando houver perfis públicos, eles aparecerão aqui.
               </Typography>
             ) : (
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: '10px' }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' }, gap: '10px' }}>
               {colaboradores.map((col) => {
                 const verif = temSeloVerificado(flags, col);
                 const jaSegue = seguindoColaborador(col.id);
@@ -467,7 +467,7 @@ export default function Home() {
               </Box>
             )}
 
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '14px', md: '18px' } }}>
               {listaPagina.map((item) => (
                 <CartaoOferta key={item.oferta.id} o={item.oferta} outrasUnidades={item.outrasUnidades} />
               ))}
@@ -518,7 +518,7 @@ export default function Home() {
               <Typography sx={{ fontSize: { xs: 14.5, md: 16 }, color: c.muted, lineHeight: 1.35, mb: '14px' }}>
                 Preços reais dos mercados locais reunidos e <b>confirmados pelos vizinhos</b>. Preços informativos: confirme na loja.
               </Typography>
-              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' }, gap: '10px' }}>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(3, minmax(0, 1fr))' }, gap: '10px' }}>
                 <Box sx={{ bgcolor: c.paper, p: '12px', borderRadius: '14px', boxShadow: sh.raised, display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Box sx={{ color: c.navy, display: 'flex', bgcolor: c.azulClaro, p: '8px', borderRadius: '10px' }}><Icon name="home" size={20} color={c.navy} /></Box>
                   <Box>

@@ -5,6 +5,10 @@
 
 /* ---------- Etiqueta de gôndola (card de oferta) ---------- */
 .skeuo-ticket {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   filter: drop-shadow(0 1px 1px rgba(80, 55, 0, 0.32)) drop-shadow(0 8px 10px rgba(80, 55, 0, 0.15));
 }
 

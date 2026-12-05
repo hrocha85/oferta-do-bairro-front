@@ -216,7 +216,7 @@ export default function Colaborador() {
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
               gap: '10px',
               mt: '16px',
             }}
@@ -262,7 +262,7 @@ export default function Colaborador() {
             Ofertas aprovadas ({ofertasPublicas.length})
           </Typography>
           {ofertasPublicas.length > 0 ? (
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '14px', md: '18px' } }}>
               {ofertasPublicas.map((o) => <CartaoOferta key={o.id} o={o} />)}
             </Box>
           ) : (

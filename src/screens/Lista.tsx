@@ -1,16 +1,17 @@
-import { Box, Button, ButtonBase, InputBase, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useMemo, useState, type FormEvent } from 'react';
+import { Box, Button, ButtonBase, InputBase, Snackbar, ToggleButton, ToggleButtonGroup, Typography, useMediaQuery } from '@mui/material';
+import { useCallback, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, Icon, IconeLoja } from '../components/ui';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
-import type { ItemLista, Mercado, Oferta } from '../data/types';
-import { brl, distancia, melhorOferta } from '../data/util';
+import type { ItemLista, Mercado } from '../data/types';
+import { brl, distancia } from '../data/util';
+import { BotaoExcluirItemLista, LinhaListaDeslizavel } from '../lista/LinhaListaDeslizavel';
+import { opcoesUnidadeGrupoLista, resolverLinhasLista, type LinhaListaResolvida } from '../lista/resolverLinhaLista';
+import { SeletorUnidadeLista } from '../lista/SeletorUnidadeLista';
 import { c, fonts, sh } from '../theme';
-
-interface Linha { item: ItemLista; melhor?: Oferta; nota?: string }
 
 function precoCurto(v: number) {
   return v.toFixed(2).replace('.', ',');
@@ -18,16 +19,32 @@ function precoCurto(v: number) {
 
 export default function Lista() {
   const { e, set, ofertas, mercado, cat, avisar } = useApp();
-  const { distanciaEfetiva } = useGeolocalizacao();
+  const { distanciaEfetiva, temLocalizacao } = useGeolocalizacao();
   const { guard } = usePermissions();
   const nav = useNavigate();
   const [novo, setNovo] = useState('');
+  const [snackExcluido, setSnackExcluido] = useState(false);
+  const undoLista = useRef<{ item: ItemLista; index: number } | null>(null);
+  const desktopLargo = useMediaQuery('(min-width:900px)');
+  const [seletorUnidade, setSeletorUnidade] = useState<{
+    redeKey: string;
+    tituloRede: string;
+    mercadoAtualId: string;
+    linhas: LinhaListaResolvida[];
+  } | null>(null);
 
-  const linhas: Linha[] = useMemo(() => e.lista.map((item) => {
-    const { melhor, candidatas } = melhorOferta(item, ofertas);
-    const nota = !item.feito && candidatas.length > 1 && candidatas[1].preco - candidatas[0].preco >= 1 ? 'melhor preço' : undefined;
-    return { item, melhor, nota };
-  }), [e.lista, ofertas]);
+  const linhas: LinhaListaResolvida[] = useMemo(
+    () => resolverLinhasLista(
+      e.lista,
+      ofertas,
+      mercado,
+      distanciaEfetiva,
+      e.listaUnidadePorRede,
+      temLocalizacao,
+      e.bairro,
+    ),
+    [e.lista, e.listaUnidadePorRede, e.bairro, ofertas, mercado, distanciaEfetiva, temLocalizacao],
+  );
 
   const total = linhas.reduce((s, l) => s + (l.melhor?.preco ?? 0), 0);
   const faltaComprar = linhas.reduce((s, l) => s + (!l.item.feito ? (l.melhor?.preco ?? 0) : 0), 0);
@@ -35,15 +52,37 @@ export default function Lista() {
   const feitosCount = e.lista.filter((i) => i.feito).length;
 
   const grupos = useMemo(() => {
-    const g = new Map<string, Linha[]>();
+    const g = new Map<string, LinhaListaResolvida[]>();
     for (const l of linhas) {
-      const k = l.melhor?.mercadoId ?? '_';
+      const k = l.mercadoGrupoId;
       g.set(k, [...(g.get(k) ?? []), l]);
     }
     return [...g.entries()]
-      .map(([k, ls]) => ({ m: mercado(k), ls }))
+      .map(([k, ls]) => ({
+        m: mercado(k),
+        ls,
+        redeKey: ls.find((x) => x.redeKey)?.redeKey,
+        tituloRede: (() => {
+          const m0 = mercado(k);
+          return m0?.rede?.trim() || m0?.nomeCurto || 'Rede';
+        })(),
+      }))
       .sort((a, b) => (a.m ? distanciaEfetiva(a.m) : 9e9) - (b.m ? distanciaEfetiva(b.m) : 9e9));
   }, [linhas, mercado, distanciaEfetiva]);
+
+  const escolherUnidadeGrupo = useCallback((redeKey: string, mercadoId: string) => {
+    set((s) => ({
+      ...s,
+      listaUnidadePorRede: { ...(s.listaUnidadePorRede ?? {}), [redeKey]: mercadoId },
+    }));
+  }, [set]);
+
+  const opcoesSeletor = seletorUnidade
+    ? opcoesUnidadeGrupoLista(seletorUnidade.linhas, mercado, distanciaEfetiva)
+    : [];
+  const temUnidadesParciaisSeletor = seletorUnidade
+    ? opcoesSeletor.some((o) => !o.validaParaTodos)
+    : false;
 
   const adicionar = (ev: FormEvent) => {
     ev.preventDefault();
@@ -58,6 +97,34 @@ export default function Lista() {
 
   const limparFeitos = () =>
     set((s) => ({ ...s, lista: s.lista.filter((i) => !i.feito) }));
+
+  const excluirItem = useCallback((id: string) => {
+    set((s) => {
+      const index = s.lista.findIndex((i) => i.id === id);
+      if (index < 0) return s;
+      undoLista.current = { item: s.lista[index], index };
+      return { ...s, lista: s.lista.filter((i) => i.id !== id) };
+    });
+    setSnackExcluido(true);
+  }, [set]);
+
+  const desfazerExclusao = useCallback(() => {
+    const u = undoLista.current;
+    if (!u) return;
+    set((s) => {
+      const lista = [...s.lista];
+      const at = Math.min(u.index, lista.length);
+      lista.splice(at, 0, u.item);
+      return { ...s, lista };
+    });
+    undoLista.current = null;
+    setSnackExcluido(false);
+  }, [set]);
+
+  const fecharSnackExclusao = useCallback(() => {
+    setSnackExcluido(false);
+    undoLista.current = null;
+  }, []);
 
   const compartilharLista = async () => {
     if (!linhas.length) {
@@ -86,9 +153,10 @@ export default function Lista() {
     avisar('Lista pronta para compartilhar.');
   };
 
-  const LinhaPad = ({ l, mostrarMercado }: { l: Linha; mostrarMercado?: boolean }) => {
+  const LinhaPad = ({ l, mostrarMercado, onExcluir }: { l: LinhaListaResolvida; mostrarMercado?: boolean; onExcluir: () => void }) => {
     const m = l.melhor && mercado(l.melhor.mercadoId);
-    const sub = mostrarMercado && m ? m.nomeCurto : l.nota;
+    const sub = l.avisoUnidade ?? (mostrarMercado && m ? m.nomeCurto : l.nota);
+    const subCor = l.avisoUnidade ? c.laranjaTexto : c.muted;
     return (
       <Box
         sx={{
@@ -164,10 +232,10 @@ export default function Lista() {
                   fontFamily: fonts.body,
                   fontSize: 11,
                   fontWeight: 700,
-                  color: c.muted,
+                  color: subCor,
                   whiteSpace: 'nowrap',
                   flex: 'none',
-                  display: { xs: 'none', sm: 'inline' },
+                  display: { xs: l.avisoUnidade ? 'inline' : 'none', sm: 'inline' },
                 }}
               >
                 · {sub}
@@ -193,30 +261,79 @@ export default function Lista() {
             {l.melhor ? precoCurto(l.melhor.preco) : '—'}
           </Box>
         </ButtonBase>
+        <BotaoExcluirItemLista onClick={onExcluir} />
       </Box>
     );
   };
 
-  const CabecalhoGrupo = ({ m, ls }: { m?: Mercado; ls: Linha[] }) => (
-    <Box
-      sx={{
-        height: 48,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        pl: '66px',
-        pr: '16px',
-      }}
-    >
-      <IconeLoja size={20} />
-      <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 17, color: c.navy, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {m ? m.nomeCurto : 'Sem oferta encontrada'}
-      </Typography>
-      <Typography sx={{ fontSize: 12, fontWeight: 800, color: c.muted, whiteSpace: 'nowrap' }}>
-        {m ? `${distancia(distanciaEfetiva(m))} · ` : ''}{ls.length} {ls.length === 1 ? 'item' : 'itens'}
-      </Typography>
-    </Box>
+  const LinhaComExclusao = ({ l, mostrarMercado }: { l: LinhaListaResolvida; mostrarMercado?: boolean }) => (
+    <LinhaListaDeslizavel onExcluir={() => excluirItem(l.item.id)} desabilitarDeslize={desktopLargo}>
+      <LinhaPad l={l} mostrarMercado={mostrarMercado} onExcluir={() => excluirItem(l.item.id)} />
+    </LinhaListaDeslizavel>
   );
+
+  const CabecalhoGrupo = ({
+    m,
+    ls,
+    redeKey,
+    tituloRede,
+  }: {
+    m?: Mercado;
+    ls: LinhaListaResolvida[];
+    redeKey?: string;
+    tituloRede: string;
+  }) => {
+    const podeTrocar = !!m && !!redeKey && ls.some((l) => l.unidadesValidas.length > 0);
+    return (
+      <Box
+        sx={{
+          height: 48,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          pl: '66px',
+          pr: '16px',
+        }}
+      >
+        <IconeLoja size={20} />
+        {podeTrocar ? (
+          <ButtonBase
+            onClick={() => setSeletorUnidade({
+              redeKey: redeKey!,
+              tituloRede,
+              mercadoAtualId: m!.id,
+              linhas: ls,
+            })}
+            aria-haspopup="dialog"
+            aria-label={`Trocar unidade: ${m!.nomeCurto}`}
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              minHeight: 44,
+              justifyContent: 'flex-start',
+              gap: '4px',
+              borderRadius: '10px',
+              px: '4px',
+            }}
+          >
+            <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 17, color: c.navy, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {m!.nomeCurto}
+            </Typography>
+            <Box component="span" sx={{ fontSize: 11, fontWeight: 800, color: c.muted, flex: 'none' }} aria-hidden="true">
+              ▾
+            </Box>
+          </ButtonBase>
+        ) : (
+          <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 17, color: c.navy, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {m ? m.nomeCurto : 'Sem oferta encontrada'}
+          </Typography>
+        )}
+        <Typography sx={{ fontSize: 12, fontWeight: 800, color: c.muted, whiteSpace: 'nowrap' }}>
+          {m ? `${distancia(distanciaEfetiva(m))} · ` : ''}{ls.length} {ls.length === 1 ? 'item' : 'itens'}
+        </Typography>
+      </Box>
+    );
+  };
 
   return (
     <Tela>
@@ -349,13 +466,13 @@ export default function Lista() {
                   )}
 
                   {e.visaoLista === 'mercado'
-                    ? grupos.map(({ m, ls }) => (
+                    ? grupos.map(({ m, ls, redeKey, tituloRede }) => (
                         <Box key={m?.id ?? '_'}>
-                          <CabecalhoGrupo m={m} ls={ls} />
-                          {ls.map((l) => <LinhaPad key={l.item.id} l={l} />)}
+                          <CabecalhoGrupo m={m} ls={ls} redeKey={redeKey} tituloRede={tituloRede} />
+                          {ls.map((l) => <LinhaComExclusao key={l.item.id} l={l} />)}
                         </Box>
                       ))
-                    : linhas.map((l) => <LinhaPad key={l.item.id} l={l} mostrarMercado />)}
+                    : linhas.map((l) => <LinhaComExclusao key={l.item.id} l={l} mostrarMercado />)}
 
                   {/* Linha inline para escrever novo item */}
                   <Box
@@ -482,6 +599,35 @@ export default function Lista() {
           </Box>
         </Box>
       </Box>
+
+      <SeletorUnidadeLista
+        aberto={!!seletorUnidade}
+        onFechar={() => setSeletorUnidade(null)}
+        tituloRede={seletorUnidade?.tituloRede ?? ''}
+        mercadoAtualId={seletorUnidade?.mercadoAtualId}
+        opcoes={opcoesSeletor}
+        temUnidadesParciais={temUnidadesParciaisSeletor}
+        onEscolher={(mercadoId) => {
+          if (seletorUnidade) escolherUnidadeGrupo(seletorUnidade.redeKey, mercadoId);
+        }}
+      />
+
+      <Snackbar
+        open={snackExcluido}
+        message="Item excluído"
+        autoHideDuration={5000}
+        onClose={(_, reason) => {
+          if (reason === 'clickaway') return;
+          fecharSnackExclusao();
+        }}
+        action={(
+          <Button color="inherit" size="small" onClick={desfazerExclusao} sx={{ fontWeight: 800 }}>
+            Desfazer
+          </Button>
+        )}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        sx={{ bottom: { xs: 88, md: 24 } }}
+      />
     </Tela>
   );
 }

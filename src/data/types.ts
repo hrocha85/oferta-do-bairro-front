@@ -135,6 +135,8 @@ export interface EstadoUsuario {
   atividades: Atividade[];
   lista: ItemLista[];
   visaoLista: 'item' | 'mercado';
+  /** Unidade preferida por rede (chave = rede ou nomeCurto) na visão por mercado da lista. */
+  listaUnidadePorRede?: Record<string, string>;
   comentarios: Comentario[];
   contribuicoes: Oferta[];
   mercadosAdicionados?: Mercado[];
