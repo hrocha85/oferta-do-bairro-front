@@ -8,6 +8,7 @@ import {
 import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../data/store';
+import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import { BannerCookies } from './BannerCookies';
@@ -28,6 +29,7 @@ export const ABAS: { to: string; label: string; icon: IconName }[] = [
 function DesktopHeader({ atual }: { atual: string | false }) {
   const nav = useNavigate();
   const { e } = useApp();
+  const { rotulo: bairroRotulo, temBairro } = useRotuloBairroCabecalho();
 
   return (
     <Box
@@ -142,9 +144,9 @@ function DesktopHeader({ atual }: { atual: string | false }) {
               minHeight: 44,
               whiteSpace: 'nowrap',
             }}
-            aria-label={e.bairro ? `Bairro: ${e.bairro}. Trocar bairro` : 'Informar meu bairro para melhorar a distância'}
+            aria-label={temBairro ? `Bairro: ${bairroRotulo}. Trocar bairro` : 'Escolher local para melhorar a distância'}
           >
-            <Icon name="map" size={18} color={c.orange} /> {e.bairro || 'Informar meu bairro'}
+            <Icon name="map" size={18} color={c.orange} /> {bairroRotulo}
           </Pill>
         </Box>
       </Box>

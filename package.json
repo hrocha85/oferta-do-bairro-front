@@ -8,6 +8,7 @@
     "tema:css": "node --experimental-strip-types scripts/gerar-tema-css.ts",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "vitest run",
     "preview": "vite preview",
     "arte": "python3 scripts/gerar-arte.py",
     "icones": "python3 scripts/gerar-icones.py",
@@ -38,6 +39,7 @@
     "playwright": "^1.65.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^3.2.4"
   }
 }
