@@ -1,6 +1,7 @@
 import { Box, Button, ButtonBase, Checkbox, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
 import { useApp } from '../data/store';
@@ -12,6 +13,7 @@ interface Linha { item: ItemLista; melhor?: Oferta; nota?: string }
 
 export default function Lista() {
   const { e, set, ofertas, mercado, cat } = useApp();
+  const { requireAuth } = useAuth();
   const nav = useNavigate();
   const [novo, setNovo] = useState('');
 
@@ -48,7 +50,7 @@ export default function Lista() {
           icon={<Box sx={{ width: 34, height: 34, borderRadius: '9px', border: `3px solid ${c.cinza}`, bgcolor: '#fff' }} />}
           checkedIcon={<Box sx={{ width: 34, height: 34, borderRadius: '9px', border: `3px solid ${c.verde}`, bgcolor: c.verde, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="check" size={22} /></Box>}
           sx={{ p: '7px', m: '-7px' }} />
-        <ButtonBase onClick={() => l.melhor && nav(`/oferta/${l.melhor.id}`)} disabled={!l.melhor} sx={{ flex: 1, display: 'flex', gap: '10px', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', minHeight: 48, borderRadius: '8px' }}>
+        <ButtonBase onClick={() => l.melhor && requireAuth(() => nav(`/oferta/${l.melhor!.id}`), 'Entre para ver os detalhes desta oferta.')} disabled={!l.melhor} sx={{ flex: 1, display: 'flex', gap: '10px', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', minHeight: 48, borderRadius: '8px' }}>
           {l.melhor?.arte ? <Art name={l.melhor.arte === 'communityBeans' ? 'beans' : l.melhor.arte} w={46} /> : <Box sx={{ width: 46 }} />}
           <Box sx={{ flex: 1, fontSize: 19, fontWeight: 700, ...(l.item.feito && { textDecoration: 'line-through', color: c.cinza }) }}>
             {l.item.texto}

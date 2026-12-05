@@ -121,9 +121,9 @@ function DesktopHeader({ atual }: { atual: string | false }) {
               minHeight: 40,
               whiteSpace: 'nowrap',
             }}
-            aria-label={`Bairro: ${e.bairro || 'Vila Esperança'}. Trocar bairro`}
+            aria-label={e.bairro ? `Bairro: ${e.bairro}. Trocar bairro` : 'Informar meu bairro para melhorar a distância'}
           >
-            <Icon name="map" size={18} /> {e.bairro || 'Vila Esperança'}
+            <Icon name="map" size={18} /> {e.bairro || 'Informar meu bairro'}
           </Pill>
 
           <Chip

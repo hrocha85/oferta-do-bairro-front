@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tela } from '../components/Layout';
-import { Art, Icon } from '../components/ui';
+import { Art, Icon, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
 import { c } from '../theme';
 
@@ -35,7 +35,10 @@ export default function Onboarding() {
     <Tela aba={false}>
       <Box sx={{ maxWidth: { xs: 640, md: 1100 }, mx: 'auto', px: { xs: '18px', md: '28px' }, pt: { xs: '6px', md: '48px' }, pb: 4, display: { xs: 'block', md: 'grid' }, gridTemplateColumns: { md: 'minmax(0,1fr) minmax(0,1fr)' }, columnGap: { md: '56px' }, alignItems: { md: 'start' } }}>
         <Box>
-          <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 26, md: 40 }, mt: '14px', mb: '12px' }}>Boas-vindas! As ofertas do seu bairro num lugar só.</Typography>
+          <Box sx={{ mb: 1 }}>
+            <Voltar />
+          </Box>
+          <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 26, md: 40 }, mt: '8px', mb: '12px' }}>Informe seu bairro para ver ofertas mais perto de você.</Typography>
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: { xs: '12px', md: '16px' } }}>
             <Box sx={PASSO}><Box sx={NUM}>1</Box><Art name="phoneIg" w={70} sx={{ width: { xs: 70, md: 96 }, height: { xs: 70, md: 96 } }} /><Typography sx={{ fontSize: 18 }}><b>A gente junta</b> as ofertas dos mercados perto de você</Typography></Box>
             <Box sx={PASSO}><Box sx={NUM}>2</Box><Art name="neighbors" w={112} h={70} sx={{ width: { xs: 112, md: 144 }, height: { xs: 70, md: 96 } }} /><Typography sx={{ fontSize: 18 }}><b>Os vizinhos confirmam</b> o preço com um joinha</Typography></Box>
@@ -68,7 +71,10 @@ export default function Onboarding() {
               );
             })}
           </Box>
-          <Button fullWidth sx={{ mt: '16px' }} onClick={confirmar}>Confirmar e começar</Button>
+          <Button fullWidth sx={{ mt: '16px' }} onClick={confirmar}>Salvar bairro e ver ofertas</Button>
+          <Button variant="outlined" size="compact" fullWidth sx={{ mt: '10px' }} onClick={() => nav('/', { replace: true })}>
+            Continuar sem informar bairro
+          </Button>
         </Box>
       </Box>
     </Tela>

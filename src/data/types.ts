@@ -65,4 +65,5 @@ export interface EstadoUsuario {
   visaoLista: 'item' | 'mercado';
   comentarios: Comentario[];
   contribuicoes: Oferta[];
+  mercadosAdicionados?: Mercado[];
 }

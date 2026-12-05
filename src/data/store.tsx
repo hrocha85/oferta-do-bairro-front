@@ -41,8 +41,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx | null>(() => {
     if (!cat) return null;
+    const mercados = [...(e.mercadosAdicionados ?? []), ...cat.mercados];
+    const catAtual: Catalogo = mercados.length === cat.mercados.length ? cat : { ...cat, mercados };
     const ofertas = [...e.contribuicoes, ...cat.ofertas];
-    const mercado = (id: string) => cat.mercados.find((m) => m.id === id);
+    const mercado = (id: string) => mercados.find((m) => m.id === id);
     const oferta = (id: string) => ofertas.find((o) => o.id === id);
     const toggleJoinha = (o: Oferta) => {
       const tem = !!e.joinhas[o.id];
@@ -62,7 +64,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return !tem;
     };
     return {
-      cat, e, ofertas, mercado, oferta, set, pontuar, toggleJoinha, toast, avisar,
+      cat: catAtual, e, ofertas, mercado, oferta, set, pontuar, toggleJoinha, toast, avisar,
       confirmacoes: (o) => o.confirmacoes + (e.joinhas[o.id] ? 1 : 0),
       fecharAviso: () => setToast(null),
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },

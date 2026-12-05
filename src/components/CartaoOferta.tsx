@@ -1,5 +1,6 @@
 import { Box, Button, ButtonBase, Card, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { useApp } from '../data/store';
 import type { Oferta } from '../data/types';
 import { brl, distancia } from '../data/util';
@@ -9,13 +10,14 @@ import { Art, FotoOferta, Icon, Preco } from './ui';
 /** Cartão de oferta da Home: foto com selo, preço grande e botão Valeu! (Joinha) */
 export function CartaoOferta({ o }: { o: Oferta }) {
   const { mercado, e, toggleJoinha, confirmacoes } = useApp();
+  const { requireAuth } = useAuth();
   const nav = useNavigate();
   const m = mercado(o.mercadoId);
   const dei = !!e.joinhas[o.id];
   const n = confirmacoes(o);
   return (
     <Card sx={{ p: '12px' }}>
-      <ButtonBase onClick={() => nav(`/oferta/${o.id}`)} sx={{ display: 'flex', gap: '12px', width: '100%', justifyContent: 'flex-start', textAlign: 'left', borderRadius: '12px', fontFamily: 'inherit', alignItems: 'flex-start' }} aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}>
+      <ButtonBase onClick={() => requireAuth(() => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ display: 'flex', gap: '12px', width: '100%', justifyContent: 'flex-start', textAlign: 'left', borderRadius: '12px', fontFamily: 'inherit', alignItems: 'flex-start' }} aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}>
         <FotoOferta o={o} w={128} h={104} artW={74} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>

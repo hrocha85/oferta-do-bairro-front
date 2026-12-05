@@ -1,10 +1,11 @@
-import { Box, Button, Checkbox, FormControlLabel, InputAdornment, MenuItem, TextField, Typography } from '@mui/material';
+import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, MenuItem, TextField, Typography } from '@mui/material';
 import { useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
-import type { Categoria, Oferta } from '../data/types';
+import type { Categoria, Mercado, Oferta } from '../data/types';
 import { brl } from '../data/util';
 import { c } from '../theme';
 
@@ -36,6 +37,7 @@ function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: b
 
 export default function Contribuir() {
   const { cat, set, pontuar, avisar } = useApp();
+  const { isAuthenticated, user, openLoginModal, requireAuth } = useAuth();
   const nav = useNavigate();
   const [passo, setPasso] = useState(1);
   const [foto, setFoto] = useState<string | null>(null);
@@ -44,23 +46,56 @@ export default function Contribuir() {
   const [preco, setPreco] = useState('');
   const [categoria, setCategoria] = useState<Categoria>('mercearia');
   const [aceite, setAceite] = useState(false);
+  const [modalLoja, setModalLoja] = useState(false);
+  const [nomeLoja, setNomeLoja] = useState('');
+  const [enderecoLoja, setEnderecoLoja] = useState('');
   const camRef = useRef<HTMLInputElement>(null);
   const galRef = useRef<HTMLInputElement>(null);
 
   const valor = Number(preco.replace(/[^\d,.]/g, '').replace(',', '.'));
   const passo2ok = produto.trim().length >= 2 && valor > 0;
-  const m = cat.mercados.find((x) => x.id === mercadoId)!;
+  const m = cat.mercados.find((x) => x.id === mercadoId) ?? cat.mercados[0];
 
   const escolher = async (f?: File) => {
     if (!f) return;
     try { setFoto(await reduzir(f)); setPasso(2); } catch { avisar('Não deu para abrir essa foto. Tente outra.'); }
   };
-  const publicar = () => {
+  const executarPublicacao = () => {
     const o: Oferta = { id: 'u-' + Date.now().toString(36), mercadoId, nome: produto.trim(), preco: valor, mediaBairro: valor, categoria, foto: 'comunidade', fotoUrl: foto ?? undefined, fonte: 'Comunidade', confirmacoes: 0, criadaPeloUsuario: true };
     set((s) => ({ ...s, contribuicoes: [o, ...s.contribuicoes] }));
     pontuar({ tipo: 'foto', titulo: `Foto da etiqueta: ${o.nome}`, detalhe: m.nomeCurto, pontos: cat.pontos.foto });
     avisar(`Oferta publicada! +${cat.pontos.foto} pontos.`);
     nav(`/oferta/${o.id}`, { replace: true });
+  };
+  const publicar = () => {
+    requireAuth(executarPublicacao, 'Entre na sua conta para publicar esta oferta.');
+  };
+  const abrirAdicionarLoja = () => {
+    requireAuth(() => setModalLoja(true), 'Entre na sua conta para adicionar uma nova loja.');
+  };
+  const salvarLoja = () => {
+    const nome = nomeLoja.trim();
+    if (nome.length < 2) return;
+    const novaLoja: Mercado = {
+      id: 'loja-' + Date.now().toString(36),
+      nome,
+      nomeCurto: nome,
+      distanciaM: 500,
+      endereco: enderecoLoja.trim() || 'Endereço informado pela comunidade',
+      abertoAgora: true,
+      horario: 'até 20h',
+      arte: cat.mercados[0].arte,
+      arteSemPlaca: cat.mercados[0].arteSemPlaca,
+      pino: { x: 195, y: 360 },
+      contato: {},
+      ficticio: true,
+    };
+    set((s) => ({ ...s, mercadosAdicionados: [novaLoja, ...(s.mercadosAdicionados ?? [])] }));
+    setMercadoId(novaLoja.id);
+    setNomeLoja('');
+    setEnderecoLoja('');
+    setModalLoja(false);
+    avisar(`Loja "${nome}" adicionada e selecionada!`);
   };
 
   return (
@@ -72,6 +107,38 @@ export default function Contribuir() {
         </Box>
         <Typography variant="h2" component="h1" sx={{ fontSize: 28, mt: '6px' }}>Contribuir com uma oferta</Typography>
         <Typography sx={{ fontSize: 18, color: c.cinza }}>3 passos rápidos · ganhe <Box component="b" sx={{ color: c.laranjaTexto }}>+{cat.pontos.foto} pontos</Box> por foto verificada</Typography>
+
+        {!isAuthenticated ? (
+          <Box
+            sx={{
+              mt: '12px',
+              p: '12px 14px',
+              borderRadius: '18px',
+              bgcolor: c.azulClaro,
+              border: `1.5px solid ${c.azul}`,
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: { xs: 'stretch', sm: 'center' },
+              justifyContent: 'space-between',
+              gap: '10px',
+            }}
+          >
+            <Typography sx={{ fontSize: 16, color: c.azulNoite, lineHeight: 1.3 }}>
+              <b>Login necessário para publicar:</b> entre na sua conta para publicar ofertas ou adicionar uma nova loja.
+            </Typography>
+            <Button
+              size="compact"
+              onClick={() => openLoginModal({ reason: 'Entre na sua conta para publicar ofertas ou adicionar uma loja.' })}
+              sx={{ flex: 'none', minHeight: 44, whiteSpace: 'nowrap' }}
+            >
+              Entrar agora
+            </Button>
+          </Box>
+        ) : (
+          <Typography sx={{ fontSize: 15, color: c.verde, fontWeight: 700, mt: '6px' }}>
+            Conectado(a) como {user?.nome} ({user?.email})
+          </Typography>
+        )}
 
         <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(ev) => escolher(ev.target.files?.[0])} />
         <input ref={galRef} type="file" accept="image/*" hidden onChange={(ev) => escolher(ev.target.files?.[0])} />
@@ -93,6 +160,9 @@ export default function Contribuir() {
             <TextField select label="Mercado" value={mercadoId} onChange={(ev) => setMercadoId(ev.target.value)}>
               {cat.mercados.map((x) => <MenuItem key={x.id} value={x.id}>{x.nomeCurto}</MenuItem>)}
             </TextField>
+            <Button variant="outlined" size="compact" startIcon={<Icon name="plus" size={20} />} onClick={abrirAdicionarLoja} sx={{ alignSelf: 'flex-start', minHeight: 44, fontSize: 16 }}>
+              Adicionar loja
+            </Button>
             <TextField label="Produto" placeholder="Ex.: Café 500 g" value={produto} onChange={(ev) => setProduto(ev.target.value)} />
             <TextField label="Preço" placeholder="12,90" value={preco} onChange={(ev) => setPreco(ev.target.value)} slotProps={{ htmlInput: { inputMode: 'decimal' }, input: { startAdornment: <InputAdornment position="start">R$</InputAdornment> } }} />
             <TextField select label="Categoria" value={categoria} onChange={(ev) => setCategoria(ev.target.value as Categoria)}>
@@ -120,6 +190,31 @@ export default function Contribuir() {
           <div><Icon name="shield" size={20} color={c.azulNoite} /><span>A foto fica pública com o selo “Foto da comunidade”, e você responde pelo que envia.</span></div>
         </Box>
       </Box>
+
+      <Dialog open={modalLoja} onClose={() => setModalLoja(false)} fullWidth maxWidth="xs">
+        <DialogTitle>Adicionar nova loja</DialogTitle>
+        <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, pt: '8px !important' }}>
+          <TextField
+            label="Nome da loja ou mercado"
+            placeholder="Ex.: Mercadinho do João"
+            value={nomeLoja}
+            onChange={(ev) => setNomeLoja(ev.target.value)}
+            autoFocus
+            fullWidth
+          />
+          <TextField
+            label="Endereço ou bairro (opcional)"
+            placeholder="Ex.: Rua das Flores, 120"
+            value={enderecoLoja}
+            onChange={(ev) => setEnderecoLoja(ev.target.value)}
+            fullWidth
+          />
+        </DialogContent>
+        <DialogActions sx={{ p: 2, gap: 1 }}>
+          <Button variant="outlined" size="compact" onClick={() => setModalLoja(false)}>Cancelar</Button>
+          <Button size="compact" disabled={nomeLoja.trim().length < 2} onClick={salvarLoja}>Salvar loja</Button>
+        </DialogActions>
+      </Dialog>
     </Tela>
   );
 }

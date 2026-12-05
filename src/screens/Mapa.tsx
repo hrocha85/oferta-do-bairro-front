@@ -1,6 +1,7 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
 import { Tela } from '../components/Layout';
 import { Art, Icon } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
@@ -27,6 +28,7 @@ function Pino({ m, n, sel, onClick }: { m: Mercado; n: number; sel: boolean; onC
 
 export default function Mapa() {
   const { cat, ofertas, e, avisar } = useApp();
+  const { requireAuth } = useAuth();
   const nav = useNavigate();
   const [selId, setSel] = useState('boa-vizinhanca');
   const [ate1km, setAte1km] = useState(true);
@@ -105,7 +107,7 @@ export default function Mapa() {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', gap: '10px', mt: '12px' }}>
-                <Button size="compact" sx={{ flex: 1 }} onClick={() => nav(`/mercado/${sel.m.id}`)}>Ver ofertas</Button>
+                <Button size="compact" sx={{ flex: 1 }} onClick={() => requireAuth(() => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
                 <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
             </>) : (
@@ -129,7 +131,7 @@ export default function Mapa() {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, mt: 3 }}>
-                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => nav(`/mercado/${sel.m.id}`)}>Ver todas as {sel.n} ofertas</Button>
+                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => requireAuth(() => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver todas as {sel.n} ofertas</Button>
                 <Button variant="outlined" sx={{ flex: 1, minHeight: 52 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
             </Box>

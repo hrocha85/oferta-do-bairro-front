@@ -58,6 +58,7 @@ export function estadoInicial(): EstadoUsuario {
     visaoLista: 'mercado',
     comentarios: [],
     contribuicoes: [],
+    mercadosAdicionados: [],
   };
 }
 
