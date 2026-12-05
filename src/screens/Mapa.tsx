@@ -283,8 +283,8 @@ export default function Mapa() {
           <Box sx={{ position: 'absolute', left: 16, right: 16, top: 10, zIndex: 5 }}>
             <InputBase value={q} onChange={(ev) => setQ(ev.target.value)} placeholder="Buscar mercado ou produto" type="search" fullWidth
               inputProps={{ 'aria-label': 'Buscar mercado ou produto' }}
-              startAdornment={<InputAdornment position="start"><Icon name="search" size={26} color={c.azul} /></InputAdornment>}
-              sx={{ bgcolor: '#fff', borderRadius: '18px', height: 60, px: '14px', fontSize: 20, boxShadow: '0 4px 14px #0003', border: `2px solid ${c.borda}`, '& input::placeholder': { color: c.cinza, opacity: 1 } }} />
+              startAdornment={<InputAdornment position="start"><Icon name="search" size={22} color={c.navy} /></InputAdornment>}
+              sx={{ background: 'linear-gradient(180deg, #eceae2, #fbfaf6 40%)', borderRadius: '14px', height: 50, px: '14px', fontSize: 16, fontWeight: 700, boxShadow: 'inset 0 2px 5px rgba(13,42,92,.22), 0 4px 14px rgba(13,42,92,.2)', '& input::placeholder': { color: '#7b8498', opacity: 1 } }} />
             <Box sx={{ display: 'flex', gap: '8px', mt: '10px', overflowX: 'auto', scrollbarWidth: 'none' }}>
               {[
                 { l: 'Até 1 km', on: ate1km, f: () => setAte1kmUsuario(!ate1km) },
@@ -305,7 +305,7 @@ export default function Mapa() {
           </Box>
 
           {/* Card Flutuante Inferior (apenas no Mobile) */}
-          <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 5, bgcolor: '#fff', borderRadius: '26px 26px 0 0', boxShadow: '0 -6px 20px #0003', p: '10px 16px 14px' }}>
+          <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 5, background: 'linear-gradient(180deg, #fffcf5, #f4efe2)', borderRadius: '24px 24px 0 0', boxShadow: '0 -1px 0 #fff inset, 0 -6px 20px rgba(13,42,92,.22)', p: '10px 16px 14px' }}>
             <Box sx={{ width: 56, height: 6, borderRadius: 3, bgcolor: '#C9D0DA', mx: 'auto', mb: '8px' }} />
 
             {/* Lista horizontal de lojas ordenadas por distância */}
@@ -463,4 +463,4 @@ export default function Mapa() {
   );
 }
 
-const chip = (on: boolean) => ({ bgcolor: on ? c.azulNoite : '#fff', color: on ? '#fff' : c.grafite, border: `2px solid ${on ? c.azulNoite : c.borda}`, boxShadow: '0 2px 6px #0002', flex: 'none', minHeight: 44, '&:hover': { bgcolor: on ? c.azulNoite : '#f4f6f9' } });
+const chip = (_on: boolean) => ({ flex: 'none', minHeight: 44 });

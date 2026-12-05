@@ -1,7 +1,7 @@
 import { Box, ButtonBase, Typography, type BoxProps, type SxProps, type Theme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
-import { c } from '../theme';
+import { c, fonts, sh } from '../theme';
 import type { Oferta } from '../data/types';
 
 export type SeloTamanho = 'mini' | 'compacto' | 'normal' | 'grande';
@@ -15,7 +15,7 @@ export function Art({ name, w, h, sx, semSelo }: { name: ArtName; w: number; h?:
     return (
       <Box component="span" aria-hidden sx={{
         position: 'relative', display: 'inline-flex', width: w, height: h ?? w, flex: 'none',
-        borderRadius: radius, overflow: 'hidden', bgcolor: c.azulClaro, ...sx,
+        borderRadius: radius, overflow: 'hidden', bgcolor: c.paper2, ...sx,
       }}>
         <Box component="img" src={foto} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         {!semSelo && <Selo tipo="ia" tamanho={seloTam} />}
@@ -26,8 +26,23 @@ export function Art({ name, w, h, sx, semSelo }: { name: ArtName; w: number; h?:
 }
 
 /** Ícone de interface (sempre acompanhado de texto). Usa a cor do texto (currentColor). */
-export function Icon({ name, size = 26, color }: { name: IconName; size?: number; color?: string }) {
+export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   return <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none', color }} dangerouslySetInnerHTML={{ __html: icons[name] }} />;
+}
+
+/** Ícone genérico de lojinha de bairro (sem logos reais de redes) */
+export function IconeLoja({ size = 22 }: { size?: number }) {
+  return (
+    <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none' }}>
+      <svg width={size} height={size} viewBox="0 0 24 24">
+        <path d="M3 9l1.8-5h14.4L21 9z" fill="#fff" stroke="#0d2a5c" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M7 4 6 9M11 4 10.7 9M15 4l.3 5M19 4l-1 5" stroke="#f7861e" strokeWidth="2.2" />
+        <path d="M3 9c0 1.8 2 1.8 3 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0z" fill="#f7861e" stroke="#0d2a5c" strokeWidth="1.2" />
+        <path d="M5 11.5V20h14v-8.5" fill="#fff" stroke="#0d2a5c" strokeWidth="1.4" />
+        <rect x="10" y="14" width="4" height="6" fill="#0d2a5c" />
+      </svg>
+    </Box>
+  );
 }
 
 /** Selo obrigatório: "Imagem ilustrativa" (IA) ou "Foto da comunidade" (usuário) */
@@ -36,51 +51,146 @@ export function Selo({ tipo, grande, tamanho }: { tipo: Oferta['foto']; grande?:
   const tam: SeloTamanho = tamanho ?? (grande ? 'grande' : 'normal');
   const estilo =
     tam === 'grande'
-      ? { left: 8, bottom: 8, fontSize: 15, px: '10px', py: '4px', whiteSpace: 'nowrap', borderRadius: '8px' }
+      ? { left: 6, right: 6, bottom: 6, fontSize: 10.5, px: '6px', py: '2.5px', whiteSpace: 'nowrap', borderRadius: '8px' }
       : tam === 'normal'
-        ? { left: 4, right: 4, bottom: 4, fontSize: 12.5, py: '2px', whiteSpace: 'nowrap', borderRadius: '8px' }
+        ? { left: 4, right: 4, bottom: 4, fontSize: 8.8, px: '4px', py: '2px', whiteSpace: 'nowrap', borderRadius: '8px' }
         : tam === 'compacto'
-          ? { left: 3, right: 3, bottom: 3, fontSize: 9.5, lineHeight: 1.1, px: '3px', py: '2px', whiteSpace: 'normal', borderRadius: '6px' }
+          ? { left: 3, right: 3, bottom: 3, fontSize: 8.4, lineHeight: 1.1, px: '3px', py: '1.5px', whiteSpace: 'nowrap', borderRadius: '6px' }
           : { left: 0, right: 0, bottom: 0, fontSize: 7.5, lineHeight: 1.05, px: '2px', py: '1.5px', whiteSpace: 'normal', borderRadius: 0 };
   return (
     <Box component="span" sx={{
-      position: 'absolute', color: '#fff', fontWeight: 700,
-      bgcolor: ia ? 'rgba(31,41,51,.92)' : c.azul, letterSpacing: tam === 'mini' ? '0' : '.2px', textAlign: 'center',
+      position: 'absolute',
+      color: '#fff',
+      fontWeight: 800,
+      bgcolor: ia ? 'rgba(22,35,61,.84)' : c.navy2,
+      letterSpacing: tam === 'mini' ? '0' : '.1px',
+      textAlign: 'center',
       pointerEvents: 'none',
       ...estilo,
     }}>{ia ? 'Imagem ilustrativa' : 'Foto da comunidade'}</Box>
   );
 }
 
-/** Foto da oferta com selo */
-export function FotoOferta({ o, w, h, artW, bg = c.laranjaClaro, grande }: { o: Oferta; w: number | string; h: number; artW?: number; bg?: string; grande?: boolean }) {
+/** Foto da oferta com selo e moldura afundada (relevo interno) */
+export function FotoOferta({ o, w, h, artW, bg, grande }: { o: Oferta; w: number | string; h: number; artW?: number; bg?: string; grande?: boolean }) {
   const comunidadeArte = o.foto === 'comunidade' && o.arte && !o.fotoUrl;
   const fotoSrc = o.fotoUrl ?? (!comunidadeArte && o.arte ? artPhotos[o.arte] : undefined);
   return (
-    <Box sx={{ position: 'relative', width: w, height: h, borderRadius: grande ? '20px' : '12px', bgcolor: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', overflow: 'hidden' }}>
+    <Box sx={{
+      position: 'relative',
+      width: w,
+      height: h,
+      borderRadius: grande ? '14px' : '12px',
+      background: bg ?? 'linear-gradient(180deg, #e9e6dc, #fffdf8 45%)',
+      boxShadow: sh.inset,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flex: 'none',
+      overflow: 'hidden',
+    }}>
       {fotoSrc ? (
         <Box component="img" src={fotoSrc} alt={o.foto === 'comunidade' ? `Foto enviada: ${o.nome}` : `Imagem ilustrativa: ${o.nome}`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       ) : comunidadeArte ? (
         <Art name={o.arte!} w={typeof w === 'number' ? w : 160} h={h} sx={{ width: '100%', '& svg': { width: '100%', height: '100%' } }} semSelo />
       ) : o.arte ? (
-        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={190} h={162} semSelo /> : <Art name={o.arte} w={artW ?? h * 0.7} semSelo />
+        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={110} h={96} semSelo /> : <Art name={o.arte} w={artW ?? h * 0.72} semSelo />
       ) : null}
-      <Selo tipo={o.foto} grande={grande} />
+      <Selo tipo={o.foto} grande={grande} tamanho={grande ? 'grande' : 'compacto'} />
+    </Box>
+  );
+}
+
+/** Preço no estilo etiqueta de gôndola (R$ + reais grande + ,centavos sobrescrito) */
+export function PrecoTag({ valor, xl = false }: { valor: number; xl?: boolean }) {
+  const [reais, centavos] = valor.toFixed(2).split('.');
+  return (
+    <Box
+      component="span"
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'flex-start',
+        fontFamily: fonts.title,
+        fontWeight: 800,
+        color: c.ink,
+        lineHeight: 0.9,
+        letterSpacing: '-1px',
+        textShadow: '0 1px 0 rgba(255,255,255,.55)',
+      }}
+    >
+      <Box component="small" sx={{ fontSize: xl ? 22 : 14.5, mt: xl ? '10px' : '6px', mr: '3px', letterSpacing: 0, fontWeight: 800 }}>
+        R$
+      </Box>
+      <Box component="span" sx={{ fontSize: xl ? 68 : 44, lineHeight: 0.88 }}>
+        {reais}
+      </Box>
+      <Box component="sup" sx={{ fontSize: xl ? 32 : 21, mt: xl ? '8px' : '4px', ml: '1px', letterSpacing: 0, fontWeight: 800 }}>
+        ,{centavos}
+      </Box>
     </Box>
   );
 }
 
 export function Pill({ children, sx, onClick, ...rest }: BoxProps & { onClick?: () => void }) {
-  const base = { display: 'inline-flex', alignItems: 'center', gap: '6px', borderRadius: 99, px: '14px', py: '6px', fontWeight: 700, fontSize: 17, minHeight: 48, fontFamily: 'inherit' } as const;
+  const base = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '5px',
+    borderRadius: 99,
+    px: '11px',
+    py: '4px',
+    fontWeight: 800,
+    fontSize: 13,
+    minHeight: onClick ? 44 : 26,
+    color: c.navy,
+    background: onClick ? 'linear-gradient(180deg, #ffffff, #f0ecdf)' : 'linear-gradient(180deg, #eef3fb, #d9e4f5)',
+    boxShadow: onClick ? sh.raised : sh.pill,
+    textShadow: '0 1px 0 #fff',
+    fontFamily: fonts.body,
+    transition: 'transform .08s, box-shadow .08s',
+    ...(onClick && {
+      '&:active': {
+        transform: 'translateY(3px)',
+        background: 'linear-gradient(180deg, #e9e4d6, #f4f0e4)',
+        boxShadow: sh.pressed,
+      },
+    }),
+  } as const;
   if (onClick) return <ButtonBase onClick={onClick} sx={{ ...base, ...(sx as object) }} {...(rest as object)}>{children}</ButtonBase>;
   return <Box component="span" sx={{ ...base, ...(sx as object) }} {...rest}>{children}</Box>;
 }
 
-export function Voltar({ fundo = c.azulClaro }: { fundo?: string }) {
+export function Voltar({ fundo: _fundo, redondo = false }: { fundo?: string; redondo?: boolean }) {
   const nav = useNavigate();
+  const handleBack = () => (window.history.length > 1 ? nav(-1) : nav('/'));
+  if (redondo) {
+    return (
+      <ButtonBase
+        onClick={handleBack}
+        aria-label="Voltar"
+        sx={{
+          width: 44,
+          height: 44,
+          borderRadius: '50%',
+          flex: 'none',
+          color: c.navy,
+          background: 'linear-gradient(180deg, #ffffff, #f0ecdf)',
+          boxShadow: sh.raised,
+          transition: 'transform .08s, box-shadow .08s',
+          '&:active': {
+            transform: 'translateY(3px)',
+            background: 'linear-gradient(180deg, #e9e4d6, #f4f0e4)',
+            boxShadow: sh.pressed,
+          },
+        }}
+      >
+        <Icon name="back" size={22} color={c.navy} />
+      </ButtonBase>
+    );
+  }
   return (
-    <Pill onClick={() => (window.history.length > 1 ? nav(-1) : nav('/'))} sx={{ bgcolor: fundo, color: c.azulNoite, fontSize: 18 }} aria-label="Voltar">
-      <Icon name="back" size={22} /> Voltar
+    <Pill onClick={handleBack} sx={{ fontSize: 15, px: '14px' }} aria-label="Voltar">
+      <Icon name="back" size={20} color={c.navy} /> Voltar
     </Pill>
   );
 }
@@ -89,14 +199,62 @@ export function Preco({ v, size, color, sx }: { v: string; size: number; color?:
   return <Typography variant="price" component="span" sx={{ fontSize: size, color, ...sx }}>{v}</Typography>;
 }
 
-export function Logo({ size = 30 }: { size?: number }) {
+/** Ícone glossy laranja "R$" da marca */
+export function LogoBadge({ size = 36, fontSize }: { size?: number; fontSize?: number }) {
+  const radius = Math.round(size * 0.28);
+  return (
+    <Box
+      aria-hidden
+      sx={{
+        width: size,
+        height: size,
+        borderRadius: `${radius}px`,
+        position: 'relative',
+        flex: 'none',
+        background: `linear-gradient(180deg, #ffa84d 0, ${c.orange} 50%, ${c.orange3} 100%)`,
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(150,60,0,.35), 0 2px 0 rgba(150,60,0,.25), 0 4px 8px rgba(226,112,10,.35)',
+        display: 'grid',
+        placeItems: 'center',
+        fontFamily: fonts.title,
+        fontWeight: 800,
+        fontSize: fontSize ?? Math.round(size * 0.42),
+        letterSpacing: '-.3px',
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          inset: '1px 1px 52% 1px',
+          borderRadius: `${radius - 1}px ${radius - 1}px 14px 14px`,
+          background: 'linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.04))',
+          pointerEvents: 'none',
+        },
+      }}
+    >
+      <Box component="b" sx={{ position: 'relative', zIndex: 1, color: '#fff', textShadow: '0 -1px 0 rgba(130,50,0,.55)' }}>
+        R$
+      </Box>
+    </Box>
+  );
+}
+
+export function Logo({ size = 22 }: { size?: number }) {
+  const boxSize = Math.max(34, size + 14);
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <Box sx={{ width: size + 8, height: size + 8, borderRadius: '12px', bgcolor: c.laranja, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden><path d="M6 14 l10 -8 l10 8 v13 h-20z" fill="#fff" /><text x="16" y="25" textAnchor="middle" fontFamily="Baloo 2" fontWeight="800" fontSize="11" fill={c.azulNoite}>R$</text></svg>
-      </Box>
-      <Typography component="span" sx={{ fontFamily: "'Baloo 2'", fontWeight: 800, lineHeight: 1.1, color: c.azulNoite, fontSize: size - 2, whiteSpace: 'nowrap' }}>
-        Oferta <Box component="span" sx={{ color: c.laranja }}>do</Box> Bairro
+      <LogoBadge size={boxSize} />
+      <Typography
+        component="span"
+        sx={{
+          fontFamily: fonts.title,
+          fontWeight: 800,
+          lineHeight: 1,
+          color: c.navy,
+          fontSize: Math.max(19, size),
+          letterSpacing: '-.2px',
+          whiteSpace: 'nowrap',
+          textShadow: '0 1px 0 rgba(255,255,255,.9)',
+        }}
+      >
+        Oferta <Box component="em" sx={{ fontStyle: 'normal', color: c.orange }}>do Bairro</Box>
       </Typography>
     </Box>
   );

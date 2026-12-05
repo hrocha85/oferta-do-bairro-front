@@ -3,7 +3,6 @@ import {
   BottomNavigationAction,
   Box,
   ButtonBase,
-  Chip,
   Snackbar,
 } from '@mui/material';
 import type { ReactNode } from 'react';
@@ -12,7 +11,7 @@ import { useApp } from '../data/store';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import type { IconName } from '../art/art';
-import { c } from '../theme';
+import { c, sh } from '../theme';
 
 export const ABAS: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Início', icon: 'home' },
@@ -35,9 +34,8 @@ function DesktopHeader({ atual }: { atual: string | false }) {
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        bgcolor: '#fff',
-        borderBottom: `1.5px solid ${c.borda}`,
-        boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
+        background: 'linear-gradient(180deg, #fdfcf8, #ede8da)',
+        boxShadow: '0 1px 0 rgba(255,255,255,.9) inset, 0 2px 0 rgba(60,45,10,.10), 0 6px 14px rgba(60,45,10,.08)',
         width: '100%',
         flex: 'none',
       }}
@@ -51,16 +49,16 @@ function DesktopHeader({ atual }: { atual: string | false }) {
           alignItems: 'center',
           justifyContent: 'space-between',
           px: { md: 3, lg: 4 },
-          py: 1.5,
+          py: 1.25,
         }}
       >
         {/* Lado Esquerdo: Logo clicável */}
         <ButtonBase
           onClick={() => nav('/')}
-          sx={{ borderRadius: '12px', p: '4px 8px', outline: 'none' }}
+          sx={{ borderRadius: '12px', p: '4px 8px', minHeight: 44 }}
           aria-label="Ir para a página inicial"
         >
-          <Logo size={28} />
+          <Logo size={22} />
         </ButtonBase>
 
         {/* Centro: Links de Navegação */}
@@ -69,8 +67,9 @@ function DesktopHeader({ atual }: { atual: string | false }) {
           aria-label="Navegação desktop"
           sx={{
             display: 'flex',
-            gap: 1,
-            bgcolor: c.azulClaro,
+            gap: 0.5,
+            background: 'linear-gradient(180deg, #e5e0d2, #f2eee2)',
+            boxShadow: sh.inset,
             p: '4px',
             borderRadius: '99px',
           }}
@@ -86,61 +85,62 @@ function DesktopHeader({ atual }: { atual: string | false }) {
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
+                  gap: '7px',
                   px: { md: '14px', lg: '16px' },
-                  py: '8px',
+                  minHeight: 44,
                   borderRadius: '99px',
-                  fontWeight: 700,
-                  fontSize: 16,
+                  fontWeight: 800,
+                  fontSize: 15,
                   fontFamily: 'inherit',
-                  color: ativo ? '#fff' : c.azulNoite,
-                  bgcolor: ativo ? c.azul : 'transparent',
-                  transition: 'all .2s ease',
+                  color: ativo ? '#fff' : c.navy,
+                  background: ativo ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})` : 'transparent',
+                  boxShadow: ativo ? sh.pressed : 'none',
+                  textShadow: ativo ? '0 -1px 0 rgba(0,0,0,.4)' : '0 1px 0 rgba(255,255,255,.7)',
+                  transition: 'all .15s ease',
                   '&:hover': {
-                    bgcolor: ativo ? c.azulNoite : 'rgba(20, 80, 180, 0.08)',
+                    background: ativo ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})` : 'rgba(13, 42, 92, 0.08)',
                   },
                 }}
               >
-                <Icon name={a.icon} size={22} color={ativo ? '#fff' : c.azulNoite} />
-                {/* Em telas médias só o ícone, para o header caber na janela */}
+                {a.icon === 'plus' && !ativo ? (
+                  <Box
+                    component="span"
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      display: 'grid',
+                      placeItems: 'center',
+                      background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`,
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 #b85a05',
+                      color: '#fff',
+                    }}
+                  >
+                    <Icon name="plus" size={16} color="#fff" />
+                  </Box>
+                ) : (
+                  <Icon name={a.icon} size={20} color={ativo ? '#fff' : c.navy} />
+                )}
                 <Box component="span" sx={{ display: { md: 'none', lg: 'inline' } }}>{a.label}</Box>
               </ButtonBase>
             );
           })}
         </Box>
 
-        {/* Lado Direito: Bairro e Pontos */}
+        {/* Lado Direito: Bairro */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Pill
             onClick={() => nav('/boas-vindas')}
             sx={{
-              bgcolor: c.azulClaro,
-              color: c.azulNoite,
-              fontSize: 16,
+              fontSize: 14,
               px: '14px',
-              py: '6px',
-              minHeight: 40,
+              minHeight: 44,
               whiteSpace: 'nowrap',
             }}
             aria-label={e.bairro ? `Bairro: ${e.bairro}. Trocar bairro` : 'Informar meu bairro para melhorar a distância'}
           >
-            <Icon name="map" size={18} /> {e.bairro || 'Informar meu bairro'}
+            <Icon name="map" size={18} color={c.orange} /> {e.bairro || 'Informar meu bairro'}
           </Pill>
-
-          <Chip
-            onClick={() => nav('/perfil')}
-            label={`${e.pontos} pts`}
-            sx={{
-              bgcolor: c.laranjaClaro,
-              color: c.laranjaTexto,
-              fontWeight: 800,
-              fontSize: 15,
-              height: 38,
-              cursor: 'pointer',
-              border: `1.5px solid ${c.laranja}`,
-              '&:hover': { bgcolor: '#ffe1c4' },
-            }}
-          />
         </Box>
       </Box>
     </Box>
@@ -178,7 +178,7 @@ export function Tela({
       sx={{
         minHeight: '100dvh',
         width: '100%',
-        bgcolor: '#fff',
+        background: `radial-gradient(120% 60% at 50% 0, #fbf9f3 0, ${c.bg} 60%)`,
         display: 'flex',
         flexDirection: 'column',
         height: { xs: '100dvh', md: fixa ? '100dvh' : 'auto' },
@@ -188,8 +188,8 @@ export function Tela({
     >
       {fundo}
 
-    {/* Header no Desktop (apresentado em todas as telas) */}
-    <DesktopHeader atual={abaAtiva} />
+      {/* Header no Desktop */}
+      <DesktopHeader atual={abaAtiva} />
 
       {/* Conteúdo principal */}
       <Box
@@ -200,8 +200,6 @@ export function Tela({
           display: 'flex',
           flexDirection: 'column',
           minHeight: 0,
-          // Mobile: o `main` é o container de rolagem (altura da janela). Desktop: quem rola é a página,
-          // então o `main` não pode virar container (overflow-x ≠ visible forçaria overflow-y: auto e prenderia a roda).
           overflowY: { xs: 'auto', md: fixa ? 'hidden' : 'visible' },
           overflowX: { xs: 'hidden', md: fixa ? 'hidden' : 'visible' },
           position: 'relative',
@@ -232,7 +230,6 @@ export function Tela({
             position: 'relative',
             zIndex: 3,
             display: { xs: 'flex', md: 'none' },
-            borderTop: `1px solid ${c.borda}`,
           }}
         >
           {ABAS.map((a) => (
@@ -240,7 +237,28 @@ export function Tela({
               key={a.to}
               value={a.to}
               label={a.label}
-              icon={<Icon name={a.icon} size={28} />}
+              icon={
+                a.icon === 'plus' ? (
+                  <Box
+                    component="span"
+                    sx={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: '50%',
+                      mt: '-1px',
+                      display: 'grid',
+                      placeItems: 'center',
+                      background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`,
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 #b85a05, 0 4px 6px rgba(184,90,5,.3)',
+                      color: '#fff',
+                    }}
+                  >
+                    <Icon name="plus" size={18} color="#fff" />
+                  </Box>
+                ) : (
+                  <Icon name={a.icon} size={24} />
+                )
+              }
             />
           ))}
         </BottomNavigation>

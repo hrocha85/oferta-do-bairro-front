@@ -1,0 +1,240 @@
+/* =========================================================
+   Oferta do Bairro — Esqueumórfico leve (tokens + utilitários)
+   Baseado em docs/skeuo/skeuo.css
+   ========================================================= */
+:root {
+  /* marca */
+  --navy: #0d2a5c;
+  --navy-2: #1a3f80;
+  --navy-3: #0a2250;
+  --orange: #f7861e;
+  --orange-2: #ff9f3d;
+  --orange-3: #e2700a;
+  --green: #1f8a4c;
+  --green-2: #2aa35d;
+  --green-3: #17703c;
+
+  /* papel / etiqueta */
+  --bg: #f3f0e8;
+  --paper: #fffcf5;
+  --paper-2: #f7f1e3;
+  --line: #bcd3ea;
+  --margin: #f0a3a3;
+  --tag: #ffd83d;
+  --tag-2: #ffcb1f;
+  --tag-3: #f2b705;
+  --ink: #16233d;
+  --muted: #6a7488;
+  --red: #c8321f;
+
+  /* tipografia */
+  --f-title: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --f-body: 'Nunito', system-ui, sans-serif;
+  --f-hand: 'Caveat', cursive;
+
+  /* raios */
+  --r-s: 10px;
+  --r-m: 14px;
+  --r-l: 20px;
+
+  /* relevo (sombras) */
+  --hl: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --sh-raised: var(--hl), 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 0 rgba(13, 42, 92, 0.14), 0 5px 10px rgba(13, 42, 92, 0.16);
+  --sh-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 2px rgba(60, 45, 10, 0.18), 0 8px 18px rgba(60, 45, 10, 0.14);
+  --sh-inset: inset 0 2px 5px rgba(13, 42, 92, 0.22), inset 0 0 0 1px rgba(13, 42, 92, 0.1), 0 1px 0 rgba(255, 255, 255, 0.95);
+  --sh-pressed: inset 0 3px 7px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(255, 255, 255, 0.6);
+  --sh-float: 0 2px 3px rgba(13, 42, 92, 0.2), 0 18px 40px rgba(13, 42, 92, 0.35);
+}
+
+/* ---------- Etiqueta de gôndola (card de oferta) ---------- */
+.skeuo-ticket {
+  filter: drop-shadow(0 1px 1px rgba(80, 55, 0, 0.32)) drop-shadow(0 8px 10px rgba(80, 55, 0, 0.15));
+}
+
+.skeuo-ticket-body {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 var(--ny, 114px), #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% var(--ny, 114px), #0000 97%, #000) right/51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 var(--ny, 114px), #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% var(--ny, 114px), #0000 97%, #000) right/51% 100% no-repeat;
+}
+
+.skeuo-tag {
+  position: relative;
+  min-height: var(--ny, 114px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 3px, rgba(255, 255, 255, 0.05) 3px 4px),
+    linear-gradient(180deg, #ffe56e 0, var(--tag) 45%, var(--tag-2) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(160, 110, 0, 0.25);
+}
+
+.skeuo-tag::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  border-bottom: 2px dashed rgba(150, 100, 0, 0.45);
+  pointer-events: none;
+}
+
+.skeuo-hole {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.skeuo-stub {
+  background: linear-gradient(180deg, #fffefb, var(--paper-2));
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+/* ---------- Etiqueta grande (Detalhe) ---------- */
+.skeuo-tag-big {
+  position: relative;
+  transform: rotate(-1deg);
+  filter: drop-shadow(0 1px 1px rgba(80, 55, 0, 0.38)) drop-shadow(0 14px 16px rgba(80, 55, 0, 0.18));
+}
+
+.skeuo-tag-big-shape {
+  position: relative;
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 3px, rgba(255, 255, 255, 0.05) 3px 4px),
+    linear-gradient(180deg, #ffe96f, var(--tag) 45%, var(--tag-2));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 0 1px rgba(160, 110, 0, 0.25);
+}
+
+/* ---------- Encarte da loja (capa de folheto) ---------- */
+.skeuo-encarte {
+  position: relative;
+}
+
+.skeuo-encarte-back1,
+.skeuo-encarte-back2 {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 14px 6px 6px;
+  background: #f1ead6;
+  box-shadow: 0 1px 2px rgba(60, 45, 10, 0.25);
+  pointer-events: none;
+}
+
+.skeuo-encarte-back1 {
+  transform: rotate(1.5deg) translate(3px, -2px);
+}
+
+.skeuo-encarte-back2 {
+  transform: rotate(-1.3deg) translate(-2px, 2px);
+  background: #e9e1c9;
+}
+
+.skeuo-encarte-sheet {
+  position: relative;
+  border-radius: 6px 14px 6px 6px;
+  background: var(--paper);
+  box-shadow: var(--sh-card);
+  overflow: hidden;
+  display: flex;
+}
+
+.skeuo-encarte-fold {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(225deg, var(--bg) 50%, #e3dac0 50%, #fff 100%);
+  border-bottom-left-radius: 8px;
+  box-shadow: -2px 2px 3px rgba(60, 45, 10, 0.22);
+  pointer-events: none;
+}
+
+/* ---------- Bloco de notas pautado (Lista) ---------- */
+.skeuo-pad {
+  position: relative;
+  border-radius: 6px 6px 14px 14px;
+  padding: 36px 0 10px;
+  background: #fffdf4;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 2px 2px rgba(60, 45, 10, 0.2),
+    0 14px 22px rgba(60, 45, 10, 0.18);
+  transform: rotate(-0.4deg);
+}
+
+.skeuo-pad::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 54px, rgba(214, 70, 70, 0.5) 54px 55.5px, transparent 55.5px);
+}
+
+.skeuo-pad-holes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 12px;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.skeuo-pad-holes i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45), 0 1px 0 #fff;
+}
+
+.skeuo-pad-rules {
+  background: repeating-linear-gradient(180deg, transparent 0 47px, var(--line) 47px 48px);
+}
+
+.skeuo-pad-cb {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 2.5px solid #3a55a8;
+  flex: none;
+  position: relative;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+
+.skeuo-pad-cb.is-done {
+  border-color: #9aa6c9;
+}
+
+.skeuo-pad-cb.is-done::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: -9px;
+  width: 10px;
+  height: 22px;
+  border: solid var(--green);
+  border-width: 0 5px 5px 0;
+  transform: rotate(38deg);
+  border-radius: 2px;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
+}

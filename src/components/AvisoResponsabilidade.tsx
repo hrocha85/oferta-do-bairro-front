@@ -1,11 +1,19 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material';
-import { Icon } from './ui';
 import { c } from '../theme';
 
 export const TEXTO_AVISO_RESPONSABILIDADE =
   'Imagens de produtos meramente ilustrativas. Preços e ofertas vêm das lojas e dos usuários, que respondem pelo que publicam. Confira sempre na loja: vale o preço praticado por ela. Sem vínculo com as lojas e marcas citadas.';
 
 type VarianteAviso = 'rodape' | 'barra' | 'inline';
+
+function InfoIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#5b6477" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5M12 7.8v.3" />
+    </svg>
+  );
+}
 
 export function AvisoResponsabilidade({
   variante = 'rodape',
@@ -20,28 +28,30 @@ export function AvisoResponsabilidade({
         component="aside"
         aria-label="Aviso de responsabilidade"
         sx={{
-          bgcolor: c.azulClaro,
-          border: `1.5px solid ${c.borda}`,
-          borderLeft: `4px solid ${c.laranja}`,
+          bgcolor: c.paper,
+          border: `1px solid ${c.borda}`,
+          borderLeft: `4px solid ${c.orange}`,
           borderRadius: '12px',
           px: '12px',
-          py: '10px',
+          py: '9px',
           display: 'flex',
           alignItems: 'flex-start',
           gap: '8px',
           boxSizing: 'border-box',
           maxWidth: '100%',
+          boxShadow: 'inset 0 1px 0 #fff, 0 1px 2px rgba(60,45,10,.08)',
           ...sx,
         }}
       >
-        <Box sx={{ mt: '1px', flex: 'none', display: 'flex' }}>
-          <Icon name="shield" size={18} color={c.azul} />
+        <Box sx={{ mt: '2px', flex: 'none', display: 'flex' }}>
+          <InfoIcon size={15} />
         </Box>
         <Typography
           sx={{
-            fontSize: { xs: 13.5, md: 14 },
-            lineHeight: 1.35,
-            color: c.azulNoite,
+            fontSize: { xs: 12, md: 12.5 },
+            fontWeight: 700,
+            lineHeight: 1.32,
+            color: '#5b6477',
             overflowWrap: 'break-word',
           }}
         >
@@ -61,10 +71,10 @@ export function AvisoResponsabilidade({
         flex: 'none',
         width: '100%',
         mt: compacta ? 0 : 'auto',
-        bgcolor: compacta ? c.branco : c.azulClaro,
-        borderTop: `2px solid ${c.laranja}`,
-        px: compacta ? { xs: '12px', md: '24px' } : { xs: '14px', sm: '20px', md: '32px' },
-        py: compacta ? { xs: '6px', md: '8px' } : { xs: '10px', md: '12px' },
+        bgcolor: c.bg,
+        boxShadow: '0 -1px 0 rgba(60,45,10,.10)',
+        px: compacta ? { xs: '14px', md: '24px' } : { xs: '16px', sm: '20px', md: '32px' },
+        py: compacta ? { xs: '7px', md: '8px' } : { xs: '9px', md: '11px' },
         boxSizing: 'border-box',
         position: 'relative',
         zIndex: compacta ? 3 : 1,
@@ -81,14 +91,15 @@ export function AvisoResponsabilidade({
           gap: '8px',
         }}
       >
-        <Box sx={{ mt: '1px', flex: 'none', display: 'flex' }}>
-          <Icon name="shield" size={compacta ? 16 : 18} color={c.azul} />
+        <Box sx={{ mt: '2px', flex: 'none', display: 'flex' }}>
+          <InfoIcon size={14} />
         </Box>
         <Typography
           sx={{
-            fontSize: compacta ? { xs: 13, md: 13.5 } : { xs: 13.5, md: 14 },
-            lineHeight: compacta ? 1.3 : 1.35,
-            color: c.azulNoite,
+            fontSize: compacta ? { xs: 11.5, md: 12 } : { xs: 11.5, md: 12.5 },
+            fontWeight: 700,
+            lineHeight: 1.3,
+            color: '#5b6477',
             overflowWrap: 'break-word',
           }}
         >
