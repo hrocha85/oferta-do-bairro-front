@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Menu, MenuItem, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
@@ -7,169 +7,15 @@ import { Art, Icon } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
-import type { Categoria, Coords, Mercado, Oferta } from '../data/types';
+import type { Categoria, Oferta } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
-import { distancia, norm } from '../data/util';
+import { CENTRO_SANTOS, distancia, norm } from '../data/util';
 import { abrirContato } from '../components/contato';
 import { c } from '../theme';
 
+const MapaInterativo = lazy(() => import('../components/MapaInterativo'));
+
 const NOMES_CAT: Record<Categoria, string> = { hortifruti: 'Hortifrúti', acougue: 'Açougue', limpeza: 'Limpeza', mercearia: 'Mercearia' };
-
-const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
-
-function deslocamentoMetros(origem: Coords, destino: Coords) {
-  const dxM = (destino.lng - origem.lng) * 111320 * Math.cos((origem.lat * Math.PI) / 180);
-  const dyM = -(destino.lat - origem.lat) * 111320;
-  return { dxM, dyM };
-}
-
-function MarcadorUsuario() {
-  return (
-    <Box
-      role="status"
-      aria-label="Você está aqui"
-      sx={{
-        position: 'absolute',
-        left: '50%',
-        top: '48%',
-        transform: 'translate(-50%, -50%)',
-        zIndex: 3,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        pointerEvents: 'none',
-      }}
-    >
-      <Box
-        sx={{
-          position: 'relative',
-          width: 24,
-          height: 24,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: -8,
-            borderRadius: '50%',
-            bgcolor: 'rgba(20, 80, 180, 0.22)',
-            border: '2px solid rgba(20, 80, 180, 0.35)',
-          }}
-        />
-        <Box
-          sx={{
-            width: 18,
-            height: 18,
-            borderRadius: '50%',
-            bgcolor: c.azul,
-            border: '3px solid #fff',
-            boxShadow: '0 2px 8px rgba(11, 47, 110, 0.45)',
-          }}
-        />
-      </Box>
-      <Box
-        sx={{
-          mt: '4px',
-          bgcolor: c.azulNoite,
-          color: '#fff',
-          borderRadius: '99px',
-          px: '9px',
-          py: '2px',
-          fontSize: 13,
-          fontWeight: 700,
-          whiteSpace: 'nowrap',
-          boxShadow: '0 2px 6px #0003',
-        }}
-      >
-        Você está aqui
-      </Box>
-    </Box>
-  );
-}
-
-function Pino({
-  m,
-  n,
-  distM,
-  sel,
-  maisPerto,
-  temGeo,
-  pos,
-  onClick,
-}: {
-  m: Mercado;
-  n: number;
-  distM: number;
-  sel: boolean;
-  maisPerto: boolean;
-  temGeo: boolean;
-  pos: { left: number | string; top: number | string };
-  onClick: () => void;
-}) {
-  const cor = sel ? c.laranja : maisPerto ? c.verde : m.pino.cor === 'verde' ? c.verde : c.azul;
-  return (
-    <ButtonBase
-      onClick={onClick}
-      aria-pressed={sel}
-      aria-label={`${m.nomeCurto}: ${n} ofertas, ${distancia(distM)}${maisPerto ? ', mais perto' : ''}`}
-      sx={{
-        position: 'absolute',
-        left: pos.left,
-        top: pos.top,
-        transform: `translate(-50%,-100%) scale(${sel ? 1.14 : maisPerto ? 1.05 : 1})`,
-        transformOrigin: 'bottom center',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        zIndex: sel ? 4 : maisPerto ? 3 : 1,
-        fontFamily: 'inherit',
-        transition: 'transform .15s, left .25s ease, top .25s ease',
-      }}
-    >
-      {maisPerto && (
-        <Box
-          sx={{
-            bgcolor: c.verde,
-            color: '#fff',
-            borderRadius: '99px',
-            px: '7px',
-            py: '1px',
-            fontSize: 11,
-            fontWeight: 800,
-            mb: '2px',
-            boxShadow: '0 1px 4px #0003',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          Mais perto
-        </Box>
-      )}
-      <Box
-        sx={{
-          bgcolor: cor,
-          color: sel ? c.grafite : '#fff',
-          border: maisPerto && !sel ? `3px solid ${c.verdeClaro}` : '3px solid #fff',
-          borderRadius: '16px',
-          px: '10px',
-          py: '3px',
-          fontWeight: 700,
-          fontSize: 16,
-          boxShadow: maisPerto ? '0 3px 10px rgba(19, 112, 58, 0.35)' : '0 2px 6px #0003',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {n} ofertas
-      </Box>
-      <Box sx={{ width: 0, height: 0, borderLeft: '9px solid transparent', borderRight: '9px solid transparent', borderTop: `12px solid ${cor}`, mt: '-2px' }} />
-      <Box sx={{ bgcolor: '#fffd', borderRadius: '6px', px: '6px', fontSize: 14, fontWeight: 700, color: c.grafite, mt: '2px', whiteSpace: 'nowrap', boxShadow: '0 1px 3px #0002' }}>
-        {m.nomeCurto}{temGeo ? ` · ${distancia(distM)}` : ''}
-      </Box>
-    </ButtonBase>
-  );
-}
 
 export default function Mapa() {
   const { cat, ofertas, e, avisar } = useApp();
@@ -219,33 +65,16 @@ export default function Mapa() {
     return lista.sort((a, b) => a.distM - b.distM || b.n - a.n);
   }, [cat.mercados, ofertas, categoria, q, ate1km, aberto, contagemApi, e.contribuicoes, distanciaEfetiva]);
 
-  // Posição dos pinos: com localização, centrada no usuário; sem permissão, posições padrão (centro de Santos).
-  const posicoesPinos = useMemo(() => {
-    const mapa = new Map<string, { left: number | string; top: number | string }>();
-    if (!coords) {
-      for (const { m } of visiveis) {
-        mapa.set(m.id, { left: m.pino.x, top: m.pino.y });
-      }
-      return mapa;
-    }
-
-    const deltas = visiveis.map(({ m }) => {
-      if (typeof m.lat === 'number' && typeof m.lng === 'number') {
-        return { id: m.id, ...deslocamentoMetros(coords, { lat: m.lat, lng: m.lng }) };
-      }
-      return { id: m.id, dxM: 0, dyM: 0 };
-    });
-
-    const maxDelta = deltas.reduce((acc, d) => Math.max(acc, Math.abs(d.dxM), Math.abs(d.dyM)), 0);
-    const escalaM = Math.max(1100, maxDelta * 1.25);
-
-    for (const d of deltas) {
-      const leftPct = clamp(50 + (d.dxM / escalaM) * 38, 13, 87);
-      const topPct = clamp(48 + (d.dyM / escalaM) * 24, 24, 70);
-      mapa.set(d.id, { left: `${leftPct.toFixed(1)}%`, top: `${topPct.toFixed(1)}%` });
-    }
-    return mapa;
-  }, [coords, visiveis]);
+  const centroMapa = coords ?? CENTRO_SANTOS;
+  const pontosMapa = useMemo(
+    () =>
+      visiveis.map(({ m }, idx) => ({
+        m,
+        destaque: temLocalizacao && idx === 0,
+        selecionado: selId === m.id,
+      })),
+    [visiveis, temLocalizacao, selId],
+  );
 
   const idPadrao = temLocalizacao ? visiveis[0]?.m.id : 'boa-vizinhanca';
   const sel = visiveis.find((v) => v.m.id === (selId ?? idPadrao)) ?? visiveis[0];
@@ -256,28 +85,21 @@ export default function Mapa() {
       <Box sx={{ display: { xs: 'block', md: 'flex' }, height: '100%', position: 'relative', overflow: 'hidden' }}>
         {/* Painel Esquerdo: Mapa com Pinos */}
         <Box sx={{ position: 'relative', width: { xs: '100%', md: 480, lg: 520 }, height: '100%', flex: 'none', overflow: 'hidden', borderRight: { md: `1.5px solid ${c.borda}` } }}>
-          {/* Fundo do Mapa */}
-          <Box sx={{ position: 'absolute', inset: 0, '& svg': { width: '100%', height: '100%' } }}>
-            <Art name="mapBg" w={390} h={844} sx={{ width: '100%', height: '100%' }} />
-          </Box>
-
-          {/* Pinos de Mercados e marcador do usuário */}
-          <Box sx={{ position: 'absolute', inset: 0, top: temLocalizacao ? 0 : -40 }}>
-            {temLocalizacao && <MarcadorUsuario />}
-            {visiveis.map(({ m, n, distM }) => (
-              <Pino
-                key={m.id}
-                m={m}
-                n={n}
-                distM={distM}
-                sel={sel?.m.id === m.id}
-                maisPerto={idMaisPerto === m.id}
-                temGeo={temLocalizacao}
-                pos={posicoesPinos.get(m.id) ?? { left: m.pino.x, top: m.pino.y }}
-                onClick={() => setSelId(m.id)}
-              />
-            ))}
-          </Box>
+          <Suspense
+            fallback={
+              <Box sx={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: c.azulClaro }}>
+                <Typography sx={{ fontWeight: 700, color: c.azulNoite }}>Carregando mapa…</Typography>
+              </Box>
+            }
+          >
+            <MapaInterativo
+              centro={centroMapa}
+              usuario={coords}
+              pontos={pontosMapa}
+              mercadoSelecionadoId={sel?.m.id}
+              onSelecionar={setSelId}
+            />
+          </Suspense>
 
           {/* Barra de Busca e Filtros sobre o mapa */}
           <Box sx={{ position: 'absolute', left: 16, right: 16, top: 10, zIndex: 5 }}>

@@ -5,6 +5,7 @@ import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, FotoOferta, Icon, Pill, Preco, Voltar } from '../components/ui';
 import { abrirContato, type Acao } from '../components/contato';
+import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import { brl, distancia } from '../data/util';
 import { c, sh } from '../theme';
@@ -15,6 +16,7 @@ const ACT = { display: 'flex', flexDirection: 'column', alignItems: 'center', ju
 export default function Mercado() {
   const { id = '' } = useParams();
   const { mercado, ofertas, cat, e, set, avisar } = useApp();
+  const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
   const nav = useNavigate();
   const [aba, setAba] = useState(0);
@@ -41,7 +43,7 @@ export default function Mercado() {
             <Box>
               <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 25, md: 32 } }}>{m.nome}</Typography>
               <Typography sx={{ fontSize: 18, mt: '2px' }}><Box component="b" sx={{ color: m.abertoAgora ? c.verde : c.vermelho }}>{m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {m.horario}</Typography>
-              <Typography sx={{ fontSize: 17, mt: '2px', color: c.cinza }}>{distancia(m.distanciaM)} · {m.endereco}</Typography>
+              <Typography sx={{ fontSize: 17, mt: '2px', color: c.cinza }}>{distancia(distanciaEfetiva(m))} · {m.endereco}</Typography>
             </Box>
           </Box>
         </Box>

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { capturarGps } from './geocoding';
 import type { Coords, Mercado } from './types';
 import { distanciaMercadoM, haversineM } from './util';
 
@@ -17,6 +18,10 @@ export interface GeolocalizacaoCtx {
   erro: string | null;
   atualizadaEm: number | null;
   solicitar: () => void;
+  /** Define coordenadas a partir de autocomplete ou GPS processado (só no aparelho). */
+  definirPosicao: (coords: Coords) => void;
+  /** Captura GPS com alta precisão e timeouts de segurança. */
+  capturarPosicao: () => Promise<Coords>;
   /** Distância Haversine em metros até o mercado quando há localização e coordenadas da loja. */
   distanciaPara: (m: Mercado | undefined) => number | null;
   /** Distância efetiva em metros: Haversine quando há localização, senão distanciaM da loja. */
@@ -111,12 +116,55 @@ export function GeolocalizacaoProvider({ children }: { children: ReactNode }) {
         setErro('Não foi possível obter sua localização agora.');
       },
       {
-        enableHighAccuracy: false,
-        timeout: 8000,
+        enableHighAccuracy: true,
+        timeout: 15000,
         maximumAge: 60000,
       },
     );
   }, []);
+
+  const aplicarCoords = useCallback((nova: Coords) => {
+    const agora = Date.now();
+    setCoords(nova);
+    setAtualizadaEm(agora);
+    setStatus('permitido');
+    setErro(null);
+    salvarGeo({ ...nova, atualizadaEm: agora });
+  }, []);
+
+  const definirPosicao = useCallback((nova: Coords) => {
+    aplicarCoords(nova);
+  }, [aplicarCoords]);
+
+  const capturarPosicao = useCallback(async (): Promise<Coords> => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setStatus('indisponivel');
+      setErro('Geolocalização não disponível neste dispositivo.');
+      throw new Error('indisponivel');
+    }
+    setStatus('buscando');
+    setErro(null);
+    try {
+      const pos = await capturarGps({ timeoutMs: 15000, enableHighAccuracy: true });
+      const nova: Coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      aplicarCoords(nova);
+      return nova;
+    } catch (err) {
+      const denied =
+        typeof err === 'object' && err !== null && 'code' in err && (err as GeolocationPositionError).code === 1;
+      if (denied) {
+        limparGeoSalva();
+        setCoords(null);
+        setAtualizadaEm(null);
+        setStatus('negado');
+        setErro('Permissão de localização negada.');
+      } else {
+        setStatus('erro');
+        setErro('Não foi possível obter sua localização agora.');
+      }
+      throw err;
+    }
+  }, [aplicarCoords]);
 
   // Pede a geolocalização automaticamente uma única vez ao abrir o app, sem exigir login.
   useEffect(() => {
@@ -146,10 +194,12 @@ export function GeolocalizacaoProvider({ children }: { children: ReactNode }) {
       erro,
       atualizadaEm,
       solicitar,
+      definirPosicao,
+      capturarPosicao,
       distanciaPara,
       distanciaEfetiva,
     }),
-    [coords, status, erro, atualizadaEm, solicitar, distanciaPara, distanciaEfetiva],
+    [coords, status, erro, atualizadaEm, solicitar, definirPosicao, capturarPosicao, distanciaPara, distanciaEfetiva],
   );
 
   return <GeoContext.Provider value={value}>{children}</GeoContext.Provider>;
