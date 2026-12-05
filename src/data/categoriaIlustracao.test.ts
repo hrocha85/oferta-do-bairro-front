@@ -23,4 +23,13 @@ describe('inferirCategoriaIlustracao', () => {
     expect(r.categoria).toBe('produto');
     expect(r.confiante).toBe(false);
   });
+
+  it('não usa a cesta de hortifrúti para bebidas e produtos que só citam fruta/palavra parecida', () => {
+    expect(inferirCategoriaIlustracao('Ice limão Leonoff (long neck 275 ml)', 'Leonoff').categoria).toBe('bebidas-alcoolicas');
+    expect(inferirCategoriaIlustracao('Smirnoff Ice red lata (269 ml)', 'Smirnoff').categoria).toBe('bebidas-alcoolicas');
+    expect(inferirCategoriaIlustracao('Refrigerante Coca-Cola original (PET 2 L)', 'Coca-Cola').categoria).toBe('bebidas');
+    expect(inferirCategoriaIlustracao('Molho de tomate Heinz (240 g)', 'Heinz').categoria).toBe('produto');
+    expect(inferirCategoriaIlustracao('Creme dental Original Colgate (220 g)', 'Colgate').categoria).toBe('higiene');
+    expect(inferirCategoriaIlustracao('Tomate-salada (kg)', '').categoria).toBe('hortifruti');
+  });
 });
