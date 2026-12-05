@@ -9,6 +9,7 @@ import {
   registrarSessaoApp,
 } from '../data/compartilharApp';
 import { c, sh } from '../theme';
+import { setPwaChromeBlocker } from './pwa/pwaChromeGate';
 
 let tentarConviteGlobal: (() => void) | null = null;
 
@@ -34,6 +35,11 @@ export function ConviteCompartilharProvider({ children }: { children: React.Reac
       if (tentarConviteGlobal === tentar) tentarConviteGlobal = null;
     };
   }, [tentar]);
+
+  useEffect(() => {
+    setPwaChromeBlocker('convite-compartilhar', aberto);
+    return () => setPwaChromeBlocker('convite-compartilhar', false);
+  }, [aberto]);
 
   const dispensar = () => {
     registrarDispensaConvite();
