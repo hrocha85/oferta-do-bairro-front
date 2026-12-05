@@ -4,9 +4,14 @@ import { norm } from './util';
 /** Bbox [oeste, sul, leste, norte] cobrindo Santos e São Vicente (SP). */
 export const BBOX_SANTOS_SV: [number, number, number, number] = [-46.48, -24.06, -46.12, -23.82];
 
-const UA = 'OfertaDoBairro/0.1 (+https://ofertadobairro.upbase.com.br; contato hrocha85@gmail.com)';
+export const NOMINATIM_EMAIL = 'ofertadobairro@upbase.com.br';
+const UA = `OfertaDoBairro/0.1 (+https://ofertadobairro.upbase.com.br; contato ${NOMINATIM_EMAIL})`;
 
 const CIDADES_OK = new Set(['santos', 'sao vicente']);
+
+/** Intervalo mínimo entre chamadas ao Nominatim (política de uso). */
+const NOMINATIM_MIN_MS = 1100;
+let lastNominatimAt = 0;
 
 export function cidadeLancamentoPermitida(nomeCidade: string | undefined | null): boolean {
   if (!nomeCidade?.trim()) return false;
@@ -17,16 +22,15 @@ export function extrairCidade(parts: Record<string, string | undefined>): string
   return parts.city || parts.town || parts.municipality || parts.county || parts.state_district;
 }
 
+/** Ordem fixa: só campos de bairro do endereço principal (nunca village/hamlet/POI). */
 export function extrairBairro(parts: Record<string, string | undefined>): string {
   return (
-    parts.suburb ||
-    parts.neighbourhood ||
-    parts.quarter ||
-    parts.city_district ||
-    parts.district ||
-    parts.village ||
+    parts.suburb?.trim() ||
+    parts.neighbourhood?.trim() ||
+    parts.quarter?.trim() ||
+    parts.city_district?.trim() ||
     ''
-  ).trim();
+  );
 }
 
 export function rotuloLocal(bairro: string, cidade: string): string {
@@ -34,6 +38,14 @@ export function rotuloLocal(bairro: string, cidade: string): string {
   const c = cidade.trim();
   if (b && c) return `${b} · ${c}`;
   return b || c || '';
+}
+
+/** Rótulo curto para o cabeçalho: bairro na área de lançamento; senão só a cidade. */
+export function rotuloBairroCabecalho(bairro: string, cidade: string): string {
+  const c = cidade.trim();
+  if (!cidadeLancamentoPermitida(c)) return c || '';
+  const b = bairro.trim();
+  return b || c;
 }
 
 export interface SugestaoLocal {
@@ -44,13 +56,50 @@ export interface SugestaoLocal {
   coords: Coords;
 }
 
+type NomReverseV2 = {
+  address?: Record<string, string>;
+  display_name?: string;
+};
+
+export function montarLocalReverseNominatim(
+  nom: NomReverseV2,
+  lat: number,
+  lng: number,
+  idSuffix = '',
+): SugestaoLocal | null {
+  const addr = nom.address;
+  if (!addr) return null;
+  const cidade = (extrairCidade(addr) ?? '').trim();
+  if (!cidade) return null;
+
+  const bairroBruto = extrairBairro(addr);
+  const naArea = cidadeLancamentoPermitida(cidade);
+  const bairro = naArea ? bairroBruto : '';
+  const rotuloExib = naArea ? rotuloLocal(bairro || cidade, cidade) : cidade;
+
+  return {
+    id: `rev${idSuffix}-${lat}-${lng}`,
+    rotulo: rotuloExib,
+    bairro: bairro || (naArea ? cidade : cidade),
+    cidade,
+    coords: { lat, lng },
+  };
+}
+
 function soDigitosCep(q: string): string | null {
   const d = q.replace(/\D/g, '');
   return d.length === 8 ? d : null;
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
+async function aguardarNominatim() {
+  const wait = Math.max(0, NOMINATIM_MIN_MS - (Date.now() - lastNominatimAt));
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastNominatimAt = Date.now();
+}
+
+async function fetchJson<T>(url: string, nominatim = false): Promise<T | null> {
   try {
+    if (nominatim) await aguardarNominatim();
     const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': UA } });
     if (!res.ok) return null;
     return (await res.json()) as T;
@@ -59,47 +108,70 @@ async function fetchJson<T>(url: string): Promise<T | null> {
   }
 }
 
-/** Reverse geocode: Nominatim, fallback Photon. */
-export async function reverseGeocode(lat: number, lng: number): Promise<SugestaoLocal | null> {
-  type NomV2 = {
-    address?: Record<string, string>;
-    display_name?: string;
-  };
+const ZOOMS_REVERSE: number[] = [17, 18, 16];
 
-  const nom = await fetchJson<NomV2>(
-    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=pt-BR&lat=${lat}&lon=${lng}`,
-  );
-  if (nom?.address) {
-    const cidade = extrairCidade(nom.address) ?? '';
-    const bairro = extrairBairro(nom.address) || cidade;
-    if (cidade) {
+async function reverseNominatim(lat: number, lng: number): Promise<SugestaoLocal | null> {
+  let fallback: SugestaoLocal | null = null;
+  for (const zoom of ZOOMS_REVERSE) {
+    const nom = await fetchJson<NomReverseV2>(
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=pt-BR` +
+        `&lat=${lat}&lon=${lng}&zoom=${zoom}&email=${encodeURIComponent(NOMINATIM_EMAIL)}`,
+      true,
+    );
+    const local = nom ? montarLocalReverseNominatim(nom, lat, lng, `-z${zoom}`) : null;
+    if (!local) continue;
+    fallback = local;
+    if (!cidadeLancamentoPermitida(local.cidade)) return local;
+    const b = extrairBairro(nom!.address ?? {});
+    if (b) {
       return {
-        id: `rev-${lat}-${lng}`,
-        rotulo: rotuloLocal(bairro, cidade),
-        bairro,
-        cidade,
-        coords: { lat, lng },
+        ...local,
+        bairro: b,
+        rotulo: rotuloLocal(b, local.cidade),
       };
     }
   }
+  return fallback;
+}
+
+function montarLocalPhoton(
+  p: Record<string, string>,
+  coord: [number, number],
+  lat: number,
+  lng: number,
+): SugestaoLocal | null {
+  const cidade = (p.city || p.town || p.county || '').trim();
+  if (!cidade) return null;
+  if (!cidadeLancamentoPermitida(cidade)) {
+    return {
+      id: `rev-p-out-${lat}-${lng}`,
+      rotulo: cidade,
+      bairro: cidade,
+      cidade,
+      coords: { lat: coord[1], lng: coord[0] },
+    };
+  }
+  const bairro = (p.district || p.suburb || p.locality || '').trim() || cidade;
+  return {
+    id: `rev-p-${lat}-${lng}`,
+    rotulo: rotuloLocal(bairro, cidade),
+    bairro,
+    cidade,
+    coords: { lat: coord[1], lng: coord[0] },
+  };
+}
+
+/** Reverse geocode: Nominatim (zoom 16–18), fallback Photon só se Nominatim falhar. */
+export async function reverseGeocode(lat: number, lng: number): Promise<SugestaoLocal | null> {
+  const nom = await reverseNominatim(lat, lng);
+  if (nom) return nom;
 
   const photon = await fetchJson<PhotonRes>(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&lang=pt`);
   const feat = photon?.features?.[0];
   const p = feat?.properties;
-  if (p) {
-    const cidade = p.city || p.town || p.county || '';
-    const bairro = p.district || p.locality || p.name || cidade;
-    const coord = feat?.geometry?.coordinates;
-    const coords = coord ? { lat: coord[1], lng: coord[0] } : { lat, lng };
-    if (cidade) {
-      return {
-        id: `rev-p-${lat}-${lng}`,
-        rotulo: rotuloLocal(bairro, cidade),
-        bairro,
-        cidade,
-        coords,
-      };
-    }
+  const coord = feat?.geometry?.coordinates;
+  if (p && coord) {
+    return montarLocalPhoton(p, coord as [number, number], lat, lng);
   }
   return null;
 }
@@ -113,16 +185,8 @@ function mapearPhoton(features: PhotonFeat[] | undefined): SugestaoLocal[] {
     const p = f.properties;
     const coord = f.geometry?.coordinates;
     if (!p || !coord) continue;
-    const cidade = p.city || p.town || p.county || '';
-    if (!cidadeLancamentoPermitida(cidade)) continue;
-    const bairro = p.district || p.locality || p.name || cidade;
-    out.push({
-      id: `ph-${coord[1]}-${coord[0]}-${out.length}`,
-      rotulo: rotuloLocal(bairro, cidade),
-      bairro,
-      cidade,
-      coords: { lat: coord[1], lng: coord[0] },
-    });
+    const local = montarLocalPhoton(p, coord, coord[1], coord[0]);
+    if (local && cidadeLancamentoPermitida(local.cidade)) out.push(local);
   }
   return out;
 }
@@ -141,8 +205,9 @@ async function buscarNominatim(q: string): Promise<SugestaoLocal[]> {
   type NomSearch = { lat?: string; lon?: string; display_name?: string; address?: Record<string, string> }[];
   const url =
     `https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=pt-BR&countrycodes=br` +
-    `&viewbox=${w},${n},${e},${s}&bounded=1&limit=12&q=${encodeURIComponent(q)}`;
-  const rows = await fetchJson<NomSearch>(url);
+    `&viewbox=${w},${n},${e},${s}&bounded=1&limit=12&q=${encodeURIComponent(q)}` +
+    `&email=${encodeURIComponent(NOMINATIM_EMAIL)}`;
+  const rows = await fetchJson<NomSearch>(url, true);
   if (!rows?.length) return [];
   const out: SugestaoLocal[] = [];
   for (const row of rows) {
@@ -155,7 +220,7 @@ async function buscarNominatim(q: string): Promise<SugestaoLocal[]> {
     const bairro = extrairBairro(addr) || cidade;
     out.push({
       id: `nom-${lat}-${lng}-${out.length}`,
-      rotulo: row.display_name?.split(',')[0]?.trim() || rotuloLocal(bairro, cidade),
+      rotulo: rotuloLocal(bairro, cidade),
       bairro,
       cidade,
       coords: { lat, lng },
@@ -202,6 +267,9 @@ export async function buscarSugestoesLocal(q: string): Promise<SugestaoLocal[]> 
   return photon.slice(0, 8);
 }
 
+/** Distância em metros a partir da qual o rótulo de bairro deve ser recalculado. */
+export const DISTANCIA_ATUALIZAR_BAIRRO_M = 300;
+
 /** GPS com timeout do navegador + timeout de segurança em JS. */
 export function capturarGps(opcoes?: { timeoutMs?: number; enableHighAccuracy?: boolean }): Promise<GeolocationPosition> {
   const timeoutMs = opcoes?.timeoutMs ?? 15_000;
@@ -230,4 +298,9 @@ export function capturarGps(opcoes?: { timeoutMs?: number; enableHighAccuracy?: 
       { enableHighAccuracy, timeout: timeoutMs, maximumAge: 0 },
     );
   });
+}
+
+/** Só para testes: zera o throttle do Nominatim entre casos. */
+export function _resetNominatimThrottleForTests() {
+  lastNominatimAt = 0;
 }
