@@ -10,17 +10,30 @@ import {
   normChave,
   tokensProduto,
 } from './lib/chave-produto.mjs';
-import { validarMatchOff } from './lib/validar-off-match.mjs';
+import {
+  buscarProdutosOff,
+  detalheProdutoPorCodigo,
+  DELAY_MS,
+  tagsMarcaOff,
+  tokensTipoProduto,
+} from './lib/off-busca.mjs';
+import {
+  classificarMatchOff,
+  extrairQuantidade,
+  validarMatchOff,
+  tipoProdutoCompativel,
+} from './lib/validar-off-match.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OFERTAS_PATH = path.join(ROOT, 'public/dados/ofertas.json');
 const IMAGENS_PATH = path.join(ROOT, 'public/dados/imagens.json');
 const CACHE_PATH = path.join(__dirname, 'cache/off-imagens.json');
-const UA = 'OfertaDoBairro/0.1 (ofertadobairro@upbase.com.br)';
-const DELAY_MS = 550;
+
 /** Incrementar quando as regras de validação mudarem (força revalidação de matches em cache). */
-const RULES_VERSION = 2;
+const RULES_VERSION = 4;
+/** Incrementar quando a estratégia de busca mudar (reconsulta nomatch antigos). */
+const QUERY_VERSION = 3;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FORCE = process.argv.includes('--force');
@@ -47,67 +60,6 @@ function produtoUrl(product) {
   return 'https://world.openfoodfacts.org';
 }
 
-function normMarcas(brands) {
-  return normChave(brands || '').split('-').filter(Boolean);
-}
-
-function marcaCompativel(marcaOferta, brands) {
-  const tokensMarca = tokensProduto('', marcaOferta);
-  if (!tokensMarca.length) return false;
-  const partes = normMarcas(brands);
-  return tokensMarca.every((t) => partes.some((p) => p.includes(t) || t.includes(p)));
-}
-
-function palavrasProdutoMatch(tokensChave, productName) {
-  if (!tokensChave.length) return false;
-  const nomePartes = normChave(productName).split('-').filter((p) => p.length > 1);
-  let hits = 0;
-  for (const t of tokensChave) {
-    if (nomePartes.some((p) => p.includes(t) || t.includes(p))) hits += 1;
-  }
-  const min = tokensChave.length >= 4 ? 2 : Math.min(2, Math.max(1, tokensChave.length));
-  return hits >= min;
-}
-
-function candidatoPreliminar(oferta, product) {
-  if (!marcaCompativel(oferta.marca, product.brands)) return false;
-  const chave = tokensProduto(oferta.nome, null).slice(0, 8);
-  if (!palavrasProdutoMatch(chave, product.product_name)) return false;
-  return true;
-}
-
-async function avaliarMatchCompleto(oferta, product) {
-  if (!candidatoPreliminar(oferta, product)) return null;
-  const detalhe = await detalheProduto(product.code);
-  const base = detalhe ?? product;
-  if (
-    !validarMatchOff(oferta, {
-      product_name: base.product_name ?? product.product_name,
-      quantity: base.quantity ?? product.quantity ?? '',
-    })
-  ) {
-    return null;
-  }
-  const imageUrl = imageUrl400(base) ??
-    (product.code
-      ? `https://images.openfoodfacts.org/images/products/${codeToImagePath(product.code)}/front_pt.400.jpg`
-      : null);
-  if (!imageUrl) return null;
-  return {
-    imageUrl,
-    produtoUrl: produtoUrl({ ...base, code: product.code }),
-    license: 'CC BY-SA',
-    offNome: base.product_name ?? product.product_name,
-    offQuantity: base.quantity ?? product.quantity ?? '',
-    marca: formatBrands(base.brands) || product.brands,
-  };
-}
-
-function formatBrands(brands) {
-  if (Array.isArray(brands)) return brands.map((b) => String(b).replace(/^xx:/, '')).join(', ');
-  return brands ?? '';
-}
-
 function codeToImagePath(code) {
   const c = String(code).replace(/\D/g, '');
   const parts = [];
@@ -123,52 +75,103 @@ function codeToImagePath(code) {
   return parts.join('/');
 }
 
-async function fetchJson(url, retries = 3) {
-  for (let i = 0; i < retries; i++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
-    if (res.ok) return res.json();
-    if (res.status === 422) throw new Error('OFF HTTP 422');
-    if (res.status === 503 || res.status === 429) {
-      await sleep(800 * (i + 1));
-      continue;
+function formatBrands(brands) {
+  if (Array.isArray(brands)) return brands.map((b) => String(b).replace(/^xx:/, '')).join(', ');
+  return brands ?? '';
+}
+
+function normMarcas(brands) {
+  return normChave(brands || '').split('-').filter(Boolean);
+}
+
+function marcaCompativel(marcaOferta, brands) {
+  const tokensMarca = tokensProduto('', marcaOferta);
+  const extras = tagsMarcaOff(marcaOferta).flatMap((t) => t.split('-'));
+  const alvo = [...new Set([...tokensMarca, ...extras])].filter(Boolean);
+  if (!alvo.length) return false;
+  const partes = normMarcas(brands);
+  return alvo.some((t) => partes.some((p) => p.includes(t) || t.includes(p)));
+}
+
+function palavrasProdutoMatch(tokensChave, productName, brands = '') {
+  if (!tokensChave.length) return false;
+  const texto = normChave(`${productName} ${brands}`);
+  const nomePartes = texto.split('-').filter((p) => p.length > 1);
+  let hits = 0;
+  for (const t of tokensChave) {
+    if (nomePartes.some((p) => p.includes(t) || t.includes(p))) hits += 1;
+  }
+  const min = tokensChave.length >= 4 ? 2 : Math.min(2, Math.max(1, tokensChave.length));
+  if (hits >= min) return true;
+  // OFF com nome curto (só marca + quantidade): um token forte basta se marca bate
+  if (nomePartes.length <= 3 && hits >= 1) return true;
+  return false;
+}
+
+function candidatoPreliminar(oferta, product) {
+  if (!marcaCompativel(oferta.marca, product.brands)) return false;
+  const ofertaTexto = `${oferta.nome} ${oferta.unidade ?? ''}`;
+  const nomeOff = `${product.product_name ?? ''} ${product.brands ?? ''} ${product.quantity ?? ''}`;
+  if (!tipoProdutoCompativel(ofertaTexto, nomeOff)) return false;
+  const tipo = tokensTipoProduto(oferta.nome, oferta.marca).slice(0, 6);
+  const marcas = tokensProduto('', oferta.marca).slice(0, 2);
+  const chave = [...new Set([...(tipo.length ? tipo : tokensProduto(oferta.nome, null).slice(0, 6)), ...marcas])].slice(0, 8);
+  if (!palavrasProdutoMatch(chave, nomeOff, product.brands ?? '')) return false;
+  return true;
+}
+
+function pontuarMatch(oferta, resultado) {
+  const peso = resultado.motivo === 'exato' ? 1000 : 500;
+  const ofertaTexto = `${oferta.nome} ${oferta.unidade ?? ''}`;
+  const offTexto = `${resultado.match.offNome} ${resultado.match.offQuantity}`;
+  const qO = extrairQuantidade(ofertaTexto);
+  const qF = extrairQuantidade(offTexto);
+  let prox = 0;
+  if (qO && qF && qO.unidade === qF.unidade) {
+    prox = Math.max(0, 100 - Math.abs(qO.valor - qF.valor) / Math.max(qO.valor, 1));
+  }
+  const tipo = tokensTipoProduto(oferta.nome, oferta.marca);
+  const offNorm = normChave(offTexto);
+  const tipoHits = tipo.filter((t) => offNorm.includes(t)).length;
+  return peso + prox + tipoHits * 10;
+}
+
+async function avaliarMatchCompleto(oferta, product) {
+  if (!candidatoPreliminar(oferta, product)) return null;
+  let detalhe = null;
+  const jaTemFoto = Boolean(imageUrl400(product));
+  if (product.code && !jaTemFoto) {
+    try {
+      detalhe = await detalheProdutoPorCodigo(product.code);
+    } catch {
+      detalhe = null;
     }
-    throw new Error(`OFF HTTP ${res.status}`);
   }
-  throw new Error('OFF HTTP timeout/503');
-}
+  const base = detalhe ?? product;
+  const offPayload = {
+    product_name: base.product_name ?? product.product_name,
+    quantity: base.quantity ?? product.quantity ?? '',
+  };
+  const classificacao = classificarMatchOff(oferta, offPayload);
+  if (!classificacao) return null;
 
-function sanitizarBusca(s) {
-  return s.replace(/[^\p{L}\p{N}\s.-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
-}
+  const imageUrl = imageUrl400(base) ??
+    (product.code
+      ? `https://images.openfoodfacts.org/images/products/${codeToImagePath(product.code)}/front_pt.400.jpg`
+      : null);
+  if (!imageUrl) return null;
 
-async function detalheProduto(code) {
-  const url = `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=code,product_name,brands,quantity,image_front_small_url,image_front_url,url`;
-  const data = await fetchJson(url);
-  return data.product ?? null;
-}
-
-async function buscarOff(searchTerms) {
-  const q = sanitizarBusca(searchTerms);
-  if (!q) return [];
-  const url = new URL('https://search.openfoodfacts.org/search');
-  url.searchParams.set('q', q);
-  url.searchParams.set('page_size', '20');
-  try {
-    const data = await fetchJson(url.toString());
-    const hits = (data.hits ?? []).filter((h) => {
-      const countries = h.countries ?? [];
-      return countries.length === 0 || countries.some((c) => String(c).includes('brazil'));
-    });
-    return hits.map((h) => ({
-      code: h.code,
-      product_name: h.product_name ?? '',
-      brands: formatBrands(h.brands),
-      quantity: h.quantity,
-    }));
-  } catch (err) {
-    if (err instanceof Error && err.message.includes('422')) return [];
-    throw err;
-  }
+  return {
+    match: {
+      imageUrl,
+      produtoUrl: produtoUrl({ ...base, code: product.code }),
+      license: 'CC BY-SA',
+      offNome: base.product_name ?? product.product_name,
+      offQuantity: base.quantity ?? product.quantity ?? '',
+      marca: formatBrands(base.brands) || product.brands,
+    },
+    motivo: classificacao,
+  };
 }
 
 async function loadJson(file, fallback) {
@@ -196,7 +199,16 @@ function cacheMatchValido(oferta, cached) {
   return validarMatchOff(oferta, {
     product_name: cached.match.offNome ?? '',
     quantity: cached.match.offQuantity ?? '',
-  });
+  }, { modo: cached.motivo === 'mesma_linha' ? 'mesma_linha' : 'exato' });
+}
+
+function precisaConsultar(cached) {
+  if (FORCE) return true;
+  if (!cached) return true;
+  if (cached.status === 'error') return true;
+  if (cached.status === 'nomatch' && ((cached.queryVersion ?? 0) < QUERY_VERSION || cached.revalidacaoRemovido)) return true;
+  if (cached.status === 'match' && cached.rulesVersion !== RULES_VERSION) return true;
+  return false;
 }
 
 async function main() {
@@ -215,6 +227,9 @@ async function main() {
   let matches = 0;
   let semMarca = 0;
   let revalidadosRemovidos = 0;
+  const novosMatches = [];
+
+  const beforeMatches = Object.values(cache.entries).filter((e) => e.status === 'match').length;
 
   for (const item of unicos) {
     const { chave, nome, marca, unidade } = item;
@@ -235,46 +250,68 @@ async function main() {
       delete cache.entries[chave];
       revalidadosRemovidos += 1;
     }
-    if (cached?.status === 'nomatch' && !FORCE) continue;
+    if (!precisaConsultar(cached)) continue;
     if (cached?.status === 'skip_sem_marca') continue;
 
-    const marcaNorm = normChave(marca);
-    const tokens = tokensProduto(nome, null).filter((t) => t.length > 3 && !marcaNorm.includes(t));
-    const searchTerms = sanitizarBusca([marca, ...tokens.slice(0, 2)].filter(Boolean).join(' '));
     try {
       consultas += 1;
-      const products = await buscarOff(searchTerms);
-      let match = null;
-      for (const p of products) {
-        match = await avaliarMatchCompleto(oferta, p);
-        if (match) break;
-        await sleep(200);
+      const { produtos, estrategias } = await buscarProdutosOff(oferta);
+      let resultado = null;
+      let melhorPonto = -1;
+      for (const p of produtos.slice(0, 60)) {
+        const cand = await avaliarMatchCompleto(oferta, p);
+        if (cand) {
+          const ponto = pontuarMatch(oferta, cand);
+          if (ponto > melhorPonto) {
+            melhorPonto = ponto;
+            resultado = cand;
+          }
+        }
+        await sleep(80);
       }
-      if (match) {
+      if (resultado) {
+        const wasMatch = cached?.status === 'match';
         cache.entries[chave] = {
           status: 'match',
           rulesVersion: RULES_VERSION,
+          queryVersion: QUERY_VERSION,
           queriedAt: new Date().toISOString(),
-          match,
-          searchTerms,
+          match: resultado.match,
+          motivo: resultado.motivo,
+          estrategias,
         };
         matches += 1;
+        if (!wasMatch) {
+          novosMatches.push({
+            chave,
+            nome,
+            marca,
+            offNome: resultado.match.offNome,
+            offQuantity: resultado.match.offQuantity,
+            produtoUrl: resultado.match.produtoUrl,
+            motivo: resultado.motivo,
+          });
+        }
       } else {
-        cache.entries[chave] = { status: 'nomatch', queriedAt: new Date().toISOString(), searchTerms };
+        cache.entries[chave] = {
+          status: 'nomatch',
+          queryVersion: QUERY_VERSION,
+          queriedAt: new Date().toISOString(),
+          estrategias,
+        };
       }
     } catch (err) {
       cache.entries[chave] = {
         status: 'error',
         queriedAt: new Date().toISOString(),
         error: err instanceof Error ? err.message : String(err),
-        searchTerms,
       };
       console.warn(`Erro OFF [${chave}]:`, err);
     }
     await sleep(DELAY_MS);
-    if (consultas % 25 === 0) {
+    if (consultas % 20 === 0) {
       await writeFile(CACHE_PATH, JSON.stringify(cache, null, 2) + '\n');
-      console.log(`… ${consultas} consultas novas, ${matches} matches válidos`);
+      console.log(`… ${consultas} consultas novas, ${matches} matches válidos em memória`);
     }
   }
 
@@ -288,10 +325,18 @@ async function main() {
     const oferta = { nome: item.nome, marca: item.marca, unidade: item.unidade };
     if (!cacheMatchValido(oferta, entry)) continue;
     imagens[chave] = entry.match;
-    listaMatches.push({ chave, nome: item.nome, offNome: entry.match.offNome });
+    listaMatches.push({
+      chave,
+      nome: item.nome,
+      offNome: entry.match.offNome,
+      offQuantity: entry.match.offQuantity,
+      produtoUrl: entry.match.produtoUrl,
+      motivo: entry.motivo,
+    });
   }
 
   listaMatches.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  novosMatches.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   matches = listaMatches.length;
 
   const out = {
@@ -312,10 +357,12 @@ async function main() {
         produtosUnicos: unicos.length,
         comMarca: unicos.length - semMarca,
         semMarca,
-        matches,
+        matchesAntes: beforeMatches,
+        matchesDepois: matches,
         taxaMatchPct: taxa,
         consultasApiNovas: consultas,
         revalidadosRemovidos,
+        novosMatches,
         matchesFinais: listaMatches,
       },
       null,

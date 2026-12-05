@@ -1,6 +1,7 @@
 import type { ArtName } from '../art/art';
 import { chaveProdutoImagem } from './chaveProduto';
 import { inferirCategoriaIlustracao } from './categoriaIlustracao';
+import { resolverImagemGerada } from './imagemGerada';
 import type { Oferta } from './types';
 
 export interface ImagemProdutoExterna {
@@ -43,6 +44,15 @@ export function resolverImagemOferta(
 
   if (o.foto === 'comunidade' && o.fotoUrl) {
     return { modo: 'loja', src: o.fotoUrl, mostrarSeloIlustrativo: false };
+  }
+
+  const gerada = resolverImagemGerada(o.nome, o.marca);
+  if (gerada) {
+    return {
+      modo: 'ilustracao',
+      src: gerada.src,
+      mostrarSeloIlustrativo: true,
+    };
   }
 
   const inf = inferirCategoriaIlustracao(o.nome, o.marca);
