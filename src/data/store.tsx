@@ -7,6 +7,12 @@ import { cidadeAtiva } from '../config/featureFlags';
 import { useGeolocalizacao } from './geolocalizacao';
 import { ofertaVigente } from './ofertasCatalogo';
 import { mesclarMercado } from './lojaVerificacao';
+import {
+  aplicarReporteNoEstado,
+  montarAtividadeReporte,
+  reporteValido,
+  type EntradaReporte,
+} from './reporteOferta';
 import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
 import { distanciaMercadoM } from './util';
 import { c, fonts } from '../theme';
@@ -28,6 +34,7 @@ interface Ctx {
   set: (fn: (e: EstadoUsuario) => EstadoUsuario) => void;
   pontuar: (a: Omit<Atividade, 'id' | 'quando'>) => void;
   toggleJoinha: (o: Oferta) => boolean;
+  registrarReporte: (o: Oferta, entrada: EntradaReporte) => boolean;
   toast: string | null;
   avisar: (msg: string) => void;
   fecharAviso: () => void;
@@ -145,10 +152,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setToast(tem ? 'Joinha retirado.' : `Valeu! Você confirmou o preço e ganhou +${cat.pontos.joinha} pontos.`);
       return !tem;
     };
+    const registrarReporte = (o: Oferta, entrada: EntradaReporte) => {
+      if (!reporteValido(entrada)) return false;
+      const m = mercado(o.mercadoId);
+      const nomeMercado = m?.nomeCurto ?? 'a loja';
+      setE((s) => aplicarReporteNoEstado(s, o.id, entrada));
+      pontuar(montarAtividadeReporte(o, nomeMercado, cat.pontos.reporte, entrada));
+      setToast(`Obrigado! Aviso registrado para ${nomeMercado}.`);
+      return true;
+    };
     return {
       cat: catAtual, e, ofertas, colaboradores, mercado, oferta, colaborador,
       seguindoColaborador, seguidoresColaborador, toggleSeguirColaborador,
-      set, pontuar, toggleJoinha, toast, avisar,
+      set, pontuar, toggleJoinha, registrarReporte, toast, avisar,
       confirmacoes: (o) => o.confirmacoes + (e.joinhas[o.id] ? 1 : 0),
       fecharAviso: () => setToast(null),
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },
