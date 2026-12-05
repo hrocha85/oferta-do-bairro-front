@@ -17,12 +17,8 @@ import {
   tagsMarcaOff,
   tokensTipoProduto,
 } from './lib/off-busca.mjs';
-import {
-  classificarMatchOff,
-  extrairQuantidade,
-  validarMatchOff,
-  tipoProdutoCompativel,
-} from './lib/validar-off-match.mjs';
+import { avaliarMatchOff, extrairQuantidade, tipoProdutoCompativel } from './lib/validar-off-match.mjs';
+import { marcaOffEstrita } from './lib/marca-off.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -31,7 +27,7 @@ const IMAGENS_PATH = path.join(ROOT, 'public/dados/imagens.json');
 const CACHE_PATH = path.join(__dirname, 'cache/off-imagens.json');
 
 /** Incrementar quando as regras de validação mudarem (força revalidação de matches em cache). */
-const RULES_VERSION = 4;
+const RULES_VERSION = 5;
 /** Incrementar quando a estratégia de busca mudar (reconsulta nomatch antigos). */
 const QUERY_VERSION = 3;
 
@@ -110,6 +106,7 @@ function palavrasProdutoMatch(tokensChave, productName, brands = '') {
 
 function candidatoPreliminar(oferta, product) {
   if (!marcaCompativel(oferta.marca, product.brands)) return false;
+  if (!marcaOffEstrita(oferta.marca, { brands: product.brands, product_name: product.product_name })) return false;
   const ofertaTexto = `${oferta.nome} ${oferta.unidade ?? ''}`;
   const nomeOff = `${product.product_name ?? ''} ${product.brands ?? ''} ${product.quantity ?? ''}`;
   if (!tipoProdutoCompativel(ofertaTexto, nomeOff)) return false;
@@ -152,8 +149,11 @@ async function avaliarMatchCompleto(oferta, product) {
     product_name: base.product_name ?? product.product_name,
     quantity: base.quantity ?? product.quantity ?? '',
   };
-  const classificacao = classificarMatchOff(oferta, offPayload);
-  if (!classificacao) return null;
+  const avaliacao = avaliarMatchOff(oferta, {
+    ...offPayload,
+    brands: formatBrands(base.brands) || product.brands,
+  });
+  if (!avaliacao.motivo || avaliacao.revisar) return null;
 
   const imageUrl = imageUrl400(base) ??
     (product.code
@@ -170,7 +170,8 @@ async function avaliarMatchCompleto(oferta, product) {
       offQuantity: base.quantity ?? product.quantity ?? '',
       marca: formatBrands(base.brands) || product.brands,
     },
-    motivo: classificacao,
+    motivo: avaliacao.motivo,
+    revisar: avaliacao.revisar,
   };
 }
 
@@ -196,10 +197,13 @@ function produtosUnicos(ofertas) {
 function cacheMatchValido(oferta, cached) {
   if (cached?.status !== 'match' || !cached.match) return false;
   if (cached.rulesVersion !== RULES_VERSION) return false;
-  return validarMatchOff(oferta, {
+  if (cached.revisar) return false;
+  const a = avaliarMatchOff(oferta, {
     product_name: cached.match.offNome ?? '',
     quantity: cached.match.offQuantity ?? '',
-  }, { modo: cached.motivo === 'mesma_linha' ? 'mesma_linha' : 'exato' });
+    brands: cached.match.marca ?? '',
+  });
+  return Boolean(a.motivo && !a.revisar);
 }
 
 function precisaConsultar(cached) {
@@ -208,6 +212,7 @@ function precisaConsultar(cached) {
   if (cached.status === 'error') return true;
   if (cached.status === 'nomatch' && ((cached.queryVersion ?? 0) < QUERY_VERSION || cached.revalidacaoRemovido)) return true;
   if (cached.status === 'match' && cached.rulesVersion !== RULES_VERSION) return true;
+  if (cached.status === 'revisar') return true;
   return false;
 }
 
@@ -278,6 +283,7 @@ async function main() {
           queriedAt: new Date().toISOString(),
           match: resultado.match,
           motivo: resultado.motivo,
+          revisar: resultado.revisar ?? false,
           estrategias,
         };
         matches += 1;
@@ -332,6 +338,7 @@ async function main() {
       offQuantity: entry.match.offQuantity,
       produtoUrl: entry.match.produtoUrl,
       motivo: entry.motivo,
+      revisar: entry.revisar ?? false,
     });
   }
 

@@ -3,33 +3,14 @@
  */
 import { normChave, tokensProduto } from './chave-produto.mjs';
 import { extrairQuantidade } from './validar-off-match.mjs';
+import { MARCA_TAGS_OFF } from './marca-off.mjs';
+
+export { MARCA_TAGS_OFF };
 
 export const UA = 'OfertaDoBairro/0.1 (ofertadobairro@upbase.com.br)';
 export const DELAY_MS = 550;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-/** Marca da oferta → tags OFF alternativas (normalizadas, sem acento). */
-export const MARCA_TAGS_OFF = {
-  nestle: ['nestle', 'nescau', 'nespresso', 'garoto', 'mucilon'],
-  'nescau-nestle': ['nescau', 'nestle'],
-  nescau: ['nescau', 'nestle'],
-  piracanjuba: ['piracanjuba'],
-  sadia: ['sadia'],
-  seara: ['seara'],
-  perdigao: ['perdigao', 'perdigão'],
-  qualy: ['qualy', 'danone'],
-  ype: ['ype', 'ypê'],
-  omo: ['omo', 'unilever'],
-  'coca-cola': ['coca-cola', 'cocacola'],
-  pilao: ['pilao', 'pilão'],
-  camil: ['camil'],
-  'tio-joao': ['tio-joao', 'tio joao'],
-  uniao: ['uniao', 'união'],
-  italac: ['italac'],
-  fort: ['fort', 'danone'],
-  assai: ['assai', 'nescau'],
-};
 
 const ABREV_TIPO = [
   ['achocolatado', ['achoc', 'chocolatado']],

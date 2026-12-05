@@ -41,6 +41,9 @@ async function main() {
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   const search = page.getByPlaceholder(/buscar|oferta/i).first();
   if (await search.isVisible().catch(() => false)) {
+    await search.fill('Coca');
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${OUT}/home-coca-busca.png`, fullPage: true });
     await search.fill('Nescau');
     await page.waitForTimeout(600);
     await page.screenshot({ path: `${OUT}/home-nescau-busca.png`, fullPage: true });

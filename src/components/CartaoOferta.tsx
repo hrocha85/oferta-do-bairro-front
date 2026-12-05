@@ -7,6 +7,7 @@ import { useApp } from '../data/store';
 import type { UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import type { Oferta } from '../data/types';
 import { precoAnterior, rotuloValidade } from '../data/ofertasCatalogo';
+import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
@@ -57,7 +58,14 @@ export function CartaoOferta({
           }}
         >
           <span className="skeuo-hole" aria-hidden="true" />
-          <FotoOferta o={o} w={88} h={84} artW={62} imagensProduto={cat.imagensProduto} />
+          <FotoOferta
+            o={o}
+            w={88}
+            h={84}
+            artW={62}
+            imagensProduto={cat.imagensProduto}
+            contextoImagem={contextoImagemDoCatalogo(cat)}
+          />
           <Box sx={{ flex: 1, minWidth: 0, pr: '14px' }}>
             <Typography
               sx={{

@@ -12,6 +12,32 @@ export interface ImagemProdutoExterna {
   marca?: string;
 }
 
+export interface ManifestIaImagens {
+  version: number;
+  /** Slugs com arquivo disponível (ou redirecionamento em paths). */
+  slugs: string[];
+  /** Até migrar tudo para /img/ia/, WebPs legados em /img/. */
+  paths?: Record<string, string>;
+}
+
+export interface TiposIlustracaoCatalogo {
+  porChave: Record<string, string>;
+  tipos: Record<
+    string,
+    {
+      nome: string;
+      descricaoPrompt: string;
+      categoria: string;
+      quantidadeProdutos: number;
+    }
+  >;
+}
+
+export type ContextoImagemOferta = {
+  tiposIlustracao?: TiposIlustracaoCatalogo | null;
+  manifestIa?: ManifestIaImagens | null;
+};
+
 export type ModoImagemOferta = 'loja' | 'openfoodfacts' | 'ilustracao' | 'generico';
 
 export interface ImagemOfertaResolvida {
@@ -22,9 +48,21 @@ export interface ImagemOfertaResolvida {
   creditoOff?: { label: string; href: string };
 }
 
+function srcIlustracaoIa(
+  chave: string,
+  ctx: ContextoImagemOferta | undefined,
+): string | null {
+  const slug = ctx?.tiposIlustracao?.porChave?.[chave];
+  if (!slug) return null;
+  const manifest = ctx?.manifestIa;
+  if (!manifest?.slugs?.includes(slug)) return null;
+  return manifest.paths?.[slug] ?? `/img/ia/${slug}.webp`;
+}
+
 export function resolverImagemOferta(
   o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'>,
   imagensCatalogo: Record<string, ImagemProdutoExterna> | null | undefined,
+  ctx?: ContextoImagemOferta,
 ): ImagemOfertaResolvida {
   const loja = o.imagemLojaUrl ?? (o.fotoUrl && o.foto !== 'comunidade' ? o.fotoUrl : undefined);
   if (loja) {
@@ -44,6 +82,15 @@ export function resolverImagemOferta(
 
   if (o.foto === 'comunidade' && o.fotoUrl) {
     return { modo: 'loja', src: o.fotoUrl, mostrarSeloIlustrativo: false };
+  }
+
+  const ia = srcIlustracaoIa(chave, ctx);
+  if (ia) {
+    return {
+      modo: 'ilustracao',
+      src: ia,
+      mostrarSeloIlustrativo: true,
+    };
   }
 
   const gerada = resolverImagemGerada(o.nome, o.marca);

@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c, fonts, sh } from '../theme';
 import { arteLojaPorId } from '../data/arteLoja';
-import { resolverImagemOferta, type ImagemProdutoExterna } from '../data/imagemOferta';
+import {
+  resolverImagemOferta,
+  type ContextoImagemOferta,
+  type ImagemProdutoExterna,
+} from '../data/imagemOferta';
 import { logoPublicoMercado } from '../data/lojaVerificacao';
 import type { Mercado, Oferta } from '../data/types';
 import { SeloLojaVerificada } from './SeloLojaVerificada';
@@ -173,6 +177,7 @@ export function FotoOferta({
   bg,
   grande,
   imagensProduto,
+  contextoImagem,
 }: {
   o: Oferta;
   w: number | string;
@@ -181,8 +186,9 @@ export function FotoOferta({
   bg?: string;
   grande?: boolean;
   imagensProduto?: Record<string, ImagemProdutoExterna>;
+  contextoImagem?: ContextoImagemOferta;
 }) {
-  const img = resolverImagemOferta(o, imagensProduto);
+  const img = resolverImagemOferta(o, imagensProduto, contextoImagem);
   const seloTam = grande ? 'grande' : 'compacto';
   const artSize = artW ?? (typeof h === 'number' ? h * 0.72 : 62);
 

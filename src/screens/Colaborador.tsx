@@ -9,6 +9,8 @@ import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Voltar } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
+import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
+import { ordenarOfertasPorTierImagem } from '../data/tierImagemOferta';
 import { useApp } from '../data/store';
 import type { Colaborador as ColaboradorTipo } from '../data/types';
 import { c, fonts, sh } from '../theme';
@@ -19,6 +21,7 @@ export default function Colaborador() {
   const flags = useFeatureFlags();
   const { user, requireAuth } = useAuth();
   const {
+    cat,
     colaborador,
     ofertas,
     seguindoColaborador,
@@ -47,11 +50,17 @@ export default function Colaborador() {
     return null;
   }, [colCatalogo, ehProprio, user, ofertas]);
 
+  const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
   const ofertasPublicas = useMemo(() => {
     if (!perfil) return [];
-    // Ofertas anônimas nunca aparecem no perfil público; apenas ofertas aprovadas (!emRevisao).
-    return ofertas.filter((o) => o.autorId === perfil.id && !o.anonima && !o.emRevisao);
-  }, [ofertas, perfil]);
+    const lista = ofertas.filter((o) => o.autorId === perfil.id && !o.anonima && !o.emRevisao);
+    return ordenarOfertasPorTierImagem(
+      lista,
+      (a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes,
+      cat.imagensProduto,
+      ctxImagem,
+    );
+  }, [ofertas, perfil, cat.imagensProduto, ctxImagem]);
 
   if (!perfil) {
     return (

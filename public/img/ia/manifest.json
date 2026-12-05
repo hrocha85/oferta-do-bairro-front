@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "slugs": [
+    "alface-crespa",
+    "banana-prata",
+    "batata",
+    "carne-moida",
+    "laranja-pera",
+    "peito-frango",
+    "tomate"
+  ],
+  "paths": {
+    "alface-crespa": "/img/alface-crespa.webp",
+    "banana-prata": "/img/banana-prata.webp",
+    "batata": "/img/batata-kg.webp",
+    "carne-moida": "/img/carne-moida.webp",
+    "laranja-pera": "/img/laranja-pera.webp",
+    "peito-frango": "/img/peito-frango.webp",
+    "tomate": "/img/tomate-kg.webp"
+  }
+}

@@ -27,24 +27,24 @@
     },
     "italac::leite-longa-vida-italac-zero-lactose-semidesnatado-integral-tp-1l": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:23:03.804Z",
+      "queriedAt": "2026-12-05T21:34:34.424Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/808/064/2370/front_en.38.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898080642370",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/808/064/1564/front_pt.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898080641564",
         "license": "CC BY-SA",
-        "offNome": "Leite Italac UHT Integral Zero Lactose 1L",
-        "offQuantity": "1 L",
+        "offNome": "Leite condensado zero lactose - Italac",
+        "offQuantity": "395g",
         "marca": "Italac"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=italac",
         "v2-world:brands_tags=italac",
         "search:Italac leite longa vida",
-        "v2-br:q=italac leite longa vida zero",
-        "v2-world:q=italac leite longa vida zero"
+        "v2-br:q=italac 1000 ml"
       ]
     },
     "kim::mini-coxinha-bolinha-de-queijo-kim-congelada-frango-frango-com-requeijao-pacote-500g": {
@@ -120,25 +120,14 @@
       ]
     },
     "toddy::biscoito-recheado-toddy-sabores-100-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:24:38.003Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/607/102/4839/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896071024839",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Chocolate Recheio Chocolate Toddy Pacote 100g",
-        "offQuantity": "100g",
-        "marca": "Toddy"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:34:43.507Z",
       "estrategias": [
         "v2-br:brands_tags=toddy",
         "v2-world:brands_tags=toddy",
         "search:Toddy biscoito recheado sabores",
-        "v2-br:q=toddy biscoito recheado sabores 100",
-        "v2-world:q=toddy biscoito recheado sabores 100"
+        "v2-br:q=toddy 100 g"
       ]
     },
     "di-bartolo::vinho-tinto-suave-di-bartolo-750-ml": {
@@ -155,7 +144,7 @@
     },
     "ovos-caipiras-bandeja-com-20-unidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.896Z"
+      "queriedAt": "2026-12-05T21:34:44.058Z"
     },
     "amstel::cerveja-lager-amstel-lata-269-ml": {
       "status": "nomatch",
@@ -195,28 +184,17 @@
     },
     "queijo-mucarela-importado-peca-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.897Z"
+      "queriedAt": "2026-12-05T21:34:44.058Z"
     },
     "fys::refrigerante-varios-sabores-fys-lata-350-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:25:29.344Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/605/260/7228/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896052607228",
-        "license": "CC BY-SA",
-        "offNome": "água Tônica Fys Lata 350ml",
-        "offQuantity": "350ml",
-        "marca": "FYS"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:34:52.390Z",
       "estrategias": [
         "v2-br:brands_tags=fys",
         "v2-world:brands_tags=fys",
         "search:Fys refri refrigerante varios",
-        "v2-br:q=fys refri refrigerante varios sabores",
-        "v2-world:q=fys refri refrigerante varios sabores"
+        "v2-br:q=fys 350 ml"
       ]
     },
     "azuma-kirin::saque-comum-seco-azuma-kirin-garrafa-600-ml": {
@@ -233,7 +211,7 @@
     },
     "peito-de-frango-com-osso-resfriado-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.897Z"
+      "queriedAt": "2026-12-05T21:34:52.941Z"
     },
     "del-valle-frut::bebida-mista-sabores-del-valle-frut-pet-1-5-l": {
       "status": "nomatch",
@@ -248,25 +226,14 @@
       ]
     },
     "seara::lasanha-congelada-sabores-seara-600-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:26:13.921Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/407/2439/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904072439",
-        "license": "CC BY-SA",
-        "offNome": "Lasanha Presunto E Queijo 600g Seara",
-        "offQuantity": "600g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:34:59.687Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
         "search:Seara lasanha congelada sabores",
-        "v2-br:q=seara lasanha congelada sabores 600",
-        "v2-world:q=seara lasanha congelada sabores 600"
+        "v2-br:q=seara 600 g"
       ]
     },
     "batavo::leite-em-po-instantaneo-batavo-pacote-400-g": {
@@ -304,23 +271,14 @@
       ]
     },
     "jcw::lombo-tipo-canadense-fatiado-jcw-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:29:46.075Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/823/960/1739/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898239601739",
-        "license": "CC BY-SA",
-        "offNome": "Peito de Frango Defumado Fatiado",
-        "offQuantity": "",
-        "marca": "JCW"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:08.401Z",
       "estrategias": [
         "v2-br:brands_tags=jcw",
         "v2-world:brands_tags=jcw",
-        "search:JCW lombo canadense fatiado"
+        "search:JCW lombo canadense fatiado",
+        "v2-br:q=jcw 500 g"
       ]
     },
     "coronita::cerveja-coronita-garrafa-210-ml": {
@@ -375,7 +333,7 @@
     },
     "prieto::linguica-tipo-calabresa-prieto-pacote-2kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:30:13.965Z",
       "match": {
@@ -391,7 +349,8 @@
         "v2-br:brands_tags=prieto",
         "v2-world:brands_tags=prieto",
         "search:Prieto linguica calabresa pacote"
-      ]
+      ],
+      "revisar": false
     },
     "marilan::biscoito-wafer-sabores-marilan-70-g": {
       "status": "nomatch",
@@ -494,19 +453,9 @@
       ]
     },
     "litoral::queijo-mussarela-peca-litoral-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:31:03.769Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/892/207/1153/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898922071153",
-        "license": "CC BY-SA",
-        "offNome": "Queijo Mussarela",
-        "offQuantity": "",
-        "marca": "Litoral"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:20.498Z",
       "estrategias": [
         "v2-br:brands_tags=litoral",
         "v2-world:brands_tags=litoral",
@@ -616,25 +565,16 @@
       ]
     },
     "coca-cola::refrigerante-coca-cola-original-zero-acucar-lata-350-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:31:53.494Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/804/0701/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891098040701",
-        "license": "CC BY-SA",
-        "offNome": "Matte Leão original zero",
-        "offQuantity": "",
-        "marca": "Coca-Cola"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:28.594Z",
       "estrategias": [
         "v2-br:brands_tags=coca-cola",
         "v2-world:brands_tags=coca-cola",
         "v2-br:brands_tags=cocacola",
         "v2-world:brands_tags=cocacola",
-        "search:Coca-Cola refri refrigerante original"
+        "search:Coca-Cola refri refrigerante original",
+        "v2-br:q=coca cola 350 ml"
       ]
     },
     "jcw::pepperoni-fatiado-jcw-500-g": {
@@ -648,43 +588,25 @@
       ]
     },
     "lacta::chocolate-bis-lacta-ao-leite-100-8-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:32:05.962Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/762/221/057/5975/front_pt.22.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7622210575975",
-        "license": "CC BY-SA",
-        "offNome": "Wafer Recheado com Cobertura Sabor Chocolate",
-        "offQuantity": "100.8g",
-        "marca": "Lacta"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:34.401Z",
       "estrategias": [
         "v2-br:brands_tags=lacta",
         "v2-world:brands_tags=lacta",
-        "search:Lacta chocolate bis leite"
+        "search:Lacta chocolate bis leite",
+        "v2-br:q=lacta 101 g"
       ]
     },
     "adria::macarrao-adria-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:32:09.649Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/620/578/8033/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896205788033",
-        "license": "CC BY-SA",
-        "offNome": "Macarrão De Sêmola Com Ovos Espaguetinho 9 Adria Pacote 500g",
-        "offQuantity": "500g",
-        "marca": "ADRIA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:40.379Z",
       "estrategias": [
         "v2-br:brands_tags=adria",
         "v2-world:brands_tags=adria",
-        "search:Adria macarrao 500"
+        "search:Adria macarrao 500",
+        "v2-br:q=adria 500 g"
       ]
     },
     "finissima::pessegos-em-calda-finissima-820-g": {
@@ -709,7 +631,7 @@
     },
     "coca-cola::refrigerante-coca-cola-original-ou-acucar-vidro-250-ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:32:18.925Z",
       "match": {
@@ -727,7 +649,8 @@
         "v2-br:brands_tags=cocacola",
         "v2-world:brands_tags=cocacola",
         "search:Coca-Cola refri refrigerante original"
-      ]
+      ],
+      "revisar": false
     },
     "itaiquara::mistura-para-bolo-itaiquara-varios-sabores-pouch-390g": {
       "status": "nomatch",
@@ -793,7 +716,7 @@
     },
     "mamao-papaia-a-granel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.898Z"
+      "queriedAt": "2026-12-05T21:35:40.931Z"
     },
     "heineken::cerveja-ultimate-sem-gluten-heineken-long-neck-330-ml": {
       "status": "nomatch",
@@ -806,23 +729,14 @@
       ]
     },
     "sadia::meio-da-asa-de-frango-congelado-iqf-sadia-pacote-zip-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:32:59.458Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/300/043/7029/front_pt.15.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7893000437029",
-        "license": "CC BY-SA",
-        "offNome": "Coração de Frango Congelado",
-        "offQuantity": "1kg",
-        "marca": "Sadia"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:47.365Z",
       "estrategias": [
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
-        "search:Sadia meio asa frango"
+        "search:Sadia meio asa frango",
+        "v2-br:q=sadia 1000 g"
       ]
     },
     "assai-marca-propria::batata-palha-tradicional-assai-marca-propria-pacote-200-g": {
@@ -839,7 +753,7 @@
     },
     "cristal::agua-mineral-cristal-gold-sem-gas-510-ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:33:14.178Z",
       "match": {
@@ -855,7 +769,8 @@
         "v2-br:brands_tags=cristal",
         "v2-world:brands_tags=cristal",
         "search:Cristal agua mineral gold"
-      ]
+      ],
+      "revisar": false
     },
     "estrela::salsicha-hot-dog-estrela-congelada-pacote-3kg": {
       "status": "nomatch",
@@ -878,23 +793,14 @@
       ]
     },
     "bauducco::biscoito-bauducco-varios-sabores-pacote-80g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:33:28.226Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/196/205/4100/front_en.37.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891962054100",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Cookie Tradicional Bauducco Pacote 100g",
-        "offQuantity": "100g",
-        "marca": "Bauducco"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:36:06.118Z",
       "estrategias": [
         "v2-br:brands_tags=bauducco",
         "v2-world:brands_tags=bauducco",
-        "search:Bauducco biscoito varios sabores"
+        "search:Bauducco biscoito varios sabores",
+        "v2-br:q=bauducco 80 g"
       ]
     },
     "hellmann-s::maionese-hellmann-s-pote-657-g": {
@@ -939,22 +845,24 @@
     },
     "caravelas::acucar-refinado-caravelas-1-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:33:56.885Z",
+      "queriedAt": "2026-12-05T21:36:17.423Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/689/490/0266/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896894900266",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/689/490/0273/front_pt.3.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896894900273",
         "license": "CC BY-SA",
-        "offNome": "Açúcar Refinado Granulado Premium Caravelas Pacote 1kg",
+        "offNome": "Açúcar Cristal Premium Caravelas Pacote 1kg",
         "offQuantity": "1kg",
         "marca": "CARAVELAS"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=caravelas",
         "v2-world:brands_tags=caravelas",
-        "search:Caravelas acucar refinado"
+        "search:Caravelas acucar refinado",
+        "v2-br:q=caravelas 1000 g"
       ]
     },
     "omo::lava-roupas-em-po-todo-ciclo-omo-caixeta-800-g": {
@@ -970,23 +878,14 @@
       ]
     },
     "bold::barra-de-proteina-bold-varios-sabores-unidade-60g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:34:14.287Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/060/288/396/0619/front_de.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/0602883960619",
-        "license": "CC BY-SA",
-        "offNome": "Barra de Proteína - Sabor Floresta Negra",
-        "offQuantity": "",
-        "marca": "BOLD"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:36:25.551Z",
       "estrategias": [
         "v2-br:brands_tags=bold",
         "v2-world:brands_tags=bold",
-        "search:Bold barra proteina varios"
+        "search:Bold barra proteina varios",
+        "v2-br:q=bold 60 g"
       ]
     },
     "imperador::palmito-de-acai-imperador-inteiro-vidro-300g": {
@@ -1001,11 +900,11 @@
     },
     "carne-suina-pernil-com-osso-fatiado-resfriada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.899Z"
+      "queriedAt": "2026-12-05T21:36:26.102Z"
     },
     "monster::energetico-monster-lata-473-ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:34:21.474Z",
       "match": {
@@ -1021,7 +920,8 @@
         "v2-br:brands_tags=monster",
         "v2-world:brands_tags=monster",
         "search:Monster energetico lata 473"
-      ]
+      ],
+      "revisar": false
     },
     "aurora::bacon-defumado-aurora-kg": {
       "status": "nomatch",
@@ -1096,43 +996,25 @@
       ]
     },
     "copacol::postas-de-tilapia-congeladas-copacol-pacote-800-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:34:57.126Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/152/796/2277/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891527962277",
-        "license": "CC BY-SA",
-        "offNome": "Tulipas de Frango Congeladas",
-        "offQuantity": "800 g",
-        "marca": "Copacol"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:36:34.708Z",
       "estrategias": [
         "v2-br:brands_tags=copacol",
         "v2-world:brands_tags=copacol",
-        "search:Copacol postas tilapia congeladas"
+        "search:Copacol postas tilapia congeladas",
+        "v2-br:q=copacol 800 g"
       ]
     },
     "minalba::agua-mineral-natural-sem-gas-minalba-5-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:35:01.903Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/606/588/0052/front_pt.9.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896065880052",
-        "license": "CC BY-SA",
-        "offNome": "Água minalba com gás",
-        "offQuantity": "",
-        "marca": "Minalba"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:36:40.626Z",
       "estrategias": [
         "v2-br:brands_tags=minalba",
         "v2-world:brands_tags=minalba",
-        "search:Minalba agua mineral natural"
+        "search:Minalba agua mineral natural",
+        "v2-br:q=minalba 5000 ml"
       ]
     },
     "sadia::copa-lombo-suina-sadia-congelada-bifes-pacote-800g": {
@@ -1146,23 +1028,14 @@
       ]
     },
     "grano::brocolis-congelado-grano-pacote-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:35:10.069Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/826/872/0630/front_en.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898268720630",
-        "license": "CC BY-SA",
-        "offNome": "Brócolis Congelado",
-        "offQuantity": "",
-        "marca": "grano"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:36:50.324Z",
       "estrategias": [
         "v2-br:brands_tags=grano",
         "v2-world:brands_tags=grano",
-        "search:Grano brocolis congelado pacote"
+        "search:Grano brocolis congelado pacote",
+        "v2-br:q=grano 1000 g"
       ]
     },
     "keep-cooler::bebida-mista-sabores-keep-cooler-275-ml": {
@@ -1216,23 +1089,14 @@
       ]
     },
     "bauducco::biscoito-cookies-bauducco-varios-sabores-pacote-96g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:35:52.926Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/196/205/4100/front_en.37.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891962054100",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Cookie Tradicional Bauducco Pacote 100g",
-        "offQuantity": "100g",
-        "marca": "Bauducco"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:00.173Z",
       "estrategias": [
         "v2-br:brands_tags=bauducco",
         "v2-world:brands_tags=bauducco",
-        "search:Bauducco biscoito cookies varios"
+        "search:Bauducco biscoito cookies varios",
+        "v2-br:q=bauducco 96 g"
       ]
     },
     "smirnoff::smirnoff-ice-red-lata-269-ml": {
@@ -1247,7 +1111,7 @@
     },
     "coxinha-da-asa-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.899Z"
+      "queriedAt": "2026-12-05T21:37:00.724Z"
     },
     "paratudo::coquetel-raizes-amargas-paratudo-garrafa-900-ml": {
       "status": "nomatch",
@@ -1270,23 +1134,14 @@
       ]
     },
     "seara::lasanha-congelada-sabores-seara-caixeta-600-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:36:12.138Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/407/2439/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904072439",
-        "license": "CC BY-SA",
-        "offNome": "Lasanha Presunto E Queijo 600g Seara",
-        "offQuantity": "600g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:15.005Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara lasanha congelada sabores"
+        "search:Seara lasanha congelada sabores",
+        "v2-br:q=seara 600 g"
       ]
     },
     "monte-paschoal::vinho-frisante-rose-frisante-branco-monte-paschoal-garrafa-750-ml": {
@@ -1371,51 +1226,33 @@
     },
     "carne-suina-lombo-pedaco-bife-cubos-resfriada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.899Z"
+      "queriedAt": "2026-12-05T21:37:15.555Z"
     },
     "nescafe::cafe-soluvel-nescafe-varios-sabores-sache-40g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:36:55.847Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/030/7120/front_pt.19.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000307120",
-        "license": "CC BY-SA",
-        "offNome": "Nescafé Original Extra Forte",
-        "offQuantity": "40 g",
-        "marca": "Nescafé, Nestlé"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:24.245Z",
       "estrategias": [
         "v2-br:brands_tags=nescafe",
         "v2-world:brands_tags=nescafe",
-        "search:Nescafé cafe soluvel varios"
+        "search:Nescafé cafe soluvel varios",
+        "v2-br:q=nescafe 40 g"
       ]
     },
     "predilecta::ketchup-tradicional-ou-picante-predilecta-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:37:02.701Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/629/236/0464/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896292360464",
-        "license": "CC BY-SA",
-        "offNome": "Ketchup picante",
-        "offQuantity": "400 g",
-        "marca": "Predilecta"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:30.288Z",
       "estrategias": [
         "v2-br:brands_tags=predilecta",
         "v2-world:brands_tags=predilecta",
-        "search:Predilecta ketchup tradicional picante"
+        "search:Predilecta ketchup tradicional picante",
+        "v2-br:q=predilecta 400 g"
       ]
     },
     "aurora::linguica-calabresa-aurora-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:37:08.558Z",
       "match": {
@@ -1431,33 +1268,34 @@
         "v2-br:brands_tags=aurora",
         "v2-world:brands_tags=aurora",
         "search:Aurora linguica calabresa"
-      ]
+      ],
+      "revisar": false
     },
     "perdigao::meu-menu-perdigao-congelado-fricasse-de-frango-embalagem-300g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:37:14.749Z",
+      "queriedAt": "2026-12-05T21:37:40.315Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/560/5803/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515605803",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/542/3117/front_pt.3.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515423117",
         "license": "CC BY-SA",
-        "offNome": "Meu Menu Fettuccine ao Molho Bolonhesa",
+        "offNome": "Empanado De Frango Tradicional Minions Perdigão Mini Chicken Pacote 300g",
         "offQuantity": "300g",
-        "marca": "Perdigão"
+        "marca": "PERDIGAO"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
-        "search:Perdigão meu menu congelado"
+        "search:Perdigão meu menu congelado",
+        "v2-br:q=perdigao 300 g"
       ]
     },
     "cesta-de-natal-classic-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.900Z"
+      "queriedAt": "2026-12-05T21:37:40.866Z"
     },
     "assai-bloom-marca-propria::lava-roupas-liquido-assai-bloom-marca-propria-galao-3-l": {
       "status": "nomatch",
@@ -1502,28 +1340,19 @@
       ]
     },
     "sadia::pizza-congelada-sadia-sabores-440-g-460-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:37:37.615Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/300/063/2233/front_pt.17.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7893000632233",
-        "license": "CC BY-SA",
-        "offNome": "Pizza 4 Queijos Sadia Caixa 460g",
-        "offQuantity": "460g",
-        "marca": "Sadia"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:49.243Z",
       "estrategias": [
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
-        "search:Sadia pizza congelada sabores"
+        "search:Sadia pizza congelada sabores",
+        "v2-br:q=sadia 440 g"
       ]
     },
     "friboi::hamburguer-bovino-friboi-congelado-caixeta-36x56g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:37:43.592Z",
       "match": {
@@ -1539,7 +1368,8 @@
         "v2-br:brands_tags=friboi",
         "v2-world:brands_tags=friboi",
         "search:Friboi hamburguer bovino congelado"
-      ]
+      ],
+      "revisar": false
     },
     "mestre-pao::pao-de-alho-tradicional-mestre-pao-310-g": {
       "status": "nomatch",
@@ -1562,23 +1392,14 @@
       ]
     },
     "qualita::palmito-pupunha-inteiro-qualita-270-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:37:51.296Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/500/034/3072/front_pt.9.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7895000343072",
-        "license": "CC BY-SA",
-        "offNome": "Conserva Palmito Acai Inteiro Qualita Vidro 270g",
-        "offQuantity": "270g",
-        "marca": "Qualitá"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:37:55.176Z",
       "estrategias": [
         "v2-br:brands_tags=qualita",
         "v2-world:brands_tags=qualita",
-        "search:Qualitá palmito pupunha inteiro"
+        "search:Qualitá palmito pupunha inteiro",
+        "v2-br:q=qualita 270 g"
       ]
     },
     "pom-pom::fralda-descartavel-protek-hiper-varios-tamanhos-pom-pom-pacote": {
@@ -1605,7 +1426,7 @@
     },
     "kicaldo::feijao-carioca-tipo-1-kicaldo-pacote-1-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:38:11.159Z",
       "match": {
@@ -1621,7 +1442,8 @@
         "v2-br:brands_tags=kicaldo",
         "v2-world:brands_tags=kicaldo",
         "search:Kicaldo feijao carioca pacote"
-      ]
+      ],
+      "revisar": false
     },
     "intimus::absorvente-noturno-com-abas-gel-tipos-intimus-pacote-45-un": {
       "status": "nomatch",
@@ -1798,45 +1620,38 @@
       ]
     },
     "toddy::biscoito-cookies-toddy-baunilha-malhado-pacote-133g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:39:25.857Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/607/102/4822/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896071024822",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Chocolate Recheio Baunilha Toddy Pacote 100g",
-        "offQuantity": "100g",
-        "marca": "Toddy"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:38:10.908Z",
       "estrategias": [
         "v2-br:brands_tags=toddy",
         "v2-world:brands_tags=toddy",
-        "search:Toddy biscoito cookies baunilha"
+        "search:Toddy biscoito cookies baunilha",
+        "v2-br:q=toddy 133 g"
       ]
     },
     "coca-cola::coca-cola-lata-350-ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:39:30.573Z",
+      "queriedAt": "2026-12-05T21:38:19.711Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/070/1326/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894900701326",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/001/0015/front_pt.54.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7894900010015",
         "license": "CC BY-SA",
-        "offNome": "Pack Refrigerante Sem Açúcar Coca Cola Lata 6 Unidades 350ml Cada Leve Mais Pague Menos",
-        "offQuantity": "350ml",
+        "offNome": "Coca-Cola Original",
+        "offQuantity": "350 ml",
         "marca": "Coca-Cola"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=coca-cola",
         "v2-world:brands_tags=coca-cola",
         "v2-br:brands_tags=cocacola",
         "v2-world:brands_tags=cocacola",
-        "search:Coca-Cola lata 350"
+        "search:Coca-Cola lata 350",
+        "v2-br:q=coca cola 350 ml"
       ]
     },
     "garoto::bombons-sortidos-garoto-220-g": {
@@ -1880,23 +1695,14 @@
       ]
     },
     "delicia::margarina-com-ou-sem-sal-delicia-pote-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:39:52.947Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/108/011/2836/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891080112836",
-        "license": "CC BY-SA",
-        "offNome": "Margarina Amanteigado Com Sal Delícia Supreme Pote 500g",
-        "offQuantity": "500g",
-        "marca": "DELICIA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:38:30.864Z",
       "estrategias": [
         "v2-br:brands_tags=delicia",
         "v2-world:brands_tags=delicia",
-        "search:Delícia margarina sal pote"
+        "search:Delícia margarina sal pote",
+        "v2-br:q=delicia 500 g"
       ]
     },
     "porto-alegre::biscoito-porto-alegre-champagne-pacote-150g": {
@@ -1930,23 +1736,14 @@
       ]
     },
     "jussara-ou-parmalat::leite-longa-vida-integral-jussara-ou-parmalat-tp-1-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:40:13.678Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/489/690/380/0801/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/4896903800801",
-        "license": "CC BY-SA",
-        "offNome": "Leite Integral",
-        "offQuantity": "",
-        "marca": "Jussara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:38:46.995Z",
       "estrategias": [
         "v2-br:brands_tags=jussara",
         "v2-world:brands_tags=jussara",
-        "search:Jussara ou Parmalat leite longa vida"
+        "search:Jussara ou Parmalat leite longa vida",
+        "v2-br:q=jussara 1000 ml"
       ]
     },
     "sadia::costelinha-suina-fresca-sadia-kg": {
@@ -1983,7 +1780,7 @@
     },
     "tomate-salada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.900Z"
+      "queriedAt": "2026-12-05T21:38:47.546Z"
     },
     "orloff::vodka-orloff-garrafa-1l": {
       "status": "nomatch",
@@ -2152,63 +1949,36 @@
       ]
     },
     "lar::filezinho-de-frango-empanado-congelado-lar-1-5-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:41:59.213Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/641/972/6135/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896419726135",
-        "license": "CC BY-SA",
-        "offNome": "Iscas empanadas Picante - Peito de Frango em pedaços, empanados, pré-fritos, cozidos e congelados",
-        "offQuantity": "700",
-        "marca": "Lar"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:38:54.411Z",
       "estrategias": [
         "v2-br:brands_tags=lar",
         "v2-world:brands_tags=lar",
-        "search:Lar filezinho frango empanado"
+        "search:Lar filezinho frango empanado",
+        "v2-br:q=lar 1500 g"
       ]
     },
     "moca::leite-condensado-moca-lata-395-g-gratis-15": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:42:04.974Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/005/5922/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000055922",
-        "license": "CC BY-SA",
-        "offNome": "Leite Condensado Integral Moça",
-        "offQuantity": "395g",
-        "marca": "Moça"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:08.579Z",
       "estrategias": [
         "v2-br:brands_tags=moca",
         "v2-world:brands_tags=moca",
-        "search:Moça leite condensado lata"
+        "search:Moça leite condensado lata",
+        "v2-br:q=moca 395 g"
       ]
     },
     "heinz::molho-de-tomate-sache-tradicional-heinz-240-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:42:09.728Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/610/250/3814/front_pt.7.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896102503814",
-        "license": "CC BY-SA",
-        "offNome": "Molho De Tomate Com Pedaços Tradicional",
-        "offQuantity": "240g",
-        "marca": "Heinz"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:17.626Z",
       "estrategias": [
         "v2-br:brands_tags=heinz",
         "v2-world:brands_tags=heinz",
-        "search:Heinz molho tomate sache"
+        "search:Heinz molho tomate sache",
+        "v2-br:q=heinz 240 g"
       ]
     },
     "rezende::linguica-mista-defumada-fininha-rezende-pacote-215-g": {
@@ -2283,7 +2053,7 @@
     },
     "ovos-brancos-bandeja-20-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.900Z"
+      "queriedAt": "2026-12-05T21:39:18.177Z"
     },
     "varandas::cesta-de-natal-ouro-21-itens-varandas": {
       "status": "nomatch",
@@ -2326,23 +2096,14 @@
       ]
     },
     "fugini::molho-de-tomate-fugini-tradicional-pouch-300g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:43:12.239Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/751/720/6116/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7897517206116",
-        "license": "CC BY-SA",
-        "offNome": "Molho bolonhesa",
-        "offQuantity": "300 g",
-        "marca": "Fugini"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:23.438Z",
       "estrategias": [
         "v2-br:brands_tags=fugini",
         "v2-world:brands_tags=fugini",
-        "search:Fugini molho tomate tradicional"
+        "search:Fugini molho tomate tradicional",
+        "v2-br:q=fugini 300 g"
       ]
     },
     "da-barra::acucar-refinado-da-barra-pacote-1-kg": {
@@ -2416,28 +2177,19 @@
       ]
     },
     "mezzani::pao-de-alho-mezzani-calabresa-tradicional-pacote-310g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:43:51.579Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/621/610/1265/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896216101265",
-        "license": "CC BY-SA",
-        "offNome": "Pão De Alho Tradicional Mezzani Bandeja 310g",
-        "offQuantity": "310g",
-        "marca": "MEZZANI"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:28.717Z",
       "estrategias": [
         "v2-br:brands_tags=mezzani",
         "v2-world:brands_tags=mezzani",
-        "search:Mezzani pao alho calabresa"
+        "search:Mezzani pao alho calabresa",
+        "v2-br:q=mezzani 310 g"
       ]
     },
     "ducoco::coco-ralado-ducoco-pacote-100g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:43:57.009Z",
       "match": {
@@ -2453,7 +2205,8 @@
         "v2-br:brands_tags=ducoco",
         "v2-world:brands_tags=ducoco",
         "search:Ducoco ralado pacote 100g"
-      ]
+      ],
+      "revisar": false
     },
     "cotonetes-johnson-s::hastes-flexiveis-cotonetes-johnson-s-caixeta-75-un": {
       "status": "nomatch",
@@ -2477,7 +2230,7 @@
     },
     "quero::ketchup-quero-picante-tradicional-pet-400g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:44:10.554Z",
       "match": {
@@ -2493,7 +2246,8 @@
         "v2-br:brands_tags=quero",
         "v2-world:brands_tags=quero",
         "search:Quero ketchup picante tradicional"
-      ]
+      ],
+      "revisar": false
     },
     "vigor::maionese-vigor-pouch-200g": {
       "status": "nomatch",
@@ -2527,7 +2281,7 @@
     },
     "albaruska::arroz-albaruska-agulhinha-tipo-1-pacote-5kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:44:23.277Z",
       "match": {
@@ -2543,11 +2297,12 @@
         "v2-br:brands_tags=albaruska",
         "v2-world:brands_tags=albaruska",
         "search:Albaruska arroz agulhinha pacote"
-      ]
+      ],
+      "revisar": false
     },
     "menina::leite-de-coco-menina-vidro-200ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:44:27.935Z",
       "match": {
@@ -2563,7 +2318,8 @@
         "v2-br:brands_tags=menina",
         "v2-world:brands_tags=menina",
         "search:Menina leite coco vidro"
-      ]
+      ],
+      "revisar": false
     },
     "colgate::creme-dental-original-ou-total-colgate-220-g": {
       "status": "nomatch",
@@ -2576,43 +2332,36 @@
       ]
     },
     "yoki::farofa-de-mandioca-temperada-yoki-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:44:41.088Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/591/1486/front_en.22.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891095911486",
-        "license": "CC BY-SA",
-        "offNome": "Farofa De Mandioca Tradicional",
-        "offQuantity": "400g",
-        "marca": "Yoki, golo"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:47.739Z",
       "estrategias": [
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
-        "search:Yoki farofa mandioca temperada"
+        "search:Yoki farofa mandioca temperada",
+        "v2-br:q=yoki 400 g"
       ]
     },
     "batavo::manteiga-extra-batavo-com-sal-pote-200-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:44:50.189Z",
+      "queriedAt": "2026-12-05T21:39:54.902Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/701/2686/front_pt.7.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891097012686",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/607/953/5092/front_en.4.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896079535092",
         "license": "CC BY-SA",
-        "offNome": "Manteiga extra com sal",
-        "offQuantity": "200g",
+        "offNome": "Manteiga Extra com sal",
+        "offQuantity": "200 g",
         "marca": "Batavo"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=batavo",
         "v2-world:brands_tags=batavo",
-        "search:Batavo manteiga extra sal"
+        "search:Batavo manteiga extra sal",
+        "v2-br:q=batavo 200 g"
       ]
     },
     "garibaldi::suco-de-uva-garibaldi-integral-branco-integral-tinto-garrafa-1-5l": {
@@ -2626,25 +2375,16 @@
       ]
     },
     "nescau::achocolatado-em-po-nescau-pacote-2-01kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:45:02.360Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/024/2599/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000242599",
-        "license": "CC BY-SA",
-        "offNome": "Achocolatado",
-        "offQuantity": "2 kg",
-        "marca": "Nescau"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:40:16.152Z",
       "estrategias": [
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
-        "search:Nescau achoc achocolatado pacote"
+        "search:Nescau achoc achocolatado pacote",
+        "v2-br:q=nescau 2010 g"
       ]
     },
     "brilhante::lava-roupas-liquido-limpeza-total-refil-brilhante-refil-900-ml": {
@@ -2659,7 +2399,7 @@
     },
     "perdigao::salsicha-hot-dog-perdigao-resfriada-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:45:11.296Z",
       "match": {
@@ -2677,7 +2417,8 @@
         "v2-br:brands_tags=perdigão",
         "v2-world:brands_tags=perdigão",
         "search:Perdigão salsicha hot dog"
-      ]
+      ],
+      "revisar": false
     },
     "varandas::cesta-de-natal-prata-18-itens-varandas": {
       "status": "nomatch",
@@ -2723,26 +2464,17 @@
     },
     "alcatra-com-maminha-bovina-resfriada-peca-cry-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.901Z"
+      "queriedAt": "2026-12-05T21:40:16.703Z"
     },
     "mabel::biscoito-rosquinha-mabel-varios-sabores-pacote-300g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:46:08.476Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/607/103/0076/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896071030076",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Amanteigado Mabel Chocolate",
-        "offQuantity": "300 g",
-        "marca": "Mabel"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:40:22.254Z",
       "estrategias": [
         "v2-br:brands_tags=mabel",
         "v2-world:brands_tags=mabel",
-        "search:Mabel biscoito rosquinha varios"
+        "search:Mabel biscoito rosquinha varios",
+        "v2-br:q=mabel 300 g"
       ]
     },
     "bovmeat::hamburguer-bovmeat-carne-bovina-aves-caixeta-36x56g": {
@@ -2776,25 +2508,16 @@
       ]
     },
     "nescau::achocolatado-em-po-nescau-730-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:46:38.228Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/033/8162/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000338162",
-        "license": "CC BY-SA",
-        "offNome": "Achocolatado Pó Nescau Pacote 730g Embalagem Econômica",
-        "offQuantity": "730g",
-        "marca": "NESCAU"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:40:41.511Z",
       "estrategias": [
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
-        "search:Nescau achoc achocolatado 730"
+        "search:Nescau achoc achocolatado 730",
+        "v2-br:q=nescau 730 g"
       ]
     },
     "le-violetera::azeite-espanhol-extra-virgem-le-violetera-500-ml": {
@@ -2850,23 +2573,14 @@
       ]
     },
     "oliveira::doce-de-leite-oliveira-pote-900-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:47:01.267Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/620/289/2184/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896202892184",
-        "license": "CC BY-SA",
-        "offNome": "Doce De Leite",
-        "offQuantity": "",
-        "marca": "Oliveira"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:40:51.316Z",
       "estrategias": [
         "v2-br:brands_tags=oliveira",
         "v2-world:brands_tags=oliveira",
-        "search:Oliveira doce leite pote"
+        "search:Oliveira doce leite pote",
+        "v2-br:q=oliveira 900 g"
       ]
     },
     "bigfral::roupa-intima-bigfral-moviment-varios-tamanhos-pacote-16-unidades": {
@@ -2880,28 +2594,19 @@
       ]
     },
     "seara::coxinha-de-frango-empanada-congelada-seara-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:47:08.823Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/420/5097/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904205097",
-        "license": "CC BY-SA",
-        "offNome": "Coxinha da asa",
-        "offQuantity": "",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:41:01.647Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara coxinha frango empanada"
+        "search:Seara coxinha frango empanada",
+        "v2-br:q=seara 400 g"
       ]
     },
     "toddy::achocolatado-em-po-toddy-pote-370-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:47:17.736Z",
       "match": {
@@ -2917,7 +2622,8 @@
         "v2-br:brands_tags=toddy",
         "v2-world:brands_tags=toddy",
         "search:Toddy achoc achocolatado pote"
-      ]
+      ],
+      "revisar": false
     },
     "seara::empanado-de-frango-recheado-levissimo-presunto-e-queijo-seara-110-g": {
       "status": "nomatch",
@@ -2931,7 +2637,7 @@
     },
     "sadia::linguica-calabresa-curada-sadia-2-5-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:47:24.825Z",
       "match": {
@@ -2947,7 +2653,8 @@
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
         "search:Sadia linguica calabresa curada"
-      ]
+      ],
+      "revisar": false
     },
     "jack-daniel-s::whisky-jack-daniel-s-garrafa-1-l": {
       "status": "nomatch",
@@ -2960,23 +2667,14 @@
       ]
     },
     "mococa::mistura-para-creme-de-leite-mococa-200-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:47:32.702Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/103/000/3467/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891030003467",
-        "license": "CC BY-SA",
-        "offNome": "Creme de Leite Leve UHT",
-        "offQuantity": "200g",
-        "marca": "Mococa"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:41:10.176Z",
       "estrategias": [
         "v2-br:brands_tags=mococa",
         "v2-world:brands_tags=mococa",
-        "search:Mococa mistura creme leite"
+        "search:Mococa mistura creme leite",
+        "v2-br:q=mococa 200 g"
       ]
     },
     "rock-s::gin-tradicional-strawberry-rock-s-garrafa-1-l": {
@@ -3000,23 +2698,14 @@
       ]
     },
     "divine::chocolate-em-barra-ao-leite-sabores-divine-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:47:44.232Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/951/621/0361/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7899516210361",
-        "license": "CC BY-SA",
-        "offNome": "Chocolate ao leite 37% - Divine",
-        "offQuantity": "",
-        "marca": "Divine"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:41:28.158Z",
       "estrategias": [
         "v2-br:brands_tags=divine",
         "v2-world:brands_tags=divine",
-        "search:Divine chocolate barra leite"
+        "search:Divine chocolate barra leite",
+        "v2-br:q=divine 500 g"
       ]
     },
     "white-horse::whisky-escoces-white-horse-1-litro": {
@@ -3090,43 +2779,38 @@
       ]
     },
     "yopro::bebida-lactea-yopro-15g-proteinas-varios-sabores-tp-250ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:48:27.308Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/689/802/511/5588/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/6898025115588",
-        "license": "CC BY-SA",
-        "offNome": "Protein Havanna Doce De Leite",
-        "offQuantity": "",
-        "marca": "Yopro"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:41:41.618Z",
       "estrategias": [
         "v2-br:brands_tags=yopro",
         "v2-world:brands_tags=yopro",
-        "search:YoPro leite bebida lactea"
+        "v2-br:brands_tags=danone",
+        "v2-world:brands_tags=danone",
+        "search:YoPro leite bebida lactea",
+        "v2-br:q=yopro 15 g"
       ]
     },
     "leao::cha-matte-leao-caixeta-250g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:48:31.425Z",
+      "queriedAt": "2026-12-05T21:41:57.433Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/803/6766/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891098036766",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/804/1418/front_pt.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891098041418",
         "license": "CC BY-SA",
-        "offNome": "Chá MATTE LEÃO Natural à Granel",
-        "offQuantity": "250g",
-        "marca": "leão"
+        "offNome": "Chá Leão Gelado chá verde+ gengibre & limão - Leão",
+        "offQuantity": "1L",
+        "marca": "Leão"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=leao",
         "v2-world:brands_tags=leao",
-        "search:Leão cha matte caixeta"
+        "search:Leão cha matte caixeta",
+        "v2-br:q=leao 250 g"
       ]
     },
     "picinin::arroz-branco-tipo-1-picinin-pacote-5-kg": {
@@ -3160,48 +2844,30 @@
       ]
     },
     "friboi::linguica-de-costela-bovina-congelada-maturatta-friboi-pacote-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:48:41.794Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/603/120/1393/front_it.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896031201393",
-        "license": "CC BY-SA",
-        "offNome": "Hamburger Maturatta Costela",
-        "offQuantity": "",
-        "marca": "Friboi"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:42:04.239Z",
       "estrategias": [
         "v2-br:brands_tags=friboi",
         "v2-world:brands_tags=friboi",
-        "search:Friboi linguica costela bovina"
+        "search:Friboi linguica costela bovina",
+        "v2-br:q=friboi 300 g"
       ]
     },
     "lar::tirinhas-de-frango-empanado-congelado-lar-1-5-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:48:45.149Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/641/972/6135/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896419726135",
-        "license": "CC BY-SA",
-        "offNome": "Iscas empanadas Picante - Peito de Frango em pedaços, empanados, pré-fritos, cozidos e congelados",
-        "offQuantity": "700",
-        "marca": "Lar"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:42:17.834Z",
       "estrategias": [
         "v2-br:brands_tags=lar",
         "v2-world:brands_tags=lar",
-        "search:Lar tirinhas frango empanado"
+        "search:Lar tirinhas frango empanado",
+        "v2-br:q=lar 1500 g"
       ]
     },
     "yoki::milho-para-pipoca-yoki-premium-pacote-400g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:48:48.614Z",
       "match": {
@@ -3217,7 +2883,8 @@
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
         "search:Yoki milho pipoca premium"
-      ]
+      ],
+      "revisar": false
     },
     "skala::creme-de-tratamento-para-cabelo-varios-tipos-skala-pote-1-kg": {
       "status": "nomatch",
@@ -3250,23 +2917,14 @@
       ]
     },
     "mococa::mistura-de-creme-de-leite-mococa-tp-200-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:49:03.705Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/103/000/3467/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891030003467",
-        "license": "CC BY-SA",
-        "offNome": "Creme de Leite Leve UHT",
-        "offQuantity": "200g",
-        "marca": "Mococa"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:42:27.189Z",
       "estrategias": [
         "v2-br:brands_tags=mococa",
         "v2-world:brands_tags=mococa",
-        "search:Mococa mistura creme leite"
+        "search:Mococa mistura creme leite",
+        "v2-br:q=mococa 200 g"
       ]
     },
     "above::sabonete-extreme-black-cream-original-above-pack-6x75-g": {
@@ -3301,7 +2959,7 @@
     },
     "sadia::lombo-suino-congelado-sadia-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:49:21.783Z",
       "match": {
@@ -3317,7 +2975,8 @@
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
         "search:Sadia lombo suino congelado"
-      ]
+      ],
+      "revisar": false
     },
     "itaipava::cerveja-itaipava-lata-269-ml": {
       "status": "nomatch",
@@ -3373,7 +3032,7 @@
     },
     "panco::pao-de-forma-panco-500-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:49:46.788Z",
       "match": {
@@ -3389,7 +3048,8 @@
         "v2-br:brands_tags=panco",
         "v2-world:brands_tags=panco",
         "search:Panco pao forma 500"
-      ]
+      ],
+      "revisar": false
     },
     "seara::hamburguer-bovino-angus-gourmet-seara-400-g": {
       "status": "nomatch",
@@ -3422,23 +3082,14 @@
       ]
     },
     "fanta::refrigerante-fanta-laranja-1-5-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:50:06.553Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/003/1751/front_pt.13.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894900031751",
-        "license": "CC BY-SA",
-        "offNome": "Refrigerante Laranja Fanta Garrafa 1,5l",
-        "offQuantity": "1.5l",
-        "marca": "Fanta"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:42:35.563Z",
       "estrategias": [
         "v2-br:brands_tags=fanta",
         "v2-world:brands_tags=fanta",
-        "search:Fanta refri refrigerante laranja"
+        "search:Fanta refri refrigerante laranja",
+        "v2-br:q=fanta 1500 ml"
       ]
     },
     "bulnez::sabonete-bulnez-varias-fragrancias-unidade-80g": {
@@ -3483,26 +3134,17 @@
     },
     "abacate-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.902Z"
+      "queriedAt": "2026-12-05T21:42:36.114Z"
     },
     "lacta::chocolate-em-barra-sabores-lacta-145-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:50:29.060Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/762/221/057/5975/front_pt.22.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7622210575975",
-        "license": "CC BY-SA",
-        "offNome": "Wafer Recheado com Cobertura Sabor Chocolate",
-        "offQuantity": "100.8g",
-        "marca": "Lacta"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:42:51.027Z",
       "estrategias": [
         "v2-br:brands_tags=lacta",
         "v2-world:brands_tags=lacta",
-        "search:Lacta chocolate barra sabores"
+        "search:Lacta chocolate barra sabores",
+        "v2-br:q=lacta 145 g"
       ]
     },
     "quata::leite-longa-vida-integral-com-tampa-quata-1-litro": {
@@ -3546,23 +3188,14 @@
       ]
     },
     "oq::agua-de-coco-integral-oq-1-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:50:51.572Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/894/277/5604/front_es.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898942775604",
-        "license": "CC BY-SA",
-        "offNome": "Agua de Coco integral",
-        "offQuantity": "",
-        "marca": "OQ"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:42:58.050Z",
       "estrategias": [
         "v2-br:brands_tags=oq",
         "v2-world:brands_tags=oq",
-        "search:OQ agua coco integral"
+        "search:OQ agua coco integral",
+        "v2-br:q=oq 1000 ml"
       ]
     },
     "amazonia::polpa-de-acai-original-amazonia-balde-3-6-l": {
@@ -3576,25 +3209,16 @@
       ]
     },
     "coca-cola::refrigerante-original-coca-cola-pet-2-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:51:04.388Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/002/7488/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894900027488",
-        "license": "CC BY-SA",
-        "offNome": "Refrigerante Coca Cola Coca S/acucar Lv Pg Pet 2l 7894900027488",
-        "offQuantity": "2l",
-        "marca": "Coca-Cola"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:43:02.718Z",
       "estrategias": [
         "v2-br:brands_tags=coca-cola",
         "v2-world:brands_tags=coca-cola",
         "v2-br:brands_tags=cocacola",
         "v2-world:brands_tags=cocacola",
-        "search:Coca-Cola refri refrigerante original"
+        "search:Coca-Cola refri refrigerante original",
+        "v2-br:q=coca cola 2000 ml"
       ]
     },
     "massa-leve::massa-para-pastel-quadrada-massa-leve-2-kg": {
@@ -3730,23 +3354,14 @@
       ]
     },
     "toddy::biscoito-recheado-toddy-varios-sabores-pacote-100g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:52:04.197Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/607/102/4839/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896071024839",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Chocolate Recheio Chocolate Toddy Pacote 100g",
-        "offQuantity": "100g",
-        "marca": "Toddy"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:43:18.614Z",
       "estrategias": [
         "v2-br:brands_tags=toddy",
         "v2-world:brands_tags=toddy",
-        "search:Toddy biscoito recheado varios"
+        "search:Toddy biscoito recheado varios",
+        "v2-br:q=toddy 100 g"
       ]
     },
     "fornevel-harald::recheio-confeiteiro-branco-fornevel-harald-1-01-kg": {
@@ -3791,7 +3406,7 @@
     },
     "uva-branca-sem-semente-bandeja-500-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.902Z"
+      "queriedAt": "2026-12-05T21:43:19.165Z"
     },
     "ype::amaciante-fragrancias-ype-2-l": {
       "status": "nomatch",
@@ -3916,23 +3531,14 @@
       ]
     },
     "friboi::hamburguer-bovino-de-costela-congelado-maturatta-friboi-pacote-180-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:53:43.582Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/603/120/1393/front_it.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896031201393",
-        "license": "CC BY-SA",
-        "offNome": "Hamburger Maturatta Costela",
-        "offQuantity": "",
-        "marca": "Friboi"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:43:26.851Z",
       "estrategias": [
         "v2-br:brands_tags=friboi",
         "v2-world:brands_tags=friboi",
-        "search:Friboi hamburguer bovino costela"
+        "search:Friboi hamburguer bovino costela",
+        "v2-br:q=friboi 180 g"
       ]
     },
     "nobre-kim::pao-tipo-brioche-para-hamburguer-nobre-kim-pacote-280-g": {
@@ -4056,43 +3662,25 @@
       ]
     },
     "panco::bolo-panco-sabores-exceto-chocoboy-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:04.203Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/120/305/9345/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891203059345",
-        "license": "CC BY-SA",
-        "offNome": "Bolo Mesclado Chocoboy Panco Pacote 300g",
-        "offQuantity": "300g",
-        "marca": "PANCO"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:43:33.632Z",
       "estrategias": [
         "v2-br:brands_tags=panco",
         "v2-world:brands_tags=panco",
-        "search:Panco bolo sabores exceto"
+        "search:Panco bolo sabores exceto",
+        "v2-br:q=panco 300 g"
       ]
     },
     "salsaretti::extrato-de-tomate-concentrado-sabores-salsaretti-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:06.527Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/108/014/9290/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891080149290",
-        "license": "CC BY-SA",
-        "offNome": "Extrato De Tomate Concentrado Salsaretti Lata 330g",
-        "offQuantity": "330g",
-        "marca": "SALSARETTI"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:43:40.911Z",
       "estrategias": [
         "v2-br:brands_tags=salsaretti",
         "v2-world:brands_tags=salsaretti",
-        "search:Salsaretti extrato tomate concentrado"
+        "search:Salsaretti extrato tomate concentrado",
+        "v2-br:q=salsaretti 300 g"
       ]
     },
     "seara::big-tekitos-congelado-sabores-seara-900-g": {
@@ -4117,68 +3705,49 @@
     },
     "carne-bovina-moida-chuletao-congelada-pacote-500g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.902Z"
+      "queriedAt": "2026-12-05T21:43:41.461Z"
     },
     "perdigao::linguica-de-carne-suina-perdigao-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:19.177Z",
+      "queriedAt": "2026-12-05T21:43:47.824Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/548/5122/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515485122",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/548/5115/front_pt.6.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515485115",
         "license": "CC BY-SA",
-        "offNome": "Linguiça De Frango Com Bacon Perdigão Na Brasa 600g",
+        "offNome": "Linguiça Toscana Com Alho E Ervas Perdigão Na Brasa 600g",
         "offQuantity": "600g",
         "marca": "PERDIGAO"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
         "search:Perdigão linguica carne suina"
       ]
     },
     "bauducco::biscoito-recheado-bauducco-varios-sabores-pacote-140g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:23.191Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/196/203/2450/front_pt.19.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891962032450",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Maizena Bauducco Pacote 170g",
-        "offQuantity": "170g",
-        "marca": "Bauducco"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:43:54.908Z",
       "estrategias": [
         "v2-br:brands_tags=bauducco",
         "v2-world:brands_tags=bauducco",
-        "search:Bauducco biscoito recheado varios"
+        "search:Bauducco biscoito recheado varios",
+        "v2-br:q=bauducco 140 g"
       ]
     },
     "sadia::filezinho-sassami-sadia-empanado-pacote-400g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:26.427Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/554/6519/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515546519",
-        "license": "CC BY-SA",
-        "offNome": "Batata Pré Frita Palito Congelada Sadia Pacote 400g",
-        "offQuantity": "400g",
-        "marca": "Sadia"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:00.811Z",
       "estrategias": [
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
-        "search:Sadia filezinho sassami empanado"
+        "search:Sadia filezinho sassami empanado",
+        "v2-br:q=sadia 400 g"
       ]
     },
     "seara::salame-tipo-italiano-gourmet-peca-seara-kg": {
@@ -4212,43 +3781,25 @@
       ]
     },
     "seara::file-de-peito-de-frango-congelado-seara-bandeja-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:40.912Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/401/5108/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904015108",
-        "license": "CC BY-SA",
-        "offNome": "Filé de Peito de frango (Sem osso e Sem pele)",
-        "offQuantity": "",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:07.044Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara file peito frango"
+        "search:Seara file peito frango",
+        "v2-br:q=seara 1000 g"
       ]
     },
     "adria::macarrao-com-ovos-adria-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:46.750Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/620/578/8033/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896205788033",
-        "license": "CC BY-SA",
-        "offNome": "Macarrão De Sêmola Com Ovos Espaguetinho 9 Adria Pacote 500g",
-        "offQuantity": "500g",
-        "marca": "ADRIA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:20.728Z",
       "estrategias": [
         "v2-br:brands_tags=adria",
         "v2-world:brands_tags=adria",
-        "search:Adria macarrao ovos 500"
+        "search:Adria macarrao ovos 500",
+        "v2-br:q=adria 500 g"
       ]
     },
     "ducoco::agua-de-coco-ducoco-tp-1l": {
@@ -4263,26 +3814,17 @@
     },
     "lombo-canadense-tradicional-defumado-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.902Z"
+      "queriedAt": "2026-12-05T21:44:21.279Z"
     },
     "panco::bisnaguinha-panco-pacote-300g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:55:57.898Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/120/305/9314/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891203059314",
-        "license": "CC BY-SA",
-        "offNome": "Bolo Laranja Panco Pacote 300g",
-        "offQuantity": "300g",
-        "marca": "PANCO"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:27.439Z",
       "estrategias": [
         "v2-br:brands_tags=panco",
         "v2-world:brands_tags=panco",
-        "search:Panco bisnaguinha pacote 300g"
+        "search:Panco bisnaguinha pacote 300g",
+        "v2-br:q=panco 300 g"
       ]
     },
     "seara::filezinho-de-frango-empanado-seara-400-g": {
@@ -4326,43 +3868,25 @@
       ]
     },
     "limpol::detergente-liquido-fragrancias-limpol-frasco-500-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:56:32.567Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/102/263/8004/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891022638004",
-        "license": "CC BY-SA",
-        "offNome": "detergente",
-        "offQuantity": "500 ml",
-        "marca": "limpol"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:33.131Z",
       "estrategias": [
         "v2-br:brands_tags=limpol",
         "v2-world:brands_tags=limpol",
-        "search:Limpol deterg detergente liquido"
+        "search:Limpol deterg detergente liquido",
+        "v2-br:q=limpol 500 ml"
       ]
     },
     "kellogg-s::cereal-matinal-sucrilhos-kellogg-s-original-caixeta-800g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:56:36.518Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/600/400/2194/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896004002194",
-        "license": "CC BY-SA",
-        "offNome": "Sucrilhos sabor chocolate",
-        "offQuantity": "780 g",
-        "marca": "Kellogg's"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:39.875Z",
       "estrategias": [
         "v2-br:brands_tags=kellogg",
         "v2-world:brands_tags=kellogg",
-        "search:Kellogg s cereal matinal sucrilhos"
+        "search:Kellogg s cereal matinal sucrilhos",
+        "v2-br:q=kellogg 800 g"
       ]
     },
     "dom-tapparo::bebida-alcoolica-varios-sabores-dom-tapparo-garrafa-750-ml": {
@@ -4417,7 +3941,7 @@
     },
     "visconti::panettone-visconti-com-frutas-400-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:56:52.907Z",
       "match": {
@@ -4433,7 +3957,8 @@
         "v2-br:brands_tags=visconti",
         "v2-world:brands_tags=visconti",
         "search:Visconti panettone frutas 400"
-      ]
+      ],
+      "revisar": false
     },
     "stella-artois::cerveja-stella-artois-pure-gold-long-neck-330-ml": {
       "status": "nomatch",
@@ -4457,26 +3982,17 @@
     },
     "pao-frances-tradicional-mini-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.903Z"
+      "queriedAt": "2026-12-05T21:44:40.427Z"
     },
     "seara::panelinhas-congeladas-sabores-seara-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:57:02.920Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/457/7897/front_pt.13.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904577897",
-        "license": "CC BY-SA",
-        "offNome": "Empanado à base de carne de frango sabor queijo e orégano",
-        "offQuantity": "300g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:44:45.616Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara panelinhas congeladas sabores"
+        "search:Seara panelinhas congeladas sabores",
+        "v2-br:q=seara 300 g"
       ]
     },
     "contini::coquetel-branco-contini-garrafa-900-ml": {
@@ -4500,49 +4016,31 @@
       ]
     },
     "nestle::bombom-especialidades-nestle-220-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:57:17.537Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/032/5131/front_pt.55.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000325131",
-        "license": "CC BY-SA",
-        "offNome": "Bombom Nestlé Especialidades",
-        "offQuantity": "251g",
-        "marca": "Nestlé"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:44:52.050Z",
       "estrategias": [
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",
-        "search:Nestlé bombom especialidades 220"
+        "search:Nestlé bombom especialidades 220",
+        "v2-br:q=nestle 220 g"
       ]
     },
     "bobina-extrusa-30x38-500-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.903Z"
+      "queriedAt": "2026-12-05T21:44:52.601Z"
     },
     "quero::molho-de-tomate-quero-tradicional-sache-240-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:57:20.246Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/610/250/2145/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896102502145",
-        "license": "CC BY-SA",
-        "offNome": "Molho De Tomate Tradicional Hemmer Sachê 300g",
-        "offQuantity": "300g",
-        "marca": "QUERO"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:45:01.700Z",
       "estrategias": [
         "v2-br:brands_tags=quero",
         "v2-world:brands_tags=quero",
-        "search:Quero molho tomate tradicional"
+        "search:Quero molho tomate tradicional",
+        "v2-br:q=quero 240 g"
       ]
     },
     "aliatta::carvao-premium-aliatta-4-kg": {
@@ -4587,24 +4085,24 @@
     },
     "qualy::margarina-qualy-pote-500-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:57:41.024Z",
+      "queriedAt": "2026-12-05T21:45:14.349Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/552/0656/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515520656",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/300/039/4209/front_pt.21.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7893000394209",
         "license": "CC BY-SA",
-        "offNome": "Margarina Sem Sal Qualy Vita Pote 500g",
-        "offQuantity": "500g",
-        "marca": "QUALY"
+        "offNome": "Margarina Cremosa com Sal",
+        "offQuantity": "500 g",
+        "marca": "Qualy"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=qualy",
         "v2-world:brands_tags=qualy",
-        "v2-br:brands_tags=danone",
-        "v2-world:brands_tags=danone",
-        "search:Qualy margarina pote 500"
+        "search:Qualy margarina pote 500",
+        "v2-br:q=qualy 500 g"
       ]
     },
     "amstel::cerveja-amstel-lata-269-ml": {
@@ -4619,7 +4117,7 @@
     },
     "italac::leite-longa-vida-zero-lactose-semidesnatado-italac-tp-1-l": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:57:46.755Z",
       "match": {
@@ -4635,7 +4133,8 @@
         "v2-br:brands_tags=italac",
         "v2-world:brands_tags=italac",
         "search:Italac leite longa vida"
-      ]
+      ],
+      "revisar": false
     },
     "brilhante::lava-roupas-em-po-limpeza-total-cuidado-poderoso-brilhante-caixeta-700-g": {
       "status": "nomatch",
@@ -4648,19 +4147,9 @@
       ]
     },
     "kellogg-s::cereal-matinal-kellogg-s-chocolate-economico": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:57:56.814Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/600/400/2538/front_pt.7.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896004002538",
-        "license": "CC BY-SA",
-        "offNome": "Cereal Matinal Original Kelloggs Sucrilhos Caixa 300g",
-        "offQuantity": "300g",
-        "marca": "Kellogg's"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:45:25.121Z",
       "estrategias": [
         "v2-br:brands_tags=kellogg",
         "v2-world:brands_tags=kellogg",
@@ -4742,23 +4231,14 @@
       ]
     },
     "rezende::pizza-congelada-sabores-rezende-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:58:41.033Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/425/5818/front_pt.16.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904255818",
-        "license": "CC BY-SA",
-        "offNome": "Pizza Calabresa Rezende",
-        "offQuantity": "400g",
-        "marca": "Rezende"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:45:30.958Z",
       "estrategias": [
         "v2-br:brands_tags=rezende",
         "v2-world:brands_tags=rezende",
-        "search:Rezende pizza congelada sabores"
+        "search:Rezende pizza congelada sabores",
+        "v2-br:q=rezende 400 g"
       ]
     },
     "santana::feirinha-de-potes-plasticos-santana-unidade": {
@@ -4773,7 +4253,7 @@
     },
     "pessego-nacional-a-granel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.903Z"
+      "queriedAt": "2026-12-05T21:45:31.509Z"
     },
     "damare::chocolate-em-po-damare-50-cacau-pacote-1-010kg": {
       "status": "nomatch",
@@ -4787,7 +4267,7 @@
     },
     "nita::farinha-de-trigo-tipo-1-nita-5-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T20:59:11.186Z",
       "match": {
@@ -4803,7 +4283,8 @@
         "v2-br:brands_tags=nita",
         "v2-world:brands_tags=nita",
         "search:Nita farinha trigo"
-      ]
+      ],
+      "revisar": false
     },
     "stella-d-oro::milho-verde-stella-d-oro-170-g": {
       "status": "nomatch",
@@ -4836,23 +4317,14 @@
       ]
     },
     "vitarella::biscoito-sabores-vitarella-350-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:59:23.803Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/621/300/6334/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896213006334",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Maizena Integral Vitarella Pacote 350g",
-        "offQuantity": "350g",
-        "marca": "VITARELLA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:45:37.264Z",
       "estrategias": [
         "v2-br:brands_tags=vitarella",
         "v2-world:brands_tags=vitarella",
-        "search:Vitarella biscoito sabores 350"
+        "search:Vitarella biscoito sabores 350",
+        "v2-br:q=vitarella 350 g"
       ]
     },
     "sensodyne::creme-dental-sensodyne-varios-tipos-tubo-90g": {
@@ -4908,47 +4380,29 @@
       ]
     },
     "adria::torrada-adria-varios-tipos-pacote-142g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:59:45.732Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/608/508/6205/front_pt.12.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896085086205",
-        "license": "CC BY-SA",
-        "offNome": "Torrada Tradicional Adria Pacote 142g",
-        "offQuantity": "142g",
-        "marca": "ADRIA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:45:43.922Z",
       "estrategias": [
         "v2-br:brands_tags=adria",
         "v2-world:brands_tags=adria",
-        "search:Adria torrada varios pacote"
+        "search:Adria torrada varios pacote",
+        "v2-br:q=adria 142 g"
       ]
     },
     "limao-taiti-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.903Z"
+      "queriedAt": "2026-12-05T21:45:44.473Z"
     },
     "seara::hamburguer-bovino-texas-burger-seara-672-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:59:51.999Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/400/2450/front_pt.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904002450",
-        "license": "CC BY-SA",
-        "offNome": "Texas Burguer",
-        "offQuantity": "672 g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:45:50.805Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara hamburguer bovino texas"
+        "search:Seara hamburguer bovino texas",
+        "v2-br:q=seara 672 g"
       ]
     },
     "san-martin::vinho-san-martin-bordo-tinto-suave-bordo-tinto-seco-garrafa-1l": {
@@ -4973,7 +4427,7 @@
     },
     "sadia::presunto-cozido-sadia-fatiado-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:00:02.339Z",
       "match": {
@@ -4989,7 +4443,8 @@
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
         "search:Sadia presunto cozido fatiado"
-      ]
+      ],
+      "revisar": false
     },
     "bic::isqueiro-mini-leve-4-pague-3-bic-lv4-pg3": {
       "status": "nomatch",
@@ -5042,25 +4497,14 @@
       ]
     },
     "perdigao::linguica-tipo-calabresa-perdigao-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:00:34.741Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/563/1024/front_pt.9.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515631024",
-        "license": "CC BY-SA",
-        "offNome": "Linguiça Calabresa Enroladinha Perdigão 500g",
-        "offQuantity": "500g",
-        "marca": "PERDIGAO"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:45:59.466Z",
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
-        "search:Perdigão linguica calabresa 400"
+        "search:Perdigão linguica calabresa 400",
+        "v2-br:q=perdigao 400 g"
       ]
     },
     "varandas::cesta-de-natal-diamante-15-itens-varandas": {
@@ -5074,43 +4518,25 @@
       ]
     },
     "rancheiro::biscoito-rancheiro-maizena-pacote-300g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:00:45.875Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/625/340/1892/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896253401892",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Maizena",
-        "offQuantity": "",
-        "marca": "Rancheiro"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:46:08.266Z",
       "estrategias": [
         "v2-br:brands_tags=rancheiro",
         "v2-world:brands_tags=rancheiro",
-        "search:Rancheiro biscoito maizena pacote"
+        "search:Rancheiro biscoito maizena pacote",
+        "v2-br:q=rancheiro 300 g"
       ]
     },
     "cepera::ketchup-molho-de-mostarda-cepera-tradicional-pet-1-010kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:00:48.084Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/602/580/1172/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896025801172",
-        "license": "CC BY-SA",
-        "offNome": "Ketchup Tradicional",
-        "offQuantity": "1.01 kg",
-        "marca": "Cepêra"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:46:19.890Z",
       "estrategias": [
         "v2-br:brands_tags=cepera",
         "v2-world:brands_tags=cepera",
-        "search:Cepêra ketchup molho mostarda"
+        "search:Cepêra ketchup molho mostarda",
+        "v2-br:q=cepera 1010 g"
       ]
     },
     "quero::maionese-quero-pet-495g": {
@@ -5144,23 +4570,14 @@
       ]
     },
     "lacta::chocolate-em-tablete-lacta-sabores-80-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:01:01.313Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/762/221/057/5975/front_pt.22.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7622210575975",
-        "license": "CC BY-SA",
-        "offNome": "Wafer Recheado com Cobertura Sabor Chocolate",
-        "offQuantity": "100.8g",
-        "marca": "Lacta"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:46:27.045Z",
       "estrategias": [
         "v2-br:brands_tags=lacta",
         "v2-world:brands_tags=lacta",
-        "search:Lacta chocolate tablete sabores"
+        "search:Lacta chocolate tablete sabores",
+        "v2-br:q=lacta 80 g"
       ]
     },
     "ad-oro::ave-millenium-temperada-congelada-ad-oro-kg-na-peca": {
@@ -5174,23 +4591,14 @@
       ]
     },
     "mccain::batata-pre-frita-tradicional-congelada-mccain-2-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:01:06.992Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/779/790/600/2032/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7797906002032",
-        "license": "CC BY-SA",
-        "offNome": "Batata Pré Frita Tradicional Congelada Mccain Pacote 1,7kg Grátis 200g",
-        "offQuantity": "1.7kg",
-        "marca": "McCain"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:46:42.605Z",
       "estrategias": [
         "v2-br:brands_tags=mccain",
         "v2-world:brands_tags=mccain",
-        "search:McCain batata pre-frita tradicional"
+        "search:McCain batata pre-frita tradicional",
+        "v2-br:q=mccain 2000 g"
       ]
     },
     "vody-r::coquetel-vody-r-garrafa-950-ml": {
@@ -5314,23 +4722,14 @@
       ]
     },
     "tirolez::requeijao-cremoso-tradicional-tirolez-pote-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:02:05.268Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/603/051/8454/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896030518454",
-        "license": "CC BY-SA",
-        "offNome": "Requeijão Cremoso Tirolez Bisnaga 400g",
-        "offQuantity": "400g",
-        "marca": "TIROLEZ"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:46:49.082Z",
       "estrategias": [
         "v2-br:brands_tags=tirolez",
         "v2-world:brands_tags=tirolez",
-        "search:Tirolez requeijao cremoso tradicional"
+        "search:Tirolez requeijao cremoso tradicional",
+        "v2-br:q=tirolez 400 g"
       ]
     },
     "stella-d-oro::milho-verde-ou-ervilha-stella-d-oro-lata-170-g": {
@@ -5376,23 +4775,14 @@
       ]
     },
     "yoki::batata-palha-yoki-190-195-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:02:25.779Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/591/1592/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891095911592",
-        "license": "CC BY-SA",
-        "offNome": "Batata palha",
-        "offQuantity": "",
-        "marca": "Yoki"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:46:58.692Z",
       "estrategias": [
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
-        "search:Yoki batata palha 190"
+        "search:Yoki batata palha 190",
+        "v2-br:q=yoki 195 g"
       ]
     },
     "nutry::barra-de-cereais-nutry-varios-sabores-unidade-22g": {
@@ -5499,7 +4889,7 @@
     },
     "ovomaltine::creme-crocante-ovomaltine-260-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:03:20.290Z",
       "match": {
@@ -5515,11 +4905,12 @@
         "v2-br:brands_tags=ovomaltine",
         "v2-world:brands_tags=ovomaltine",
         "search:Ovomaltine creme crocante 260"
-      ]
+      ],
+      "revisar": false
     },
     "ameixa-seca-sem-caroco-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.904Z"
+      "queriedAt": "2026-12-05T21:46:59.246Z"
     },
     "omo::lava-roupas-em-po-lavanderia-profissional-omo-pacote-5-6-kg": {
       "status": "nomatch",
@@ -5534,23 +4925,14 @@
       ]
     },
     "yai::cha-verde-varios-sabores-yai-tp-1-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:03:38.411Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/865/140/0699/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898651400699",
-        "license": "CC BY-SA",
-        "offNome": "Chá verde lichia",
-        "offQuantity": "",
-        "marca": "Yaí"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:47:05.615Z",
       "estrategias": [
         "v2-br:brands_tags=yai",
         "v2-world:brands_tags=yai",
-        "search:Yaí cha verde varios"
+        "search:Yaí cha verde varios",
+        "v2-br:q=yai 1000 ml"
       ]
     },
     "garibaldi::espumante-vero-varios-tipos-garibaldi-garrafa-750-ml": {
@@ -5575,7 +4957,7 @@
     },
     "seara::empanado-de-frango-seara-chicken-supreme-caixeta-300g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:03:52.834Z",
       "match": {
@@ -5591,7 +4973,8 @@
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
         "search:Seara empanado frango chicken"
-      ]
+      ],
+      "revisar": false
     },
     "life-clean::papel-aluminio-life-clean-30-cm-x-100-m": {
       "status": "nomatch",
@@ -5605,7 +4988,7 @@
     },
     "fugini::milho-verde-fugini-pouch-170g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:03:59.303Z",
       "match": {
@@ -5621,7 +5004,8 @@
         "v2-br:brands_tags=fugini",
         "v2-world:brands_tags=fugini",
         "search:Fugini milho verde pouch"
-      ]
+      ],
+      "revisar": false
     },
     "reserva::carne-bovina-miolo-da-alcatra-resfriada-reserva-kg": {
       "status": "nomatch",
@@ -5654,25 +5038,14 @@
       ]
     },
     "pilao::cafe-torrado-e-moido-pilao-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:04:15.437Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/608/901/3870/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896089013870",
-        "license": "CC BY-SA",
-        "offNome": "PILÃO Café Pilão Cafeteria Espresso Vácuo",
-        "offQuantity": "500g",
-        "marca": "Pilão"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:47:18.421Z",
       "estrategias": [
         "v2-br:brands_tags=pilao",
         "v2-world:brands_tags=pilao",
-        "v2-br:brands_tags=pilão",
-        "v2-world:brands_tags=pilão",
-        "search:Pilão cafe torrado moido"
+        "search:Pilão cafe torrado moido",
+        "v2-br:q=pilao 500 g"
       ]
     },
     "parana::palito-de-dente-de-madeira-parana-200-un": {
@@ -5716,23 +5089,14 @@
       ]
     },
     "copacol::file-de-peito-de-frango-iqf-copacol-congelado-pacote-800g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:04:44.273Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/152/706/3721/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891527063721",
-        "license": "CC BY-SA",
-        "offNome": "Filé de peito",
-        "offQuantity": "",
-        "marca": "Copacol"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:47:28.146Z",
       "estrategias": [
         "v2-br:brands_tags=copacol",
         "v2-world:brands_tags=copacol",
-        "search:Copacol file peito frango"
+        "search:Copacol file peito frango",
+        "v2-br:q=copacol 800 g"
       ]
     },
     "kisabor::flocao-de-milho-kisabor-pacote-500-g": {
@@ -5747,7 +5111,7 @@
     },
     "romanato::panettone-romanato-com-frutas-ou-gotas-de-chocolate-300-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:04:55.036Z",
       "match": {
@@ -5763,7 +5127,8 @@
         "v2-br:brands_tags=romanato",
         "v2-world:brands_tags=romanato",
         "search:Romanato panettone frutas gotas"
-      ]
+      ],
+      "revisar": false
     },
     "perdigao::chester-temperado-congelado-perdigao-kg": {
       "status": "nomatch",
@@ -5779,7 +5144,7 @@
     },
     "castelo::vinagre-de-alcool-castelo-limao-frasco-750ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:05:07.158Z",
       "match": {
@@ -5795,7 +5160,8 @@
         "v2-br:brands_tags=castelo",
         "v2-world:brands_tags=castelo",
         "search:Castelo vinagre alcool limao"
-      ]
+      ],
+      "revisar": false
     },
     "bulnez::biscoito-bulnez-varios-sabores-pacote-270g": {
       "status": "nomatch",
@@ -5879,24 +5245,24 @@
     },
     "perdigao::meu-menu-perdigao-congelado-carne-moida-embalagem-300g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:05:50.265Z",
+      "queriedAt": "2026-12-05T21:47:34.125Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/560/5803/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515605803",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/560/6435/front_pt.6.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515606435",
         "license": "CC BY-SA",
-        "offNome": "Meu Menu Fettuccine ao Molho Bolonhesa",
+        "offNome": "Fettucine com Peru e Brócolis Meu MENU Perdigão",
         "offQuantity": "300g",
         "marca": "Perdigão"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
-        "search:Perdigão meu menu congelado"
+        "search:Perdigão meu menu congelado",
+        "v2-br:q=perdigao 300 g"
       ]
     },
     "pescador::atum-solido-pescador-ao-natural-oleo-lata-98g": {
@@ -5910,30 +5276,18 @@
       ]
     },
     "perdigao::salsicha-hot-dog-perdigao-a-granel-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:06:02.620Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/574/2034/front_pt.7.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515742034",
-        "license": "CC BY-SA",
-        "offNome": "Salsicha Hot Dog Perdigão 500g 12 Unidades",
-        "offQuantity": "500g",
-        "marca": "Perdigão"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:47:47.618Z",
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
         "search:Perdigão salsicha hot dog"
       ]
     },
     "copa-lombo-ou-barriga-suinas-resfriadas-corte-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:47:48.169Z"
     },
     "seven-boys::pao-de-forma-tradicional-seven-boys-pacote-450-g": {
       "status": "nomatch",
@@ -5957,26 +5311,17 @@
     },
     "cereja-importada-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:47:48.170Z"
     },
     "marilan::biscoito-marilan-pit-stop-original-pao-na-chapa-pacote-137g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:06:17.811Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/600/373/9534/front_en.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896003739534",
-        "license": "CC BY-SA",
-        "offNome": "Pit stop integral",
-        "offQuantity": "",
-        "marca": "Marilan"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:47:54.799Z",
       "estrategias": [
         "v2-br:brands_tags=marilan",
         "v2-world:brands_tags=marilan",
-        "search:Marilan biscoito pit stop"
+        "search:Marilan biscoito pit stop",
+        "v2-br:q=marilan 137 g"
       ]
     },
     "heineken::cerveja-sleek-heineken-lata-350-ml": {
@@ -5991,7 +5336,7 @@
     },
     "contrafile-bovino-peca-a-vacuo-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:47:55.350Z"
     },
     "downy::amaciante-de-roupas-concentrado-tipos-downy-galao-3-l": {
       "status": "nomatch",
@@ -6034,23 +5379,14 @@
       ]
     },
     "danone::manteiga-extra-com-ou-sem-sal-danone-tablete-200-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:06:45.209Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/102/512/3149/front_pt.23.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891025123149",
-        "license": "CC BY-SA",
-        "offNome": "Manteiga extra com sal Danone 200 g",
-        "offQuantity": "200 g",
-        "marca": "Danone"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:48:02.108Z",
       "estrategias": [
         "v2-br:brands_tags=danone",
         "v2-world:brands_tags=danone",
-        "search:Danone manteiga extra sal"
+        "search:Danone manteiga extra sal",
+        "v2-br:q=danone 200 g"
       ]
     },
     "bulnez::milho-verde-bulnez-lata-170g": {
@@ -6077,7 +5413,7 @@
     },
     "pomarola::molho-de-tomate-pomarola-tradicional-pouch-300g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:06:59.050Z",
       "match": {
@@ -6093,7 +5429,8 @@
         "v2-br:brands_tags=pomarola",
         "v2-world:brands_tags=pomarola",
         "search:Pomarola molho tomate tradicional"
-      ]
+      ],
+      "revisar": false
     },
     "pamplona::linguica-calabresa-pamplona-pacote-400g": {
       "status": "nomatch",
@@ -6127,11 +5464,11 @@
     },
     "pao-de-queijo-tradicional-coquetel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:02.660Z"
     },
     "abobora-japonesa-cabotia-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:02.660Z"
     },
     "serramar::queijo-minas-frescal-peca-serramar-kg": {
       "status": "nomatch",
@@ -6145,7 +5482,7 @@
     },
     "fatia-hungara-varios-sabores-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:02.660Z"
     },
     "pantene::kit-shampoo-350-ml-condicionador-175-ml-varios-tipos-pantene": {
       "status": "nomatch",
@@ -6159,7 +5496,7 @@
     },
     "costela-bovina-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:02.660Z"
     },
     "massaleve::massa-fresca-capeletti-carne-massaleve-500-g": {
       "status": "nomatch",
@@ -6173,7 +5510,7 @@
     },
     "bauducco::panettone-ou-chocottone-bauducco-400-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:07:35.119Z",
       "match": {
@@ -6189,7 +5526,8 @@
         "v2-br:brands_tags=bauducco",
         "v2-world:brands_tags=bauducco",
         "search:Bauducco panettone chocottone 400"
-      ]
+      ],
+      "revisar": false
     },
     "smirnoff-ice::bebida-alcoolica-mista-varios-sabores-smirnoff-ice-long-neck-275-ml": {
       "status": "nomatch",
@@ -6243,26 +5581,17 @@
     },
     "chaleira-eletrica-chic-1-8-l": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:02.660Z"
     },
     "heineken::cerveja-original-zero-heineken-lata-269-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:08:04.890Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/604/550/6064/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896045506064",
-        "license": "CC BY-SA",
-        "offNome": "Cerveja Lager Premium Puro Malte Zero álcool Heineken Lata 350ml",
-        "offQuantity": "350ml",
-        "marca": "Heineken"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:48:10.203Z",
       "estrategias": [
         "v2-br:brands_tags=heineken",
         "v2-world:brands_tags=heineken",
-        "search:Heineken cerveja original zero"
+        "search:Heineken cerveja original zero",
+        "v2-br:q=heineken 269 ml"
       ]
     },
     "schramm::pessego-em-calda-extra-schramm-lata-450-g": {
@@ -6286,25 +5615,16 @@
       ]
     },
     "nescau-nestle::achocolatado-em-po-lata-leve-350-g-e-pague-330-g-nescau-nestle-lata-350-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:08:15.623Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/041/2855/front_pt.67.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000412855",
-        "license": "CC BY-SA",
-        "offNome": "Achocolatado em pó Nescau",
-        "offQuantity": "350 g",
-        "marca": "Nestlé"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:48:21.842Z",
       "estrategias": [
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
-        "search:Nescau Nestlé achoc achocolatado lata"
+        "search:Nescau Nestlé achoc achocolatado lata",
+        "v2-br:q=nescau 350 g"
       ]
     },
     "hellmann-s::maionese-regular-tamanho-familia-hellmann-s-657-g": {
@@ -6359,7 +5679,7 @@
     },
     "cheiro-verde-maco": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:48:22.393Z"
     },
     "varandas::cesta-de-natal-bronze-11-itens-varandas": {
       "status": "nomatch",
@@ -6372,23 +5692,14 @@
       ]
     },
     "seara::coxinha-da-asa-de-frango-congelada-seara-pacote-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:08:42.090Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/419/7743/front_pt.29.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904197743",
-        "license": "CC BY-SA",
-        "offNome": "Corte Frango Coxinha da Asa 1kg Seara",
-        "offQuantity": "1kg",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:48:37.534Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara coxinha asa frango"
+        "search:Seara coxinha asa frango",
+        "v2-br:q=seara 1000 g"
       ]
     },
     "colgate-plax::antisseptico-bucal-colgate-plax-500-ml": {
@@ -6442,23 +5753,14 @@
       ]
     },
     "top::pao-de-queijo-sabor-mineiro-congelado-top-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:09:00.033Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/890/181/4757/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898901814757",
-        "license": "CC BY-SA",
-        "offNome": "Pão de Queijo Congelado",
-        "offQuantity": "",
-        "marca": "Top"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:48:48.409Z",
       "estrategias": [
         "v2-br:brands_tags=top",
         "v2-world:brands_tags=top",
-        "search:Top pao queijo sabor"
+        "search:Top pao queijo sabor",
+        "v2-br:q=top 1000 g"
       ]
     },
     "tixan-ype::lava-roupas-liquido-tixan-ype-3-litros-gratis-300-ml": {
@@ -6482,44 +5784,34 @@
       ]
     },
     "bauducco::biscoito-wafer-bauducco-varios-sabores-pacote-140g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:09:10.089Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/196/203/7028/front_pt.24.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891962037028",
-        "license": "CC BY-SA",
-        "offNome": "Bauducco Wafer Triple Chocolate X140G",
-        "offQuantity": "140 g",
-        "marca": "Bauducco"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:48:59.048Z",
       "estrategias": [
         "v2-br:brands_tags=bauducco",
         "v2-world:brands_tags=bauducco",
-        "search:Bauducco biscoito wafer varios"
+        "search:Bauducco biscoito wafer varios",
+        "v2-br:q=bauducco 140 g"
       ]
     },
     "perdigao::linguica-toscana-na-brasa-perdigao-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:09:14.465Z",
+      "queriedAt": "2026-12-05T21:49:08.758Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/548/5115/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515485115",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/151/548/5122/front_pt.6.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891515485122",
         "license": "CC BY-SA",
-        "offNome": "Linguiça Toscana Com Alho E Ervas Perdigão Na Brasa 600g",
+        "offNome": "Linguiça De Frango Com Bacon Perdigão Na Brasa 600g",
         "offQuantity": "600g",
         "marca": "PERDIGAO"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=perdigao",
         "v2-world:brands_tags=perdigao",
-        "v2-br:brands_tags=perdigão",
-        "v2-world:brands_tags=perdigão",
         "search:Perdigão linguica toscana brasa"
       ]
     },
@@ -6555,7 +5847,7 @@
     },
     "mccain::batata-pre-frita-mccain-congelada-crinkle-pacote-1-5kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:09:26.011Z",
       "match": {
@@ -6571,7 +5863,8 @@
         "v2-br:brands_tags=mccain",
         "v2-world:brands_tags=mccain",
         "search:McCain batata pre-frita congelada"
-      ]
+      ],
+      "revisar": false
     },
     "dr-oetker::essencia-dr-oetker-baunilha-vidro-30-ml": {
       "status": "nomatch",
@@ -6595,11 +5888,11 @@
     },
     "ovo-branco-grande-cinta-bandeja-60-unidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:49:09.309Z"
     },
     "perdigao::meu-menu-perdigao-congelado-feijoada-embalagem-300g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:09:44.417Z",
       "match": {
@@ -6617,7 +5910,8 @@
         "v2-br:brands_tags=perdigão",
         "v2-world:brands_tags=perdigão",
         "search:Perdigão meu menu congelado"
-      ]
+      ],
+      "revisar": false
     },
     "camil::arroz-branco-t1-camil-2-kg": {
       "status": "nomatch",
@@ -6641,22 +5935,26 @@
     },
     "fleischmann::creme-tipo-chantilly-fleischmann-tp-200-ml": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:10:00.210Z",
+      "queriedAt": "2026-12-05T21:49:17.830Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/833/101/2655/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898331012655",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/840/995/0698/front_pt.10.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7898409950698",
         "license": "CC BY-SA",
-        "offNome": "Gran Finale Creme tipo Chantilly",
-        "offQuantity": "200 ml",
+        "offNome": "Chocolate em pó solúvel 32% cacau",
+        "offQuantity": "200 g",
         "marca": "Fleischmann"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=fleischmann",
         "v2-world:brands_tags=fleischmann",
-        "search:Fleischmann creme chantilly 200"
+        "v2-br:brands_tags=fleischman",
+        "v2-world:brands_tags=fleischman",
+        "search:Fleischmann creme chantilly 200",
+        "v2-br:q=fleischmann 200 ml"
       ]
     },
     "carmelita::oleo-composto-carmelita-tradicional-lata-500ml": {
@@ -6680,23 +5978,14 @@
       ]
     },
     "brasileiro-fort::cafe-tradicional-extra-forte-vacuo-almofada-stand-pack-brasileiro-fort-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:10:20.289Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/101/842/7650/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891018427650",
-        "license": "CC BY-SA",
-        "offNome": "Cafe Brasileiro Tradicional",
-        "offQuantity": "500g",
-        "marca": "Brasileiro"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:49:29.621Z",
       "estrategias": [
         "v2-br:brands_tags=brasileiro",
         "v2-world:brands_tags=brasileiro",
-        "search:Brasileiro Fort cafe tradicional extra"
+        "search:Brasileiro Fort cafe tradicional extra",
+        "v2-br:q=brasileiro 500 g"
       ]
     },
     "pioneiro::suco-nectar-laranja-pioneiro-1-5-l": {
@@ -6711,7 +6000,7 @@
     },
     "batata-lavada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:23.905Z"
+      "queriedAt": "2026-12-05T21:49:30.172Z"
     },
     "ducoco::agua-de-coco-ducoco-tp-1-l": {
       "status": "nomatch",
@@ -6734,25 +6023,14 @@
       ]
     },
     "pilao::cafe-tradicional-ou-extraforte-vacuo-pouch-pilao-500-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:10:46.635Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/608/901/3870/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896089013870",
-        "license": "CC BY-SA",
-        "offNome": "PILÃO Café Pilão Cafeteria Espresso Vácuo",
-        "offQuantity": "500g",
-        "marca": "Pilão"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:49:45.209Z",
       "estrategias": [
         "v2-br:brands_tags=pilao",
         "v2-world:brands_tags=pilao",
-        "v2-br:brands_tags=pilão",
-        "v2-world:brands_tags=pilão",
-        "search:Pilão cafe tradicional extraforte"
+        "search:Pilão cafe tradicional extraforte",
+        "v2-br:q=pilao 500 g"
       ]
     },
     "amstel::cerveja-ultra-sem-gluten-amstel-lata-269-ml": {
@@ -6767,7 +6045,7 @@
     },
     "yoki::batata-palha-yoki-tradicional-105-g-ou-extrafina-100-g-pacote": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:10:57.400Z",
       "match": {
@@ -6783,26 +6061,18 @@
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
         "search:Yoki batata palha tradicional"
-      ]
+      ],
+      "revisar": false
     },
     "marilan::biscoito-marilan-teens-choco-biscuit-ao-leite-pacote-54g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:11:02.041Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/600/373/7417/front_en.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896003737417",
-        "license": "CC BY-SA",
-        "offNome": "BISC RECH TEENS BAUNY 80G MARILAN",
-        "offQuantity": "",
-        "marca": "Marilan"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:49:51.318Z",
       "estrategias": [
         "v2-br:brands_tags=marilan",
         "v2-world:brands_tags=marilan",
-        "search:Marilan biscoito teens choco"
+        "search:Marilan biscoito teens choco",
+        "v2-br:q=marilan 54 g"
       ]
     },
     "suprema::removedor-suprema-tradicional-frasco-1l": {
@@ -6896,23 +6166,14 @@
       ]
     },
     "mccain::batata-palito-tradicional-congelada-mccain-pacote-2-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:11:48.077Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/779/790/600/2032/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7797906002032",
-        "license": "CC BY-SA",
-        "offNome": "Batata Pré Frita Tradicional Congelada Mccain Pacote 1,7kg Grátis 200g",
-        "offQuantity": "1.7kg",
-        "marca": "McCain"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:50:00.485Z",
       "estrategias": [
         "v2-br:brands_tags=mccain",
         "v2-world:brands_tags=mccain",
-        "search:McCain batata palito tradicional"
+        "search:McCain batata palito tradicional",
+        "v2-br:q=mccain 2000 g"
       ]
     },
     "deuttner::polenta-congelada-deuttner-2-kg": {
@@ -6956,23 +6217,14 @@
       ]
     },
     "ruffles::batata-frita-ruffles-tubo-134-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:12:18.178Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/284/081/7435/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7892840817435",
-        "license": "CC BY-SA",
-        "offNome": "Batata Tubo Ruffles Orig 134g Pepsico",
-        "offQuantity": "134g",
-        "marca": "Ruffles"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:50:23.817Z",
       "estrategias": [
         "v2-br:brands_tags=ruffles",
         "v2-world:brands_tags=ruffles",
-        "search:Ruffles batata frita tubo"
+        "search:Ruffles batata frita tubo",
+        "v2-br:q=ruffles 134 g"
       ]
     },
     "italac::queijo-mussarela-fatiado-italac-kg": {
@@ -7026,23 +6278,14 @@
       ]
     },
     "seara::file-ou-filezinho-de-frango-congelados-seara-zip-1-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:12:47.902Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/401/5108/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904015108",
-        "license": "CC BY-SA",
-        "offNome": "Filé de Peito de frango (Sem osso e Sem pele)",
-        "offQuantity": "",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:50:30.761Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara file filezinho frango"
+        "search:Seara file filezinho frango",
+        "v2-br:q=seara 1000 g"
       ]
     },
     "mili::toalha-de-papel-mili-pacote-3-rolos-de-200-folhas": {
@@ -7079,7 +6322,7 @@
     },
     "nita::farinha-de-trigo-pastel-especial-nita-5-kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:13:08.124Z",
       "match": {
@@ -7095,7 +6338,8 @@
         "v2-br:brands_tags=nita",
         "v2-world:brands_tags=nita",
         "search:Nita farinha trigo pastel"
-      ]
+      ],
+      "revisar": false
     },
     "hellmans::maionese-tradicional-hellmans-500-g": {
       "status": "nomatch",
@@ -7118,23 +6362,14 @@
       ]
     },
     "seara::chicken-crispy-congelado-sabores-seara-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:13:20.985Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/468/4359/front_pt.21.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904684359",
-        "license": "CC BY-SA",
-        "offNome": "Chicken Crispy peito frango",
-        "offQuantity": "300g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:50:37.626Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara chicken crispy congelado"
+        "search:Seara chicken crispy congelado",
+        "v2-br:q=seara 300 g"
       ]
     },
     "snob::toalha-de-papel-snob-360-folhas-pacote-3-rolos": {
@@ -7178,23 +6413,14 @@
       ]
     },
     "sadia::frango-a-passarinho-sadia-congelado-pacote-1kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:14:01.736Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/300/043/7029/front_pt.15.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7893000437029",
-        "license": "CC BY-SA",
-        "offNome": "Coração de Frango Congelado",
-        "offQuantity": "1kg",
-        "marca": "Sadia"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:50:45.464Z",
       "estrategias": [
         "v2-br:brands_tags=sadia",
         "v2-world:brands_tags=sadia",
-        "search:Sadia frango passarinho congelado"
+        "search:Sadia frango passarinho congelado",
+        "v2-br:q=sadia 1000 g"
       ]
     },
     "seara::linguica-calabresa-reta-seara-2-5-kg": {
@@ -7230,23 +6456,14 @@
       ]
     },
     "adria::biscoito-cracker-adria-varios-tipos-pacote-170g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:14:21.121Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/608/507/6183/front_pt.10.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896085076183",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Plugados Recheado sabor Chocolate Suíço Adria Plugados Pacote 130g",
-        "offQuantity": "130g",
-        "marca": "ADRIA, M. Dias Branco S.A. Indústria de Alimentos"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:51:03.155Z",
       "estrategias": [
         "v2-br:brands_tags=adria",
         "v2-world:brands_tags=adria",
-        "search:Adria biscoito cracker varios"
+        "search:Adria biscoito cracker varios",
+        "v2-br:q=adria 170 g"
       ]
     },
     "antarctica::guarana-antarctica-ou-guarana-antarctica-zero-pet-1-5-litro": {
@@ -7291,7 +6508,7 @@
     },
     "qualita::leite-longa-vida-integral-qualita-1-litro": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:14:50.123Z",
       "match": {
@@ -7307,7 +6524,8 @@
         "v2-br:brands_tags=qualita",
         "v2-world:brands_tags=qualita",
         "search:Qualitá leite longa vida"
-      ]
+      ],
+      "revisar": false
     },
     "carolina::bebida-lactea-sabores-carolina-1-250-g": {
       "status": "nomatch",
@@ -7341,7 +6559,7 @@
     },
     "ovos-brancos-extra-bandeja-20-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:03.706Z"
     },
     "listerine::enxaguante-bucal-fragrancias-listerine-frasco-500-ml": {
       "status": "nomatch",
@@ -7385,7 +6603,7 @@
     },
     "peito-de-frango-sem-osso-e-sem-pele-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:03.706Z"
     },
     "salsaretti::passata-rustica-salsaretti-vidro-680-g": {
       "status": "nomatch",
@@ -7408,25 +6626,16 @@
       ]
     },
     "nestle::biscoito-recheado-choco-biscuit-chocolate-nestle-78-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:15:26.986Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/036/8572/front_pt.16.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000368572",
-        "license": "CC BY-SA",
-        "offNome": "Chocolate Meio Amargo 40 Cacau Classic Pacote 80g",
-        "offQuantity": "80g",
-        "marca": "Nestlé"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:51:12.600Z",
       "estrategias": [
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",
-        "search:Nestlé biscoito recheado choco"
+        "search:Nestlé biscoito recheado choco",
+        "v2-br:q=nestle 78 g"
       ]
     },
     "johnson-s::sabonete-johnson-s-varias-fragrancias-unidade-80g": {
@@ -7460,32 +6669,23 @@
       ]
     },
     "ninho::leite-em-po-ninho-integral-integral-instantaneo-pacote-975g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:15:46.063Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/007/1397/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000071397",
-        "license": "CC BY-SA",
-        "offNome": "Leite pó instantâneo",
-        "offQuantity": "800 g",
-        "marca": "Nestlé, Ninho"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:51:21.198Z",
       "estrategias": [
         "v2-br:brands_tags=ninho",
         "v2-world:brands_tags=ninho",
-        "search:Ninho leite integral instantaneo"
+        "search:Ninho leite integral instantaneo",
+        "v2-br:q=ninho 975 g"
       ]
     },
     "carne-bovina-costela-reserva-resfriada-quadrada-ripa-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:21.749Z"
     },
     "picanha-bovina-especial-resfriada-a-vacuo-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:21.749Z"
     },
     "seara::mac-cheese-sabores-seara-300-g": {
       "status": "nomatch",
@@ -7499,46 +6699,28 @@
     },
     "brocolis-ninja-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:21.749Z"
     },
     "seara::lasanha-air-fryer-sabores-seara-300-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:15:59.788Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/457/7897/front_pt.13.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894904577897",
-        "license": "CC BY-SA",
-        "offNome": "Empanado à base de carne de frango sabor queijo e orégano",
-        "offQuantity": "300g",
-        "marca": "Seara"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:51:26.745Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara lasanha air fryer"
+        "search:Seara lasanha air fryer",
+        "v2-br:q=seara 300 g"
       ]
     },
     "tnt::energetico-original-focus-zero-acucar-tnt-lata-473-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:16:05.136Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/837/766/2050/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898377662050",
-        "license": "CC BY-SA",
-        "offNome": "Energético Zero Açúcares Maçã Verde",
-        "offQuantity": "473ml",
-        "marca": "TNT"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:51:38.796Z",
       "estrategias": [
         "v2-br:brands_tags=tnt",
         "v2-world:brands_tags=tnt",
-        "search:TNT energetico original focus"
+        "search:TNT energetico original focus",
+        "v2-br:q=tnt 473 ml"
       ]
     },
     "herbissimo::desodorante-aerossol-herbissimo-varias-fragrancias-frasco-150ml": {
@@ -7553,7 +6735,7 @@
     },
     "vinho-portugues-tinto-governador-douro-750-ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:39.346Z"
     },
     "hellmann-s::maionese-hellmann-s-tradicional-500-g": {
       "status": "nomatch",
@@ -7719,7 +6901,7 @@
     },
     "cachaca-51-com-casco-garrafa-965ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.043Z"
+      "queriedAt": "2026-12-05T21:51:39.346Z"
     },
     "original::cerveja-original-lata-269-ml": {
       "status": "nomatch",
@@ -7742,43 +6924,25 @@
       ]
     },
     "lacta::chocolate-bisao-sabores-lacta-pacote-201-6-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:17:32.494Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/762/221/057/2080/front_pt.7.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7622210572080",
-        "license": "CC BY-SA",
-        "offNome": "Wafer Recheio E Cobertura Chocolate Lacta Bisão Pacote 201,6g",
-        "offQuantity": "201.6g",
-        "marca": "Lacta"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:51:44.352Z",
       "estrategias": [
         "v2-br:brands_tags=lacta",
         "v2-world:brands_tags=lacta",
-        "search:Lacta chocolate bisao sabores"
+        "search:Lacta chocolate bisao sabores",
+        "v2-br:q=lacta 202 g"
       ]
     },
     "yoki::farofa-de-mandioca-yoki-temperada-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:17:42.051Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/591/1486/front_en.22.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891095911486",
-        "license": "CC BY-SA",
-        "offNome": "Farofa De Mandioca Tradicional",
-        "offQuantity": "400g",
-        "marca": "Yoki, golo"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:51:52.174Z",
       "estrategias": [
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
-        "search:Yoki farofa mandioca temperada"
+        "search:Yoki farofa mandioca temperada",
+        "v2-br:q=yoki 400 g"
       ]
     },
     "stella-d-oro::mostarda-5-g-ou-ketchup-7-g-stella-d-oro-caixa-144-un": {
@@ -7792,23 +6956,14 @@
       ]
     },
     "leao::cha-ice-tea-pessego-limao-leao-450-ml": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:18:00.556Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/804/1074/front_en.4.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891098041074",
-        "license": "CC BY-SA",
-        "offNome": "Ice tea limão  light",
-        "offQuantity": "",
-        "marca": "Leão"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:52:07.918Z",
       "estrategias": [
         "v2-br:brands_tags=leao",
         "v2-world:brands_tags=leao",
-        "search:Leão cha ice tea"
+        "search:Leão cha ice tea",
+        "v2-br:q=leao 450 ml"
       ]
     },
     "comfort::amaciante-de-roupas-comfort-1-litro": {
@@ -7823,82 +6978,57 @@
     },
     "mccain::batata-airfryer-mccain-congelada-fininhas-pacote-1-2kg": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:18:11.674Z",
+      "queriedAt": "2026-12-05T21:52:15.781Z",
       "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/610/580/1276/front_pt.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896105801276",
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/610/580/1269/front_pt.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896105801269",
         "license": "CC BY-SA",
-        "offNome": "Batata Crinkle AirFryer",
+        "offNome": "Mc Cain Classica air fryer - Mccain",
         "offQuantity": "",
         "marca": "McCain"
       },
       "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=mccain",
         "v2-world:brands_tags=mccain",
-        "search:McCain batata airfryer congelada"
+        "search:McCain batata airfryer congelada",
+        "v2-br:q=mccain 1200 g"
       ]
     },
     "aurora::linguica-toscana-aurora-congelada-pacote-700g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:18:14.782Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/116/400/4828/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891164004828",
-        "license": "CC BY-SA",
-        "offNome": "Linguiça Calabresa Enroladinha Aurora 700 g",
-        "offQuantity": "700 g",
-        "marca": "Aurora"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:52:35.486Z",
       "estrategias": [
         "v2-br:brands_tags=aurora",
         "v2-world:brands_tags=aurora",
-        "search:Aurora linguica toscana congelada"
+        "search:Aurora linguica toscana congelada",
+        "v2-br:q=aurora 700 g"
       ]
     },
     "frooty::acai-super-cremoso-frooty-pote-1-5-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:18:18.145Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/659/497/2310/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896594972310",
-        "license": "CC BY-SA",
-        "offNome": "Sorbet Açaí Frooty Pote 1,5l",
-        "offQuantity": "1.5l",
-        "marca": "FROOTY"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:52:46.217Z",
       "estrategias": [
         "v2-br:brands_tags=frooty",
         "v2-world:brands_tags=frooty",
-        "search:Frooty acai super cremoso"
+        "search:Frooty acai super cremoso",
+        "v2-br:q=frooty 1500 ml"
       ]
     },
     "marilan::biscoito-amanteigado-marilan-varios-sabores-pacote-280g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:18:21.599Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/600/373/8612/front_pt.6.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7896003738612",
-        "license": "CC BY-SA",
-        "offNome": "Biscoito Cream Cracker Manteiga Marilan Pacote 350g",
-        "offQuantity": "350g",
-        "marca": "MARILAN"
-      },
-      "motivo": "mesma_linha",
+      "queriedAt": "2026-12-05T21:52:52.370Z",
       "estrategias": [
         "v2-br:brands_tags=marilan",
         "v2-world:brands_tags=marilan",
-        "search:Marilan biscoito amanteigado varios"
+        "search:Marilan biscoito amanteigado varios",
+        "v2-br:q=marilan 280 g"
       ]
     },
     "reserva::carne-bovina-ponta-de-peito-sem-osso-resfriada-reserva-kg": {
@@ -7965,7 +7095,7 @@
     },
     "seara::linguica-gourmet-cuiabana-ou-com-queijo-coalho-seara-500-g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:18:57.236Z",
       "match": {
@@ -7981,7 +7111,8 @@
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
         "search:Seara linguica gourmet cuiabana"
-      ]
+      ],
+      "revisar": false
     },
     "qualimar::camarao-descascado-qualimar-congelado-eviscerado-35-55-pacote-300g": {
       "status": "nomatch",
@@ -8014,19 +7145,9 @@
       ]
     },
     "friboi-ou-frigol::contra-file-bovino-resfriado-a-vacuo-friboi-ou-frigol-kg": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:19:06.387Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/203/757/801/3567/front_pt.3.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/2037578013567",
-        "license": "CC BY-SA",
-        "offNome": "contra filé friboi",
-        "offQuantity": "",
-        "marca": "friboi"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:52:56.809Z",
       "estrategias": [
         "v2-br:brands_tags=friboi",
         "v2-world:brands_tags=friboi",
@@ -8044,25 +7165,16 @@
       ]
     },
     "coca-cola::refrigerante-coca-cola-tradicional-ou-zero-acucar-pet-2-l": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:19:14.522Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/070/1517/front_pt.38.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7894900701517",
-        "license": "CC BY-SA",
-        "offNome": "Coca-Cola Zero Açúcar",
-        "offQuantity": "2 L",
-        "marca": "Coca-Cola"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:53:01.702Z",
       "estrategias": [
         "v2-br:brands_tags=coca-cola",
         "v2-world:brands_tags=coca-cola",
         "v2-br:brands_tags=cocacola",
         "v2-world:brands_tags=cocacola",
-        "search:Coca-Cola refri refrigerante tradicional"
+        "search:Coca-Cola refri refrigerante tradicional",
+        "v2-br:q=coca cola 2000 ml"
       ]
     },
     "vigor::iogurte-viv-natural-sabores-vigor-150-g": {
@@ -8097,310 +7209,301 @@
     },
     "agriao-un-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "agua-mineral-minalba-s-gas-lt-269ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "alface-americana-140g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "alface-crespa-un-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "ameixa-bandeja-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "ameixa-s-caroco-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "aperitivo-de-frios-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "az-rivoli-verde-c-caroco-doy-pack-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "batata-bolinha-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "beb-lacta-nesquik-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "bebida-lactea-piracanjuba-zero-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "bisc-bauducco-cookies-96g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "biscoito-tucs-din-bacon-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "bombom-lacta-favoritos-250-6g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "brocolis-ninja-bandeja-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "cafe-com-aromas-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "caldo-po-sazon-bacon-32-5g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "capeletti-com-recheio-de-frango-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "capeletti-recheado-com-queijo-m-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "cerv-heineken-lt-zero-alcool-350ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "cerv-schornstein-kakao-ipa-473ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "choc-nestle-duo-80g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "chocolate-hersheys-77g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "copa-sadia-100-g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "couve-flor-250g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "cream-cheese-polenghi-light-150-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "creme-ricota-galbani-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "ervilha-partida-yoki-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "far-mandioca-kisabor-torrada-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "farofa-yoki-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "file-de-salmao-cong-seara-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "file-mignon-peca-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "flan-caramelo-carolina-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "flan-frutas-vermelhas-car-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "inhame-do-norte-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "iog-batavo-pense-zero-pedacos-morango-450g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "iog-molico-polpa-morango-360g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "iog-nestle-chamyto-go-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "iogurte-nestle-laranja-cenoura-mel-160g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "kit-yakissoba-350g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "leite-ferm-bob-esponja-morango-6x80g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "lentilha-tipo-1-camil-pacote-50-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "melancia-bola-und-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "milho-verde-bandeja-700g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "mist-bolo-dna-benta-fu-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "morango-bandeja-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "nissin-88g-carne-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "oig-nestle-natural-mel-160g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "pao-panco-forma-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "peito-frango-embutido-sadia-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "pepino-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "pessego-nacional-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "pipoca-micro-kisabor-bacon-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "po-gelatina-oetker-amora-20g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "presunto-de-file-mignon-fatiado-sadia-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "presunto-magro-perdigao-fat-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "qjo-mussarela-ralada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "qjo-reino-piracanjuba-pedaco-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "racao-whiskas-peixe-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "refr-po-tang-manga-18g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "refri-pepsi-600ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "req-galbani-cremoso-190g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "sab-lux-botanicals-flor-de-lotus-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "salame-perdigao-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "sazon-alho-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "sorvete-nestle-moca-trio-1-5l-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "suco-verde-detox-polpanorte-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "temp-sazon-frango-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "temp-sazon-massas-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "tempero-sazon-saladas6-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "uva-s-semente-thompson-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "yoki-farofa-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-05T21:26:37.044Z"
+      "queriedAt": "2026-12-05T21:53:02.253Z"
     },
     "piracanjuba::leite-em-po-integral-instantaneo-piracanjuba-pacote-400-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:30:57.663Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/2484/front_pt.29.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898215152484",
-        "license": "CC BY-SA",
-        "offNome": "Leite Em Pó Desnatado Instantâneo",
-        "offQuantity": "400g",
-        "marca": "Piracanjuba"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:35:17.855Z",
       "estrategias": [
         "v2-br:brands_tags=piracanjuba",
         "v2-world:brands_tags=piracanjuba",
-        "search:Piracanjuba leite integral instantaneo"
+        "search:Piracanjuba leite integral instantaneo",
+        "v2-br:q=piracanjuba 400 g"
       ]
     },
     "sadia::ave-temperada-congelada-sadia-supreme-kg": {
@@ -8454,23 +7557,14 @@
       ]
     },
     "piracanjuba::leite-condensado-semidesnatado-piracanjuba-tp-395-g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:44:00.222Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/2019/front_pt.25.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7898215152019",
-        "license": "CC BY-SA",
-        "offNome": "Leite Condensado Semidesnatado",
-        "offQuantity": "395g",
-        "marca": "PIRACANJUBA"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:39:36.852Z",
       "estrategias": [
         "v2-br:brands_tags=piracanjuba",
         "v2-world:brands_tags=piracanjuba",
-        "search:Piracanjuba leite condensado semidesnatado"
+        "search:Piracanjuba leite condensado semidesnatado",
+        "v2-br:q=piracanjuba 395 g"
       ]
     },
     "nestle::sorvete-tradicional-sabores-nestle-pote-1-5-l": {
@@ -8507,7 +7601,7 @@
     },
     "piracanjuba::leite-condensado-piracanjuba-semidesnatado-tp-395g": {
       "status": "match",
-      "rulesVersion": 4,
+      "rulesVersion": 5,
       "queryVersion": 3,
       "queriedAt": "2026-12-05T21:13:34.396Z",
       "match": {
@@ -8523,22 +7617,13 @@
         "v2-br:brands_tags=piracanjuba",
         "v2-world:brands_tags=piracanjuba",
         "search:Piracanjuba leite condensado semidesnatado"
-      ]
+      ],
+      "revisar": false
     },
     "nescau::achocolatado-em-po-nescau-lata-670g": {
-      "status": "match",
-      "rulesVersion": 4,
+      "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:26:36.492Z",
-      "match": {
-        "imageUrl": "https://images.openfoodfacts.org/images/products/789/100/037/9738/front_pt.30.400.jpg",
-        "produtoUrl": "https://br.openfoodfacts.org/produto/7891000379738",
-        "license": "CC BY-SA",
-        "offNome": "Nescau",
-        "offQuantity": "670 g",
-        "marca": "Nestlé"
-      },
-      "motivo": "exato",
+      "queriedAt": "2026-12-05T21:50:15.197Z",
       "estrategias": [
         "v2-br:brands_tags=nescau",
         "v2-world:brands_tags=nescau",

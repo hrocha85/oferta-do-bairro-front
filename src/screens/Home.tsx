@@ -16,6 +16,8 @@ import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
 import { agruparOfertasParaLista, type UnidadeOfertaAgrupada } from '../data/agruparOfertas';
+import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
+import { ordenarOfertasPorTierImagem } from '../data/tierImagemOferta';
 import { buscaOfertas } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
@@ -69,6 +71,7 @@ export default function Home() {
   // Busca/filtro feitos pela API; sem API (ou enquanto carrega/falha) vale o filtro local.
   const idsApi = useApiQuery(`${q.trim()}|${categoria ?? ''}`, (s) => idsOfertasApi({ q, categoria }, s));
 
+  const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
   const seguidosIds = useMemo(() => e.colaboradoresSeguidos ?? [], [e.colaboradoresSeguidos]);
   const colaboradoresSeguidos = useMemo(
     () => colaboradores.filter((col) => seguidosIds.includes(col.id)),
@@ -83,21 +86,42 @@ export default function Home() {
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
     }
+    const dist = (id: string) => distanciaEfetiva(mercado(id));
+    const comparadorPrimario = (a: typeof l[0], b: typeof l[0]) => {
+      if (ordemEfetiva === 'recentes') return 0;
+      if (ordemEfetiva === 'distancia') {
+        return dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes;
+      }
+      return a.preco - b.preco || b.confirmacoes - a.confirmacoes;
+    };
+    const ordenarLista = (lista: typeof l) =>
+      ordenarOfertasPorTierImagem(lista, comparadorPrimario, cat.imagensProduto, ctxImagem);
+
     if (abaSeguindo) {
       if (!isAuthenticated) return [];
       const setSeguidos = new Set(seguidosIds);
       // Ofertas anônimas nunca aparecem no feed de seguidos.
-      return l.filter((o) => !o.anonima && !o.emRevisao && !!o.autorId && setSeguidos.has(o.autorId));
+      return ordenarLista(
+        l.filter((o) => !o.anonima && !o.emRevisao && !!o.autorId && setSeguidos.has(o.autorId)),
+      );
     }
-    const dist = (id: string) => distanciaEfetiva(mercado(id));
-    if (ordemEfetiva === 'recentes') {
-      return [...l];
-    }
-    if (ordemEfetiva === 'distancia') {
-      return [...l].sort((a, b) => dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes);
-    }
-    return [...l].sort((a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes);
-  }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva, distanciaEfetiva, abaSeguindo, isAuthenticated, seguidosIds]);
+    return ordenarLista(l);
+  }, [
+    ofertas,
+    cat.mercados,
+    cat.imagensProduto,
+    ctxImagem,
+    q,
+    categoria,
+    mercado,
+    idsApi,
+    e.contribuicoes,
+    ordemEfetiva,
+    distanciaEfetiva,
+    abaSeguindo,
+    isAuthenticated,
+    seguidosIds,
+  ]);
 
   const buscando = !!q.trim() || !!categoria;
   const lista = useMemo(() => {
