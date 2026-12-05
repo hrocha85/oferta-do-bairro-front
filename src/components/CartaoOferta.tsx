@@ -35,8 +35,8 @@ export function CartaoOferta({
   const pct = ref != null ? Math.round(((ref - o.preco) / ref) * 100) : 0;
 
   return (
-    <Box className="skeuo-ticket" data-lista-card-origem="">
-      <Box className="skeuo-ticket-body" sx={{ '--ny': '114px' } as Record<string, string>}>
+    <Box className="skeuo-ticket" data-lista-card-origem="" sx={{ minWidth: 0, maxWidth: '100%' }}>
+      <Box className="skeuo-ticket-body" sx={{ '--ny': '114px', minWidth: 0, maxWidth: '100%' }}>
         {/* Parte amarela: etiqueta de preço */}
         <ButtonBase
           className="skeuo-tag"
@@ -44,6 +44,9 @@ export function CartaoOferta({
           aria-label={`Ver oferta: ${o.nome}, ${brl(o.preco)}`}
           sx={{
             width: '100%',
+            maxWidth: '100%',
+            minWidth: 0,
+            boxSizing: 'border-box',
             height: 114,
             px: '12px',
             pt: '12px',
@@ -54,6 +57,7 @@ export function CartaoOferta({
             textAlign: 'left',
             gap: '12px',
             fontFamily: 'inherit',
+            overflow: 'hidden',
           }}
         >
           <span className="skeuo-hole" aria-hidden="true" />
@@ -124,32 +128,75 @@ export function CartaoOferta({
         </ButtonBase>
 
         {/* Parte inferior creme: mercado, distância, botão Valeu! e confirmações */}
-        <Box className="skeuo-stub" sx={{ px: '12px', pt: '10px', pb: '12px' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '7px', fontWeight: 800, fontSize: 13.5, color: c.navy, minWidth: 0 }}>
-              <IconeLoja size={22} />
-              <Box component="span" sx={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <Box className="skeuo-stub" sx={{ px: '12px', pt: '10px', pb: '12px', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px 8px' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '7px',
+                fontWeight: 800,
+                fontSize: 13.5,
+                color: c.navy,
+                minWidth: 0,
+                flex: '1 1 8rem',
+                maxWidth: '100%',
+              }}
+            >
+              <Box sx={{ flex: 'none' }}>
+                <IconeLoja size={22} />
+              </Box>
+              <Box
+                component="span"
+                sx={{
+                  minWidth: 0,
+                  flex: 1,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {m?.nome ?? m?.nomeCurto}
               </Box>
             </Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flex: 'none' }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'wrap',
+                flex: '0 1 auto',
+                justifyContent: 'flex-end',
+                marginLeft: 'auto',
+                maxWidth: '100%',
+              }}
+            >
               {outrasUnidades.length > 0 && (
                 <ButtonBase
                   onClick={() => setUnidadesAbertas((v) => !v)}
                   aria-expanded={unidadesAbertas}
                   sx={{
                     height: 25,
-                    px: '9px',
+                    px: { xs: '7px', sm: '9px' },
                     borderRadius: '12px',
-                    fontSize: 11.5,
+                    fontSize: { xs: 10.5, sm: 11.5 },
                     fontWeight: 800,
                     color: c.navy,
                     background: 'linear-gradient(180deg, #ffffff, #eef3fb)',
                     boxShadow: sh.pill,
                     whiteSpace: 'nowrap',
+                    maxWidth: '100%',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
                   }}
                 >
-                  e mais {outrasUnidades.length} {outrasUnidades.length === 1 ? 'unidade' : 'unidades'}
+                  e mais {outrasUnidades.length}
+                  <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                    {outrasUnidades.length === 1 ? '\u00a0unidade' : '\u00a0unidades'}
+                  </Box>
+                  <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                    {'\u00a0un.'}
+                  </Box>
                 </ButtonBase>
               )}
               <Box
@@ -167,6 +214,7 @@ export function CartaoOferta({
                   background: 'linear-gradient(180deg, #eef3fb, #d9e4f5)',
                   boxShadow: sh.pill,
                   whiteSpace: 'nowrap',
+                  flexShrink: 0,
                 }}
               >
                 <Icon name="map" size={13} color={c.navy} />
@@ -231,7 +279,17 @@ export function CartaoOferta({
             </Box>
           )}
 
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', mt: '9px' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              mt: '9px',
+              flexWrap: 'wrap',
+              minWidth: 0,
+            }}
+          >
             <Button
               color="success"
               size="compact"
@@ -240,10 +298,11 @@ export function CartaoOferta({
               startIcon={dei ? <Icon name="check" size={18} color="#fff" /> : <Art name="thumbs" w={20} />}
               sx={{
                 minHeight: 44,
-                px: '14px',
-                fontSize: 14.5,
+                px: { xs: '10px', sm: '14px' },
+                fontSize: { xs: 13.5, sm: 14.5 },
                 whiteSpace: 'nowrap',
-                flex: 'none',
+                flex: '0 1 auto',
+                minWidth: 0,
               }}
             >
               {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
@@ -256,15 +315,25 @@ export function CartaoOferta({
                 gap: '5px',
                 color: c.green,
                 fontWeight: 800,
-                fontSize: 13,
+                fontSize: { xs: 12, sm: 13 },
                 lineHeight: 1.15,
                 textAlign: 'left',
+                minWidth: 0,
+                flex: '1 1 8rem',
+                justifyContent: { xs: 'flex-start', sm: 'flex-end' },
               }}
             >
-              <Icon name="check" size={18} color={c.green} />
-              <span>
-                {n} {n === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'}
-              </span>
+              <Box sx={{ flex: 'none' }}>
+                <Icon name="check" size={18} color={c.green} />
+              </Box>
+              <Box component="span" sx={{ minWidth: 0 }}>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                  {n} {n === 1 ? 'vizinho confirmou' : 'vizinhos confirmaram'}
+                </Box>
+                <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                  {n} {n === 1 ? 'confirmou' : 'confirmaram'}
+                </Box>
+              </Box>
             </Box>
           </Box>
         </Box>
