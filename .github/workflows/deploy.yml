@@ -25,6 +25,9 @@ jobs:
           VITE_GOOGLE_CLIENT_ID: 236843750207-4b48lt4ni7bik06mve353efss0q771kd.apps.googleusercontent.com
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
           VITE_FLAGS_URL: ${{ secrets.VITE_FLAGS_URL }}
+          VITE_CONTATO_EMAIL: ${{ secrets.VITE_CONTATO_EMAIL }}
+          VITE_CONTATO_WHATSAPP: ${{ secrets.VITE_CONTATO_WHATSAPP }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
           # Workaround para bug do npm (cli#4828) com bindings nativos opcionais
           # do rolldown/oxlint quando o package-lock.json foi gerado no Windows.

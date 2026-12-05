@@ -23,6 +23,7 @@ interface AuthContextValue {
   closeLoginModal: () => void;
   requireAuth: (action: () => void, reason?: string) => void;
   loginWithUser: (user: AuthUser) => void;
+  updateUser: (patch: Partial<AuthUser>) => void;
   logout: () => void;
 }
 
@@ -111,6 +112,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user, openLoginModal],
   );
 
+  const updateUser = useCallback((patch: Partial<AuthUser>) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      return { ...prev, ...patch };
+    });
+  }, []);
+
   const logout = useCallback(() => {
     setUser(null);
     try {
@@ -129,9 +137,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       closeLoginModal,
       requireAuth,
       loginWithUser,
+      updateUser,
       logout,
     }),
-    [user, modalOpen, openLoginModal, closeLoginModal, requireAuth, loginWithUser, logout],
+    [user, modalOpen, openLoginModal, closeLoginModal, requireAuth, loginWithUser, updateUser, logout],
   );
 
   return (

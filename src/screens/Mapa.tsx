@@ -3,6 +3,7 @@ import { Suspense, lazy, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
+import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Icon, LojaArt } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
@@ -185,6 +186,7 @@ export default function Mapa() {
                 <Box sx={{ minWidth: 0 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     <Typography variant="h4" component="h2" sx={{ fontSize: 22 }}>{sel.m.nome}</Typography>
+                    {sel.m.verificada && <SeloLojaVerificada compacto />}
                     {idMaisPerto === sel.m.id && (
                       <Chip label="Mais perto" size="small" sx={{ bgcolor: c.verdeClaro, color: c.verde, fontWeight: 800, height: 22, fontSize: 12 }} />
                     )}
@@ -212,6 +214,7 @@ export default function Mapa() {
                 <Box sx={{ flex: 1 }}>
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
                     <Typography variant="h3" component="h2" sx={{ fontSize: 28, color: c.azulNoite }}>{sel.m.nome}</Typography>
+                    {sel.m.verificada && <SeloLojaVerificada compacto />}
                     {idMaisPerto === sel.m.id && (
                       <Chip label="Mais perto" size="small" sx={{ bgcolor: c.verde, color: '#fff', fontWeight: 800, fontSize: 13 }} />
                     )}

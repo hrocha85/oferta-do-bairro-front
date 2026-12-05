@@ -8,6 +8,10 @@ import Contribuir from './screens/Contribuir';
 import Perfil from './screens/Perfil';
 import Mercado from './screens/Mercado';
 import Colaborador from './screens/Colaborador';
+import Termos from './screens/Termos';
+import Privacidade from './screens/Privacidade';
+import FaleConosco from './screens/FaleConosco';
+import Sobre from './screens/Sobre';
 
 export default function App() {
   return (
@@ -21,6 +25,10 @@ export default function App() {
       <Route path="/perfil" element={<Perfil />} />
       <Route path="/mercado/:id" element={<Mercado />} />
       <Route path="/colaborador/:id" element={<Colaborador />} />
+      <Route path="/termos" element={<Termos />} />
+      <Route path="/privacidade" element={<Privacidade />} />
+      <Route path="/fale-conosco" element={<FaleConosco />} />
+      <Route path="/sobre" element={<Sobre />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

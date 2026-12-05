@@ -5,6 +5,7 @@ import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
 import { useGeolocalizacao } from './geolocalizacao';
 import { ofertaVigente } from './ofertasCatalogo';
+import { mesclarMercado } from './lojaVerificacao';
 import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
 import { distanciaMercadoM } from './util';
 import { c } from '../theme';
@@ -69,8 +70,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         (a, b) => distanciaMercadoM(a, coords) - distanciaMercadoM(b, coords) || a.nome.localeCompare(b.nome, 'pt-BR'),
       );
     // Só lojas/ofertas de cidades habilitadas nas feature flags
+    const patch = e.mercadosPatch ?? {};
     const mercados = ordenarMercados(
-      [...(e.mercadosAdicionados ?? []), ...cat.mercados].filter((m) => cidadeAtiva(flags, m.cidadeIbge)),
+      [...(e.mercadosAdicionados ?? []), ...cat.mercados]
+        .filter((m) => cidadeAtiva(flags, m.cidadeIbge))
+        .map((m) => mesclarMercado(m, patch[m.id])),
     );
     const idsOk = new Set(mercados.map((m) => m.id));
     const ofertasCatalogo = cat.ofertas.filter((o) => idsOk.has(o.mercadoId) && ofertaVigente(o));

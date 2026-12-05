@@ -10,6 +10,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../data/store';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
+import { BannerCookies } from './BannerCookies';
+import { RodapeLinks } from './RodapeLinks';
 import type { IconName } from '../art/art';
 import { c, sh } from '../theme';
 
@@ -209,6 +211,7 @@ export function Tela({
       >
         {children}
         {!semAviso && !fixa && <AvisoResponsabilidade />}
+        {!fixa && <RodapeLinks />}
       </Box>
 
       {/* Rodapé fixo opcional (ex: ações de detalhe da oferta) */}
@@ -272,6 +275,8 @@ export function Tela({
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
         sx={{ top: { xs: 48, md: 24 } }}
       />
+
+      <BannerCookies />
     </Box>
   );
 }

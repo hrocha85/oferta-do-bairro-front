@@ -1,7 +1,8 @@
 import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, MenuItem, Radio, RadioGroup, TextField, Typography } from '@mui/material';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { CHECKBOX_MENSALIDADE, CLAUSULA_MENSALIDADE_LOJA } from '../config/termosTextos';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { NOME_ANONIMO } from '../components/AutorOferta';
 import { CampoLocalizacao } from '../components/CampoLocalizacao';
@@ -9,7 +10,8 @@ import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
 import { useGeolocalizacao } from '../data/geolocalizacao';
-import type { Categoria, Mercado, Oferta } from '../data/types';
+import { camposCadastroIncompletos, perfilCadastroCompleto } from '../data/perfilComplementar';
+import type { Categoria, Mercado, Oferta, RelacaoComLoja } from '../data/types';
 import { CENTRO_SANTOS, brl, distancia, distanciaMercadoM } from '../data/util';
 import { c, sh } from '../theme';
 
@@ -47,13 +49,17 @@ export default function Contribuir() {
   const { can, guard } = usePermissions();
   const podePostar = can('postarOferta');
   const nav = useNavigate();
+  const [searchParams] = useSearchParams();
+  const mercadoPre = searchParams.get('mercado') ?? searchParams.get('mercadoId') ?? '';
   const [passo, setPasso] = useState(1);
   const [foto, setFoto] = useState<string | null>(null);
   const mercadosOrdenados = useMemo(
     () => [...cat.mercados].sort((a, b) => distanciaEfetiva(a) - distanciaEfetiva(b)),
     [cat.mercados, distanciaEfetiva],
   );
-  const [mercadoId, setMercadoId] = useState(mercadosOrdenados[0]?.id ?? cat.mercados[0].id);
+  const mercadoInicial = cat.mercados.find((x) => x.id === mercadoPre)?.id ?? mercadosOrdenados[0]?.id ?? cat.mercados[0].id;
+  const mercadoFixo = !!mercadoPre && cat.mercados.some((x) => x.id === mercadoPre);
+  const [mercadoId, setMercadoId] = useState(mercadoInicial);
   const [confirmarLojaPerto, setConfirmarLojaPerto] = useState<Mercado | null>(null);
   const passo2Visitado = useRef(false);
   const [produto, setProduto] = useState('');
@@ -62,6 +68,8 @@ export default function Contribuir() {
   const [publicarAnonimo, setPublicarAnonimo] = useState<boolean>(!!e.postagemAnonimaPadrao);
   const [salvarPadrao, setSalvarPadrao] = useState<boolean>(false);
   const [aceite, setAceite] = useState(false);
+  const [relacaoComLoja, setRelacaoComLoja] = useState<RelacaoComLoja>('cliente');
+  const [aceiteMensalidade, setAceiteMensalidade] = useState(false);
   const [modalLoja, setModalLoja] = useState(false);
   const [nomeLoja, setNomeLoja] = useState('');
   const [enderecoLoja, setEnderecoLoja] = useState('');
@@ -69,11 +77,42 @@ export default function Contribuir() {
   const galRef = useRef<HTMLInputElement>(null);
 
   const valor = Number(preco.replace(/[^\d,.]/g, '').replace(',', '.'));
-  const passo2ok = produto.trim().length >= 2 && valor > 0;
+  const publicacaoOficial = relacaoComLoja === 'funcionario' || relacaoComLoja === 'dono';
+  const perfilOk = perfilCadastroCompleto(user, e.perfilComplementar);
+  const passo2ok = produto.trim().length >= 2 && valor > 0 && (!publicacaoOficial || perfilOk);
   const m = cat.mercados.find((x) => x.id === mercadoId) ?? mercadosOrdenados[0] ?? cat.mercados[0];
 
   useEffect(() => {
-    if (passo !== 2 || passo2Visitado.current) return;
+    if (mercadoFixo && mercadoInicial) setMercadoId(mercadoInicial);
+  }, [mercadoFixo, mercadoInicial]);
+
+  useEffect(() => {
+    if (publicacaoOficial) setPublicarAnonimo(false);
+  }, [publicacaoOficial]);
+
+  const irCompletarPerfil = () => {
+    const retorno = encodeURIComponent(`/contribuir?mercado=${mercadoId}`);
+    nav(`/perfil?completar=1&retorno=${retorno}`);
+  };
+
+  const tentarRelacaoOficial = (v: RelacaoComLoja) => {
+    if (v === 'cliente') {
+      setRelacaoComLoja(v);
+      setAceiteMensalidade(false);
+      return;
+    }
+    guard('postarOferta', () => {
+      if (!perfilCadastroCompleto(user, e.perfilComplementar)) {
+        avisar('Complete nome, e-mail e telefone para publicar em nome da loja.');
+        irCompletarPerfil();
+        return;
+      }
+      setRelacaoComLoja(v);
+    }, 'Entre na sua conta para publicar em nome da loja.');
+  };
+
+  useEffect(() => {
+    if (passo !== 2 || passo2Visitado.current || mercadoFixo) return;
     passo2Visitado.current = true;
     if (!coords) return;
     const maisPerto = mercadosOrdenados[0];
@@ -84,14 +123,14 @@ export default function Contribuir() {
     } else {
       setMercadoId(maisPerto.id);
     }
-  }, [passo, coords, mercadosOrdenados]);
+  }, [passo, coords, mercadosOrdenados, mercadoFixo]);
 
   const escolher = async (f?: File) => {
     if (!f) return;
     try { setFoto(await reduzir(f)); setPasso(2); } catch { avisar('Não deu para abrir essa foto. Tente outra.'); }
   };
   const executarPublicacao = () => {
-    const anonima = flags.postagemAnonima && publicarAnonimo;
+    const anonima = flags.postagemAnonima && publicarAnonimo && !publicacaoOficial;
     const o: Oferta = {
       id: 'u-' + Date.now().toString(36),
       mercadoId,
@@ -105,8 +144,10 @@ export default function Contribuir() {
       confirmacoes: 0,
       criadaPeloUsuario: true,
       emRevisao: true,
-      autorId: 'usuario-atual',
+      autorId: user?.email ?? 'usuario-atual',
       anonima,
+      publicadoPelaLoja: publicacaoOficial,
+      relacaoComLoja,
     };
     set((s) => ({
       ...s,
@@ -210,17 +251,44 @@ export default function Contribuir() {
 
         <Passo n={2} ativo={passo === 2} feito={passo > 2} titulo="Mercado, produto e preço" sub={passo > 2 ? `${m.nomeCurto} · ${produto} · ${brl(valor)}` : 'Ex.: Boa Vizinhança · Café 500 g · R$\u00a012,90'}>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '12px', mt: '12px' }}>
-            <TextField select label="Mercado" value={mercadoId} onChange={(ev) => setMercadoId(ev.target.value)}>
-              {mercadosOrdenados.map((x) => (
-                <MenuItem key={x.id} value={x.id}>
-                  {x.nomeCurto}
-                  {coords ? ` · ${distancia(distanciaEfetiva(x))}` : ''}
-                </MenuItem>
-              ))}
-            </TextField>
-            <Button variant="outlined" size="compact" startIcon={<Icon name="plus" size={20} />} onClick={abrirAdicionarLoja} sx={{ alignSelf: 'flex-start', minHeight: 44, fontSize: 16 }}>
-              Adicionar loja
-            </Button>
+            {mercadoFixo ? (
+              <TextField label="Mercado" value={m.nomeCurto} disabled fullWidth helperText="Loja escolhida no perfil do mercado" />
+            ) : (
+              <TextField select label="Mercado" value={mercadoId} onChange={(ev) => setMercadoId(ev.target.value)}>
+                {mercadosOrdenados.map((x) => (
+                  <MenuItem key={x.id} value={x.id}>
+                    {x.nomeCurto}
+                    {coords ? ` · ${distancia(distanciaEfetiva(x))}` : ''}
+                  </MenuItem>
+                ))}
+              </TextField>
+            )}
+            {!mercadoFixo && (
+              <Button variant="outlined" size="compact" startIcon={<Icon name="plus" size={20} />} onClick={abrirAdicionarLoja} sx={{ alignSelf: 'flex-start', minHeight: 44, fontSize: 16 }}>
+                Adicionar loja
+              </Button>
+            )}
+            <Box sx={{ p: '12px', borderRadius: '14px', bgcolor: c.paper, border: `1.5px solid ${c.borda}` }}>
+              <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.navy, mb: '6px' }}>Qual sua relação com a loja?</Typography>
+              <RadioGroup value={relacaoComLoja} onChange={(ev) => tentarRelacaoOficial(ev.target.value as RelacaoComLoja)}>
+                <FormControlLabel value="cliente" control={<Radio />} label="Sou cliente/vizinho" />
+                <FormControlLabel value="funcionario" control={<Radio />} label="Sou funcionário da loja" />
+                <FormControlLabel value="dono" control={<Radio />} label="Sou dono/responsável" />
+              </RadioGroup>
+              {publicacaoOficial && !perfilOk && (
+                <Box sx={{ mt: 1, p: '10px', borderRadius: '12px', bgcolor: c.laranjaClaro, border: `1.5px solid ${c.laranja}` }}>
+                  <Typography sx={{ fontSize: 15, lineHeight: 1.35 }}>
+                    Para publicar em nome da loja, complete seu cadastro no Perfil: {camposCadastroIncompletos(user, e.perfilComplementar).join(', ')}.
+                  </Typography>
+                  <Button size="compact" sx={{ mt: 1 }} onClick={irCompletarPerfil}>Ir ao Perfil</Button>
+                </Box>
+              )}
+              {publicacaoOficial && perfilOk && (
+                <Typography sx={{ fontSize: 14, color: c.cinza, mt: '6px', lineHeight: 1.35 }}>
+                  Sua oferta será exibida como <b>Publicado pela loja</b>. {CLAUSULA_MENSALIDADE_LOJA}
+                </Typography>
+              )}
+            </Box>
             <TextField label="Produto" placeholder="Ex.: Café 500 g" value={produto} onChange={(ev) => setProduto(ev.target.value)} />
             <TextField label="Preço" placeholder="12,90" value={preco} onChange={(ev) => setPreco(ev.target.value)} slotProps={{ htmlInput: { inputMode: 'decimal' }, input: { startAdornment: <InputAdornment position="start">R$</InputAdornment> } }} />
             <TextField select label="Categoria" value={categoria} onChange={(ev) => setCategoria(ev.target.value as Categoria)}>
@@ -234,7 +302,14 @@ export default function Contribuir() {
         </Passo>
 
         <Passo n={3} ativo={passo === 3} feito={false} titulo="Publicar">
-          {flags.postagemAnonima && (
+          {publicacaoOficial && (
+            <FormControlLabel
+              sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 16, pt: '6px', lineHeight: 1.35 } }}
+              control={<Checkbox checked={aceiteMensalidade} onChange={(ev) => setAceiteMensalidade(ev.target.checked)} sx={{ '& svg': { fontSize: 30 } }} />}
+              label={CHECKBOX_MENSALIDADE}
+            />
+          )}
+          {flags.postagemAnonima && !publicacaoOficial && (
             <Box sx={{ mt: 1.5, p: '12px', borderRadius: '14px', bgcolor: c.paper, border: `1.5px solid ${c.borda}` }}>
               <Typography sx={{ fontWeight: 800, fontSize: 16, color: c.navy, mb: '6px' }}>
                 Como você quer aparecer nesta oferta?
@@ -287,7 +362,21 @@ export default function Contribuir() {
           <FormControlLabel sx={{ mt: 1, alignItems: 'flex-start', '& .MuiFormControlLabel-label': { fontSize: 17, pt: '8px' } }}
             control={<Checkbox checked={aceite} onChange={(ev) => setAceite(ev.target.checked)} sx={{ '& svg': { fontSize: 34 } }} />}
             label="Concordo: a foto fica pública, meu ID fica registrado para moderação e eu respondo pelo que posto." />
-          <Button fullWidth sx={{ mt: 1 }} disabled={!aceite || !foto || !passo2ok} onClick={publicar}>Publicar oferta</Button>
+          <Typography sx={{ fontSize: 13.5, color: c.cinza, mt: 1, lineHeight: 1.35 }}>
+            Ao publicar, você também confirma os{' '}
+            <Box component={RouterLink} to="/termos" sx={{ fontWeight: 800, color: c.azul }}>
+              Termos de uso
+            </Box>
+            , inclusive a regra de mensalidade para participação oficial da loja.
+          </Typography>
+          <Button
+            fullWidth
+            sx={{ mt: 1 }}
+            disabled={!aceite || !foto || !passo2ok || (publicacaoOficial && !aceiteMensalidade)}
+            onClick={publicar}
+          >
+            Publicar oferta
+          </Button>
         </Passo>
 
         <Box sx={{ bgcolor: c.laranjaClaro, border: `2px solid ${c.laranja}`, borderRadius: '18px', p: '10px 12px', mt: '10px', fontSize: 17, lineHeight: 1.3, '& > div': { display: 'flex', gap: '6px' } }}>

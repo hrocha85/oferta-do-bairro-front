@@ -2,6 +2,8 @@ import { Box, Button, ButtonBase, Card, Rating, Tab, Tabs, Typography } from '@m
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
+import { MercadoVerificacao } from '../components/MercadoVerificacao';
+import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Tela } from '../components/Layout';
 import { BotaoListaOferta } from '../components/BotaoListaOferta';
 import { FotoOferta, Icon, LojaArt, Pill, Preco, Voltar } from '../components/ui';
@@ -41,9 +43,12 @@ export default function Mercado() {
             </Pill>
           </Box>
           <Box sx={{ display: 'flex', gap: { xs: '16px', md: '24px' }, alignItems: 'center', mt: { xs: '12px', md: '18px' } }}>
-            <LojaArt m={m} w={116} h={96} />
+            <LojaArt m={m} w={116} h={96} mostrarSelo />
             <Box>
-              <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 25, md: 32 } }}>{m.nome}</Typography>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+                <Typography variant="h3" component="h1" sx={{ fontSize: { xs: 25, md: 32 } }}>{m.nome}</Typography>
+                {m.verificada && <SeloLojaVerificada />}
+              </Box>
               <Typography sx={{ fontSize: 18, mt: '2px' }}><Box component="b" sx={{ color: m.abertoAgora ? c.verde : c.vermelho }}>{m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {m.horario}</Typography>
               <Typography sx={{ fontSize: 17, mt: '2px', color: c.cinza }}>{distancia(distanciaEfetiva(m))} · {m.endereco}</Typography>
             </Box>
@@ -51,10 +56,20 @@ export default function Mercado() {
         </Box>
       </Box>
       <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%', px: { xs: '18px', md: '32px' }, mt: { xs: '14px', md: '24px' }, pb: 5 }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr 1fr', sm: 'repeat(5, 1fr)' }, gap: { xs: '10px', md: '14px' } }}>
+        <Button
+          fullWidth
+          size="compact"
+          sx={{ mt: { xs: '12px', md: '16px' }, minHeight: 52, fontSize: 18 }}
+          startIcon={<Icon name="plus" size={26} />}
+          onClick={() => guard('postarOferta', () => nav(`/contribuir?mercado=${m.id}`), 'Entre para contribuir com uma oferta desta loja.')}
+        >
+          Contribuir com uma oferta
+        </Button>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr 1fr', sm: 'repeat(5, 1fr)' }, gap: { xs: '10px', md: '14px' }, mt: '12px' }}>
           {acoes.map((x) => <ButtonBase key={x.a} sx={ACT} onClick={() => abrirContato(m, x.a, avisar)}><Icon name={x.i} size={26} />{x.l}</ButtonBase>)}
           <Button sx={{ gridColumn: { xs: 'span 2', sm: 'span 1' }, height: 68, borderRadius: '14px', fontSize: 19 }} startIcon={<Icon name="route" size={28} />} onClick={() => abrirContato(m, 'rota', avisar)}>Traçar rota</Button>
         </Box>
+        <MercadoVerificacao m={m} />
         <Tabs value={aba} onChange={(_, v) => setAba(v)} variant="fullWidth" sx={{ mt: { xs: '16px', md: '24px' } }}>
           <Tab label={`Ofertas ativas (${os.length})`} />
           <Tab label="Avaliações da comunidade" />
