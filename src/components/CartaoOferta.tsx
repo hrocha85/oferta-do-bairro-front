@@ -8,6 +8,7 @@ import { precoAnterior, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
+import { BotaoListaOferta } from './BotaoListaOferta';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -69,8 +70,9 @@ export function CartaoOferta({ o }: { o: Oferta }) {
             <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#6b5600', mt: '2px' }}>
               {rotuloValidade(o)}
             </Typography>
-            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '10px', mt: '4px', flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
               <PrecoTag valor={o.preco} />
+              <BotaoListaOferta o={o} />
               {temDesconto && (
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px' }}>
                   <Box

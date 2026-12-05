@@ -7,9 +7,10 @@ import { Tela } from '../components/Layout';
 import { AvisoResponsabilidade } from '../components/AvisoResponsabilidade';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag, Selo, Voltar } from '../components/ui';
 import { abrirContato } from '../components/contato';
-import { useFeatureFlags } from '../config/useFeatureFlag';
+import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
+import { adicionarOfertaNaLista } from '../data/listaOferta';
 import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -44,6 +45,7 @@ export default function Detalhe() {
   const { requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const o = oferta(id);
   const [reportar, setReportar] = useState(false);
@@ -92,8 +94,14 @@ export default function Detalhe() {
   };
 
   const adicionarALista = () => {
-    set((s) => ({ ...s, lista: [...s.lista, { id: Date.now().toString(36), texto: o.nome, feito: false }] }));
-    avisar('Item colocado na sua lista.');
+    guard(
+      'salvarLista',
+      () => {
+        set((s) => ({ ...s, lista: adicionarOfertaNaLista(s.lista, o) }));
+        avisar('Adicionado à lista');
+      },
+      'Entre para salvar sua lista.',
+    );
   };
 
   const enviarReporte = () => {

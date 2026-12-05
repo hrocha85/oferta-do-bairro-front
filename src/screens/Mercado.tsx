@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
+import { BotaoListaOferta } from '../components/BotaoListaOferta';
 import { FotoOferta, Icon, LojaArt, Pill, Preco, Voltar } from '../components/ui';
 import { rotuloFonte } from '../data/ofertasCatalogo';
 import { abrirContato, type Acao } from '../components/contato';
@@ -65,7 +66,10 @@ export default function Mercado() {
                 <FotoOferta o={o} w={128} h={96} artW={70} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>
-                  <Preco v={brl(o.preco)} size={30} sx={{ my: '2px' }} />
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', my: '2px' }}>
+                    <Preco v={brl(o.preco)} size={30} />
+                    <BotaoListaOferta o={o} />
+                  </Box>
                   <Typography sx={{ fontSize: 15, color: c.cinza }}>{rotuloFonte(o)}</Typography>
                 </Box>
               </Card>
