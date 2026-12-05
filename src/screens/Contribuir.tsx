@@ -202,6 +202,24 @@ export default function Contribuir() {
         <Typography variant="h2" component="h1" sx={{ fontSize: 28, mt: '6px' }}>Contribuir com uma oferta</Typography>
         <Typography sx={{ fontSize: 18, color: c.cinza }}>3 passos rápidos · ganhe <Box component="b" sx={{ color: c.laranjaTexto }}>+{cat.pontos.foto} pontos</Box> por foto verificada</Typography>
 
+        <Box
+          sx={{
+            mt: '12px',
+            p: '12px 14px',
+            borderRadius: '16px',
+            bgcolor: c.paper2,
+            border: `1.5px solid ${c.borda}`,
+          }}
+        >
+          <Typography sx={{ fontSize: 16, lineHeight: 1.35 }}>
+            Representa uma loja?{' '}
+            <Box component={RouterLink} to="/sou-lojista" sx={{ color: c.azul, fontWeight: 800 }}>
+              Sou lojista
+            </Box>{' '}
+            — publique com selo &quot;Loja verificada&quot; (mensalidade conforme os Termos).
+          </Typography>
+        </Box>
+
         {!podePostar ? (
           <Box
             sx={{
