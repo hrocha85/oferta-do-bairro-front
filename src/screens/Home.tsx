@@ -14,6 +14,7 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
+import { agruparOfertasParaLista, type UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import { buscaOfertas } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
@@ -98,7 +99,12 @@ export default function Home() {
   }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva, distanciaEfetiva, abaSeguindo, isAuthenticated, seguidosIds]);
 
   const buscando = !!q.trim() || !!categoria;
-  const lista = filtradas;
+  const lista = useMemo(() => {
+    if (abaSeguindo) {
+      return filtradas.map((oferta) => ({ oferta, outrasUnidades: [] as UnidadeOfertaAgrupada[] }));
+    }
+    return agruparOfertasParaLista(filtradas, mercado, distanciaEfetiva);
+  }, [filtradas, abaSeguindo, mercado, distanciaEfetiva]);
   const PAGE = 48;
   const [limite, setLimite] = useState(PAGE);
   useEffect(() => {
@@ -436,7 +442,9 @@ export default function Home() {
             )}
 
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '14px', md: '18px' } }}>
-              {listaPagina.map((o) => <CartaoOferta key={o.id} o={o} />)}
+              {listaPagina.map((item) => (
+                <CartaoOferta key={item.oferta.id} o={item.oferta} outrasUnidades={item.outrasUnidades} />
+              ))}
             </Box>
 
             {lista.length > limite && (

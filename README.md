@@ -24,6 +24,25 @@ npm run instalavel   # pergunta ao Chromium (CDP) se a PWA é instalável
 
 Os scripts aceitam `CHROME=/caminho/do/chrome` e `BASE=http://host:porta`.
 
+### Dados públicos e imagens OFF (rotina de coleta)
+
+Após atualizar o pacote de ofertas em `public/dados/` (via `scripts/preparar-dados-publicos.mjs` ou commit da rotina), rode o enriquecimento de fotos de embalagem no Open Food Facts. O script é **incremental**: reutiliza `scripts/cache/off-imagens.json` (produtos já marcados como `nomatch` ou com match válido não voltam a consultar a API, salvo revalidação ou `--force`).
+
+```bash
+# 1) Quando houver novo dump em ODB_DATA_DIR (opcional na rotina local)
+ODB_DATA_DIR=/caminho/do/dump node scripts/preparar-dados-publicos.mjs
+
+# 2) Busca/revalida fotos OFF → public/dados/imagens.json
+node scripts/imagens-openfoodfacts.mjs
+
+# Reconsultar tudo que estava como nomatch (ex.: após mudança de busca)
+node scripts/imagens-openfoodfacts.mjs --force
+```
+
+Regras de match: mesma marca, quantidade compatível (tolerância 10%), mesmo tipo de embalagem (lata, garrafa, TP, etc.) e, para carnes/frios vendidos por kg, mesmo corte/tipo no nome OFF — na dúvida, o match é descartado.
+
+Relatório rápido: `npx tsx scripts/relatorio-imagens.mjs`.
+
 ## Rotas (as 8 telas)
 
 | # | Tela | Rota | Barra inferior |

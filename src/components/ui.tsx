@@ -2,7 +2,8 @@ import { Box, ButtonBase, Typography, type BoxProps, type SxProps, type Theme } 
 import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c, fonts, sh } from '../theme';
-import { arteLojaPorId, artePorCategoria } from '../data/arteLoja';
+import { arteLojaPorId } from '../data/arteLoja';
+import { resolverImagemOferta, type ImagemProdutoExterna } from '../data/imagemOferta';
 import { logoPublicoMercado } from '../data/lojaVerificacao';
 import type { Mercado, Oferta } from '../data/types';
 import { SeloLojaVerificada } from './SeloLojaVerificada';
@@ -125,10 +126,66 @@ export function Selo({ tipo, grande, tamanho }: { tipo: Oferta['foto']; grande?:
   );
 }
 
+function CreditoOff({
+  credito,
+  grande,
+}: {
+  credito: { label: string; href: string };
+  grande?: boolean;
+}) {
+  return (
+    <Box
+      component="a"
+      href={credito.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(ev) => ev.stopPropagation()}
+      sx={{
+        position: 'absolute',
+        left: 3,
+        right: 3,
+        bottom: 3,
+        fontSize: grande ? 9 : 7.2,
+        lineHeight: 1.1,
+        fontWeight: 800,
+        color: '#fff',
+        bgcolor: 'rgba(22,35,61,.84)',
+        borderRadius: '6px',
+        px: '4px',
+        py: '2px',
+        textAlign: 'center',
+        textDecoration: 'none',
+        zIndex: 2,
+        '&:hover': { textDecoration: 'underline' },
+      }}
+    >
+      {credito.label}
+    </Box>
+  );
+}
+
 /** Foto da oferta com selo e moldura afundada (relevo interno) */
-export function FotoOferta({ o, w, h, artW, bg, grande }: { o: Oferta; w: number | string; h: number; artW?: number; bg?: string; grande?: boolean }) {
-  const comunidadeArte = o.foto === 'comunidade' && o.arte && !o.fotoUrl;
-  const fotoSrc = o.fotoUrl ?? (!comunidadeArte && o.arte ? artPhotos[o.arte] : undefined);
+export function FotoOferta({
+  o,
+  w,
+  h,
+  artW,
+  bg,
+  grande,
+  imagensProduto,
+}: {
+  o: Oferta;
+  w: number | string;
+  h: number;
+  artW?: number;
+  bg?: string;
+  grande?: boolean;
+  imagensProduto?: Record<string, ImagemProdutoExterna>;
+}) {
+  const img = resolverImagemOferta(o, imagensProduto);
+  const seloTam = grande ? 'grande' : 'compacto';
+  const artSize = artW ?? (typeof h === 'number' ? h * 0.72 : 62);
+
   return (
     <Box sx={{
       position: 'relative',
@@ -143,16 +200,29 @@ export function FotoOferta({ o, w, h, artW, bg, grande }: { o: Oferta; w: number
       flex: 'none',
       overflow: 'hidden',
     }}>
-      {fotoSrc ? (
-        <Box component="img" src={fotoSrc} alt={o.foto === 'comunidade' ? `Foto enviada: ${o.nome}` : `Imagem ilustrativa: ${o.nome}`} loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-      ) : comunidadeArte ? (
-        <Art name={o.arte!} w={typeof w === 'number' ? w : 160} h={h} sx={{ width: '100%', '& svg': { width: '100%', height: '100%' } }} semSelo />
-      ) : o.arte ? (
-        grande && o.arte === 'coffeeSmall' ? <Art name="coffee" w={110} h={96} semSelo forcarSvg /> : <Art name={o.arte} w={artW ?? h * 0.72} semSelo forcarSvg />
+      {img.src ? (
+        <Box
+          component="img"
+          src={img.src}
+          alt={img.modo === 'openfoodfacts' ? `Embalagem: ${o.nome}` : o.foto === 'comunidade' ? `Foto enviada: ${o.nome}` : o.nome}
+          loading="lazy"
+          sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', bgcolor: '#fff' }}
+        />
       ) : (
-        <Art name={artePorCategoria[o.categoria]} w={artW ?? h * 0.72} semSelo forcarSvg />
+        <Art
+          name={img.arte ?? 'produto'}
+          w={grande && img.arte === 'coffeeSmall' ? 110 : artSize}
+          h={grande && img.arte === 'coffeeSmall' ? 96 : typeof h === 'number' ? h : undefined}
+          semSelo
+          forcarSvg
+        />
       )}
-      <Selo tipo={o.foto} grande={grande} tamanho={grande ? 'grande' : 'compacto'} />
+      {img.creditoOff && <CreditoOff credito={img.creditoOff} grande={grande} />}
+      {o.foto === 'comunidade' && img.modo === 'loja' && o.fotoUrl ? (
+        <Selo tipo="comunidade" grande={grande} tamanho={seloTam} />
+      ) : img.mostrarSeloIlustrativo ? (
+        <Selo tipo="ia" grande={grande} tamanho={seloTam} />
+      ) : null}
     </Box>
   );
 }

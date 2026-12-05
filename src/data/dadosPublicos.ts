@@ -1,12 +1,17 @@
 import { arteLojaPorId } from './arteLoja';
 import { abertoAgoraFromHorario } from './horarioLoja';
 import { expandirOfertas, type LojaJson, type OfertaCompactaJson } from './ofertasCatalogo';
+import type { ImagemProdutoExterna } from './imagemOferta';
 import type { Mercado, Oferta } from './types';
 import { CENTRO_SANTOS, haversineM } from './util';
 
 const BASE = '/dados';
 
-let cache: Promise<{ mercados: Mercado[]; ofertas: Oferta[] }> | null = null;
+let cache: Promise<{ mercados: Mercado[]; ofertas: Oferta[]; imagensProduto: Record<string, ImagemProdutoExterna> }> | null = null;
+
+interface ImagensJson {
+  imagens?: Record<string, ImagemProdutoExterna>;
+}
 
 async function fetchJson<T>(path: string): Promise<T> {
   const res = await fetch(path, { cache: 'default' });
@@ -39,20 +44,27 @@ export function mapLoja(row: LojaJson): Mercado {
     arteSemPlaca: arte,
     contato: row.contato ?? {},
     ficticio: false,
+    rede: row.rede,
   };
 }
 
 /** Carrega lojas e ofertas dos JSON estáticos em public/dados (com cache em memória). */
-export async function carregarDadosPublicos(): Promise<{ mercados: Mercado[]; ofertas: Oferta[] }> {
+export async function carregarDadosPublicos(): Promise<{
+  mercados: Mercado[];
+  ofertas: Oferta[];
+  imagensProduto: Record<string, ImagemProdutoExterna>;
+}> {
   if (!cache) {
     cache = (async () => {
-      const [lojas, compactas] = await Promise.all([
+      const [lojas, compactas, imagensRaw] = await Promise.all([
         fetchJson<LojaJson[]>(`${BASE}/lojas.json`),
         fetchJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`),
+        fetchJson<ImagensJson>(`${BASE}/imagens.json`).catch(() => ({ imagens: {} })),
       ]);
       const mercados = lojas.map(mapLoja);
       const ofertas = expandirOfertas(compactas);
-      return { mercados, ofertas };
+      const imagensProduto = imagensRaw.imagens ?? {};
+      return { mercados, ofertas, imagensProduto };
     })();
   }
   return cache;
