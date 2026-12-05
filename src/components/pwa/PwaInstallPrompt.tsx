@@ -318,12 +318,14 @@ export function PwaInstallPrompt() {
           sx={{
             position: 'fixed',
             zIndex: 1100,
-            right: 12,
+            left: '50%',
+            transform: 'translateX(-50%)',
             bottom: bottomPx,
-            display: { xs: 'flex', md: 'none' },
+            display: { xs: 'inline-flex', md: 'none' },
             alignItems: 'center',
             gap: 0.5,
-            maxWidth: 'min(100vw - 1.5rem, 13.5rem)',
+            width: 'max-content',
+            maxWidth: '92vw',
             pl: 1.25,
             pr: 0.75,
             py: 0.75,
@@ -336,7 +338,7 @@ export function PwaInstallPrompt() {
           <ButtonBase
             onClick={() => void handleDirectInstall()}
             aria-label={PWA_TEXTOS.installButton}
-            sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 1, borderRadius: '99px', py: 0.25 }}
+            sx={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 1, borderRadius: '99px', py: 0.25, pr: 0.25 }}
           >
             <Box
               sx={{
@@ -353,7 +355,7 @@ export function PwaInstallPrompt() {
             >
               <PwaIconDownload size={15} />
             </Box>
-            <Typography sx={{ fontSize: 12, fontWeight: 800, color: c.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <Typography component="span" sx={{ fontSize: 13, fontWeight: 800, color: c.navy, whiteSpace: 'nowrap' }}>
               {PWA_TEXTOS.installButton}
             </Typography>
           </ButtonBase>

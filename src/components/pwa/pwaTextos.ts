@@ -1,7 +1,7 @@
 /** Textos de instalação PWA (sem i18n). */
 export const PWA_TEXTOS = {
   installTitle: 'Instalar aplicativo',
-  installButton: 'Instalar App',
+  installButton: 'Instalar app',
   dismiss: 'Dispensar',
   iosGuideTitle: 'Como instalar no seu celular',
   iosGuideStep1Title: 'Toque em Compartilhar',
