@@ -1,11 +1,16 @@
 import { arteLojaPorId } from './arteLoja';
 import { fetchDadosJson } from './fetchDadosJson';
 import { abertoAgoraFromHorario } from './horarioLoja';
+import type { ImagemProdutoExterna } from './imagemOferta';
 import { expandirOfertas, type LojaJson, type OfertaCompactaJson } from './ofertasCatalogo';
 import type { Mercado, Oferta } from './types';
 import { CENTRO_SANTOS, haversineM } from './util';
 
 const BASE = '/dados';
+
+interface ImagensJson {
+  imagens?: Record<string, ImagemProdutoExterna>;
+}
 
 export function mapLoja(row: LojaJson): Mercado {
   const lat = typeof row.lat === 'number' ? row.lat : undefined;
@@ -32,6 +37,7 @@ export function mapLoja(row: LojaJson): Mercado {
     arteSemPlaca: arte,
     contato: row.contato ?? {},
     ficticio: false,
+    rede: row.rede,
   };
 }
 
@@ -40,21 +46,29 @@ export interface OpcoesBuscaDadosPublicos {
   signal?: AbortSignal;
 }
 
-/** Carrega lojas e ofertas dos JSON em `public/dados`. */
+export interface DadosPublicosCarregados {
+  mercados: Mercado[];
+  ofertas: Oferta[];
+  imagensProduto: Record<string, ImagemProdutoExterna>;
+}
+
+/** Carrega lojas, ofertas e imagens dos JSON em `public/dados`. */
 export async function buscarDadosPublicos(
   opts?: OpcoesBuscaDadosPublicos,
-): Promise<{ mercados: Mercado[]; ofertas: Oferta[] }> {
-  const [lojas, compactas] = await Promise.all([
+): Promise<DadosPublicosCarregados> {
+  const [lojas, compactas, imagensRaw] = await Promise.all([
     fetchDadosJson<LojaJson[]>(`${BASE}/lojas.json`, opts),
     fetchDadosJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`, opts),
+    fetchDadosJson<ImagensJson>(`${BASE}/imagens.json`, opts).catch(() => ({ imagens: {} })),
   ]);
   const mercados = lojas.map(mapLoja);
   const ofertas = expandirOfertas(compactas);
-  return { mercados, ofertas };
+  const imagensProduto = imagensRaw.imagens ?? {};
+  return { mercados, ofertas, imagensProduto };
 }
 
 /** Compatível com chamadas antigas; preferir react-query (`buscarDadosPublicos`). */
-export async function carregarDadosPublicos(): Promise<{ mercados: Mercado[]; ofertas: Oferta[] }> {
+export async function carregarDadosPublicos(): Promise<DadosPublicosCarregados> {
   return buscarDadosPublicos();
 }
 

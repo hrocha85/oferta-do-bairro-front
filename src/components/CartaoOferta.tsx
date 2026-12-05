@@ -1,8 +1,10 @@
-import { Box, Button, ButtonBase, Typography } from '@mui/material';
+import { Box, Button, ButtonBase, Collapse, Typography } from '@mui/material';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
+import type { UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import type { Oferta } from '../data/types';
 import { precoAnterior, rotuloValidade } from '../data/ofertasCatalogo';
 import { brl, distancia } from '../data/util';
@@ -12,8 +14,15 @@ import { BotaoListaOferta } from './BotaoListaOferta';
 import { Art, FotoOferta, Icon, IconeLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
-export function CartaoOferta({ o }: { o: Oferta }) {
-  const { mercado, e, toggleJoinha, confirmacoes } = useApp();
+export function CartaoOferta({
+  o,
+  outrasUnidades = [],
+}: {
+  o: Oferta;
+  outrasUnidades?: UnidadeOfertaAgrupada[];
+}) {
+  const { mercado, e, toggleJoinha, confirmacoes, cat } = useApp();
+  const [unidadesAbertas, setUnidadesAbertas] = useState(false);
   const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
   const nav = useNavigate();
@@ -26,7 +35,7 @@ export function CartaoOferta({ o }: { o: Oferta }) {
   const pct = ref != null ? Math.round(((ref - o.preco) / ref) * 100) : 0;
 
   return (
-    <Box className="skeuo-ticket">
+    <Box className="skeuo-ticket" data-lista-card-origem="">
       <Box className="skeuo-ticket-body" sx={{ '--ny': '114px' } as Record<string, string>}>
         {/* Parte amarela: etiqueta de preço */}
         <ButtonBase
@@ -48,7 +57,7 @@ export function CartaoOferta({ o }: { o: Oferta }) {
           }}
         >
           <span className="skeuo-hole" aria-hidden="true" />
-          <FotoOferta o={o} w={88} h={84} artW={62} />
+          <FotoOferta o={o} w={88} h={84} artW={62} imagensProduto={cat.imagensProduto} />
           <Box sx={{ flex: 1, minWidth: 0, pr: '14px' }}>
             <Typography
               sx={{
@@ -123,28 +132,80 @@ export function CartaoOferta({ o }: { o: Oferta }) {
                 {m?.nome ?? m?.nomeCurto}
               </Box>
             </Box>
-            <Box
-              component="span"
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                height: 25,
-                px: '9px',
-                borderRadius: '12px',
-                fontSize: 12.5,
-                fontWeight: 800,
-                color: c.navy,
-                flex: 'none',
-                background: 'linear-gradient(180deg, #eef3fb, #d9e4f5)',
-                boxShadow: sh.pill,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <Icon name="map" size={13} color={c.navy} />
-              {distancia(distM)}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flex: 'none' }}>
+              {outrasUnidades.length > 0 && (
+                <ButtonBase
+                  onClick={() => setUnidadesAbertas((v) => !v)}
+                  aria-expanded={unidadesAbertas}
+                  sx={{
+                    height: 25,
+                    px: '9px',
+                    borderRadius: '12px',
+                    fontSize: 11.5,
+                    fontWeight: 800,
+                    color: c.navy,
+                    background: 'linear-gradient(180deg, #ffffff, #eef3fb)',
+                    boxShadow: sh.pill,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  e mais {outrasUnidades.length} {outrasUnidades.length === 1 ? 'unidade' : 'unidades'}
+                </ButtonBase>
+              )}
+              <Box
+                component="span"
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  height: 25,
+                  px: '9px',
+                  borderRadius: '12px',
+                  fontSize: 12.5,
+                  fontWeight: 800,
+                  color: c.navy,
+                  background: 'linear-gradient(180deg, #eef3fb, #d9e4f5)',
+                  boxShadow: sh.pill,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Icon name="map" size={13} color={c.navy} />
+                {distancia(distM)}
+              </Box>
             </Box>
           </Box>
+
+          <Collapse in={unidadesAbertas && outrasUnidades.length > 0}>
+            <Box sx={{ mt: '6px', pl: '29px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              {outrasUnidades.map((u) => (
+                <Box
+                  key={u.ofertaId}
+                  component="button"
+                  type="button"
+                  onClick={() => guard('verDetalhe', () => nav(`/oferta/${u.ofertaId}`), 'Entre para ver os detalhes desta oferta.')}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '8px',
+                    border: 0,
+                    background: 'transparent',
+                    cursor: 'pointer',
+                    font: 'inherit',
+                    color: c.cinza,
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    textAlign: 'left',
+                    p: 0,
+                    minHeight: 32,
+                  }}
+                >
+                  <span>{u.nomeMercado}</span>
+                  <span>{distancia(u.distM)}</span>
+                </Box>
+              ))}
+            </Box>
+          </Collapse>
 
           {(o.anonima || o.autorId || o.emRevisao) && (
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>

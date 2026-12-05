@@ -7,10 +7,12 @@ import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Merc
 import gamificacao from './gamificacaoPadrao.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
 import { buscarDadosPublicos, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
+import type { ImagemProdutoExterna } from './imagemOferta';
 
 export interface Catalogo {
   mercados: Mercado[];
   ofertas: Oferta[];
+  imagensProduto: Record<string, ImagemProdutoExterna>;
   colaboradores: Colaborador[];
   comentarios: Comentario[];
   avaliacoes: Avaliacao[];
@@ -50,6 +52,7 @@ export class CatalogoEstatico implements CatalogoRepository {
       ...metadadosGamificacao(),
       mercados: externos.mercados,
       ofertas: externos.ofertas,
+      imagensProduto: externos.imagensProduto,
     };
   }
 }
@@ -117,6 +120,7 @@ class CatalogoApi implements CatalogoRepository {
         ...dados,
         mercados: dados.mercados ?? [],
         ofertas: dados.ofertas ?? [],
+        imagensProduto: dados.imagensProduto ?? {},
         colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : [],
         comentarios: Array.isArray(dados.comentarios) ? dados.comentarios : [],
         avaliacoes: Array.isArray(dados.avaliacoes) ? dados.avaliacoes : [],
