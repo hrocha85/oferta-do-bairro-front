@@ -1,5 +1,6 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useState } from 'react';
+import { useAuth } from '../auth/AuthContext';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Preco } from '../components/ui';
@@ -9,7 +10,8 @@ import { nivelAtual, pontosFmt } from '../data/util';
 import { c } from '../theme';
 
 export default function Perfil() {
-  const { cat, e, resetar } = useApp();
+  const { cat, e, resetar, avisar } = useApp();
+  const { user, openLoginModal, logout } = useAuth();
   const [conquista, setConquista] = useState<Conquista | null>(null);
   const [genero, setGenero] = useState(cat.usuario.genero);
   const { idx, atual, prox, progresso, faltam } = nivelAtual(cat.niveis, e.pontos);
@@ -25,11 +27,18 @@ export default function Perfil() {
             <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center', mt: '4px' }}>
               <Box sx={{ position: 'relative', width: 96, height: 96, flex: 'none' }} aria-hidden>
                 <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', border: `6px solid ${c.laranja}`, bgcolor: c.azulClaro }} />
-                <Box sx={{ position: 'absolute', inset: '8px' }}><Art name="avatarLucia" w={80} /></Box>
+                <Box sx={{ position: 'absolute', inset: '8px', borderRadius: '50%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {user?.foto ? (
+                    <Box component="img" src={user.foto} alt={user.nome} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} referrerPolicy="no-referrer" />
+                  ) : (
+                    <Art name="avatarLucia" w={80} />
+                  )}
+                </Box>
                 <Box sx={{ position: 'absolute', right: -6, bottom: -4 }}><Art name={`medal_${atual.id}`} w={38} /></Box>
               </Box>
               <Box sx={{ flex: 1 }}>
-                <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{cat.usuario.nome}</Typography>
+                <Typography variant="h3" component="h1" sx={{ fontSize: 26 }}>{user ? user.nome : cat.usuario.nome}</Typography>
+                {user && <Typography sx={{ fontSize: 15, color: c.cinza }}>{user.email}</Typography>}
                 <Typography sx={{ fontWeight: 700, fontSize: 19, color: c.laranjaTexto }}>Nível {idx + 1} · {titulo(atual)}</Typography>
                 <Preco v={`${pontosFmt(e.pontos)} pontos`} size={28} sx={{ mt: '2px' }} />
               </Box>
@@ -90,6 +99,26 @@ export default function Perfil() {
                 <ToggleButton value="f">Forma feminina</ToggleButton><ToggleButton value="m">Forma masculina</ToggleButton>
               </ToggleButtonGroup>
               <Typography sx={{ fontSize: 15, color: c.cinza, mt: 1.5 }}>Pontos, níveis e selos não valem dinheiro.</Typography>
+              {user ? (
+                <Button
+                  variant="outlined"
+                  size="compact"
+                  fullWidth
+                  sx={{ mt: 1 }}
+                  onClick={() => { logout(); avisar('Você saiu da sua conta.'); }}
+                >
+                  Sair da conta
+                </Button>
+              ) : (
+                <Button
+                  size="compact"
+                  fullWidth
+                  sx={{ mt: 1 }}
+                  onClick={() => openLoginModal({ reason: 'Entre para sincronizar seu perfil e publicar ofertas.' })}
+                >
+                  Entrar na conta
+                </Button>
+              )}
               <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar o protótipo?')) resetar(); }}>Recomeçar protótipo</Button>
             </Box>
           </Box>

@@ -2,6 +2,7 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Radio, 
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Tela } from '../components/Layout';
+import { AvisoResponsabilidade } from '../components/AvisoResponsabilidade';
 import { Art, FotoOferta, Icon, Pill, Preco, Selo, Voltar } from '../components/ui';
 import { abrirContato } from '../components/contato';
 import { useApp } from '../data/store';
@@ -52,7 +53,7 @@ export default function Detalhe() {
   const fonteIcon: IconName = o.fonte === 'Site' ? 'globe' : o.fonte === 'Instagram' ? 'insta' : 'camera';
 
   return (
-    <Tela aba={false} rodape={
+    <Tela aba={false} semAviso rodape={
       <Box sx={{ flex: 'none', bgcolor: '#fff', borderTop: `2px solid ${c.borda}`, p: '10px 16px 18px', display: { xs: 'flex', md: 'none' }, gap: '10px' }}>
         <Button color="success" sx={{ flex: 1, ...(dei && { bgcolor: c.verdeClaro, color: c.verde, border: `2.5px solid ${c.verde}`, '&:hover': { bgcolor: c.verdeClaro } }) }} aria-pressed={dei} onClick={() => toggleJoinha(o)} startIcon={dei ? <Icon name="check" size={26} /> : <Art name="thumbs" w={26} />}>
           {dei ? 'Você confirmou' : 'Valeu! (Joinha)'}
@@ -111,7 +112,7 @@ export default function Detalhe() {
             {economia > 0.009 ? <><Box component="b" sx={{ color: c.verde }}>{brl(economia)} abaixo da média</Box> do bairro ({brl(o.mediaBairro)})</> : <>Preço na média do bairro ({brl(o.mediaBairro)})</>}
             <Box sx={{ color: c.verde, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '6px', fontSize: 17, mt: '2px' }}><Icon name="check" size={20} /> Confirmado por {n} {n === 1 ? 'vizinho' : 'vizinhos'} hoje</Box>
           </Box>
-          <Typography sx={{ fontSize: 16, mt: '4px', color: c.cinza }}>Preço informativo: confirme na loja.</Typography>
+          <AvisoResponsabilidade variante="inline" sx={{ mt: '10px' }} />
 
           <Button variant="outlined" size="compact" fullWidth sx={{ mt: '14px', minHeight: 54 }} startIcon={<Icon name="list" size={24} />}
             onClick={() => { set((s) => ({ ...s, lista: [...s.lista, { id: Date.now().toString(36), texto: o.nome, feito: false }] })); avisar('Item colocado na sua lista.'); }}>

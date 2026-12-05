@@ -5,11 +5,18 @@ export type Fonte = 'Instagram' | 'Site' | 'Comunidade';
 /** ia = foto gerada por IA (selo "Imagem ilustrativa"); comunidade = enviada por usuário (selo "Foto da comunidade") */
 export type TipoFoto = 'ia' | 'comunidade';
 
+export interface Coords {
+  lat: number;
+  lng: number;
+}
+
 export interface Mercado {
   id: string;
   nome: string;          // "Mercadinho Boa Vizinhança"
   nomeCurto: string;     // "Boa Vizinhança"
   distanciaM: number;
+  lat?: number;
+  lng?: number;
   endereco: string;
   abertoAgora: boolean;
   horario: string;       // "até 21h" / "fecha às 21h"
@@ -65,4 +72,5 @@ export interface EstadoUsuario {
   visaoLista: 'item' | 'mercado';
   comentarios: Comentario[];
   contribuicoes: Oferta[];
+  mercadosAdicionados?: Mercado[];
 }
