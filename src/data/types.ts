@@ -121,6 +121,14 @@ export interface Usuario { nome: string; genero: 'f' | 'm'; pontosIniciais: numb
 export interface Atividade { id: string; tipo: 'foto' | 'joinha' | 'reporte' | 'comentario' | 'oferta'; titulo: string; detalhe: string; pontos: number; quando: string; pendente?: boolean }
 export interface ItemLista { id: string; texto: string; feito: boolean }
 
+export type MotivoReporte = 'acabou' | 'divergente' | 'outro';
+
+export interface ReporteOferta {
+  motivo: MotivoReporte;
+  texto?: string;
+  precoVisto?: string;
+}
+
 /** Estado do usuário salvo localmente (localStorage) */
 export interface EstadoUsuario {
   versao: 1;
@@ -128,7 +136,7 @@ export interface EstadoUsuario {
   bairro: string;
   favoritos: string[];
   joinhas: Record<string, true>;
-  reportes: Record<string, 'acabou' | 'divergente'>;
+  reportes: Record<string, MotivoReporte | ReporteOferta>;
   ofertasSeguidas: string[];
   mercadosSeguidos: string[];
   pontos: number;

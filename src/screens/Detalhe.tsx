@@ -10,6 +10,8 @@ import { abrirContato } from '../components/contato';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
+import { LIMITE_TEXTO_REPORTE, reporteValido } from '../data/reporteOferta';
+import type { MotivoReporte } from '../data/types';
 import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
 import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
 import { tentarExibirConviteCompartilhar } from '../components/ConviteCompartilhar';
@@ -44,7 +46,7 @@ const SRC = {
 export default function Detalhe() {
   const { id = '' } = useParams();
   const app = useApp();
-  const { oferta, ofertas, mercado, e, set, toggleJoinha, confirmacoes, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
+  const { oferta, ofertas, mercado, e, set, toggleJoinha, registrarReporte, confirmacoes, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
   const { user, requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
@@ -53,8 +55,9 @@ export default function Detalhe() {
   const nav = useNavigate();
   const o = oferta(id);
   const [reportar, setReportar] = useState(false);
-  const [motivo, setMotivo] = useState<'acabou' | 'divergente'>('acabou');
+  const [motivo, setMotivo] = useState<MotivoReporte>('acabou');
   const [precoVisto, setPrecoVisto] = useState('');
+  const [descricaoOutro, setDescricaoOutro] = useState('');
   const [comentario, setComentario] = useState('');
   const refCardLista = useRef<HTMLDivElement>(null);
 
@@ -120,11 +123,14 @@ export default function Detalhe() {
     );
   };
 
+  const entradaReporte = { motivo, precoVisto, texto: descricaoOutro };
+  const podeEnviarReporte = reporteValido(entradaReporte);
+
   const enviarReporte = () => {
-    set((s) => ({ ...s, reportes: { ...s.reportes, [o.id]: motivo } }));
-    pontuar({ tipo: 'reporte', titulo: `${motivo === 'acabou' ? 'Avisou que acabou' : 'Preço divergente'}: ${o.nome}`, detalhe: `${m.nomeCurto}${precoVisto ? ` · viu ${precoVisto}` : ''} · aguardando confirmação`, pontos: cat.pontos.reporte, pendente: true });
+    if (!registrarReporte(o, entradaReporte)) return;
     setReportar(false);
-    avisar(`Obrigado! Aviso registrado para ${m.nomeCurto}.`);
+    setPrecoVisto('');
+    setDescricaoOutro('');
   };
 
   const comentar = () => {
@@ -708,17 +714,35 @@ export default function Detalhe() {
       <Dialog open={reportar} onClose={() => setReportar(false)} fullWidth>
         <DialogTitle>O que aconteceu?</DialogTitle>
         <DialogContent>
-          <RadioGroup value={motivo} onChange={(ev) => setMotivo(ev.target.value as typeof motivo)}>
+          <RadioGroup value={motivo} onChange={(ev) => setMotivo(ev.target.value as MotivoReporte)}>
             <FormControlLabel value="acabou" control={<Radio />} label="Acabou o estoque" sx={{ minHeight: 48, '& .MuiFormControlLabel-label': { fontSize: 16, fontWeight: 700 } }} />
             <FormControlLabel value="divergente" control={<Radio />} label="O preço na loja é outro" sx={{ minHeight: 48, '& .MuiFormControlLabel-label': { fontSize: 16, fontWeight: 700 } }} />
+            <FormControlLabel value="outro" control={<Radio />} label="Outro erro (foto, nome ou loja errados)" sx={{ minHeight: 48, '& .MuiFormControlLabel-label': { fontSize: 16, fontWeight: 700 } }} />
           </RadioGroup>
           {motivo === 'divergente' && (
             <TextField fullWidth label="Qual preço você viu? (opcional)" value={precoVisto} onChange={(ev) => setPrecoVisto(ev.target.value)} inputMode="decimal" sx={{ mt: 1 }} />
           )}
+          {motivo === 'outro' && (
+            <TextField
+              fullWidth
+              multiline
+              minRows={3}
+              required
+              label="Conte o que está errado"
+              value={descricaoOutro}
+              onChange={(ev) => setDescricaoOutro(ev.target.value.slice(0, LIMITE_TEXTO_REPORTE))}
+              helperText={`${descricaoOutro.length}/${LIMITE_TEXTO_REPORTE}`}
+              slotProps={{
+                htmlInput: { maxLength: LIMITE_TEXTO_REPORTE },
+                formHelperText: { sx: { textAlign: 'right', mr: 0 } },
+              }}
+              sx={{ mt: 1 }}
+            />
+          )}
         </DialogContent>
         <DialogActions sx={{ p: 2, gap: 1 }}>
           <Button variant="outlined" size="compact" onClick={() => setReportar(false)}>Cancelar</Button>
-          <Button size="compact" onClick={enviarReporte}>Enviar aviso</Button>
+          <Button size="compact" onClick={enviarReporte} disabled={!podeEnviarReporte}>Enviar aviso</Button>
         </DialogActions>
       </Dialog>
     </Tela>
