@@ -76,6 +76,11 @@ export default function Mercado() {
         </Tabs>
         {aba === 0 ? (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: { xs: '12px', md: '16px' }, mt: '16px' }}>
+            {!os.length && (
+              <Typography sx={{ color: c.cinza, py: 3, gridColumn: '1 / -1', textAlign: 'center', fontWeight: 700 }}>
+                Esta loja ainda não tem ofertas ativas no momento. Volte em breve ou contribua com uma foto da etiqueta.
+              </Typography>
+            )}
             {os.map((o) => (
               <Card key={o.id} component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
                 <FotoOferta o={o} w={128} h={96} artW={70} />

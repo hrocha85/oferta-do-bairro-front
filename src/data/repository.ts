@@ -1,16 +1,10 @@
 /**
- * Camada de dados isolada. Hoje lê JSON local (mock); para ligar numa API,
- * crie outra classe que implemente `CatalogoRepository` / `EstadoRepository`
- * (ex.: fetch('/api/ofertas')) e troque as instâncias exportadas no fim do arquivo.
+ * Camada de dados isolada. Catálogo vem de `/public/dados` ou da API;
+ * gamificação (níveis, pontos) é configuração fixa do app, não dados de lojas.
  */
 import { normalizarPerfilComplementar, perfilComplementarVazio } from './perfilComplementar';
 import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
-import mercados from './mock/mercados.json';
-import ofertas from './mock/ofertas.json';
-import comunidade from './mock/comunidade.json';
-import gamificacao from './mock/gamificacao.json';
-import usuario from './mock/usuario.json';
-import colaboradores from './mock/colaboradores.json';
+import gamificacao from './gamificacaoPadrao.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
 import { carregarDadosPublicos } from './dadosPublicos';
 
@@ -29,38 +23,34 @@ export interface Catalogo {
 export interface CatalogoRepository { carregar(): Promise<Catalogo> }
 export interface EstadoRepository { carregar(): EstadoUsuario; salvar(e: EstadoUsuario): void; limpar(): void }
 
-class CatalogoMock implements CatalogoRepository {
-  async carregar(): Promise<Catalogo> {
-    return {
-      mercados: mercados as Mercado[],
-      ofertas: ofertas as Oferta[],
-      colaboradores: colaboradores as Colaborador[],
-      comentarios: comunidade.comentarios as Comentario[],
-      avaliacoes: comunidade.avaliacoes,
-      niveis: gamificacao.niveis as Nivel[],
-      conquistas: gamificacao.conquistas as Conquista[],
-      pontos: gamificacao.pontos,
-      usuario: usuario.usuario as Usuario,
-    };
-  }
+const USUARIO_VISITANTE: Usuario = {
+  nome: 'Visitante',
+  genero: 'f',
+  pontosIniciais: 0,
+  conquistas: [],
+};
+
+function metadadosGamificacao(): Pick<Catalogo, 'colaboradores' | 'comentarios' | 'avaliacoes' | 'niveis' | 'conquistas' | 'pontos' | 'usuario'> {
+  return {
+    colaboradores: [],
+    comentarios: [],
+    avaliacoes: [],
+    niveis: gamificacao.niveis as Nivel[],
+    conquistas: gamificacao.conquistas as Conquista[],
+    pontos: gamificacao.pontos,
+    usuario: USUARIO_VISITANTE,
+  };
 }
 
-/** Catálogo real em `/public/dados` quando a API está offline; cai no mock se o fetch falhar. */
-class CatalogoEstatico implements CatalogoRepository {
-  private readonly fallback = new CatalogoMock();
-
+/** Catálogo real em `/public/dados` (sem fallback para dados fictícios). */
+export class CatalogoEstatico implements CatalogoRepository {
   async carregar(): Promise<Catalogo> {
-    try {
-      const [base, externos] = await Promise.all([this.fallback.carregar(), carregarDadosPublicos()]);
-      return {
-        ...base,
-        mercados: externos.mercados,
-        ofertas: externos.ofertas,
-      };
-    } catch (err) {
-      console.warn('[oferta-do-bairro] Dados públicos indisponíveis, usando mocks.', err);
-      return this.fallback.carregar();
-    }
+    const externos = await carregarDadosPublicos();
+    return {
+      ...metadadosGamificacao(),
+      mercados: externos.mercados,
+      ofertas: externos.ofertas,
+    };
   }
 }
 
@@ -71,14 +61,14 @@ export function estadoInicial(): EstadoUsuario {
     versao: 1,
     onboardingFeito: false,
     bairro: '',
-    favoritos: ['boa-vizinhanca', 'pe-de-fruta'],
-    joinhas: { 'arroz-bv': true },
+    favoritos: [],
+    joinhas: {},
     reportes: {},
     ofertasSeguidas: [],
     mercadosSeguidos: [],
-    pontos: usuario.usuario.pontosIniciais,
-    atividades: usuario.atividades as EstadoUsuario['atividades'],
-    lista: usuario.lista,
+    pontos: 0,
+    atividades: [],
+    lista: [],
     visaoLista: 'mercado',
     comentarios: [],
     contribuicoes: [],
@@ -114,19 +104,30 @@ class EstadoLocalStorage implements EstadoRepository {
   limpar() { localStorage.removeItem(CHAVE); }
 }
 
-/** Catálogo vindo da API; se ela estiver fora do ar, cai no mock local para o app continuar funcionando. */
+/** Catálogo vindo da API; se falhar, tenta os JSON em `/public/dados`. */
 class CatalogoApi implements CatalogoRepository {
-  private readonly fallback = new CatalogoMock();
+  private readonly estatico = new CatalogoEstatico();
+
   async carregar(): Promise<Catalogo> {
     try {
       const dados = await carregarCatalogoApi();
+      const base = metadadosGamificacao();
       return {
+        ...base,
         ...dados,
-        colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : (colaboradores as Colaborador[]),
+        mercados: dados.mercados ?? [],
+        ofertas: dados.ofertas ?? [],
+        colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : [],
+        comentarios: Array.isArray(dados.comentarios) ? dados.comentarios : [],
+        avaliacoes: Array.isArray(dados.avaliacoes) ? dados.avaliacoes : [],
+        niveis: (dados.niveis?.length ? dados.niveis : base.niveis) as Nivel[],
+        conquistas: (dados.conquistas?.length ? dados.conquistas : base.conquistas) as Conquista[],
+        pontos: dados.pontos ?? base.pontos,
+        usuario: dados.usuario ?? base.usuario,
       };
     } catch (err) {
-      console.warn('[oferta-do-bairro] API indisponível, usando dados locais.', err);
-      return this.fallback.carregar();
+      console.warn('[oferta-do-bairro] API indisponível, usando dados públicos.', err);
+      return this.estatico.carregar();
     }
   }
 }

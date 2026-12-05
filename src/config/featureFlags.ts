@@ -66,7 +66,7 @@ export const STATIC_FLAGS: FeatureFlags = {
   ofertasParaColaborador: 10,
 };
 
-/** Cidade padrão dos dados de exemplo sem `cidadeIbge`. */
+/** Cidade padrão quando `cidadeIbge` não veio no cadastro da loja. */
 export const IBGE_PADRAO = '3548500';
 
 export const cidadesAtivas = (f: FeatureFlags): Location[] => f.locations.filter((l) => l.enabled);

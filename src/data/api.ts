@@ -1,6 +1,6 @@
 /**
  * Cliente da API (`oferta-do-bairro-back`). Só é usado quando `VITE_API_URL` está definida;
- * sem ela o app segue 100% offline com os mocks locais.
+ * sem ela o catálogo vem dos JSON em `/public/dados`.
  */
 import type { Catalogo } from './repository';
 import type { Categoria } from './types';

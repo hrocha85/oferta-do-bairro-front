@@ -362,6 +362,11 @@ export default function Home() {
             <Typography sx={{ color: c.muted, fontSize: 14.5, mt: 0.5, mb: 2 }}>
               Toque no nome de um colaborador nas ofertas ou comece seguindo vizinhos da comunidade abaixo:
             </Typography>
+            {!colaboradores.length ? (
+              <Typography sx={{ color: c.muted, fontSize: 15, fontWeight: 700, textAlign: 'center', py: 2 }}>
+                Ainda não há colaboradores verificados para seguir. Quando houver perfis públicos, eles aparecerão aqui.
+              </Typography>
+            ) : (
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: '10px' }}>
               {colaboradores.map((col) => {
                 const verif = temSeloVerificado(flags, col);
@@ -410,6 +415,7 @@ export default function Home() {
                 );
               })}
             </Box>
+            )}
           </Box>
         ) : (
           <>

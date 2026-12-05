@@ -14,10 +14,9 @@ export function linkContato(m: Mercado, a: Acao): string | undefined {
   }
 }
 
-/** Abre o contato do mercado. Com dados fictícios, só avisa (não liga nem abre perfil de verdade). */
+/** Abre o contato do mercado quando a loja informou o canal. */
 export function abrirContato(m: Mercado, a: Acao, avisar: (s: string) => void) {
   const url = linkContato(m, a);
   if (!url) return avisar(`Esse mercado ainda não informou ${NOMES[a].replace(/^(o|a) /, '')}.`);
-  if (m.ficticio) return avisar(`Protótipo: no app real, abre ${NOMES[a]} do ${m.nomeCurto}.`);
   window.open(url, '_blank', 'noopener');
 }

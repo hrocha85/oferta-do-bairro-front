@@ -109,6 +109,11 @@ export default function Perfil() {
             </Box>
 
             <Typography variant="sec" component="h2" sx={{ fontSize: 21, mt: 2, mb: '6px' }}>Suas contribuições</Typography>
+            {!e.atividades.length && (
+              <Typography sx={{ fontSize: 15, color: c.cinza, fontWeight: 700, py: 1 }}>
+                Você ainda não registrou joinhas, fotos ou comentários neste aparelho.
+              </Typography>
+            )}
             {e.atividades.map((a, i) => (
               <Box key={a.id} sx={{ display: 'flex', alignItems: 'center', gap: '10px', mt: i ? '6px' : '8px', borderTop: `1.5px solid ${c.borda}`, pt: '6px', fontSize: 17 }}>
                 {a.tipo === 'joinha' ? <Box sx={{ width: 44, height: 33, borderRadius: '8px', bgcolor: c.verde, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><Art name="thumbs" w={22} /></Box>
@@ -192,7 +197,7 @@ export default function Perfil() {
                   Entrar na conta
                 </Button>
               )}
-              <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar o protótipo?')) resetar(); }}>Recomeçar protótipo</Button>
+              <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar do zero?')) resetar(); }}>Limpar dados deste aparelho</Button>
               <Typography sx={{ fontSize: 12.5, color: c.cinza, textAlign: 'center', mt: 2 }}>{rotuloBuild()}</Typography>
             </Box>
           </Box>
