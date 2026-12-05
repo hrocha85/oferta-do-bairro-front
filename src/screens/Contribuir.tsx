@@ -1,15 +1,16 @@
 import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, InputAdornment, MenuItem, Radio, RadioGroup, TextField, Typography } from '@mui/material';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { NOME_ANONIMO } from '../components/AutorOferta';
+import { CampoLocalizacao } from '../components/CampoLocalizacao';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import type { Categoria, Mercado, Oferta } from '../data/types';
-import { CENTRO_SANTOS, brl } from '../data/util';
+import { CENTRO_SANTOS, brl, distancia, distanciaMercadoM } from '../data/util';
 import { c, sh } from '../theme';
 
 /** Reduz a foto para caber no localStorage (lado maior 640 px, JPEG). */
@@ -40,7 +41,7 @@ function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: b
 
 export default function Contribuir() {
   const { cat, e, set, pontuar, avisar } = useApp();
-  const { coords } = useGeolocalizacao();
+  const { coords, distanciaEfetiva } = useGeolocalizacao();
   const { user, openLoginModal } = useAuth();
   const flags = useFeatureFlags();
   const { can, guard } = usePermissions();
@@ -48,7 +49,13 @@ export default function Contribuir() {
   const nav = useNavigate();
   const [passo, setPasso] = useState(1);
   const [foto, setFoto] = useState<string | null>(null);
-  const [mercadoId, setMercadoId] = useState(cat.mercados[0].id);
+  const mercadosOrdenados = useMemo(
+    () => [...cat.mercados].sort((a, b) => distanciaEfetiva(a) - distanciaEfetiva(b)),
+    [cat.mercados, distanciaEfetiva],
+  );
+  const [mercadoId, setMercadoId] = useState(mercadosOrdenados[0]?.id ?? cat.mercados[0].id);
+  const [confirmarLojaPerto, setConfirmarLojaPerto] = useState<Mercado | null>(null);
+  const passo2Visitado = useRef(false);
   const [produto, setProduto] = useState('');
   const [preco, setPreco] = useState('');
   const [categoria, setCategoria] = useState<Categoria>('mercearia');
@@ -63,7 +70,21 @@ export default function Contribuir() {
 
   const valor = Number(preco.replace(/[^\d,.]/g, '').replace(',', '.'));
   const passo2ok = produto.trim().length >= 2 && valor > 0;
-  const m = cat.mercados.find((x) => x.id === mercadoId) ?? cat.mercados[0];
+  const m = cat.mercados.find((x) => x.id === mercadoId) ?? mercadosOrdenados[0] ?? cat.mercados[0];
+
+  useEffect(() => {
+    if (passo !== 2 || passo2Visitado.current) return;
+    passo2Visitado.current = true;
+    if (!coords) return;
+    const maisPerto = mercadosOrdenados[0];
+    if (!maisPerto) return;
+    const d = distanciaMercadoM(maisPerto, coords);
+    if (d <= 300) {
+      setConfirmarLojaPerto(maisPerto);
+    } else {
+      setMercadoId(maisPerto.id);
+    }
+  }, [passo, coords, mercadosOrdenados]);
 
   const escolher = async (f?: File) => {
     if (!f) return;
@@ -190,7 +211,12 @@ export default function Contribuir() {
         <Passo n={2} ativo={passo === 2} feito={passo > 2} titulo="Mercado, produto e preço" sub={passo > 2 ? `${m.nomeCurto} · ${produto} · ${brl(valor)}` : 'Ex.: Boa Vizinhança · Café 500 g · R$\u00a012,90'}>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '12px', mt: '12px' }}>
             <TextField select label="Mercado" value={mercadoId} onChange={(ev) => setMercadoId(ev.target.value)}>
-              {cat.mercados.map((x) => <MenuItem key={x.id} value={x.id}>{x.nomeCurto}</MenuItem>)}
+              {mercadosOrdenados.map((x) => (
+                <MenuItem key={x.id} value={x.id}>
+                  {x.nomeCurto}
+                  {coords ? ` · ${distancia(distanciaEfetiva(x))}` : ''}
+                </MenuItem>
+              ))}
             </TextField>
             <Button variant="outlined" size="compact" startIcon={<Icon name="plus" size={20} />} onClick={abrirAdicionarLoja} sx={{ alignSelf: 'flex-start', minHeight: 44, fontSize: 16 }}>
               Adicionar loja
@@ -273,6 +299,27 @@ export default function Contribuir() {
         </Box>
       </Box>
 
+      <Dialog open={!!confirmarLojaPerto} onClose={() => setConfirmarLojaPerto(null)} fullWidth maxWidth="xs">
+        <DialogTitle>Loja mais perto</DialogTitle>
+        <DialogContent>
+          <Typography sx={{ fontSize: 17, lineHeight: 1.35 }}>
+            Você está no <b>{confirmarLojaPerto?.nomeCurto}</b>? Podemos selecionar este mercado para a sua oferta.
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ p: 2, gap: 1 }}>
+          <Button variant="outlined" size="compact" onClick={() => setConfirmarLojaPerto(null)}>Escolher outro</Button>
+          <Button
+            size="compact"
+            onClick={() => {
+              if (confirmarLojaPerto) setMercadoId(confirmarLojaPerto.id);
+              setConfirmarLojaPerto(null);
+            }}
+          >
+            Sim, é aqui
+          </Button>
+        </DialogActions>
+      </Dialog>
+
       <Dialog open={modalLoja} onClose={() => setModalLoja(false)} fullWidth maxWidth="xs">
         <DialogTitle>Adicionar nova loja</DialogTitle>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, pt: '8px !important' }}>
@@ -284,12 +331,12 @@ export default function Contribuir() {
             autoFocus
             fullWidth
           />
-          <TextField
-            label="Endereço ou bairro (opcional)"
-            placeholder="Ex.: Rua das Flores, 120"
+          <CampoLocalizacao
             value={enderecoLoja}
-            onChange={(ev) => setEnderecoLoja(ev.target.value)}
-            fullWidth
+            onChange={setEnderecoLoja}
+            onSelect={(sel) => setEnderecoLoja(sel.rotulo)}
+            placeholder="Endereço ou bairro (opcional)"
+            autoComplete="street-address"
           />
         </DialogContent>
         <DialogActions sx={{ p: 2, gap: 1 }}>

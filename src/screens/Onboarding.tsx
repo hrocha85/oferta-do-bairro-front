@@ -1,16 +1,23 @@
-﻿import { Box, Button, ButtonBase, InputAdornment, TextField, Typography } from '@mui/material';
+﻿import { Box, Button, ButtonBase, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { CampoLocalizacao } from '../components/CampoLocalizacao';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Voltar } from '../components/ui';
+import { cidadeLancamentoPermitida, reverseGeocode } from '../data/geocoding';
+import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import { c, fonts, sh } from '../theme';
 
 const PASSO = { flex: 1, background: `linear-gradient(180deg, #fff, ${c.paper2})`, boxShadow: sh.card, borderRadius: { xs: '18px', md: '20px' }, p: { xs: '12px', md: '16px' }, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '6px' } as const;
 const NUM = { width: { xs: 30, md: 34 }, height: { xs: 30, md: 34 }, borderRadius: '50%', background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`, color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: { xs: 16, md: 18 }, boxShadow: 'inset 0 1px 0 rgba(255,255,255,.5), 0 2px 4px rgba(184,90,5,.3)' } as const;
 
+const MSG_FORA_AREA =
+  'Por enquanto o Oferta do Bairro está disponível apenas em Santos e São Vicente (SP). Você pode digitar seu bairro nessa região ou continuar sem informar.';
+
 export default function Onboarding() {
   const { e, set, cat, avisar } = useApp();
+  const { capturarPosicao, definirPosicao } = useGeolocalizacao();
   const nav = useNavigate();
   const [bairro, setBairro] = useState(e.bairro);
   const [favs, setFavs] = useState<string[]>(e.favoritos);
@@ -18,12 +25,27 @@ export default function Onboarding() {
   const [erro, setErro] = useState('');
   const opcoes = cat.mercados.slice(0, 3);
 
-  const usarGps = () => {
+  const usarGps = async () => {
     setBuscandoGps(true);
-    const ok = () => { setBairro('Vila Esperança'); setErro(''); setBuscandoGps(false); avisar('Localização encontrada: Vila Esperança.'); };
-    if (!navigator.geolocation) return ok();
-    navigator.geolocation.getCurrentPosition(ok, () => { setBuscandoGps(false); setErro('Não deu para usar a localização. Digite o bairro ou o CEP.'); }, { timeout: 8000 });
+    setErro('');
+    try {
+      const coords = await capturarPosicao();
+      const local = await reverseGeocode(coords.lat, coords.lng);
+      if (!local || !cidadeLancamentoPermitida(local.cidade)) {
+        setErro(MSG_FORA_AREA);
+        avisar(MSG_FORA_AREA);
+        return;
+      }
+      setBairro(local.rotulo);
+      definirPosicao(local.coords);
+      avisar(`Localização encontrada: ${local.rotulo}.`);
+    } catch {
+      setErro('Não deu para usar a localização. Digite o bairro, o CEP ou o endereço.');
+    } finally {
+      setBuscandoGps(false);
+    }
   };
+
   const toggle = (id: string) => setFavs((f) => (f.includes(id) ? f.filter((x) => x !== id) : f.length >= 3 ? f : [...f, id]));
   const confirmar = () => {
     if (!bairro.trim()) { setErro('Digite o bairro ou o CEP, ou use sua localização.'); return; }
@@ -47,11 +69,24 @@ export default function Onboarding() {
 
         <Box sx={{ border: { md: `1.5px solid ${c.borda}` }, borderRadius: { md: '24px' }, p: { md: '28px' }, mt: { md: '8px' } }}>
           <Typography variant="sec" component="label" htmlFor="bairro" sx={{ mt: { xs: '14px', md: 0 }, mb: '8px' }}>Onde você mora?</Typography>
-          <TextField id="bairro" fullWidth value={bairro} onChange={(ev) => { setBairro(ev.target.value); setErro(''); }} placeholder="Digite o bairro ou o CEP"
-            error={!!erro} helperText={erro || undefined} autoComplete="postal-code"
-            slotProps={{ input: { startAdornment: <InputAdornment position="start"><Icon name="search" size={24} color={c.cinza} /></InputAdornment> }, formHelperText: { sx: { fontSize: 16 } } }}
-            sx={{ '& .MuiOutlinedInput-root': { height: 58 } }} />
-          <Button variant="outlined" size="compact" fullWidth sx={{ mt: '10px' }} onClick={usarGps} disabled={buscandoGps} startIcon={<Icon name="gps" size={26} />}>
+          <CampoLocalizacao
+            id="bairro"
+            value={bairro}
+            onChange={(t) => { setBairro(t); setErro(''); }}
+            onSelect={(sel) => {
+              if (!cidadeLancamentoPermitida(sel.cidade)) {
+                setErro(MSG_FORA_AREA);
+                return;
+              }
+              setBairro(sel.bairro);
+              definirPosicao(sel.coords);
+              setErro('');
+            }}
+            placeholder="Digite o bairro, endereço ou CEP"
+            error={!!erro}
+            helperText={erro || undefined}
+          />
+          <Button variant="outlined" size="compact" fullWidth sx={{ mt: '10px' }} onClick={() => void usarGps()} disabled={buscandoGps} startIcon={<Icon name="gps" size={26} />}>
             {buscandoGps ? 'Procurando…' : 'Usar minha localização'}
           </Button>
 

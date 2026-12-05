@@ -21,6 +21,10 @@ jobs:
           cache: npm
 
       - name: Gerar o HTML estático
+        env:
+          VITE_GOOGLE_CLIENT_ID: 236843750207-4b48lt4ni7bik06mve353efss0q771kd.apps.googleusercontent.com
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+          VITE_FLAGS_URL: ${{ secrets.VITE_FLAGS_URL }}
         run: |
           # Workaround para bug do npm (cli#4828) com bindings nativos opcionais
           # do rolldown/oxlint quando o package-lock.json foi gerado no Windows.
