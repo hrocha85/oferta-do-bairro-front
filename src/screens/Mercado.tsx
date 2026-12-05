@@ -82,7 +82,7 @@ export default function Mercado() {
               </Typography>
             )}
             {os.map((o) => (
-              <Card key={o.id} component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
+              <Card key={o.id} data-lista-card-origem="" component={ButtonBase} onClick={() => guard('verDetalhe', () => nav(`/oferta/${o.id}`), 'Entre para ver os detalhes desta oferta.')} sx={{ p: '12px', display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'flex-start', textAlign: 'left', fontFamily: 'inherit', width: '100%', borderRadius: '16px', transition: 'transform .15s ease, box-shadow .15s ease', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 6px 18px rgba(0,0,0,0.08)' } }}>
                 <FotoOferta o={o} w={128} h={96} artW={70} />
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Typography sx={{ fontWeight: 700, fontSize: 19, lineHeight: 1.2 }}>{o.nome}</Typography>

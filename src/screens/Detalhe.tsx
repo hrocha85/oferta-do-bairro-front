@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Radio, RadioGroup, TextField, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { AutorOferta } from '../components/AutorOferta';
@@ -55,6 +55,7 @@ export default function Detalhe() {
   const [motivo, setMotivo] = useState<'acabou' | 'divergente'>('acabou');
   const [precoVisto, setPrecoVisto] = useState('');
   const [comentario, setComentario] = useState('');
+  const refCardLista = useRef<HTMLDivElement>(null);
 
   const outraOferta = useMemo(() => {
     if (!o) return undefined;
@@ -96,7 +97,7 @@ export default function Detalhe() {
     avisar(seguindo ? 'Você deixou de seguir esse item.' : 'Pronto! Vamos avisar quando esse item entrar em oferta.');
   };
 
-  const adicionarALista = (origem?: HTMLElement | null) => {
+  const adicionarALista = () => {
     guard(
       'salvarLista',
       () => {
@@ -109,7 +110,7 @@ export default function Detalhe() {
         set((s) => ({ ...s, lista }));
         celebrarAdicaoLista({
           nomeProduto: o.nome,
-          origem: origem ?? undefined,
+          cardOrigem: refCardLista.current,
           aoAdicionar: tentarExibirConviteCompartilhar,
         });
         avisar('Adicionado à lista');
@@ -154,7 +155,7 @@ export default function Detalhe() {
           <Button
             color="secondary"
             fullWidth
-            onClick={(ev) => adicionarALista(ev.currentTarget)}
+            onClick={() => adicionarALista()}
             startIcon={<Icon name="plus" size={20} color="#fff" />}
             sx={{
               minHeight: 52,
@@ -234,7 +235,7 @@ export default function Detalhe() {
         {/* Coluna 1: Etiqueta amarela grande + Encarte da loja */}
         <Box>
           {/* Etiqueta grande amarela inclinada */}
-          <Box className="skeuo-tag-big" sx={{ mt: '4px' }}>
+          <Box ref={refCardLista} className="skeuo-tag-big" data-lista-card-origem="" sx={{ mt: '4px' }}>
             <Box className="skeuo-tag-big-shape" sx={{ p: '22px 16px 16px' }}>
               <Box
                 component="span"
@@ -462,7 +463,7 @@ export default function Detalhe() {
             <Button
               color="secondary"
               fullWidth
-              onClick={(ev) => adicionarALista(ev.currentTarget)}
+              onClick={() => adicionarALista()}
               startIcon={<Icon name="plus" size={20} color="#fff" />}
               sx={{ minHeight: 52, fontSize: 17, borderRadius: '14px', fontFamily: fonts.title, fontWeight: 800 }}
             >

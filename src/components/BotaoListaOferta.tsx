@@ -30,6 +30,7 @@ export function BotaoListaOferta({ o }: { o: Oferta }) {
           celebrarAdicaoLista({
             nomeProduto: o.nome,
             origem: ref.current,
+            cardOrigem: ref.current?.closest('[data-lista-card-origem]') as HTMLElement | null,
             aoAdicionar: tentarExibirConviteCompartilhar,
           });
         }
