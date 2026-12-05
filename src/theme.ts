@@ -70,6 +70,11 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        html: {
+          height: '100%',
+          overflow: 'hidden',
+          overscrollBehavior: 'none',
+        },
         body: {
           fontFamily: fonts.body,
           fontSize: 16,
@@ -79,6 +84,13 @@ export const theme = createTheme({
           backgroundColor: c.bg,
           WebkitTapHighlightColor: 'transparent',
           WebkitFontSmoothing: 'antialiased',
+          height: '100%',
+          overflow: 'hidden',
+          overscrollBehavior: 'none',
+        },
+        '#root': {
+          height: '100%',
+          overflow: 'hidden',
         },
         a: { color: c.navy },
         ':focus-visible': { outline: `3px solid ${c.orange}`, outlineOffset: 2 },
