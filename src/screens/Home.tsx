@@ -6,6 +6,7 @@ import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Logo, Pill } from '../components/ui';
 import { idsOfertasApi } from '../data/api';
+import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useApiQuery } from '../data/useApiQuery';
@@ -22,13 +23,18 @@ const CATS: { id: Categoria; nome: string; arte: ArtName; bg: string }[] = [
 
 export default function Home() {
   const { ofertas, cat, e, mercado } = useApp();
+  const { temLocalizacao, distanciaEfetiva } = useGeolocalizacao();
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
   const categoria = params.get('cat') as Categoria | null;
   const temBairro = !!e.bairro.trim();
-  const [ordem, setOrdem] = useState<'preco' | 'recentes' | 'distancia'>(() => (temBairro ? 'distancia' : 'preco'));
-  const ordemEfetiva = !temBairro && ordem === 'distancia' ? 'preco' : ordem;
+  const podeOrdenarDistancia = temLocalizacao || temBairro;
+  const [ordemUsuario, setOrdemUsuario] = useState<'preco' | 'recentes' | 'distancia' | null>(null);
+  const ordemPadrao: 'distancia' | 'preco' = podeOrdenarDistancia ? 'distancia' : 'preco';
+  const ordemEfetiva = ordemUsuario === null
+    ? ordemPadrao
+    : (!podeOrdenarDistancia && ordemUsuario === 'distancia' ? 'preco' : ordemUsuario);
 
   const setCat = (id: Categoria) => {
     const p = new URLSearchParams(params);
@@ -53,15 +59,15 @@ export default function Home() {
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
     }
-    const dist = (id: string) => mercado(id)?.distanciaM ?? 9e9;
+    const dist = (id: string) => distanciaEfetiva(mercado(id));
     if (ordemEfetiva === 'recentes') {
       return [...l];
     }
     if (ordemEfetiva === 'distancia') {
-      return [...l].sort((a, b) => dist(a.mercadoId) - dist(b.mercadoId) || b.confirmacoes - a.confirmacoes);
+      return [...l].sort((a, b) => dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes);
     }
     return [...l].sort((a, b) => a.preco - b.preco || b.confirmacoes - a.confirmacoes);
-  }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva]);
+  }, [ofertas, cat.mercados, q, categoria, mercado, idsApi, e.contribuicoes, ordemEfetiva, distanciaEfetiva]);
 
   const buscando = !!q.trim() || !!categoria;
   const lista = filtradas;
@@ -136,10 +142,26 @@ export default function Home() {
               '&::-webkit-scrollbar': { display: 'none' },
             }}
           >
+            {podeOrdenarDistancia && (
+              <Chip
+                label="Mais perto"
+                clickable
+                onClick={() => setOrdemUsuario('distancia')}
+                aria-pressed={ordemEfetiva === 'distancia'}
+                sx={{
+                  flex: 'none',
+                  bgcolor: ordemEfetiva === 'distancia' ? c.azulNoite : '#fff',
+                  color: ordemEfetiva === 'distancia' ? '#fff' : c.grafite,
+                  border: `1.5px solid ${ordemEfetiva === 'distancia' ? c.azulNoite : c.borda}`,
+                  height: 34,
+                  fontSize: 14,
+                }}
+              />
+            )}
             <Chip
               label="Menor preço"
               clickable
-              onClick={() => setOrdem('preco')}
+              onClick={() => setOrdemUsuario('preco')}
               aria-pressed={ordemEfetiva === 'preco'}
               sx={{
                 flex: 'none',
@@ -153,7 +175,7 @@ export default function Home() {
             <Chip
               label="Mais recentes"
               clickable
-              onClick={() => setOrdem('recentes')}
+              onClick={() => setOrdemUsuario('recentes')}
               aria-pressed={ordemEfetiva === 'recentes'}
               sx={{
                 flex: 'none',
@@ -164,22 +186,6 @@ export default function Home() {
                 fontSize: 14,
               }}
             />
-            {temBairro && (
-              <Chip
-                label="Mais próximos"
-                clickable
-                onClick={() => setOrdem('distancia')}
-                aria-pressed={ordemEfetiva === 'distancia'}
-                sx={{
-                  flex: 'none',
-                  bgcolor: ordemEfetiva === 'distancia' ? c.azulNoite : '#fff',
-                  color: ordemEfetiva === 'distancia' ? '#fff' : c.grafite,
-                  border: `1.5px solid ${ordemEfetiva === 'distancia' ? c.azulNoite : c.borda}`,
-                  height: 34,
-                  fontSize: 14,
-                }}
-              />
-            )}
             {CATS.map((k) => {
               const on = categoria === k.id;
               return (
@@ -258,10 +264,12 @@ export default function Home() {
               ? `${filtradas.length} ${filtradas.length === 1 ? 'oferta encontrada' : 'ofertas encontradas'}`
               : temBairro
                 ? `Ofertas em ${e.bairro}`
-                : `Todas as ofertas (${lista.length})`}
+                : temLocalizacao
+                  ? `Ofertas perto de você (${lista.length})`
+                  : `Todas as ofertas (${lista.length})`}
           </Typography>
           <Typography sx={{ fontSize: 14, color: c.cinza }}>
-            {ordemEfetiva === 'distancia' ? 'Mais próximos' : ordemEfetiva === 'recentes' ? 'Mais recentes' : 'Menor preço'}
+            {ordemEfetiva === 'distancia' ? 'Mais perto' : ordemEfetiva === 'recentes' ? 'Mais recentes' : 'Menor preço'}
           </Typography>
         </Box>
 

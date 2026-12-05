@@ -5,8 +5,9 @@ import { useAuth } from '../auth/AuthContext';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
+import { useGeolocalizacao } from '../data/geolocalizacao';
 import type { Categoria, Mercado, Oferta } from '../data/types';
-import { brl } from '../data/util';
+import { CENTRO_SANTOS, brl } from '../data/util';
 import { c } from '../theme';
 
 /** Reduz a foto para caber no localStorage (lado maior 640 px, JPEG). */
@@ -37,6 +38,7 @@ function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: b
 
 export default function Contribuir() {
   const { cat, set, pontuar, avisar } = useApp();
+  const { coords } = useGeolocalizacao();
   const { isAuthenticated, user, openLoginModal, requireAuth } = useAuth();
   const nav = useNavigate();
   const [passo, setPasso] = useState(1);
@@ -76,11 +78,14 @@ export default function Contribuir() {
   const salvarLoja = () => {
     const nome = nomeLoja.trim();
     if (nome.length < 2) return;
+    const base = coords ?? CENTRO_SANTOS;
     const novaLoja: Mercado = {
       id: 'loja-' + Date.now().toString(36),
       nome,
       nomeCurto: nome,
       distanciaM: 500,
+      lat: base.lat + 0.0012,
+      lng: base.lng + 0.0012,
       endereco: enderecoLoja.trim() || 'Endereço informado pela comunidade',
       abertoAgora: true,
       horario: 'até 20h',

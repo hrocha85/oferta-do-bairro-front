@@ -8,6 +8,7 @@ import '@fontsource/atkinson-hyperlegible/latin-400.css';
 import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import { theme } from './theme';
 import { AppProvider } from './data/store';
+import { GeolocalizacaoProvider } from './data/geolocalizacao';
 import { AuthProvider } from './auth/AuthContext';
 import App from './App';
 
@@ -17,9 +18,11 @@ createRoot(document.getElementById('root')!).render(
       <CssBaseline />
       <BrowserRouter>
         <AppProvider>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
+          <GeolocalizacaoProvider>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </GeolocalizacaoProvider>
         </AppProvider>
       </BrowserRouter>
     </ThemeProvider>
