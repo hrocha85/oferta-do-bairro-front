@@ -3,6 +3,7 @@ import type { UserLevel } from '../config/featureFlags';
 
 export type Categoria = 'hortifruti' | 'acougue' | 'limpeza' | 'mercearia';
 export type Fonte = 'Instagram' | 'Site' | 'Comunidade';
+export type RelacaoComLoja = 'cliente' | 'funcionario' | 'dono';
 /** ia = foto gerada por IA (selo "Imagem ilustrativa"); comunidade = enviada por usuário (selo "Foto da comunidade") */
 export type TipoFoto = 'ia' | 'comunidade';
 
@@ -29,6 +30,33 @@ export interface Mercado {
   contato: { whatsapp?: string; telefone?: string; instagram?: string; site?: string };
   /** dados inventados: links de contato não abrem de verdade */
   ficticio: boolean;
+  /** Loja com verificação aprovada (catálogo/API ou patch local). */
+  verificada?: boolean;
+  /** Logo enviado pelo responsável; exibido publicamente só com `verificada`. */
+  logoUrl?: string;
+}
+
+export interface MercadoPatch {
+  verificada?: boolean;
+  logoUrl?: string;
+}
+
+export interface PerfilComplementar {
+  telefone: string;
+  /** Opcionais — “Editar perfil”. */
+  bairroPerfil?: string;
+  fotoPerfil?: string;
+  dataNascimento?: string;
+  relacaoComLoja?: RelacaoComLoja | '';
+}
+
+export interface SolicitacaoVerificacaoLoja {
+  id: string;
+  mercadoId: string;
+  solicitanteId: string;
+  logoUrlPendente: string;
+  status: 'em_analise' | 'aprovada' | 'rejeitada';
+  criadaEm: string;
 }
 
 export interface Oferta {
@@ -57,6 +85,9 @@ export interface Oferta {
   autorId?: string;
   /** Oferta anônima: exibe "Colaborador anônimo" publicamente e nunca entra em feeds de seguidos. */
   anonima?: boolean;
+  /** Publicada por funcionário ou responsável da loja (rótulo "Publicado pela loja"). */
+  publicadoPelaLoja?: boolean;
+  relacaoComLoja?: RelacaoComLoja;
 }
 
 export interface Colaborador {
@@ -105,4 +136,11 @@ export interface EstadoUsuario {
   postagemAnonimaPadrao?: boolean;
   /** IDs de colaboradores públicos seguidos pelo usuário. */
   colaboradoresSeguidos?: string[];
+  /** Dados extras para participação oficial da loja (offline até a API de perfil). */
+  perfilComplementar?: PerfilComplementar;
+  /** Overrides de verificação/logo por loja (mock + aprovações locais de protótipo). */
+  mercadosPatch?: Record<string, MercadoPatch>;
+  solicitacoesVerificacao?: SolicitacaoVerificacaoLoja[];
+  /** Versão dos termos aceita neste aparelho (LGPD). */
+  termosAceitosVersao?: string;
 }

@@ -88,7 +88,8 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
   return out;
 }
 
-export function rotuloFonte(o: Pick<Oferta, 'fonte' | 'fonteUrl'>): string {
+export function rotuloFonte(o: Pick<Oferta, 'fonte' | 'fonteUrl' | 'publicadoPelaLoja'>): string {
+  if (o.publicadoPelaLoja) return 'Publicado pela loja';
   if (o.fonte === 'Comunidade') return 'Enviada por um vizinho';
   if (o.fonte === 'Instagram') return 'Fonte: Instagram da loja';
   return 'Fonte: site/encarte da loja';

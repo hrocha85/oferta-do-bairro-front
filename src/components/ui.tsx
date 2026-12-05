@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c, fonts, sh } from '../theme';
 import { arteLojaPorId, artePorCategoria } from '../data/arteLoja';
+import { logoPublicoMercado } from '../data/lojaVerificacao';
 import type { Mercado, Oferta } from '../data/types';
+import { SeloLojaVerificada } from './SeloLojaVerificada';
 
 export type SeloTamanho = 'mini' | 'compacto' | 'normal' | 'grande';
 
@@ -46,11 +48,41 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   return <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none', color }} dangerouslySetInnerHTML={{ __html: icons[name] }} />;
 }
 
-/** Ícone genérico de lojinha de bairro (sem logos reais de redes) */
-/** Ilustração genérica de loja (sem foto de rede real). */
-export function LojaArt({ m, w, h, sx }: { m: Mercado; w: number; h?: number; sx?: SxProps<Theme> }) {
+/** Ilustração da loja ou logo verificado (material enviado pelo responsável). */
+export function LojaArt({
+  m,
+  w,
+  h,
+  sx,
+  mostrarSelo,
+}: {
+  m: Mercado;
+  w: number;
+  h?: number;
+  sx?: SxProps<Theme>;
+  mostrarSelo?: boolean;
+}) {
+  const altura = h ?? w;
+  const logo = logoPublicoMercado(m);
+  if (logo) {
+    return (
+      <Box component="span" sx={{ position: 'relative', display: 'inline-flex', flex: 'none', ...sx }}>
+        <Box
+          component="img"
+          src={logo}
+          alt={`Logo de ${m.nomeCurto}`}
+          sx={{ width: w, height: altura, objectFit: 'contain', borderRadius: '12px', bgcolor: '#fff', border: `1.5px solid ${c.borda}` }}
+        />
+        {mostrarSelo && m.verificada && (
+          <Box sx={{ position: 'absolute', left: -4, bottom: -6 }}>
+            <SeloLojaVerificada compacto />
+          </Box>
+        )}
+      </Box>
+    );
+  }
   const name = m.arte ?? m.arteSemPlaca ?? arteLojaPorId(m.id);
-  return <Art name={name} w={w} h={h} sx={sx} forcarSvg={!m.ficticio} />;
+  return <Art name={name} w={w} h={altura} sx={sx} forcarSvg={!m.ficticio} />;
 }
 
 export function IconeLoja({ size = 22 }: { size?: number }) {

@@ -3,6 +3,7 @@
  * crie outra classe que implemente `CatalogoRepository` / `EstadoRepository`
  * (ex.: fetch('/api/ofertas')) e troque as instâncias exportadas no fim do arquivo.
  */
+import { normalizarPerfilComplementar, perfilComplementarVazio } from './perfilComplementar';
 import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
 import mercados from './mock/mercados.json';
 import ofertas from './mock/ofertas.json';
@@ -84,6 +85,9 @@ export function estadoInicial(): EstadoUsuario {
     mercadosAdicionados: [],
     postagemAnonimaPadrao: false,
     colaboradoresSeguidos: [],
+    perfilComplementar: perfilComplementarVazio(),
+    mercadosPatch: {},
+    solicitacoesVerificacao: [],
   };
 }
 
@@ -93,7 +97,13 @@ class EstadoLocalStorage implements EstadoRepository {
       const raw = localStorage.getItem(CHAVE);
       if (raw) {
         const e = JSON.parse(raw) as EstadoUsuario;
-        if (e.versao === 1) return { ...estadoInicial(), ...e };
+        if (e.versao === 1) {
+          return {
+            ...estadoInicial(),
+            ...e,
+            perfilComplementar: normalizarPerfilComplementar(e.perfilComplementar),
+          };
+        }
       }
     } catch { /* estado corrompido: recomeça */ }
     return estadoInicial();

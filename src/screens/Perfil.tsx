@@ -1,6 +1,10 @@
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { EditarPerfilDialog } from '../components/EditarPerfilDialog';
+import { rotuloBuild } from '../config/appInfo';
+import { normalizarPerfilComplementar, perfilCadastroCompleto } from '../data/perfilComplementar';
 import { NOME_ANONIMO, SeloVerificado } from '../components/AutorOferta';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
@@ -16,8 +20,25 @@ export default function Perfil() {
   const { cat, e, set, resetar, avisar } = useApp();
   const { user, openLoginModal, logout } = useAuth();
   const flags = useFeatureFlags();
+  const nav = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [conquista, setConquista] = useState<Conquista | null>(null);
+  const [editarPerfil, setEditarPerfil] = useState(false);
   const [genero, setGenero] = useState(cat.usuario.genero);
+  const perfil = normalizarPerfilComplementar(e.perfilComplementar);
+  const fotoExibir = user?.foto ?? perfil.fotoPerfil;
+
+  useEffect(() => {
+    if (searchParams.get('completar') === '1') setEditarPerfil(true);
+  }, [searchParams]);
+
+  const aoSalvarPerfil = () => {
+    const retorno = searchParams.get('retorno');
+    if (retorno) {
+      setSearchParams({});
+      nav(decodeURIComponent(retorno));
+    }
+  };
   const { idx, atual, prox, progresso, faltam } = nivelAtual(cat.niveis, e.pontos);
   const titulo = (n: typeof atual) => (genero === 'f' ? n.feminino : n.masculino);
   const faixa = (n: typeof atual) => (n.max === null ? `${pontosFmt(n.min)}+ pts` : `${pontosFmt(n.min)} a ${pontosFmt(n.max)} pts`);
@@ -34,8 +55,8 @@ export default function Perfil() {
               <Box sx={{ position: 'relative', width: 96, height: 96, flex: 'none' }} aria-hidden>
                 <Box sx={{ position: 'absolute', inset: 0, borderRadius: '50%', border: `6px solid ${c.laranja}`, bgcolor: c.azulClaro }} />
                 <Box sx={{ position: 'absolute', inset: '8px', borderRadius: '50%', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {user?.foto ? (
-                    <Box component="img" src={user.foto} alt={user.nome} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} referrerPolicy="no-referrer" />
+                  {fotoExibir ? (
+                    <Box component="img" src={fotoExibir} alt={user?.nome ?? 'Perfil'} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} referrerPolicy="no-referrer" />
                   ) : (
                     <Art name="avatarLucia" w={80} />
                   )}
@@ -100,7 +121,27 @@ export default function Perfil() {
             ))}
 
             <Box sx={{ mt: 2.5, pt: 2, borderTop: `2px solid ${c.borda}` }}>
-              <Typography sx={{ fontWeight: 700, mb: 1 }}>Aplicativo no celular</Typography>
+              <Typography sx={{ fontWeight: 700, mb: 1 }}>Conta e suporte</Typography>
+              {user && (
+                <>
+                  <Button variant="outlined" size="compact" fullWidth onClick={() => setEditarPerfil(true)}>
+                    Editar perfil
+                  </Button>
+                  {!perfilCadastroCompleto(user, perfil) && (
+                    <Typography sx={{ fontSize: 13.5, color: c.laranjaTexto, mt: 0.75 }}>
+                      Complete nome, e-mail e telefone para publicar em nome da loja ou solicitar verificação.
+                    </Typography>
+                  )}
+                </>
+              )}
+              <Button component={Link} to="/fale-conosco" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
+                Fale conosco e feedback
+              </Button>
+              <Button component={Link} to="/sobre" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
+                Sobre o app
+              </Button>
+
+              <Typography sx={{ fontWeight: 700, mb: 1, mt: 2 }}>Aplicativo no celular</Typography>
               <InstalarPwaBanner modo="perfil" />
 
               <Typography sx={{ fontWeight: 700, mt: 2, mb: 1 }}>Como mostrar seu título</Typography>
@@ -152,10 +193,18 @@ export default function Perfil() {
                 </Button>
               )}
               <Button variant="outlined" size="compact" fullWidth sx={{ mt: 1 }} onClick={() => { if (confirm('Apagar os dados salvos neste aparelho e recomeçar o protótipo?')) resetar(); }}>Recomeçar protótipo</Button>
+              <Typography sx={{ fontSize: 12.5, color: c.cinza, textAlign: 'center', mt: 2 }}>{rotuloBuild()}</Typography>
             </Box>
           </Box>
         </Box>
       </Box>
+
+      <EditarPerfilDialog
+        open={editarPerfil}
+        onClose={() => { setEditarPerfil(false); setSearchParams({}); }}
+        modoCompletar={searchParams.get('completar') === '1'}
+        onSalvo={aoSalvarPerfil}
+      />
 
       <Dialog open={!!conquista} onClose={() => setConquista(null)}>
         {conquista && <>

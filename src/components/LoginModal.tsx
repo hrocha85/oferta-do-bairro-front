@@ -11,7 +11,9 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import type { AuthUser } from '../auth/AuthContext';
+import { normalizarPerfilComplementar } from '../data/perfilComplementar';
 import { useApp } from '../data/store';
 import { c, fonts, sh } from '../theme';
 import { Icon, LogoBadge } from './ui';
@@ -123,7 +125,7 @@ export function LoginModal({
   onClose: () => void;
   onAuthenticated: (user: AuthUser) => void;
 }) {
-  const { avisar } = useApp();
+  const { avisar, set } = useApp();
   const googleClientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '').trim();
 
   const [mostrarAvisoConfig, setMostrarAvisoConfig] = useState(false);
@@ -132,15 +134,37 @@ export function LoginModal({
   const [mostrarEmail, setMostrarEmail] = useState(false);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
   const [erroEmail, setErroEmail] = useState('');
+  const [erroTelefone, setErroTelefone] = useState('');
+  const [aguardandoTelefone, setAguardandoTelefone] = useState<AuthUser | null>(null);
   const gsiContainerRef = useRef<HTMLDivElement>(null);
+
+  const finalizarLogin = (authUser: AuthUser, tel: string) => {
+    const telLimpo = tel.trim();
+    set((s) => ({
+      ...s,
+      perfilComplementar: {
+        ...normalizarPerfilComplementar(s.perfilComplementar),
+        telefone: telLimpo,
+      },
+    }));
+    avisar(`Bem-vindo(a), ${authUser.nome}!`);
+    onAuthenticated(authUser);
+    setAguardandoTelefone(null);
+    setTelefone('');
+    setMostrarEmail(false);
+  };
 
   useEffect(() => {
     if (!open) {
       setMostrarAvisoConfig(false);
       setGsiErro('');
       setErroEmail('');
+      setErroTelefone('');
       setMostrarEmail(false);
+      setAguardandoTelefone(null);
+      setTelefone('');
       return;
     }
     if (!googleClientId) {
@@ -167,8 +191,7 @@ export function LoginModal({
               setGsiErro('Não foi possível ler os dados da sua conta Google. Tente novamente.');
               return;
             }
-            avisar(`Bem-vindo(a), ${userName}!`);
-            onAuthenticated({
+            setAguardandoTelefone({
               nome: userName,
               email: userEmail,
               foto: userPicture,
@@ -199,7 +222,7 @@ export function LoginModal({
     return () => {
       cancelado = true;
     };
-  }, [open, googleClientId, avisar, onAuthenticated]);
+  }, [open, googleClientId]);
 
   const handleGoogleFallbackClick = () => {
     if (!googleClientId) {
@@ -216,18 +239,42 @@ export function LoginModal({
   const handleEmailSubmit = (ev: FormEvent) => {
     ev.preventDefault();
     const emailLimpo = email.trim();
+    const nomeFinal = nome.trim();
+    const tel = telefone.trim();
+    if (!nomeFinal || nomeFinal.length < 2) {
+      setErroEmail('Informe seu nome.');
+      return;
+    }
     if (!emailLimpo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpo)) {
       setErroEmail('Digite um e-mail válido.');
       return;
     }
-    const nomeFinal = nome.trim() || emailLimpo.split('@')[0];
+    if (tel.replace(/\D/g, '').length < 10) {
+      setErroTelefone('Informe telefone ou WhatsApp com DDD.');
+      return;
+    }
     setErroEmail('');
-    avisar(`Bem-vindo(a), ${nomeFinal}!`);
-    onAuthenticated({
-      nome: nomeFinal,
-      email: emailLimpo,
-      provedor: 'email',
-    });
+    setErroTelefone('');
+    finalizarLogin(
+      {
+        nome: nomeFinal,
+        email: emailLimpo,
+        provedor: 'email',
+      },
+      tel,
+    );
+  };
+
+  const handleTelefoneGoogleSubmit = (ev: FormEvent) => {
+    ev.preventDefault();
+    if (!aguardandoTelefone) return;
+    const tel = telefone.trim();
+    if (tel.replace(/\D/g, '').length < 10) {
+      setErroTelefone('Informe telefone ou WhatsApp com DDD.');
+      return;
+    }
+    setErroTelefone('');
+    finalizarLogin(aguardandoTelefone, tel);
   };
 
   const gbtnSx = {
@@ -315,13 +362,22 @@ export function LoginModal({
             textShadow: '0 1px 0 #fff',
           }}
         >
-          Entre para salvar sua lista
+          {aguardandoTelefone ? 'Seu telefone' : 'Entre para salvar sua lista'}
         </Typography>
 
         <Typography sx={{ fontSize: 14.5, color: '#4a5570', mt: '8px', lineHeight: 1.35, fontWeight: 700 }}>
-          {reason || 'Guarde suas ofertas e confirme preços com os vizinhos.'}
+          {aguardandoTelefone
+            ? `Quase lá, ${aguardandoTelefone.nome}! Informe um telefone ou WhatsApp para contato.`
+            : (reason || 'Guarde suas ofertas e confirme preços com os vizinhos.')}
         </Typography>
 
+        {aguardandoTelefone ? (
+          <Box component="form" onSubmit={handleTelefoneGoogleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, textAlign: 'left', mt: 2 }}>
+            <TextField label="Telefone / WhatsApp" value={telefone} onChange={(ev) => { setTelefone(ev.target.value); setErroTelefone(''); }} required fullWidth autoFocus slotProps={{ htmlInput: { inputMode: 'tel' } }} error={!!erroTelefone} helperText={erroTelefone || undefined} />
+            <Button type="submit" fullWidth size="compact">Concluir cadastro</Button>
+          </Box>
+        ) : (
+        <>
         {/* Prioridade: Login social com Google */}
         {googleClientId ? (
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
@@ -381,6 +437,18 @@ export function LoginModal({
         ) : (
           <Box component="form" onSubmit={handleEmailSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, textAlign: 'left' }}>
             <TextField
+              label="Seu nome"
+              value={nome}
+              onChange={(ev) => {
+                setNome(ev.target.value);
+                setErroEmail('');
+              }}
+              placeholder="Como os vizinhos te chamam"
+              required
+              autoFocus
+              fullWidth
+            />
+            <TextField
               label="Seu e-mail"
               type="email"
               value={email}
@@ -392,20 +460,28 @@ export function LoginModal({
               error={!!erroEmail}
               helperText={erroEmail || undefined}
               required
-              autoFocus
               fullWidth
             />
             <TextField
-              label="Seu nome (opcional)"
-              value={nome}
-              onChange={(ev) => setNome(ev.target.value)}
-              placeholder="Como os vizinhos te chamam"
+              label="Telefone / WhatsApp"
+              value={telefone}
+              onChange={(ev) => {
+                setTelefone(ev.target.value);
+                setErroTelefone('');
+              }}
+              placeholder="(13) 99999-9999"
+              error={!!erroTelefone}
+              helperText={erroTelefone || undefined}
+              required
               fullWidth
+              slotProps={{ htmlInput: { inputMode: 'tel' } }}
             />
             <Button type="submit" fullWidth size="compact" sx={{ mt: 0.5 }}>
-              Continuar com e-mail
+              Criar conta / entrar
             </Button>
           </Box>
+        )}
+        </>
         )}
 
         <Box sx={{ mt: '10px' }}>
@@ -427,7 +503,15 @@ export function LoginModal({
         </Box>
 
         <Typography sx={{ mt: '6px', fontSize: 11.5, color: '#7b8498', lineHeight: 1.35, fontWeight: 700 }}>
-          Ao entrar, você concorda com os Termos de uso e a Política de privacidade.
+          Ao entrar, você concorda com os{' '}
+          <Box component={Link} to="/termos" onClick={onClose} sx={{ color: 'inherit', fontWeight: 800 }}>
+            Termos de uso
+          </Box>{' '}
+          e a{' '}
+          <Box component={Link} to="/privacidade" onClick={onClose} sx={{ color: 'inherit', fontWeight: 800 }}>
+            Política de privacidade
+          </Box>
+          . Contribuições de vizinhos são gratuitas; publicação oficial em nome da loja está sujeita a mensalidade conforme os Termos.
         </Typography>
       </DialogContent>
     </Dialog>
