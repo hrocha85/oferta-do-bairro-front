@@ -17,6 +17,8 @@ export interface GeolocalizacaoCtx {
   erro: string | null;
   atualizadaEm: number | null;
   solicitar: () => void;
+  /** Define coordenadas manualmente (ex.: após geocodificação no onboarding). */
+  definirLocalizacao: (coords: Coords) => void;
   /** Distância Haversine em metros até o mercado quando há localização e coordenadas da loja. */
   distanciaPara: (m: Mercado | undefined) => number | null;
   /** Distância efetiva em metros: Haversine quando há localização, senão distanciaM da loja. */
@@ -118,6 +120,15 @@ export function GeolocalizacaoProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const definirLocalizacao = useCallback((nova: Coords) => {
+    const agora = Date.now();
+    setCoords(nova);
+    setAtualizadaEm(agora);
+    setStatus('permitido');
+    setErro(null);
+    salvarGeo({ ...nova, atualizadaEm: agora });
+  }, []);
+
   // Pede a geolocalização automaticamente uma única vez ao abrir o app, sem exigir login.
   useEffect(() => {
     if (pediuAutomaticoRef.current) return;
@@ -146,10 +157,11 @@ export function GeolocalizacaoProvider({ children }: { children: ReactNode }) {
       erro,
       atualizadaEm,
       solicitar,
+      definirLocalizacao,
       distanciaPara,
       distanciaEfetiva,
     }),
-    [coords, status, erro, atualizadaEm, solicitar, distanciaPara, distanciaEfetiva],
+    [coords, status, erro, atualizadaEm, solicitar, definirLocalizacao, distanciaPara, distanciaEfetiva],
   );
 
   return <GeoContext.Provider value={value}>{children}</GeoContext.Provider>;

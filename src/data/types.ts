@@ -84,6 +84,11 @@ export interface EstadoUsuario {
   versao: 1;
   onboardingFeito: boolean;
   bairro: string;
+  /** Município escolhido no onboarding (ex.: Santos). */
+  cidade?: string;
+  /** Ponto usado para distância quando o usuário escolheu endereço/bairro. */
+  lat?: number;
+  lng?: number;
   favoritos: string[];
   joinhas: Record<string, true>;
   reportes: Record<string, 'acabou' | 'divergente'>;
