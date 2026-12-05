@@ -1,15 +1,17 @@
 import { Box, Button, CircularProgress, Typography } from '@mui/material';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
 import { useGeolocalizacao } from './geolocalizacao';
-import { invalidarCacheDadosPublicos } from './dadosPublicos';
 import { ofertaVigente } from './ofertasCatalogo';
 import { mesclarMercado } from './lojaVerificacao';
 import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './types';
 import { distanciaMercadoM } from './util';
 import { c, fonts } from '../theme';
+import { dadosQueryKeys } from './dadosQueryKeys';
+import { DadosAtualizacaoProvider, idsOfertasDoCatalogo } from './DadosAtualizacaoContext';
 
 interface Ctx {
   cat: Catalogo;
@@ -62,33 +64,24 @@ function ErroCatalogo({ mensagem, tentando, onTentar }: { mensagem: string; tent
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [cat, setCat] = useState<Catalogo | null>(null);
-  const [erroCat, setErroCat] = useState<string | null>(null);
-  const [carregandoCat, setCarregandoCat] = useState(true);
+  const queryClient = useQueryClient();
+  const catalogoQ = useQuery({
+    queryKey: dadosQueryKeys.catalogo,
+    queryFn: () => catalogoRepo.carregar(),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+
+  const cat = catalogoQ.data ?? null;
   const [e, setE] = useState<EstadoUsuario>(() => estadoRepo.carregar());
   const [toast, setToast] = useState<string | null>(null);
   const flags = useFeatureFlags();
   const { coords } = useGeolocalizacao();
 
   const recarregarCatalogo = useCallback(() => {
-    setCarregandoCat(true);
-    setErroCat(null);
-    invalidarCacheDadosPublicos();
-    catalogoRepo
-      .carregar()
-      .then((dados) => {
-        setCat(dados);
-        setErroCat(null);
-      })
-      .catch((err) => {
-        console.error('[oferta-do-bairro] Falha ao carregar catálogo', err);
-        setCat(null);
-        setErroCat('Verifique sua conexão e tente novamente. Se o problema continuar, os dados podem estar sendo atualizados.');
-      })
-      .finally(() => setCarregandoCat(false));
-  }, []);
+    void queryClient.invalidateQueries({ queryKey: dadosQueryKeys.catalogo });
+    void catalogoQ.refetch();
+  }, [queryClient, catalogoQ]);
 
-  useEffect(() => { recarregarCatalogo(); }, [recarregarCatalogo]);
   useEffect(() => { estadoRepo.salvar(e); }, [e]);
 
   const set = useCallback((fn: (e: EstadoUsuario) => EstadoUsuario) => setE(fn), []);
@@ -104,7 +97,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       [...lista].sort(
         (a, b) => distanciaMercadoM(a, coords) - distanciaMercadoM(b, coords) || a.nome.localeCompare(b.nome, 'pt-BR'),
       );
-    // Só lojas/ofertas de cidades habilitadas nas feature flags
     const patch = e.mercadosPatch ?? {};
     const mercados = ordenarMercados(
       [...(e.mercadosAdicionados ?? []), ...cat.mercados]
@@ -163,9 +155,22 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [cat, e, toast, set, pontuar, avisar, flags, coords]);
 
+  const erroCat = catalogoQ.isError
+    ? 'Verifique sua conexão e tente novamente. Se o problema continuar, os dados podem estar sendo atualizados.'
+    : null;
+
   if (erroCat && !cat) {
-    return <ErroCatalogo mensagem={erroCat} tentando={carregandoCat} onTentar={recarregarCatalogo} />;
+    return <ErroCatalogo mensagem={erroCat} tentando={catalogoQ.isFetching} onTentar={recarregarCatalogo} />;
   }
   if (!value) return <CarregandoCatalogo />;
-  return <C.Provider value={value}>{children}</C.Provider>;
+
+  const idsCatalogo = idsOfertasDoCatalogo(value.cat.ofertas);
+
+  return (
+    <C.Provider value={value}>
+      <DadosAtualizacaoProvider idsOfertasAtuais={idsCatalogo} avisar={avisar}>
+        {children}
+      </DadosAtualizacaoProvider>
+    </C.Provider>
+  );
 }

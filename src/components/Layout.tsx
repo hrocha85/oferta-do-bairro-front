@@ -6,6 +6,9 @@ import {
   Snackbar,
 } from '@mui/material';
 import type { ReactNode } from 'react';
+import { useRef } from 'react';
+import { PillNovasOfertas } from './PillNovasOfertas';
+import { ScrollMainProvider } from './ScrollMainContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../data/store';
 import { Icon, Logo, Pill } from './ui';
@@ -177,6 +180,7 @@ export function Tela({
   const { e, toast, fecharAviso } = useApp();
   const rotaAtual = ABAS.find((a) => a.to === loc.pathname)?.to ?? false;
   const abaAtiva = (aba !== undefined && aba !== false) ? aba : rotaAtual;
+  const mainRef = useRef<HTMLElement>(null);
 
   return (
     <Box
@@ -193,12 +197,14 @@ export function Tela({
     >
       {fundo}
 
+      <ScrollMainProvider scrollRef={mainRef}>
       {/* Header no Desktop */}
       <DesktopHeader atual={abaAtiva} />
 
       {/* Conteúdo principal */}
       <Box
         component="main"
+        ref={mainRef}
         sx={{
           flex: 1,
           width: '100%',
@@ -210,6 +216,7 @@ export function Tela({
           position: 'relative',
           zIndex: 1,
           overscrollBehavior: { xs: 'contain', md: 'auto' },
+          touchAction: { xs: 'pan-y', md: 'auto' },
         }}
       >
         {children}
@@ -272,6 +279,8 @@ export function Tela({
         </BottomNavigation>
       )}
 
+      <PillNovasOfertas />
+
       <Snackbar
         open={!!toast}
         autoHideDuration={3500}
@@ -282,6 +291,7 @@ export function Tela({
       />
 
       <BannerCookies />
+      </ScrollMainProvider>
     </Box>
   );
 }

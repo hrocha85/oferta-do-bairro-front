@@ -6,6 +6,7 @@ import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
 import { InstalarPwaBanner } from '../components/InstalarPwaBanner';
 import { Tela } from '../components/Layout';
+import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Logo, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
@@ -106,6 +107,7 @@ export default function Home() {
 
   return (
     <Tela>
+      <PullToRefreshAtivo habilitado>
       <Box sx={{ px: { xs: '16px', sm: '24px', md: '32px' }, py: { xs: '8px', md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', mx: 'auto' }}>
         {/* Cabeçalho no mobile */}
         <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mb: '12px', gap: '8px' }}>
@@ -511,6 +513,7 @@ export default function Home() {
           </Box>
         )}
       </Box>
+      </PullToRefreshAtivo>
     </Tela>
   );
 }

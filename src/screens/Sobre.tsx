@@ -1,23 +1,20 @@
 import { Box, Link as MuiLink, Typography } from '@mui/material';
 import { BotaoCompartilharApp } from '../components/BotaoCompartilharApp';
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Tela } from '../components/Layout';
 import { Voltar } from '../components/ui';
 import { APP_VERSION, BUILD_ISO, GITHUB_SHA_SHORT, rotuloBuild } from '../config/appInfo';
-import { carregarMetaDados, formatarAtualizadoEm } from '../data/metaDados';
+import { dadosQueryKeys } from '../data/dadosQueryKeys';
+import { buscarMetaDados, formatarAtualizadoEm } from '../data/metaDados';
 import { c } from '../theme';
 
 export default function Sobre() {
-  const [atualizadoEm, setAtualizadoEm] = useState<string | null>(null);
-
-  useEffect(() => {
-    const ctrl = new AbortController();
-    carregarMetaDados(ctrl.signal).then((m) => {
-      if (m) setAtualizadoEm(m.atualizadoEm);
-    });
-    return () => ctrl.abort();
-  }, []);
+  const metaQ = useQuery({
+    queryKey: dadosQueryKeys.meta,
+    queryFn: () => buscarMetaDados(),
+  });
+  const atualizadoEm = metaQ.data?.atualizadoEm ?? null;
 
   const buildData = BUILD_ISO ? new Date(BUILD_ISO).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' }) : null;
 
