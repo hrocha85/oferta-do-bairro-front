@@ -38,7 +38,7 @@ export default function Onboarding() {
       }
       setBairro(local.rotulo);
       definirPosicao(local.coords);
-      avisar(`Localização encontrada: ${local.rotulo}.`);
+      avisar(`Localização encontrada: ${local.bairro} · ${local.cidade}.`);
     } catch {
       setErro('Não deu para usar a localização. Digite o bairro, o CEP ou o endereço.');
     } finally {
