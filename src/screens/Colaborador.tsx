@@ -5,6 +5,7 @@ import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
 import { Tela } from '../components/Layout';
+import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Voltar } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
@@ -100,6 +101,7 @@ export default function Colaborador() {
 
   return (
     <Tela aba={false}>
+      <PullToRefreshAtivo habilitado>
       <Box sx={{ maxWidth: 1060, mx: 'auto', width: '100%', px: { xs: '16px', md: '28px' }, py: { xs: '10px', md: '20px' }, pb: 5 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px', mb: 2 }}>
           <Voltar redondo />
@@ -263,6 +265,7 @@ export default function Colaborador() {
           )}
         </Box>
       </Box>
+      </PullToRefreshAtivo>
     </Tela>
   );
 }

@@ -6,7 +6,7 @@ import { normalizarPerfilComplementar, perfilComplementarVazio } from './perfilC
 import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
 import gamificacao from './gamificacaoPadrao.json';
 import { apiAtiva, carregarCatalogoApi } from './api';
-import { carregarDadosPublicos } from './dadosPublicos';
+import { buscarDadosPublicos, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
 import type { ImagemProdutoExterna } from './imagemOferta';
 
 export interface Catalogo {
@@ -22,7 +22,7 @@ export interface Catalogo {
   usuario: Usuario;
 }
 
-export interface CatalogoRepository { carregar(): Promise<Catalogo> }
+export interface CatalogoRepository { carregar(opcoes?: OpcoesBuscaDadosPublicos): Promise<Catalogo> }
 export interface EstadoRepository { carregar(): EstadoUsuario; salvar(e: EstadoUsuario): void; limpar(): void }
 
 const USUARIO_VISITANTE: Usuario = {
@@ -46,8 +46,8 @@ function metadadosGamificacao(): Pick<Catalogo, 'colaboradores' | 'comentarios' 
 
 /** Catálogo real em `/public/dados` (sem fallback para dados fictícios). */
 export class CatalogoEstatico implements CatalogoRepository {
-  async carregar(): Promise<Catalogo> {
-    const externos = await carregarDadosPublicos();
+  async carregar(opcoes?: OpcoesBuscaDadosPublicos): Promise<Catalogo> {
+    const externos = await buscarDadosPublicos(opcoes);
     return {
       ...metadadosGamificacao(),
       mercados: externos.mercados,
@@ -111,7 +111,7 @@ class EstadoLocalStorage implements EstadoRepository {
 class CatalogoApi implements CatalogoRepository {
   private readonly estatico = new CatalogoEstatico();
 
-  async carregar(): Promise<Catalogo> {
+  async carregar(_opcoes?: OpcoesBuscaDadosPublicos): Promise<Catalogo> {
     try {
       const dados = await carregarCatalogoApi();
       const base = metadadosGamificacao();

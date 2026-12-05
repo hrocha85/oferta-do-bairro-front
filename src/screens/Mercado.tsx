@@ -5,6 +5,7 @@ import { usePermissions } from '../config/useFeatureFlag';
 import { MercadoVerificacao } from '../components/MercadoVerificacao';
 import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Tela } from '../components/Layout';
+import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { BotaoListaOferta } from '../components/BotaoListaOferta';
 import { FotoOferta, Icon, LojaArt, Pill, Preco, Voltar } from '../components/ui';
 import { rotuloFonte } from '../data/ofertasCatalogo';
@@ -33,6 +34,7 @@ export default function Mercado() {
 
   return (
     <Tela aba="/mapa">
+      <PullToRefreshAtivo habilitado={aba === 0}>
       <Box sx={{ background: `linear-gradient(180deg, var(--paper), ${c.paper2})`, boxShadow: sh.card, p: { xs: '10px 16px 16px', md: '20px 32px 24px' } }}>
         <Box sx={{ maxWidth: 1240, mx: 'auto', width: '100%' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -108,6 +110,7 @@ export default function Mercado() {
           </Box>
         )}
       </Box>
+      </PullToRefreshAtivo>
     </Tela>
   );
 }

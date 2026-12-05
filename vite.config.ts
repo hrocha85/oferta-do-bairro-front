@@ -43,6 +43,16 @@ export default defineConfig({
         navigateFallback: '/index.html',
         runtimeCaching: [
           {
+            urlPattern: /\/dados\/[^?]+\.json\?.*_/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'odb-dados-json-bust',
+              networkTimeoutSeconds: 10,
+              expiration: { maxEntries: 12, maxAgeSeconds: 60 * 10 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
             urlPattern: /\/dados\/.*\.json$/i,
             handler: 'StaleWhileRevalidate',
             options: {

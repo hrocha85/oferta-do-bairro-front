@@ -1,19 +1,27 @@
-let cache: { atualizadoEm: string } | null = null;
+import { fetchDadosJson } from './fetchDadosJson';
 
-export async function carregarMetaDados(signal?: AbortSignal): Promise<{ atualizadoEm: string } | null> {
-  if (cache) return cache;
+export interface MetaDados {
+  atualizadoEm: string;
+}
+
+export interface OpcoesBuscaMeta {
+  bust?: boolean;
+  signal?: AbortSignal;
+}
+
+export async function buscarMetaDados(opts?: OpcoesBuscaMeta): Promise<MetaDados | null> {
   try {
-    const r = await fetch('/dados/meta.json', { signal });
-    if (!r.ok) return null;
-    const j = (await r.json()) as { atualizadoEm?: string };
-    if (typeof j.atualizadoEm === 'string') {
-      cache = { atualizadoEm: j.atualizadoEm };
-      return cache;
-    }
+    const j = await fetchDadosJson<{ atualizadoEm?: string }>('/dados/meta.json', opts);
+    if (typeof j.atualizadoEm === 'string') return { atualizadoEm: j.atualizadoEm };
   } catch {
     /* offline / sem arquivo */
   }
   return null;
+}
+
+/** @deprecated Use `buscarMetaDados` ou react-query. */
+export async function carregarMetaDados(signal?: AbortSignal): Promise<MetaDados | null> {
+  return buscarMetaDados({ signal });
 }
 
 export function formatarAtualizadoEm(iso: string): string {
