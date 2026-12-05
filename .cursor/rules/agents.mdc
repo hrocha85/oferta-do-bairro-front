@@ -1,0 +1,5 @@
+---
+description: Instruções do projeto
+alwaysApply: true
+---
+Siga todas as regras de `AGENTS.md` na raiz do repositório (tokens do tema, feature flags, regras de git e de produto).

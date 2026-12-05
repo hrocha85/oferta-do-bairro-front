@@ -1,60 +1,12 @@
 import { createTheme } from '@mui/material/styles';
 
-/** Paleta esqueumórfica leve (Oferta do Bairro) */
-export const c = {
-  // Chaves originais preservadas e mapeadas para a nova paleta
-  azul: '#1a3f80',
-  azulNoite: '#0d2a5c',
-  azulClaro: '#eef3fb',
-  laranja: '#f7861e',
-  laranjaClaro: '#fff0dd',
-  laranjaTexto: '#b85a05',
-  verde: '#1f8a4c',
-  verdeClaro: '#e3f5e8',
-  grafite: '#16233d',
-  cinza: '#6a7488',
-  vermelho: '#c8321f',
-  borda: '#dfd8c7',
-  branco: '#fffcf5',
+import { c, sh, fonts } from './theme/tokens';
+export { c, sh, fonts };
 
-  // Tokens esqueumórficos explícitos
-  navy: '#0d2a5c',
-  navy2: '#1a3f80',
-  navy3: '#0a2250',
-  orange: '#f7861e',
-  orange2: '#ff9f3d',
-  orange3: '#e2700a',
-  green: '#1f8a4c',
-  green2: '#2aa35d',
-  green3: '#17703c',
-  tag: '#ffd83d',
-  tag2: '#ffcb1f',
-  tag3: '#f2b705',
-  paper: '#fffcf5',
-  paper2: '#f7f1e3',
-  bg: '#f3f0e8',
-  line: '#bcd3ea',
-  margin: '#f0a3a3',
-  ink: '#16233d',
-  muted: '#6a7488',
-  red: '#c8321f',
-} as const;
 
-export const sh = {
-  hl: 'inset 0 1px 0 rgba(255,255,255,.85)',
-  raised: 'inset 0 1px 0 rgba(255,255,255,.85), 0 1px 0 rgba(255,255,255,.7), 0 2px 0 rgba(13,42,92,.14), 0 5px 10px rgba(13,42,92,.16)',
-  card: '0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(60,45,10,.18), 0 8px 18px rgba(60,45,10,.14)',
-  inset: 'inset 0 2px 5px rgba(13,42,92,.22), inset 0 0 0 1px rgba(13,42,92,.10), 0 1px 0 rgba(255,255,255,.95)',
-  pressed: 'inset 0 3px 7px rgba(0,0,0,.38), inset 0 0 0 1px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.6)',
-  float: '0 2px 3px rgba(13,42,92,.2), 0 18px 40px rgba(13,42,92,.35)',
-  pill: 'inset 0 1px 0 #fff, inset 0 -1px 0 rgba(13,42,92,.12), 0 1px 1px rgba(13,42,92,.18)',
-} as const;
 
-export const fonts = {
-  title: "'Baloo 2', 'Nunito', system-ui, sans-serif",
-  body: "'Nunito', system-ui, sans-serif",
-  hand: "'Caveat', cursive",
-} as const;
+
+
 
 const heading = {
   fontFamily: fonts.title,

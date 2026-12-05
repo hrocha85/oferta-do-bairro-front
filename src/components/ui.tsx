@@ -35,11 +35,11 @@ export function IconeLoja({ size = 22 }: { size?: number }) {
   return (
     <Box component="span" aria-hidden sx={{ display: 'inline-flex', width: size, height: size, flex: 'none' }}>
       <svg width={size} height={size} viewBox="0 0 24 24">
-        <path d="M3 9l1.8-5h14.4L21 9z" fill="#fff" stroke="#0d2a5c" strokeWidth="1.4" strokeLinejoin="round" />
-        <path d="M7 4 6 9M11 4 10.7 9M15 4l.3 5M19 4l-1 5" stroke="#f7861e" strokeWidth="2.2" />
-        <path d="M3 9c0 1.8 2 1.8 3 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0z" fill="#f7861e" stroke="#0d2a5c" strokeWidth="1.2" />
-        <path d="M5 11.5V20h14v-8.5" fill="#fff" stroke="#0d2a5c" strokeWidth="1.4" />
-        <rect x="10" y="14" width="4" height="6" fill="#0d2a5c" />
+        <path d="M3 9l1.8-5h14.4L21 9z" fill="#fff" stroke="var(--navy)" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M7 4 6 9M11 4 10.7 9M15 4l.3 5M19 4l-1 5" stroke="var(--orange)" strokeWidth="2.2" />
+        <path d="M3 9c0 1.8 2 1.8 3 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0 1 1.8 3 1.8 4 0z" fill="var(--orange)" stroke="var(--navy)" strokeWidth="1.2" />
+        <path d="M5 11.5V20h14v-8.5" fill="#fff" stroke="var(--navy)" strokeWidth="1.4" />
+        <rect x="10" y="14" width="4" height="6" fill="var(--navy)" />
       </svg>
     </Box>
   );

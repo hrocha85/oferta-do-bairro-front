@@ -2,6 +2,7 @@ import { Box, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitl
 import { useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, Icon, Selo, Voltar } from '../components/ui';
 import { useApp } from '../data/store';
@@ -39,7 +40,9 @@ function Passo({ n, ativo, feito, titulo, sub, children }: { n: number; ativo: b
 export default function Contribuir() {
   const { cat, set, pontuar, avisar } = useApp();
   const { coords } = useGeolocalizacao();
-  const { isAuthenticated, user, openLoginModal, requireAuth } = useAuth();
+  const { user, openLoginModal } = useAuth();
+  const { can, guard } = usePermissions();
+  const podePostar = can('postarOferta');
   const nav = useNavigate();
   const [passo, setPasso] = useState(1);
   const [foto, setFoto] = useState<string | null>(null);
@@ -63,17 +66,17 @@ export default function Contribuir() {
     try { setFoto(await reduzir(f)); setPasso(2); } catch { avisar('Não deu para abrir essa foto. Tente outra.'); }
   };
   const executarPublicacao = () => {
-    const o: Oferta = { id: 'u-' + Date.now().toString(36), mercadoId, nome: produto.trim(), preco: valor, mediaBairro: valor, categoria, foto: 'comunidade', fotoUrl: foto ?? undefined, fonte: 'Comunidade', confirmacoes: 0, criadaPeloUsuario: true };
+    const o: Oferta = { id: 'u-' + Date.now().toString(36), mercadoId, nome: produto.trim(), preco: valor, mediaBairro: valor, categoria, foto: 'comunidade', fotoUrl: foto ?? undefined, fonte: 'Comunidade', confirmacoes: 0, criadaPeloUsuario: true, emRevisao: true };
     set((s) => ({ ...s, contribuicoes: [o, ...s.contribuicoes] }));
     pontuar({ tipo: 'foto', titulo: `Foto da etiqueta: ${o.nome}`, detalhe: m.nomeCurto, pontos: cat.pontos.foto });
-    avisar(`Oferta publicada! +${cat.pontos.foto} pontos.`);
+    avisar(`Oferta enviada para revisão! +${cat.pontos.foto} pontos.`);
     nav(`/oferta/${o.id}`, { replace: true });
   };
   const publicar = () => {
-    requireAuth(executarPublicacao, 'Entre na sua conta para publicar esta oferta.');
+    guard('postarOferta', executarPublicacao, 'Entre na sua conta para publicar esta oferta.');
   };
   const abrirAdicionarLoja = () => {
-    requireAuth(() => setModalLoja(true), 'Entre na sua conta para adicionar uma nova loja.');
+    guard('adicionarLoja', () => setModalLoja(true), 'Entre na sua conta para adicionar uma nova loja.');
   };
   const salvarLoja = () => {
     const nome = nomeLoja.trim();
@@ -113,7 +116,7 @@ export default function Contribuir() {
         <Typography variant="h2" component="h1" sx={{ fontSize: 28, mt: '6px' }}>Contribuir com uma oferta</Typography>
         <Typography sx={{ fontSize: 18, color: c.cinza }}>3 passos rápidos · ganhe <Box component="b" sx={{ color: c.laranjaTexto }}>+{cat.pontos.foto} pontos</Box> por foto verificada</Typography>
 
-        {!isAuthenticated ? (
+        {!podePostar ? (
           <Box
             sx={{
               mt: '12px',

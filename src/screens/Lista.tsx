@@ -1,7 +1,7 @@
 import { Box, Button, ButtonBase, InputBase, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
 import { Art, Icon, IconeLoja } from '../components/ui';
 import { useGeolocalizacao } from '../data/geolocalizacao';
@@ -19,7 +19,7 @@ function precoCurto(v: number) {
 export default function Lista() {
   const { e, set, ofertas, mercado, cat, avisar } = useApp();
   const { distanciaEfetiva } = useGeolocalizacao();
-  const { requireAuth } = useAuth();
+  const { guard } = usePermissions();
   const nav = useNavigate();
   const [novo, setNovo] = useState('');
 
@@ -120,7 +120,7 @@ export default function Lista() {
 
         {/* Texto manuscrito Caveat + preço */}
         <ButtonBase
-          onClick={() => l.melhor && requireAuth(() => nav(`/oferta/${l.melhor!.id}`), 'Entre para ver os detalhes desta oferta.')}
+          onClick={() => l.melhor && guard('verDetalhe', () => nav(`/oferta/${l.melhor!.id}`), 'Entre para ver os detalhes desta oferta.')}
           disabled={!l.melhor}
           sx={{
             flex: 1,
