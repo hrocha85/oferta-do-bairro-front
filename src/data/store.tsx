@@ -22,6 +22,7 @@ import type { Atividade, Colaborador, EstadoUsuario, Mercado, Oferta } from './t
 import { distanciaMercadoM } from './util';
 import { c, fonts } from '../theme';
 import { dadosQueryKeys } from './dadosQueryKeys';
+import { enviarJoinhaApi } from './joinhasApi';
 import { DadosAtualizacaoProvider, idsOfertasDoCatalogo } from './DadosAtualizacaoContext';
 
 export interface AcaoToast {
@@ -180,6 +181,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         j[o.id] = true;
         return { ...s, joinhas: j, pontos: s.pontos + cat.pontos.joinha, atividades: [{ id: novoId(), tipo: 'joinha', titulo: `Joinha: ${o.nome}`, detalhe: m?.nomeCurto ?? '', pontos: cat.pontos.joinha, quando: 'agora' }, ...s.atividades] };
       });
+      void enviarJoinhaApi(o.id, !tem); // otimista: o estado local já mudou; a API soma para todos (ou fica para sincronizar depois)
       avisar(tem ? 'Joinha retirado.' : `Valeu! Você confirmou o preço e ganhou +${cat.pontos.joinha} pontos.`);
       return !tem;
     };

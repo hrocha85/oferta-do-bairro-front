@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { usePermissions } from '../config/useFeatureFlag';
 import { perfilCadastroCompleto } from '../data/perfilComplementar';
-import { apiAtiva } from '../data/api';
+import { apiFormulariosAtiva } from '../data/api';
 import {
   enviarSolicitacaoVerificacaoApi,
   novaSolicitacaoLocal,
@@ -38,13 +38,13 @@ export function MercadoVerificacao({ m }: { m: Mercado }) {
     if (!logoPreview || !user) return;
     setEnviando(true);
     try {
-      if (apiAtiva) await enviarSolicitacaoVerificacaoApi(m.id, logoPreview);
+      if (apiFormulariosAtiva) await enviarSolicitacaoVerificacaoApi(m.id, logoPreview);
       const sol = novaSolicitacaoLocal(m.id, user.email, logoPreview);
       set((s) => ({
         ...s,
         solicitacoesVerificacao: [sol, ...(s.solicitacoesVerificacao ?? [])],
       }));
-      avisar(apiAtiva ? 'Solicitação enviada! Status: Em análise.' : 'Solicitação salva neste aparelho (Em análise).');
+      avisar(apiFormulariosAtiva ? 'Solicitação enviada! Status: Em análise.' : 'Solicitação salva neste aparelho (Em análise).');
       setLogoPreview(null);
     } catch (err) {
       avisar(err instanceof Error ? err.message : 'Não foi possível enviar o logo.');

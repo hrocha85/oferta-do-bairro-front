@@ -5,7 +5,7 @@
 import { normalizarPerfilComplementar, perfilComplementarVazio } from './perfilComplementar';
 import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
 import gamificacao from './gamificacaoPadrao.json';
-import { apiAtiva, carregarCatalogoApi } from './api';
+import { apiCatalogoAtiva, carregarCatalogoApi } from './api';
 import { buscarDadosPublicos, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
 import type { ImagemProdutoExterna, ManifestIaImagens, TiposIlustracaoCatalogo } from './imagemOferta';
 
@@ -143,5 +143,5 @@ class CatalogoApi implements CatalogoRepository {
   }
 }
 
-export const catalogoRepo: CatalogoRepository = apiAtiva ? new CatalogoApi() : new CatalogoEstatico();
+export const catalogoRepo: CatalogoRepository = apiCatalogoAtiva ? new CatalogoApi() : new CatalogoEstatico();
 export const estadoRepo: EstadoRepository = new EstadoLocalStorage();

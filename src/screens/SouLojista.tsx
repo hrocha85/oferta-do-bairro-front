@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Tela } from '../components/Layout';
 import { Voltar } from '../components/ui';
-import { apiAtiva } from '../data/api';
+import { apiFormulariosAtiva } from '../data/api';
 import {
   CIDADES_SO_LOJISTA,
   cnpjAtivoNaReceita,
@@ -140,7 +140,7 @@ export default function SouLojista() {
     const pedido = montarPedido();
     setEnviando(true);
     try {
-      if (apiAtiva) {
+      if (apiFormulariosAtiva) {
         await enviarSouLojistaApi(pedido);
         setConfirmado(true);
         return;
@@ -167,7 +167,7 @@ export default function SouLojista() {
             Obrigado pelo interesse em publicar como <b>{nomeLoja.trim()}</b>. Nossa equipe vai analisar os dados e entrar em contato
             pelo WhatsApp ou e-mail informados.
           </Typography>
-          {!apiAtiva && (
+          {!apiFormulariosAtiva && (
             <Typography sx={{ fontSize: 15, color: c.cinza, mt: 2, lineHeight: 1.4 }}>
               Se o app de e-mail não abriu, envie manualmente para {EMAIL_DESTINO_SO_LOJISTA} com o assunto indicado no formulário.
             </Typography>
@@ -295,9 +295,9 @@ export default function SouLojista() {
           {erroEnvio && <Alert severity="error">{erroEnvio}</Alert>}
 
           <Button fullWidth disabled={enviando || consultandoCnpj} onClick={() => void enviar()}>
-            {apiAtiva ? 'Enviar pedido' : 'Enviar por e-mail'}
+            {apiFormulariosAtiva ? 'Enviar pedido' : 'Enviar por e-mail'}
           </Button>
-          {!apiAtiva && (
+          {!apiFormulariosAtiva && (
             <Typography sx={{ fontSize: 13, color: c.cinza, lineHeight: 1.35 }}>
               Sem API ativa, o envio abre seu e-mail para {EMAIL_DESTINO_SO_LOJISTA} com assunto &quot;Sou lojista: [nome da
               loja]&quot; e os dados do formulário (incluindo Receita Federal, quando disponível).

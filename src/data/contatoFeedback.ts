@@ -1,4 +1,4 @@
-import { API_URL, apiAtiva } from './api';
+import { API_URL, apiFormulariosAtiva } from './api';
 import { APP_VERSION, BUILD_ISO, GITHUB_SHA_SHORT } from '../config/appInfo';
 
 export type TipoContato =
@@ -66,7 +66,7 @@ export function corpoEmailContato(p: PayloadContato): string {
 }
 
 export async function enviarContatoApi(p: PayloadContato, signal?: AbortSignal): Promise<void> {
-  if (!apiAtiva) return;
+  if (!apiFormulariosAtiva) return;
   const r = await fetch(`${API_URL}/api/contato`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

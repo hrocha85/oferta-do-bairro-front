@@ -11,6 +11,7 @@ import { logoDaLoja } from '../data/logosRedes';
 import { abrirContato } from '../components/contato';
 import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
+import { useConfirmacoes } from '../data/useConfirmacoes';
 import { useApp } from '../data/store';
 import { LIMITE_TEXTO_REPORTE, reporteValido } from '../data/reporteOferta';
 import type { MotivoReporte } from '../data/types';
@@ -48,7 +49,7 @@ const SRC = {
 export default function Detalhe() {
   const { id = '' } = useParams();
   const app = useApp();
-  const { oferta, ofertas, mercado, e, set, toggleJoinha, registrarReporte, confirmacoes, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
+  const { oferta, ofertas, mercado, e, set, toggleJoinha, registrarReporte, cat, avisar, pontuar, colaborador, seguindoColaborador, toggleSeguirColaborador } = app;
   const { user, requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
@@ -56,6 +57,7 @@ export default function Detalhe() {
   const { celebrarAdicaoLista } = useListaAnimacao();
   const nav = useNavigate();
   const o = oferta(id);
+  const confirmacoesOferta = useConfirmacoes(o?.id, o?.confirmacoes ?? 0);
   const [reportar, setReportar] = useState(false);
   const [motivo, setMotivo] = useState<MotivoReporte>('acabou');
   const [precoVisto, setPrecoVisto] = useState('');
@@ -95,7 +97,7 @@ export default function Detalhe() {
   const pct = refPreco != null ? Math.round((economia / refPreco) * 100) : 0;
   const comentarios = [...e.comentarios.filter((x) => x.ofertaId === o.id), ...cat.comentarios.filter((x) => x.ofertaId === o.id)];
   const fotos = comentarios.filter((x) => x.foto);
-  const n = confirmacoes(o);
+  const n = confirmacoesOferta;
   const outraLoja = outraOferta ? mercado(outraOferta.mercadoId) : undefined;
 
   const seguir = () => {

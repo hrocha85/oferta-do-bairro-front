@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiAtiva } from './api';
+import { apiCatalogoAtiva } from './api';
 
 /**
  * Consulta à API com debounce e cancelamento. Devolve `null` quando a API está desligada,
@@ -10,7 +10,7 @@ export function useApiQuery<T>(chave: string, buscar: (signal: AbortSignal) => P
   const [res, setRes] = useState<{ chave: string; valor: T } | null>(null);
 
   useEffect(() => {
-    if (!apiAtiva) return;
+    if (!apiCatalogoAtiva) return;
     const ctl = new AbortController();
     const t = setTimeout(() => {
       buscar(ctl.signal).then((valor) => setRes({ chave, valor })).catch(() => { /* cancelada ou API fora: usa o filtro local */ });
