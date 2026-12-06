@@ -1,6 +1,7 @@
 import { API_URL, apiFormulariosAtiva } from './api';
 import { APP_VERSION, BUILD_ISO, CONTATO_EMAIL, GITHUB_SHA_SHORT } from '../config/appInfo';
 import { IBGE_PADRAO } from '../config/featureFlags';
+import { headerSessao } from './contaApi';
 
 /** Cidades aceitas no lançamento (Santos e São Vicente). */
 export type CidadeSouLojistaIbge = '3548500' | '3551009';
@@ -198,7 +199,7 @@ export async function enviarSouLojistaApi(p: PedidoSouLojista, signal?: AbortSig
   if (!apiFormulariosAtiva) return;
   const r = await fetch(`${API_URL}/api/sou-lojista`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...headerSessao() },
     body: JSON.stringify({ ...p, cnpj: somenteDigitosCnpj(p.cnpj), dispositivo: infoDispositivo() }),
     signal,
   });

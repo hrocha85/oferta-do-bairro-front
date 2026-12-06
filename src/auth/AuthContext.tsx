@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LoginModal } from '../components/LoginModal';
+import { limparSessao } from '../data/contaApi';
 
 export interface AuthUser {
   nome: string;
@@ -121,6 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setUser(null);
+    limparSessao();
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {

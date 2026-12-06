@@ -19,6 +19,7 @@ import { FeatureFlagsProvider } from './config/useFeatureFlag';
 import { AppProvider } from './data/store';
 import { GeolocalizacaoProvider } from './data/geolocalizacao';
 import { AuthProvider } from './auth/AuthContext';
+import { SincronizacaoConta } from './data/SincronizacaoConta';
 import { ConviteCompartilharProvider } from './components/ConviteCompartilhar';
 import App from './App';
 import { ListaAnimacaoProvider } from './lista/ListaAnimacaoContext';
@@ -37,6 +38,7 @@ createRoot(document.getElementById('root')!).render(
             <ListaAnimacaoProvider>
               <ConviteCompartilharProvider>
                 <AuthProvider>
+                  <SincronizacaoConta />
                   <App />
                 </AuthProvider>
               </ConviteCompartilharProvider>

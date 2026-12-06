@@ -3,6 +3,7 @@
  * Sem `VITE_API_URL` nada aqui faz chamada de rede: o app segue com o joinha só local.
  */
 import { API_URL, apiAtiva } from './api';
+import { headerSessao } from './contaApi';
 import { queryClient } from './queryClient';
 
 const CHAVE_DEVICE = 'odb:deviceId';
@@ -12,7 +13,7 @@ const ATRASO_LOTE_MS = 40;
 export interface JoinhaServidor { total: number; meu: boolean }
 
 /** Dados opcionais para a futura confirmação "perto da loja". */
-export interface GeoJoinha { lat?: number; lng?: number; distanciaM?: number; perto?: boolean }
+export interface GeoJoinha { lat?: number; lng?: number; distanciaM?: number; perto?: boolean; precisaoM?: number; /** com a loja o servidor calcula distância e "perto" */ mercadoId?: string }
 
 type Armazenamento = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -100,7 +101,8 @@ export async function enviarJoinhaApi(ofertaId: string, votar: boolean, geo: Geo
     const url = `${API_URL}/api/ofertas/${encodeURIComponent(ofertaId)}/joinha`;
     const r = await fetch(url, {
       method: votar ? 'POST' : 'DELETE',
-      headers: { 'content-type': 'application/json' },
+      // logado: o servidor liga o joinha à conta (o aparelho continua sendo a chave)
+      headers: { 'content-type': 'application/json', ...headerSessao() },
       body: JSON.stringify({ deviceId: obterDeviceId(), ...(votar ? geo : {}) }),
     });
     if (!r.ok) return null;
