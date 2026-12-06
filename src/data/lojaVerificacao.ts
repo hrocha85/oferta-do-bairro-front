@@ -6,7 +6,7 @@
  * chamar `aplicarVerificacaoAprovada` no servidor e expor `verificada` + `logoUrl` no catálogo
  * (ex.: `public/dados/lojas.json` ou GET `/api/mercados/:id`).
  */
-import { API_URL, apiAtiva } from './api';
+import { API_URL, apiFormulariosAtiva } from './api';
 import type { Mercado, MercadoPatch, SolicitacaoVerificacaoLoja } from './types';
 
 const MAX_BYTES = 2 * 1024 * 1024;
@@ -68,7 +68,7 @@ export async function enviarSolicitacaoVerificacaoApi(
   logoDataUrl: string,
   signal?: AbortSignal,
 ): Promise<void> {
-  if (!apiAtiva) return;
+  if (!apiFormulariosAtiva) return;
   const r = await fetch(`${API_URL}/api/mercados/${encodeURIComponent(mercadoId)}/verificacao`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

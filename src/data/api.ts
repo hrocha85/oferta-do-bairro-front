@@ -7,6 +7,13 @@ import type { Categoria } from './types';
 
 export const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 export const apiAtiva = API_URL !== '';
+/**
+ * O catálogo/busca/mapa só vêm da API com `VITE_API_CATALOGO=1`. Sem isso as ofertas continuam vindo de
+ * `/public/dados` (o `/api/catalogo` ainda só tem dados de demonstração) e a API é usada só para escrita (joinhas).
+ */
+export const apiCatalogoAtiva = apiAtiva && import.meta.env.VITE_API_CATALOGO === '1';
+/** Sou lojista, Fale conosco e verificação de loja só vão pela API com `VITE_API_FORMULARIOS=1` (endpoints ainda não existem no back). */
+export const apiFormulariosAtiva = apiAtiva && import.meta.env.VITE_API_FORMULARIOS === '1';
 
 type Params = Record<string, string | number | boolean | undefined | null>;
 
