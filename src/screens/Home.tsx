@@ -20,16 +20,6 @@ import { useAdicionarOfertaLista } from '../lista/useAdicionarOfertaLista';
 import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
 
-function IconeModoRapido({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="6" y="4" width="12" height="16" rx="2.5" />
-      <path d="M3 8v9a2 2 0 0 0 2 2" />
-      <path d="M21 8v9a2 2 0 0 1-2 2" />
-    </svg>
-  );
-}
-
 const CATS: { id: Categoria; nome: string; arte: ArtName }[] = [
   { id: 'hortifruti', nome: 'Hortifrúti', arte: 'hortifruti' },
   { id: 'acougue', nome: 'Açougue', arte: 'acougue' },
@@ -94,13 +84,6 @@ export default function Home() {
     const p = new URLSearchParams();
     if (abaSeguindo) p.set('aba', 'seguindo');
     setParams(p, { replace: true });
-  };
-
-  const abrirModoRapido = () => {
-    const p = new URLSearchParams(params);
-    if (ordemUsuario) p.set('ordem', ordemUsuario);
-    const qs = p.toString();
-    nav(qs ? `/rapido?${qs}` : '/rapido');
   };
 
   const colaboradoresSeguidos = useMemo(
@@ -193,22 +176,6 @@ export default function Home() {
               '&::-webkit-scrollbar': { display: 'none' },
             }}
           >
-            <Chip
-              icon={<IconeModoRapido size={16} />}
-              label="Modo rápido"
-              clickable
-              onClick={abrirModoRapido}
-              aria-label="Abrir Modo rápido de ofertas"
-              sx={{
-                flex: 'none',
-                color: c.branco,
-                background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`,
-                boxShadow: sh.raised,
-                fontWeight: 800,
-                '& .MuiChip-icon': { color: c.branco },
-                '&:hover': { background: `linear-gradient(180deg, ${c.orange2}, ${c.orange})` },
-              }}
-            />
             {podeOrdenarDistancia && (
               <Chip
                 icon={<Icon name="map" size={15} color={ordemEfetiva === 'distancia' ? '#fff' : c.navy} />}

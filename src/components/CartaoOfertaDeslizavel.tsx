@@ -22,7 +22,7 @@ export interface CartaoOfertaDeslizavelProps {
   onDeslizarDireita: (cardOrigem: HTMLElement | null) => boolean | void;
   /** Chamado ao deslizar para a esquerda (ocultar). */
   onDeslizarEsquerda: () => void;
-  /** Se true, o card voa para fora também ao deslizar para a direita (ex.: Modo rápido). */
+  /** Se true, o card voa para fora também ao deslizar para a direita. */
   sairAoDireita?: boolean;
   /** Mostra fundo colorido atrás do card (bom na grade da Home; em pilha pode ficar desligado). */
   mostrarFundo?: boolean;
