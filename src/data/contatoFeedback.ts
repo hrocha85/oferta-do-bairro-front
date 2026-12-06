@@ -1,5 +1,6 @@
 import { API_URL, apiFormulariosAtiva } from './api';
 import { APP_VERSION, BUILD_ISO, GITHUB_SHA_SHORT } from '../config/appInfo';
+import { headerSessao } from './contaApi';
 
 export type TipoContato =
   | 'duvida'
@@ -69,7 +70,7 @@ export async function enviarContatoApi(p: PayloadContato, signal?: AbortSignal):
   if (!apiFormulariosAtiva) return;
   const r = await fetch(`${API_URL}/api/contato`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...headerSessao() },
     body: JSON.stringify({ ...p, dispositivo: infoDispositivo() }),
     signal,
   });

@@ -10,6 +10,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { entrarComGoogleApi } from '../data/contaApi';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { AuthUser } from '../auth/AuthContext';
@@ -191,6 +192,8 @@ export function LoginModal({
               setGsiErro('Não foi possível ler os dados da sua conta Google. Tente novamente.');
               return;
             }
+            // valida o token no servidor e abre a sessão da conta (lista, salvos etc. passam a sincronizar)
+            if (response.credential) void entrarComGoogleApi(response.credential);
             setAguardandoTelefone({
               nome: userName,
               email: userEmail,

@@ -150,7 +150,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         j[o.id] = true;
         return { ...s, joinhas: j, pontos: s.pontos + cat.pontos.joinha, atividades: [{ id: novoId(), tipo: 'joinha', titulo: `Joinha: ${o.nome}`, detalhe: m?.nomeCurto ?? '', pontos: cat.pontos.joinha, quando: 'agora' }, ...s.atividades] };
       });
-      void enviarJoinhaApi(o.id, !tem); // otimista: o estado local já mudou; a API soma para todos (ou fica para sincronizar depois)
+      void enviarJoinhaApi(o.id, !tem, coords ? { mercadoId: o.mercadoId, lat: coords.lat, lng: coords.lng } : { mercadoId: o.mercadoId }); // otimista: o estado local já mudou; a API soma para todos (ou fica para sincronizar depois)
       setToast(tem ? 'Joinha retirado.' : `Valeu! Você confirmou o preço e ganhou +${cat.pontos.joinha} pontos.`);
       return !tem;
     };

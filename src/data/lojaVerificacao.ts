@@ -8,6 +8,7 @@
  */
 import { API_URL, apiFormulariosAtiva } from './api';
 import type { Mercado, MercadoPatch, SolicitacaoVerificacaoLoja } from './types';
+import { headerSessao, lerSessao } from './contaApi';
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIPOS_OK = ['image/png', 'image/jpeg', 'image/webp'];
@@ -68,10 +69,11 @@ export async function enviarSolicitacaoVerificacaoApi(
   logoDataUrl: string,
   signal?: AbortSignal,
 ): Promise<void> {
-  if (!apiFormulariosAtiva) return;
+  // logado na API, a sincronização da conta já envia a solicitação (com a foto) — evita mandar duas vezes
+  if (!apiFormulariosAtiva || lerSessao()) return;
   const r = await fetch(`${API_URL}/api/mercados/${encodeURIComponent(mercadoId)}/verificacao`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...headerSessao() },
     body: JSON.stringify({ logoUrl: logoDataUrl }),
     signal,
   });
