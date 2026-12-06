@@ -58,13 +58,17 @@ export interface DadosPublicosCarregados {
   manifestIa: ManifestIaImagens;
 }
 
-/** Carrega lojas, ofertas e imagens dos JSON em `public/dados`. */
-export async function buscarDadosPublicos(
+const CONTEXTO_IMAGEM_VAZIO = {
+  imagensProduto: {} as Record<string, ImagemProdutoExterna>,
+  tiposIlustracao: { porChave: {}, tipos: {} } as TiposIlustracaoCatalogo,
+  manifestIa: { version: 1, slugs: [] } as ManifestIaImagens,
+};
+
+/** Imagens OFF + manifesto de IA em `/public` (também usado quando o catálogo vem da API). */
+export async function buscarContextoImagemPublico(
   opts?: OpcoesBuscaDadosPublicos,
-): Promise<DadosPublicosCarregados> {
-  const [lojas, compactas, imagensRaw, tiposRaw, manifestRaw] = await Promise.all([
-    fetchDadosJson<LojaJson[]>(`${BASE}/lojas.json`, opts),
-    fetchDadosJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`, opts),
+): Promise<Pick<DadosPublicosCarregados, 'imagensProduto' | 'tiposIlustracao' | 'manifestIa'>> {
+  const [imagensRaw, tiposRaw, manifestRaw] = await Promise.all([
     fetchDadosJson<ImagensJson>(`${BASE}/imagens.json`, opts).catch(() => ({ imagens: {} })),
     fetchDadosJson<TiposIlustracaoCatalogo>(`${BASE}/tipos-ilustracao.json`, opts).catch(() => ({
       porChave: {},
@@ -75,15 +79,32 @@ export async function buscarDadosPublicos(
       slugs: [],
     })),
   ]);
+  return {
+    imagensProduto: imagensRaw.imagens ?? {},
+    tiposIlustracao: tiposRaw,
+    manifestIa: manifestRaw,
+  };
+}
+
+export function contextoImagemPublicoVazio(): Pick<DadosPublicosCarregados, 'imagensProduto' | 'tiposIlustracao' | 'manifestIa'> {
+  return CONTEXTO_IMAGEM_VAZIO;
+}
+
+/** Carrega lojas, ofertas e imagens dos JSON em `public/dados`. */
+export async function buscarDadosPublicos(
+  opts?: OpcoesBuscaDadosPublicos,
+): Promise<DadosPublicosCarregados> {
+  const [lojas, compactas, ctxImg] = await Promise.all([
+    fetchDadosJson<LojaJson[]>(`${BASE}/lojas.json`, opts),
+    fetchDadosJson<OfertaCompactaJson[]>(`${BASE}/ofertas.json`, opts),
+    buscarContextoImagemPublico(opts),
+  ]);
   const mercados = lojas.map(mapLoja);
   const ofertas = expandirOfertas(compactas);
-  const imagensProduto = imagensRaw.imagens ?? {};
   return {
     mercados,
     ofertas,
-    imagensProduto,
-    tiposIlustracao: tiposRaw,
-    manifestIa: manifestRaw,
+    ...ctxImg,
   };
 }
 

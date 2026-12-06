@@ -1,4 +1,4 @@
-import { Box, Button, CircularProgress, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './repository';
@@ -24,6 +24,7 @@ import { c, fonts } from '../theme';
 import { dadosQueryKeys } from './dadosQueryKeys';
 import { enviarJoinhaApi } from './joinhasApi';
 import { DadosAtualizacaoProvider, idsOfertasDoCatalogo } from './DadosAtualizacaoContext';
+import { EsqueletoCatalogo } from '../components/EsqueletoTelas';
 
 export interface AcaoToast {
   label: string;
@@ -61,15 +62,6 @@ export const useApp = () => { const v = useContext(C); if (!v) throw new Error('
 
 let seq = Date.now();
 const novoId = () => (seq++).toString(36);
-
-function CarregandoCatalogo() {
-  return (
-    <Box sx={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, bgcolor: c.paper }}>
-      <CircularProgress color="primary" aria-label="Carregando ofertas" />
-      <Typography sx={{ fontWeight: 700, color: c.navy }}>Carregando ofertas do bairro…</Typography>
-    </Box>
-  );
-}
 
 function ErroCatalogo({ mensagem, tentando, onTentar }: { mensagem: string; tentando: boolean; onTentar: () => void }) {
   return (
@@ -213,7 +205,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   if (erroCat && !cat) {
     return <ErroCatalogo mensagem={erroCat} tentando={catalogoQ.isFetching} onTentar={recarregarCatalogo} />;
   }
-  if (!value) return <CarregandoCatalogo />;
+  if (!value) return <EsqueletoCatalogo />;
 
   const idsCatalogo = idsOfertasDoCatalogo(value.cat.ofertas);
 

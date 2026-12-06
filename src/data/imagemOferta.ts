@@ -48,43 +48,67 @@ export interface ImagemOfertaResolvida {
   creditoOff?: { label: string; href: string };
 }
 
+export type OpcoesResolverImagemOferta = {
+  /** URLs que falharam no <img onError> — a cadeia segue para a próxima fonte. */
+  srcsInvalidos?: ReadonlySet<string>;
+};
+
+/** URL não vazia e que ainda não falhou no carregamento. */
+export function urlImagemUtilizavel(
+  src: string | null | undefined,
+  srcsInvalidos?: ReadonlySet<string>,
+): src is string {
+  if (typeof src !== 'string') return false;
+  const t = src.trim();
+  if (!t) return false;
+  if (srcsInvalidos?.has(src) || srcsInvalidos?.has(t)) return false;
+  return true;
+}
+
 function srcIlustracaoIa(
   chave: string,
   ctx: ContextoImagemOferta | undefined,
+  srcsInvalidos?: ReadonlySet<string>,
 ): string | null {
   const slug = ctx?.tiposIlustracao?.porChave?.[chave];
   if (!slug) return null;
   const manifest = ctx?.manifestIa;
   if (!manifest?.slugs?.includes(slug)) return null;
-  return manifest.paths?.[slug] ?? `/img/ia/${slug}.webp`;
+  const src = manifest.paths?.[slug] ?? `/img/ia/${slug}.webp`;
+  return urlImagemUtilizavel(src, srcsInvalidos) ? src : null;
 }
 
 export function resolverImagemOferta(
   o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'>,
   imagensCatalogo: Record<string, ImagemProdutoExterna> | null | undefined,
   ctx?: ContextoImagemOferta,
+  opcoes?: OpcoesResolverImagemOferta,
 ): ImagemOfertaResolvida {
+  const invalidos = opcoes?.srcsInvalidos;
+
   const loja = o.imagemLojaUrl ?? (o.fotoUrl && o.foto !== 'comunidade' ? o.fotoUrl : undefined);
-  if (loja) {
-    return { modo: 'loja', src: loja, mostrarSeloIlustrativo: false };
+  if (urlImagemUtilizavel(loja, invalidos)) {
+    return { modo: 'loja', src: loja.trim(), mostrarSeloIlustrativo: false };
   }
 
   const chave = chaveProdutoImagem(o.nome, o.marca);
   const off = imagensCatalogo?.[chave];
-  if (off?.imageUrl) {
+  const offUrl = off?.imageUrl;
+  if (off && urlImagemUtilizavel(offUrl, invalidos)) {
     return {
       modo: 'openfoodfacts',
-      src: off.imageUrl,
+      src: offUrl.trim(),
       mostrarSeloIlustrativo: false,
       creditoOff: { label: 'Foto: Open Food Facts', href: off.produtoUrl },
     };
   }
 
-  if (o.foto === 'comunidade' && o.fotoUrl) {
-    return { modo: 'loja', src: o.fotoUrl, mostrarSeloIlustrativo: false };
+  const fotoComunidade = o.foto === 'comunidade' ? o.fotoUrl : undefined;
+  if (urlImagemUtilizavel(fotoComunidade, invalidos)) {
+    return { modo: 'loja', src: fotoComunidade.trim(), mostrarSeloIlustrativo: false };
   }
 
-  const ia = srcIlustracaoIa(chave, ctx);
+  const ia = srcIlustracaoIa(chave, ctx, invalidos);
   if (ia) {
     return {
       modo: 'ilustracao',
@@ -94,7 +118,7 @@ export function resolverImagemOferta(
   }
 
   const gerada = resolverImagemGerada(o.nome, o.marca);
-  if (gerada) {
+  if (gerada && urlImagemUtilizavel(gerada.src, invalidos)) {
     return {
       modo: 'ilustracao',
       src: gerada.src,
@@ -103,15 +127,7 @@ export function resolverImagemOferta(
   }
 
   const inf = inferirCategoriaIlustracao(o.nome, o.marca);
-  if (inf.confiante && !inf.generico) {
-    return {
-      modo: 'ilustracao',
-      arte: inf.arte,
-      mostrarSeloIlustrativo: true,
-    };
-  }
-
-  if (inf.confiante && inf.generico) {
+  if (inf.confiante) {
     return {
       modo: 'ilustracao',
       arte: inf.arte,

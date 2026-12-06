@@ -1,13 +1,13 @@
-import { Box, ButtonBase, Typography, type BoxProps, type SxProps, type Theme } from '@mui/material';
+import { Box, ButtonBase, Skeleton, Typography, type BoxProps, type SxProps, type Theme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { art, artPhotos, icons, type ArtName, type IconName } from '../art/art';
 import { c, fonts, sh } from '../theme';
 import { arteLojaPorId } from '../data/arteLoja';
 import {
-  resolverImagemOferta,
   type ContextoImagemOferta,
   type ImagemProdutoExterna,
 } from '../data/imagemOferta';
+import { useImagemOferta } from '../data/useImagemOferta';
 import { logoPublicoMercado } from '../data/lojaVerificacao';
 import { logoDaLoja } from '../data/logosRedes';
 import type { Mercado, Oferta } from '../data/types';
@@ -247,7 +247,7 @@ function CreditoOff({
   );
 }
 
-/** Foto da oferta com selo e moldura afundada (relevo interno) */
+/** Foto da oferta com selo, Skeleton enquanto carrega e fallback de IA se a URL falhar. */
 export function FotoOferta({
   o,
   w,
@@ -267,9 +267,10 @@ export function FotoOferta({
   imagensProduto?: Record<string, ImagemProdutoExterna>;
   contextoImagem?: ContextoImagemOferta;
 }) {
-  const img = resolverImagemOferta(o, imagensProduto, contextoImagem);
+  const { img, carregando, onLoad, onError, refImagem } = useImagemOferta(o, imagensProduto, contextoImagem);
   const seloTam = grande ? 'grande' : 'compacto';
   const artSize = artW ?? (typeof h === 'number' ? h * 0.72 : 62);
+  const fotoComunidade = o.foto === 'comunidade' && img.modo === 'loja' && !!o.fotoUrl && img.src === o.fotoUrl;
 
   return (
     <Box sx={{
@@ -286,13 +287,41 @@ export function FotoOferta({
       overflow: 'hidden',
     }}>
       {img.src ? (
-        <Box
-          component="img"
-          src={img.src}
-          alt={img.modo === 'openfoodfacts' ? `Embalagem: ${o.nome}` : o.foto === 'comunidade' ? `Foto enviada: ${o.nome}` : o.nome}
-          loading="lazy"
-          sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', bgcolor: '#fff' }}
-        />
+        <>
+          {carregando && (
+            <Skeleton
+              variant="rounded"
+              animation="wave"
+              width="100%"
+              height="100%"
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                bgcolor: 'rgba(232,226,210,.9)',
+                zIndex: 1,
+                borderRadius: 'inherit',
+              }}
+            />
+          )}
+          <Box
+            component="img"
+            ref={refImagem}
+            src={img.src}
+            alt={img.modo === 'openfoodfacts' ? `Embalagem: ${o.nome}` : fotoComunidade ? `Foto enviada: ${o.nome}` : o.nome}
+            loading="lazy"
+            onLoad={onLoad}
+            onError={onError}
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+              bgcolor: '#fff',
+              opacity: carregando ? 0 : 1,
+              transition: 'opacity .25s ease',
+            }}
+          />
+        </>
       ) : (
         <Art
           name={img.arte ?? 'produto'}
@@ -302,15 +331,18 @@ export function FotoOferta({
           forcarSvg
         />
       )}
-      {img.creditoOff && <CreditoOff credito={img.creditoOff} grande={grande} />}
-      {o.foto === 'comunidade' && img.modo === 'loja' && o.fotoUrl ? (
+      {img.creditoOff && !carregando && <CreditoOff credito={img.creditoOff} grande={grande} />}
+      {fotoComunidade && !carregando ? (
         <Selo tipo="comunidade" grande={grande} tamanho={seloTam} />
-      ) : img.mostrarSeloIlustrativo ? (
+      ) : img.mostrarSeloIlustrativo && !carregando ? (
         <Selo tipo="ia" grande={grande} tamanho={seloTam} />
       ) : null}
     </Box>
   );
 }
+
+/** Alias do componente compartilhado de foto da oferta (selo, fallback de IA e Skeleton). */
+export const ImagemOferta = FotoOferta;
 
 /** Preço no estilo etiqueta de gôndola (R$ + reais grande + ,centavos sobrescrito) */
 export function PrecoTag({ valor, xl = false }: { valor: number; xl?: boolean }) {
