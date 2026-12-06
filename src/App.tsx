@@ -13,7 +13,6 @@ import Privacidade from './screens/Privacidade';
 import FaleConosco from './screens/FaleConosco';
 import SouLojista from './screens/SouLojista';
 import Sobre from './screens/Sobre';
-import ModoRapido from './screens/ModoRapido';
 
 export default function App() {
   return (
@@ -32,7 +31,7 @@ export default function App() {
       <Route path="/fale-conosco" element={<FaleConosco />} />
       <Route path="/sou-lojista" element={<SouLojista />} />
       <Route path="/sobre" element={<Sobre />} />
-      <Route path="/rapido" element={<ModoRapido />} />
+      <Route path="/rapido" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
