@@ -100,6 +100,10 @@ export function vincularPullToRefresh(el: HTMLElement, opcoes: OpcoesPullToRefre
       onOffset(0);
       return;
     }
+    if (puxada === 0 && dx > LIMIAR_CAPTURA_PX && dx > dy) {
+      reset();
+      return;
+    }
     // preventDefault desde o primeiro pixel para baixo: no iOS, esperar
     // alguns pixels deixa o Safari assumir o gesto e ignorar o preventDefault.
     if (dy >= dx && ev.cancelable) ev.preventDefault();
