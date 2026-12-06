@@ -6,6 +6,7 @@ import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
 import { CartaoOfertaDeslizavel } from '../components/CartaoOfertaDeslizavel';
+import { FolhaTodasLojas } from '../components/FolhaTodasLojas';
 import { Tela } from '../components/Layout';
 import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Logo, LogoLoja, Pill } from '../components/ui';
@@ -16,6 +17,7 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { listarCampanhas } from '../data/campanhaOferta';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
+import { chipsLojasVisiveis } from '../data/lojasHome';
 import { useOfertasFiltradas, type OrdemOfertas } from '../data/useOfertasFiltradas';
 import { dadosQueryKeys } from '../data/dadosQueryKeys';
 import { buscarMetaDados, rotuloAtualizadoEm } from '../data/metaDados';
@@ -89,18 +91,29 @@ export default function Home() {
 
   const campanhas = useMemo(() => listarCampanhas(ofertas), [ofertas]);
 
+  const [folhaLojasAberta, setFolhaLojasAberta] = useState(false);
+
   const toggleLoja = (id: string) => {
     const p = new URLSearchParams(params);
     if (lojaSelecionada === id) p.delete('loja'); else p.set('loja', id);
     setParams(p, { replace: true });
   };
 
-  const lojasMaisProximas = useMemo(
-    () =>
-      [...cat.mercados]
-        .sort((a, b) => distanciaEfetiva(a) - distanciaEfetiva(b) || a.nomeCurto.localeCompare(b.nomeCurto, 'pt-BR'))
-        .slice(0, 5),
-    [cat.mercados, distanciaEfetiva],
+  const selecionarLoja = (id: string) => {
+    const p = new URLSearchParams(params);
+    p.set('loja', id);
+    setParams(p, { replace: true });
+  };
+
+  const limparLoja = () => {
+    const p = new URLSearchParams(params);
+    p.delete('loja');
+    setParams(p, { replace: true });
+  };
+
+  const lojasNaFileira = useMemo(
+    () => chipsLojasVisiveis(cat.mercados, lojaSelecionada, distanciaEfetiva),
+    [cat.mercados, lojaSelecionada, distanciaEfetiva],
   );
 
   const limparFiltros = () => {
@@ -378,57 +391,105 @@ export default function Home() {
           </Box>
         )}
 
-        {/* Fileira horizontal com as 5 lojas mais próximas */}
-        {lojasMaisProximas.length > 0 && (
-          <Box
-            role="group"
-            aria-label="Lojas mais próximas"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              mb: '10px',
-              overflowX: 'auto',
-              py: '4px',
-              px: '2px',
-              scrollbarWidth: 'none',
-              '&::-webkit-scrollbar': { display: 'none' },
-            }}
-          >
-            {lojasMaisProximas.map((m) => {
-              const ativo = lojaSelecionada === m.id;
-              return (
-                <ButtonBase
-                  key={m.id}
-                  onClick={() => toggleLoja(m.id)}
-                  aria-pressed={ativo}
-                  sx={{
-                    flex: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '7px',
-                    minHeight: 40,
-                    px: '10px',
-                    borderRadius: '99px',
-                    fontFamily: 'inherit',
-                    fontWeight: 800,
-                    fontSize: 13.5,
-                    whiteSpace: 'nowrap',
-                    color: ativo ? c.branco : c.navy,
-                    background: ativo
-                      ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})`
-                      : `linear-gradient(180deg, ${c.branco}, ${c.paper2})`,
-                    border: `2px solid ${ativo ? c.navy : c.borda}`,
-                    boxShadow: ativo ? sh.pressed : sh.raised,
-                    transition: 'transform .08s, box-shadow .08s',
-                    '&:active': { transform: 'translateY(2px)', boxShadow: sh.pressed },
-                  }}
-                >
-                  <LogoLoja m={m} size={22} />
-                  <span>{m.nomeCurto}</span>
-                </ButtonBase>
-              );
-            })}
+        {/* Fileira de lojas + atalho sempre visível para ver todas */}
+        {lojasNaFileira.length > 0 && (
+          <Box sx={{ mb: '10px' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', mb: '4px' }}>
+              <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 13.5, color: c.navy }}>
+                Lojas perto de você
+              </Typography>
+              <ButtonBase
+                onClick={() => setFolhaLojasAberta(true)}
+                sx={{
+                  flex: 'none',
+                  minHeight: 44,
+                  px: '8px',
+                  borderRadius: '10px',
+                  fontFamily: 'inherit',
+                  fontWeight: 800,
+                  fontSize: 13.5,
+                  color: c.navy,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Ver todas
+              </ButtonBase>
+            </Box>
+            <Box
+              role="group"
+              aria-label="Lojas mais próximas"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                overflowX: 'auto',
+                py: '4px',
+                px: '2px',
+                scrollbarWidth: 'none',
+                '&::-webkit-scrollbar': { display: 'none' },
+              }}
+            >
+              {lojasNaFileira.map((m) => {
+                const ativo = lojaSelecionada === m.id;
+                return (
+                  <ButtonBase
+                    key={m.id}
+                    onClick={() => toggleLoja(m.id)}
+                    aria-pressed={ativo}
+                    sx={{
+                      flex: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      minHeight: 40,
+                      px: '10px',
+                      borderRadius: '99px',
+                      fontFamily: 'inherit',
+                      fontWeight: 800,
+                      fontSize: 13.5,
+                      whiteSpace: 'nowrap',
+                      color: ativo ? c.branco : c.navy,
+                      background: ativo
+                        ? `linear-gradient(180deg, ${c.navy3}, ${c.navy2})`
+                        : `linear-gradient(180deg, ${c.branco}, ${c.paper2})`,
+                      border: `2px solid ${ativo ? c.navy : c.borda}`,
+                      boxShadow: ativo ? sh.pressed : sh.raised,
+                      transition: 'transform .08s, box-shadow .08s',
+                      '&:active': { transform: 'translateY(2px)', boxShadow: sh.pressed },
+                    }}
+                  >
+                    <LogoLoja m={m} size={22} />
+                    <span>{m.nomeCurto}</span>
+                  </ButtonBase>
+                );
+              })}
+              <ButtonBase
+                onClick={() => setFolhaLojasAberta(true)}
+                aria-label="Ver todas as lojas"
+                sx={{
+                  flex: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  minHeight: 40,
+                  px: '12px',
+                  borderRadius: '99px',
+                  fontFamily: 'inherit',
+                  fontWeight: 800,
+                  fontSize: 13.5,
+                  whiteSpace: 'nowrap',
+                  color: c.navy,
+                  background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`,
+                  border: `2px dashed ${c.navy}`,
+                  boxShadow: sh.raised,
+                  transition: 'transform .08s, box-shadow .08s',
+                  '&:active': { transform: 'translateY(2px)', boxShadow: sh.pressed },
+                }}
+              >
+                <Icon name="list" size={18} color={c.navy} />
+                <span>Ver todas as lojas</span>
+              </ButtonBase>
+            </Box>
           </Box>
         )}
 
@@ -645,6 +706,16 @@ export default function Home() {
         )}
       </Box>
       </PullToRefreshAtivo>
+      <FolhaTodasLojas
+        aberto={folhaLojasAberta}
+        onFechar={() => setFolhaLojasAberta(false)}
+        mercados={cat.mercados}
+        ofertas={ofertas}
+        dist={distanciaEfetiva}
+        lojaSelecionada={lojaSelecionada}
+        onSelecionar={selecionarLoja}
+        onLimpar={limparLoja}
+      />
     </Tela>
   );
 }
