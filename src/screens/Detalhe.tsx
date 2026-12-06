@@ -17,7 +17,7 @@ import { LIMITE_TEXTO_REPORTE, reporteValido } from '../data/reporteOferta';
 import type { MotivoReporte } from '../data/types';
 import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { BotaoDetalheLista } from '../components/BotaoDetalheLista';
-import { SeloValidadeOferta } from '../components/SeloValidadeOferta';
+import { SelosOferta } from '../components/SelosOferta';
 import { precoAnterior, rotuloFonte } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -238,7 +238,7 @@ export default function Detalhe() {
                   >
                     {o.nome}
                   </Typography>
-                  <SeloValidadeOferta o={o} mercado={m} />
+                  <SelosOferta o={o} mercado={m} />
                   <Box sx={{ display: 'flex', gap: '6px', mt: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                     {pct > 0 && (
                       <Box

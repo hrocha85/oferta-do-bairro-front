@@ -107,6 +107,34 @@ describe('normalizarValidadeOferta (hortifruti)', () => {
     expect(o.validadeFim).toBe(amanha);
     expect(o.validadeEnquantoEstoque).toBe(true);
   });
+
+  it('propaga campanha e, se faltar, extrai o título publicado na fonte', () => {
+    const comCampo: OfertaCompactaJson = {
+      id: 'a1',
+      mercadoIds: ['atacadao-santos'],
+      nome: 'Arroz 5 kg',
+      preco: 18.99,
+      mediaBairro: 20,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      campanha: 'Boa do Dia',
+      fonteUrl: 'https://www.atacadao.com.br/folheto/x (encarte "Ofertããão Atacadão")',
+    };
+    const daFonte: OfertaCompactaJson = {
+      id: 'a2',
+      mercadoIds: ['atacadao-santos'],
+      nome: 'Feijão 1 kg',
+      preco: 6.99,
+      mediaBairro: 7,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      fonteUrl: 'https://www.atacadao.com.br/folheto/x (encarte "Ofertããão Atacadão")',
+    };
+    const [o1] = expandirOfertas([comCampo]);
+    const [o2] = expandirOfertas([daFonte]);
+    expect(o1.campanha).toBe('Boa do Dia');
+    expect(o2.campanha).toBe('Ofertããão Atacadão');
+  });
 });
 
 describe('rotuloColetadoEm e expandirOfertas', () => {

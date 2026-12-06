@@ -14,7 +14,7 @@ import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
 import { BotaoListaOferta } from './BotaoListaOferta';
-import { SeloValidadeOferta } from './SeloValidadeOferta';
+import { SelosOferta } from './SelosOferta';
 import { Art, FotoOferta, Icon, LogoLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -44,7 +44,7 @@ export function CartaoOferta({
 
   return (
     <Box className="skeuo-ticket" data-lista-card-origem="" sx={{ minWidth: 0, maxWidth: '100%' }}>
-      <Box className="skeuo-ticket-body" sx={{ '--ny': '114px', minWidth: 0, maxWidth: '100%' }}>
+      <Box className="skeuo-ticket-body" sx={{ '--ny': o.campanha ? '136px' : '114px', minWidth: 0, maxWidth: '100%' }}>
         {/* Parte amarela: etiqueta de preço (overlay ButtonBase evita <button> aninhado com BotaoListaOferta) */}
         <Box
           className="skeuo-tag"
@@ -54,7 +54,7 @@ export function CartaoOferta({
             maxWidth: '100%',
             minWidth: 0,
             boxSizing: 'border-box',
-            height: 114,
+            height: o.campanha ? 136 : 114,
             px: '12px',
             pt: '12px',
             pb: '10px',
@@ -105,7 +105,7 @@ export function CartaoOferta({
             >
               {o.nome}
             </Typography>
-            <SeloValidadeOferta o={o} mercado={m} compacto />
+            <SelosOferta o={o} mercado={m} compacto />
             {naLista && (
               <Box
                 component="span"

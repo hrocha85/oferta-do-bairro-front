@@ -14,6 +14,7 @@ import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
+import { listarCampanhas } from '../data/campanhaOferta';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { chipsLojasVisiveis } from '../data/lojasHome';
@@ -44,6 +45,7 @@ export default function Home() {
   const [q, setQ] = useState(params.get('q') ?? '');
   const categoria = params.get('cat') as Categoria | null;
   const lojaSelecionada = params.get('loja');
+  const campanha = params.get('campanha');
   const abaSeguindo = flags.seguirColaboradores && params.get('aba') === 'seguindo';
   const hojeDdMm = isoParaDdMm(hojeIsoSP());
   const metaQ = useQuery({
@@ -64,6 +66,7 @@ export default function Home() {
     q,
     categoria,
     lojaSelecionada,
+    campanha,
     abaSeguindo,
     ordemUsuario,
   });
@@ -79,6 +82,14 @@ export default function Home() {
     if (categoria === id) p.delete('cat'); else p.set('cat', id);
     setParams(p, { replace: true });
   };
+
+  const setCampanha = (nome: string) => {
+    const p = new URLSearchParams(params);
+    if (campanha === nome) p.delete('campanha'); else p.set('campanha', nome);
+    setParams(p, { replace: true });
+  };
+
+  const campanhas = useMemo(() => listarCampanhas(ofertas), [ofertas]);
 
   const [folhaLojasAberta, setFolhaLojasAberta] = useState(false);
 
@@ -117,12 +128,12 @@ export default function Home() {
     [colaboradores, seguidosIds],
   );
 
-  const buscando = !!q.trim() || !!categoria || !!lojaSelecionada;
+  const buscando = !!q.trim() || !!categoria || !!lojaSelecionada || !!campanha;
   const PAGE = 48;
   const [limite, setLimite] = useState(PAGE);
   useEffect(() => {
     setLimite(PAGE);
-  }, [q, categoria, lojaSelecionada, ordemEfetiva, abaSeguindo]);
+  }, [q, categoria, lojaSelecionada, campanha, ordemEfetiva, abaSeguindo]);
   const listaPagina = useMemo(() => lista.slice(0, limite), [lista, limite]);
 
   return (
@@ -249,6 +260,33 @@ export default function Home() {
                   onClick={() => setCat(k.id)}
                   aria-pressed={on}
                   sx={{ flex: 'none' }}
+                />
+              );
+            })}
+            {campanhas.map((nome) => {
+              const on = campanha === nome;
+              return (
+                <Chip
+                  key={nome}
+                  label={nome}
+                  clickable
+                  onClick={() => setCampanha(nome)}
+                  aria-pressed={on}
+                  sx={{
+                    flex: 'none',
+                    maxWidth: 220,
+                    ...(on
+                      ? {
+                          bgcolor: `${c.orange} !important`,
+                          color: '#fff !important',
+                          borderColor: c.orange3,
+                        }
+                      : {
+                          bgcolor: '#fff6e8',
+                          borderColor: '#f0b56a',
+                          color: c.orange3,
+                        }),
+                  }}
                 />
               );
             })}

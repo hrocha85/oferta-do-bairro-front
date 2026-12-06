@@ -81,6 +81,8 @@ export interface Oferta {
   unidade?: string;
   fonte: Fonte;
   fonteUrl?: string;
+  /** Nome da promoção publicado pela loja. Preço de clube é campo separado. */
+  campanha?: string;
   validade?: string;     // "30/11"
   validadeInicio?: string; // YYYY-MM-DD
   validadeFim?: string;    // YYYY-MM-DD
