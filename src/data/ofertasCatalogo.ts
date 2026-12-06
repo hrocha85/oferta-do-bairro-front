@@ -1,3 +1,4 @@
+import { campanhaDaFonte } from './campanhaOferta';
 import { inferirCategoriaIlustracao } from './categoriaIlustracao';
 import { isLojaHortifruti } from './lojaHortifruti';
 import { formatarHoraSP, hojeIsoSP, isoInstantParaDiaSP, isoParaDdMm } from './tempoSP';
@@ -28,6 +29,8 @@ export interface OfertaCompactaJson {
   foto?: TipoFoto | string;
   fonte: Fonte | string;
   fonteUrl?: string;
+  /** Nome da promoção publicado pela loja. Preço de clube é campo separado. */
+  campanha?: string | null;
   validade?: string;
   validadeInicio?: string;
   validadeFim?: string;
@@ -168,6 +171,7 @@ export function expandirOfertas(
         imagemLojaUrl: imagemLoja,
         fonte,
         fonteUrl: row.fonteUrl,
+        campanha: campanhaDaFonte(row),
         validade: row.validade,
         validadeInicio: row.validadeInicio,
         validadeFim: row.validadeFim,

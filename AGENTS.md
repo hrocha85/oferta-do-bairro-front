@@ -47,4 +47,4 @@ Vite + React 19 + TypeScript, MUI/Emotion, react-router-dom, PWA (vite-plugin-pw
 - API futura: `loadFeatureFlags()` lê `VITE_FLAGS_URL`; sem URL ou com erro usa `STATIC_FLAGS`.
 
 ## Rotinas de IA
-Coleta de preços: `docs/ia/coleta-precos.md`. Moderação: `docs/ia/moderacao.md`.
+Coleta de preços: `docs/ia/coleta-precos.md`. Em cada oferta, `campanha` é o nome publicado pela loja (encarte, reel, banner), exatamente como escrito; vazio se a fonte não trouxer nome. Preço de clube é campo separado. Moderação: `docs/ia/moderacao.md`.
