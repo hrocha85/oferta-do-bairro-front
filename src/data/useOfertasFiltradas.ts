@@ -1,0 +1,121 @@
+import { useMemo } from 'react';
+import { useAuth } from '../auth/AuthContext';
+import { useFeatureFlags } from '../config/useFeatureFlag';
+import { agruparOfertasParaLista, type UnidadeOfertaAgrupada } from './agruparOfertas';
+import { idsOfertasApi } from './api';
+import { contextoImagemDoCatalogo } from './contextoImagemCatalogo';
+import { filtrarOfertasVisiveis } from './deslizarOferta';
+import { useGeolocalizacao } from './geolocalizacao';
+import { useApp } from './store';
+import { ordenarOfertasPorTierImagem } from './tierImagemOferta';
+import type { Categoria, Oferta } from './types';
+import { useApiQuery } from './useApiQuery';
+import { useRotuloBairroCabecalho } from './useRotuloBairroCabecalho';
+import { buscaOfertas } from './util';
+
+export type OrdemOfertas = 'preco' | 'recentes' | 'distancia';
+
+export interface FiltrosOfertas {
+  q: string;
+  categoria: Categoria | null;
+  lojaSelecionada: string | null;
+  abaSeguindo: boolean;
+  ordemUsuario: OrdemOfertas | null;
+}
+
+export interface ResultadoOfertasFiltradas {
+  filtradas: Oferta[];
+  lista: { oferta: Oferta; outrasUnidades: UnidadeOfertaAgrupada[] }[];
+  ordemEfetiva: OrdemOfertas;
+  podeOrdenarDistancia: boolean;
+  seguidosIds: string[];
+}
+
+export function useOfertasFiltradas({
+  q,
+  categoria,
+  lojaSelecionada,
+  abaSeguindo,
+  ordemUsuario,
+}: FiltrosOfertas): ResultadoOfertasFiltradas {
+  const { ofertas, cat, e, mercado } = useApp();
+  const { isAuthenticated } = useAuth();
+  const flags = useFeatureFlags();
+  const { temLocalizacao, distanciaEfetiva } = useGeolocalizacao();
+  const { temBairro: temBairroCabecalho } = useRotuloBairroCabecalho();
+
+  const temBairro = temBairroCabecalho || !!e.bairro.trim();
+  const podeOrdenarDistancia = temLocalizacao || temBairro;
+  const ordemPadrao: 'distancia' | 'preco' = podeOrdenarDistancia ? 'distancia' : 'preco';
+  const ordemEfetiva: OrdemOfertas =
+    ordemUsuario === null
+      ? ordemPadrao
+      : !podeOrdenarDistancia && ordemUsuario === 'distancia'
+        ? 'preco'
+        : ordemUsuario;
+
+  const idsApi = useApiQuery(`${q.trim()}|${categoria ?? ''}`, (s) => idsOfertasApi({ q, categoria }, s));
+  const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
+  const seguidosIds = useMemo(() => e.colaboradoresSeguidos ?? [], [e.colaboradoresSeguidos]);
+  const ofertasOcultas = useMemo(() => e.ofertasOcultas ?? [], [e.ofertasOcultas]);
+
+  const filtradas = useMemo(() => {
+    const visiveis = filtrarOfertasVisiveis(ofertas, ofertasOcultas);
+    let l = buscaOfertas(visiveis, cat.mercados, q);
+    if (categoria) l = l.filter((o) => o.categoria === categoria);
+    if (idsApi) {
+      const minhas = new Set(e.contribuicoes.map((o) => o.id));
+      const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
+      l = visiveis.filter((o) => idsApi.has(o.id) || locais.has(o.id));
+    }
+    if (lojaSelecionada) {
+      l = l.filter((o) => o.mercadoId === lojaSelecionada);
+    }
+    const dist = (id: string) => distanciaEfetiva(mercado(id));
+    const comparadorPrimario = (a: Oferta, b: Oferta) => {
+      if (ordemEfetiva === 'recentes') return 0;
+      if (ordemEfetiva === 'distancia') {
+        return dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes;
+      }
+      return a.preco - b.preco || b.confirmacoes - a.confirmacoes;
+    };
+    const ordenarLista = (listaBase: Oferta[]) =>
+      ordenarOfertasPorTierImagem(listaBase, comparadorPrimario, cat.imagensProduto, ctxImagem);
+
+    if (flags.seguirColaboradores && abaSeguindo) {
+      if (!isAuthenticated) return [];
+      const setSeguidos = new Set(seguidosIds);
+      return ordenarLista(
+        l.filter((o) => !o.anonima && !o.emRevisao && !!o.autorId && setSeguidos.has(o.autorId)),
+      );
+    }
+    return ordenarLista(l);
+  }, [
+    ofertas,
+    ofertasOcultas,
+    cat.mercados,
+    cat.imagensProduto,
+    ctxImagem,
+    q,
+    categoria,
+    lojaSelecionada,
+    mercado,
+    idsApi,
+    e.contribuicoes,
+    ordemEfetiva,
+    distanciaEfetiva,
+    flags.seguirColaboradores,
+    abaSeguindo,
+    isAuthenticated,
+    seguidosIds,
+  ]);
+
+  const lista = useMemo(() => {
+    if (flags.seguirColaboradores && abaSeguindo) {
+      return filtradas.map((oferta) => ({ oferta, outrasUnidades: [] as UnidadeOfertaAgrupada[] }));
+    }
+    return agruparOfertasParaLista(filtradas, mercado, distanciaEfetiva);
+  }, [filtradas, flags.seguirColaboradores, abaSeguindo, mercado, distanciaEfetiva]);
+
+  return { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds };
+}
