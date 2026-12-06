@@ -21,6 +21,10 @@ function dedupeKey(o) {
     o.fonte,
     o.fonteUrl ?? null,
     ids,
+    o.precoClube ?? null,
+    o.exigeClube ?? null,
+    o.cashbackClube ?? null,
+    !!o.lojaOnline,
   ]);
 }
 

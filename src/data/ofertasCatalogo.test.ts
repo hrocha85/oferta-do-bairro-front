@@ -9,6 +9,8 @@ import {
   rotuloValidade,
   type OfertaCompactaJson,
 } from './ofertasCatalogo';
+import { ofertaDeClube, rotuloSeloClube, TEXTO_ATIVACAO_CLUBE_DARE } from './clubeDare';
+import { ofertaLojaOnline, ROTULO_PRECO_LOJA_ONLINE, TEXTO_PRECO_LOJA_ONLINE } from './lojaOnline';
 import type { Oferta } from './types';
 import { hojeIsoSP, isoParaDdMm } from './tempoSP';
 
@@ -159,5 +161,76 @@ describe('rotuloColetadoEm e expandirOfertas', () => {
     expect(o.coletadoEm).toBe(`${hoje}T06:58:00-03:00`);
     expect(o.validadeFim).toBe(hoje);
     expect(o.validadeEnquantoEstoque).toBe(true);
+  });
+});
+
+describe('Clube Daré', () => {
+  it('propaga precoClube, exigeClube e o preço regular (precoDe) ao expandir', () => {
+    const row: OfertaCompactaJson = {
+      id: 'vinho-pata-negra',
+      mercadoIds: ['varandas-campo-grande', 'varandas-saboo'],
+      nome: 'Vinho espanhol Pata Negra 750 ml',
+      preco: 44.9,
+      precoDe: 54.9,
+      precoClube: 44.9,
+      exigeClube: 'Clube Daré',
+      mediaBairro: 54.9,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      validadeInicio: '2026-11-24',
+      validadeFim: '2026-12-31',
+    };
+    const lojas = [
+      { id: 'varandas-campo-grande', rede: 'Varandas', nome: 'Varandas Campo Grande', nomeCurto: 'Varandas' },
+      { id: 'varandas-saboo', rede: 'Varandas', nome: 'Varandas Saboó', nomeCurto: 'Varandas' },
+    ];
+    const ofertas = expandirOfertas([row], lojas);
+    expect(ofertas).toHaveLength(2);
+    expect(ofertas[0].preco).toBe(44.9);
+    expect(ofertas[0].precoDe).toBe(54.9);
+    expect(ofertas[0].precoClube).toBe(44.9);
+    expect(ofertas[0].exigeClube).toBe('Clube Daré');
+    expect(ofertaDeClube(ofertas[0])).toBe(true);
+    expect(rotuloSeloClube(ofertas[0])).toBe('Preço Clube Daré');
+    expect(TEXTO_ATIVACAO_CLUBE_DARE).toMatch(/CPF/);
+    expect(TEXTO_ATIVACAO_CLUBE_DARE).toMatch(/Meus Descontos/);
+  });
+
+  it('usa o selo de cashback quando só há cashback do clube', () => {
+    expect(rotuloSeloClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe('Cashback Clube Daré');
+    expect(ofertaDeClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe(true);
+    expect(ofertaDeClube({})).toBe(false);
+  });
+});
+
+describe('Preço da loja online', () => {
+  it('propaga lojaOnline ao expandir e não mistura com o selo Clube Daré', () => {
+    const row: OfertaCompactaJson = {
+      id: 'varandas-online-cafe',
+      mercadoIds: ['varandas-campo-grande'],
+      nome: 'Café 500 g',
+      preco: 12.9,
+      precoDe: 15.9,
+      lojaOnline: true,
+      mediaBairro: 12.9,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      validadeInicio: '2026-11-30',
+      validadeFim: '2026-12-10',
+    };
+    const lojas = [{ id: 'varandas-campo-grande', rede: 'Varandas', nome: 'Varandas Campo Grande', nomeCurto: 'Varandas' }];
+    const [o] = expandirOfertas([row], lojas);
+    expect(o.lojaOnline).toBe(true);
+    expect(ofertaLojaOnline(o)).toBe(true);
+    expect(ofertaDeClube(o)).toBe(false);
+    expect(ROTULO_PRECO_LOJA_ONLINE).toBe('Preço da loja online');
+    expect(TEXTO_PRECO_LOJA_ONLINE).toMatch(/só para compras no site/i);
+  });
+
+  it('não mostra o selo de loja online em oferta do Clube Daré, mesmo se lojaOnline vier no pacote', () => {
+    expect(ofertaLojaOnline({ lojaOnline: true, exigeClube: 'Clube Daré', precoClube: 44.9 })).toBe(false);
+    expect(ofertaDeClube({ lojaOnline: true, exigeClube: 'Clube Daré', precoClube: 44.9 })).toBe(true);
+    expect(ofertaLojaOnline({ lojaOnline: true })).toBe(true);
+    expect(ofertaLojaOnline({})).toBe(false);
   });
 });

@@ -34,6 +34,10 @@ export interface OfertaCompactaJson {
   validade?: string;
   validadeInicio?: string;
   validadeFim?: string;
+  precoClube?: number | null;
+  exigeClube?: string;
+  cashbackClube?: number | null;
+  lojaOnline?: boolean;
   confirmacoes?: number;
   unidade?: string;
   marca?: string;
@@ -173,6 +177,10 @@ export function expandirOfertas(
         validadeInicio: row.validadeInicio,
         validadeFim: row.validadeFim,
         coletadoEm: row.coletadoEm,
+        precoClube: row.precoClube ?? undefined,
+        exigeClube: row.exigeClube,
+        cashbackClube: row.cashbackClube ?? undefined,
+        lojaOnline: row.lojaOnline || undefined,
         confirmacoes: row.confirmacoes ?? 0,
       };
       out.push(normalizarValidadeOferta(oferta, porId.get(mercadoId) ?? { id: mercadoId }));

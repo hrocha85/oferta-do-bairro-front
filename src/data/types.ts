@@ -90,6 +90,14 @@ export interface Oferta {
   coletadoEm?: string;
   /** Loja hortifruti: preço do dia / enquanto durarem os estoques. */
   validadeEnquantoEstoque?: boolean;
+  /** Preço válido só para quem é do clube de fidelidade da loja. */
+  precoClube?: number;
+  /** Nome do clube exigido (ex.: "Clube Daré"). */
+  exigeClube?: string;
+  /** Cashback em reais oferecido pelo clube, quando não há preço de gôndola exclusivo. */
+  cashbackClube?: number;
+  /** Preço da loja virtual, válido só para compra no site. */
+  lojaOnline?: boolean;
   confirmacoes: number;
   destaque?: boolean;
   criadaPeloUsuario?: boolean;

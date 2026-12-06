@@ -125,13 +125,10 @@ export function CartaoOferta({
                 Na lista
               </Box>
             )}
-            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'nowrap', minWidth: 0 }}>
               <PrecoTag valor={o.preco} />
-              <Box sx={{ position: 'relative', zIndex: 2 }}>
-                <BotaoListaOferta o={o} />
-              </Box>
               {temDesconto && (
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px' }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', pb: '4px', flex: '0 1 auto', minWidth: 0 }}>
                   <Box
                     component="s"
                     sx={{
@@ -167,6 +164,9 @@ export function CartaoOferta({
                   )}
                 </Box>
               )}
+              <Box sx={{ position: 'relative', zIndex: 2 }}>
+                <BotaoListaOferta o={o} />
+              </Box>
             </Box>
           </Box>
         </Box>
