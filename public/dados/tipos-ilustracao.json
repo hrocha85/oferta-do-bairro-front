@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "atualizadoEm": "2026-12-05T22:07:48.326Z",
+  "atualizadoEm": "2026-12-06T00:31:14.488Z",
   "porChave": {
     "giovanna-baby::desodorante-roll-on-giovanna-baby-varias-fragrancias-promocional-pack-2x50ml": "desodorante-roll-on",
     "huggies::fralda-descartavel-huggies-maxima-protecao-varios-tamanhos-pacote": "fralda-infantil-pacote",
@@ -15,6 +15,7 @@
     "ovos-caipiras-bandeja-com-20-unidades": "ovo-cartela",
     "amstel::cerveja-lager-amstel-lata-269-ml": "cerveja-lata",
     "dori::confeito-disqueti-dori-1-01-kg": "confeito-pacote",
+    "sadia::linguica-toscana-sadia-kg": "linguica-toscana",
     "ox::kit-shampoo-375-ml-condicionador-170-ml-tipos-ox": "kit-shampoo-condicionador",
     "queijo-mucarela-importado-peca-kg": "queijo-mussarela-peca",
     "fys::refrigerante-varios-sabores-fys-lata-350-ml": "refrigerante-lata-350ml",
@@ -275,6 +276,7 @@
     "coca-cola::refrigerante-original-coca-cola-pet-2-l": "cat-bebida",
     "massa-leve::massa-para-pastel-quadrada-massa-leve-2-kg": "produto-generico",
     "antarctica::guarana-antarctica-tradicional-ou-zero-2-l": "produto-generico",
+    "miolo-de-alcatra-peca-ou-pedaco-kg": "produto-generico",
     "aurora::salame-italiano-fatiado-aurora-kg": "produto-generico",
     "hellmann-s::maionese-hellmann-s-pet-657-g": "maionese-pote",
     "personal-vip::papel-higienico-personal-vip-folha-dupla-30m-pacote-12-rolos": "produto-generico",
@@ -373,6 +375,7 @@
     "damare::chocolate-em-po-damare-50-cacau-pacote-1-010kg": "produto-generico",
     "nestle::sorvete-tradicional-sabores-nestle-pote-1-5-l": "sorvete-pote",
     "stella-d-oro::milho-verde-stella-d-oro-170-g": "milho-verde-lata",
+    "antarctica::cerveja-antarctica-original-lata-269-ml-pack-15-unidades": "cerveja-lata",
     "sol::cerveja-original-zero-sol-long-neck-330-ml": "cerveja-long-neck",
     "sakeish::saque-soft-sakeish-garrafa-750-ml": "sake-garrafa",
     "vitarella::biscoito-sabores-vitarella-350-g": "confeito-pacote",
@@ -613,6 +616,7 @@
     "yoki::farofa-de-mandioca-yoki-temperada-400-g": "produto-generico",
     "stella-d-oro::mostarda-5-g-ou-ketchup-7-g-stella-d-oro-caixa-144-un": "ketchup-squeeze",
     "leao::cha-ice-tea-pessego-limao-leao-450-ml": "limao",
+    "heineken::cerveja-heineken-puro-malte-lata-269-ml": "cerveja-lata",
     "comfort::amaciante-de-roupas-comfort-1-litro": "amaciante-frasco",
     "aurora::linguica-toscana-aurora-congelada-pacote-700g": "linguica-toscana",
     "frooty::acai-super-cremoso-frooty-pote-1-5-l": "produto-generico",
@@ -726,7 +730,7 @@
       "nome": "Produto genérico",
       "descricaoPrompt": "generic grocery product pack with blank label",
       "categoria": "outros",
-      "quantidadeProdutos": 188
+      "quantidadeProdutos": 189
     },
     "cat-bebida": {
       "nome": "Bebida genérica",
@@ -738,7 +742,7 @@
       "nome": "Cerveja lata",
       "descricaoPrompt": "beer aluminum can generic silver",
       "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 28
+      "quantidadeProdutos": 30
     },
     "cat-acougue": {
       "nome": "Produto açougue genérico",
@@ -884,6 +888,12 @@
       "categoria": "laticinios",
       "quantidadeProdutos": 6
     },
+    "linguica-toscana": {
+      "nome": "Linguiça toscana",
+      "descricaoPrompt": "coiled fresh pork sausage toscana style in plain butcher wrap",
+      "categoria": "acougue",
+      "quantidadeProdutos": 6
+    },
     "molho-tomate-pouch": {
       "nome": "Molho de tomate pouch",
       "descricaoPrompt": "tomato sauce stand-up pouch, blank",
@@ -936,12 +946,6 @@
       "nome": "Laranja",
       "descricaoPrompt": "oranges loose on produce display, no packaging",
       "categoria": "hortifruti",
-      "quantidadeProdutos": 5
-    },
-    "linguica-toscana": {
-      "nome": "Linguiça toscana",
-      "descricaoPrompt": "coiled fresh pork sausage toscana style in plain butcher wrap",
-      "categoria": "acougue",
       "quantidadeProdutos": 5
     },
     "milho-verde-lata": {
