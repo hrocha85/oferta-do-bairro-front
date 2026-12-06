@@ -1,4 +1,4 @@
-import { API_URL, apiAtiva } from './api';
+import { API_URL, apiFormulariosAtiva } from './api';
 import { APP_VERSION, BUILD_ISO, CONTATO_EMAIL, GITHUB_SHA_SHORT } from '../config/appInfo';
 import { IBGE_PADRAO } from '../config/featureFlags';
 
@@ -193,9 +193,9 @@ export function mailtoSouLojista(email: string, p: PedidoSouLojista): string {
   return `mailto:${email}?subject=${assunto}&body=${corpo}`;
 }
 
-/** Envio futuro via API; hoje só usado quando `apiAtiva`. */
+/** Envio futuro via API; hoje só usado quando `apiFormulariosAtiva`. */
 export async function enviarSouLojistaApi(p: PedidoSouLojista, signal?: AbortSignal): Promise<void> {
-  if (!apiAtiva) return;
+  if (!apiFormulariosAtiva) return;
   const r = await fetch(`${API_URL}/api/sou-lojista`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

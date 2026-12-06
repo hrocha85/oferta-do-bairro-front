@@ -14,7 +14,7 @@ import {
   mailtoContato,
   type TipoContato,
 } from '../data/contatoFeedback';
-import { apiAtiva } from '../data/api';
+import { apiFormulariosAtiva } from '../data/api';
 import { useApp } from '../data/store';
 import { c } from '../theme';
 
@@ -59,7 +59,7 @@ export default function FaleConosco() {
     const p = payload();
     setEnviando(true);
     try {
-      if (apiAtiva) {
+      if (apiFormulariosAtiva) {
         await enviarContatoApi(p);
         avisar('Mensagem enviada! Obrigado pelo contato.');
         setMensagem('');
@@ -124,14 +124,14 @@ export default function FaleConosco() {
           <TextField label="E-mail" type="email" value={email} onChange={(ev) => setEmail(ev.target.value)} fullWidth />
           <TextField label="Telefone / WhatsApp" value={telefone} onChange={(ev) => setTelefone(ev.target.value)} fullWidth />
           <Button fullWidth disabled={enviando} onClick={enviar}>
-            {apiAtiva ? 'Enviar mensagem' : 'Enviar por e-mail'}
+            {apiFormulariosAtiva ? 'Enviar mensagem' : 'Enviar por e-mail'}
           </Button>
           {CONTATO_WHATSAPP ? (
             <Button fullWidth variant="outlined" onClick={whatsapp}>
               Falar no WhatsApp
             </Button>
           ) : null}
-          {!apiAtiva && (
+          {!apiFormulariosAtiva && (
             <Typography sx={{ fontSize: 13, color: c.cinza, lineHeight: 1.35 }}>
               Sem API ativa, o envio abre seu e-mail para {CONTATO_EMAIL} com assunto &quot;{assuntoEmailContato({ tipo, assunto })}&quot; e dados do app.
             </Typography>

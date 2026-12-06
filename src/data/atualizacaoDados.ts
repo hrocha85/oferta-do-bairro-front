@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { apiAtiva } from './api';
+import { apiCatalogoAtiva } from './api';
 import { dadosQueryKeys } from './dadosQueryKeys';
 import { buscarMetaDados } from './metaDados';
 import type { Catalogo } from './repository';
@@ -46,7 +46,7 @@ export async function atualizarDadosPublicos(
 ): Promise<ResultadoAtualizacao> {
   const semRede = typeof navigator !== 'undefined' && !navigator.onLine;
 
-  if (apiAtiva) {
+  if (apiCatalogoAtiva) {
     try {
       const cat = await refetchCatalogo(queryClient, true);
       const novas = contarOfertasNovas(idsOfertasAtuais, new Set(cat.ofertas.map((o) => o.id)));
@@ -90,7 +90,7 @@ export async function atualizarDadosPublicos(
 
 /** Checagem silenciosa de meta (foco, reconexão, intervalo). */
 export async function checarMetaNovidades(): Promise<boolean> {
-  if (apiAtiva || (typeof navigator !== 'undefined' && !navigator.onLine)) return false;
+  if (apiCatalogoAtiva || (typeof navigator !== 'undefined' && !navigator.onLine)) return false;
   if (!catalogoSincronizadoEm) return false;
   try {
     const meta = await buscarMetaDados({ bust: true });

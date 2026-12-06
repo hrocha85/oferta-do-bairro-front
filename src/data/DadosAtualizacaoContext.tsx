@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { apiAtiva } from './api';
+import { apiCatalogoAtiva } from './api';
 import { atualizarDadosPublicos, checarMetaNovidades, marcarCatalogoSincronizado } from './atualizacaoDados';
 import { buscarMetaDados } from './metaDados';
 import { dadosQueryKeys } from './dadosQueryKeys';
@@ -48,13 +48,13 @@ export function DadosAtualizacaoProvider({
   idsRef.current = idsOfertasAtuais;
 
   const verificarSilencioso = useCallback(async () => {
-    if (apiAtiva || document.visibilityState !== 'visible') return;
+    if (apiCatalogoAtiva || document.visibilityState !== 'visible') return;
     const tem = await checarMetaNovidades();
     if (tem) setNovasPendentes(true);
   }, []);
 
   useEffect(() => {
-    if (apiAtiva) return;
+    if (apiCatalogoAtiva) return;
     buscarMetaDados().then((m) => {
       if (m) {
         queryClient.setQueryData(dadosQueryKeys.meta, m);
@@ -64,7 +64,7 @@ export function DadosAtualizacaoProvider({
   }, [queryClient]);
 
   useEffect(() => {
-    if (apiAtiva) return undefined;
+    if (apiCatalogoAtiva) return undefined;
     const onFocus = () => { verificarSilencioso(); };
     const onOnline = () => { verificarSilencioso(); };
     const onVis = () => {

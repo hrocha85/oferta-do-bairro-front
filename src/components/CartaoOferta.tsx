@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
+import { useConfirmacoes } from '../data/useConfirmacoes';
 import { useApp } from '../data/store';
 import type { UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import type { Oferta } from '../data/types';
@@ -22,14 +23,14 @@ export function CartaoOferta({
   o: Oferta;
   outrasUnidades?: UnidadeOfertaAgrupada[];
 }) {
-  const { mercado, e, toggleJoinha, confirmacoes, cat } = useApp();
+  const { mercado, e, toggleJoinha, cat } = useApp();
   const [unidadesAbertas, setUnidadesAbertas] = useState(false);
   const { distanciaEfetiva } = useGeolocalizacao();
   const { guard } = usePermissions();
   const nav = useNavigate();
   const m = mercado(o.mercadoId);
   const dei = !!e.joinhas[o.id];
-  const n = confirmacoes(o);
+  const n = useConfirmacoes(o.id, o.confirmacoes);
   const distM = m ? distanciaEfetiva(m) : 0;
   const ref = precoAnterior(o);
   const temDesconto = ref != null;
