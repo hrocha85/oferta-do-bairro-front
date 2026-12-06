@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Onboarding from './screens/Onboarding';
 import Home from './screens/Home';
@@ -13,6 +14,11 @@ import Privacidade from './screens/Privacidade';
 import FaleConosco from './screens/FaleConosco';
 import SouLojista from './screens/SouLojista';
 import Sobre from './screens/Sobre';
+
+import { TelaAdminCarregando } from './admin/TelaAdminCarregando';
+
+// Painel de administração: carregado só quando a rota /admin é aberta.
+const PainelAdmin = lazy(() => import('./admin/PainelAdmin'));
 
 export default function App() {
   return (
@@ -31,6 +37,7 @@ export default function App() {
       <Route path="/fale-conosco" element={<FaleConosco />} />
       <Route path="/sou-lojista" element={<SouLojista />} />
       <Route path="/sobre" element={<Sobre />} />
+      <Route path="/admin" element={<Suspense fallback={<TelaAdminCarregando />}><PainelAdmin /></Suspense>} />
       <Route path="/rapido" element={<Navigate to="/" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

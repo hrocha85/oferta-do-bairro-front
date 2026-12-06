@@ -212,6 +212,11 @@ export default function Perfil() {
                   )}
                 </>
               )}
+              {user?.nivel === 'admin' && (
+                <Button component={Link} to="/admin" variant="contained" size="compact" fullWidth sx={{ mt: 1 }}>
+                  Painel de administração
+                </Button>
+              )}
               <Button component={Link} to="/fale-conosco" variant="outlined" size="compact" fullWidth sx={{ mt: 1 }}>
                 Fale conosco e feedback
               </Button>
