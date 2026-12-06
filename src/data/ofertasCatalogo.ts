@@ -60,6 +60,11 @@ export function precoAnterior(o: Pick<Oferta, 'precoDe' | 'mediaBairro' | 'preco
   return null;
 }
 
+function urlImagemOpcional(s?: string | null): string | undefined {
+  const t = s?.trim();
+  return t ? t : undefined;
+}
+
 export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
   const out: Oferta[] = [];
   for (const row of compactas) {
@@ -70,7 +75,7 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
       : 'Site') as Fonte;
     const ilust = inferirCategoriaIlustracao(row.nome, row.marca);
     const arte = ilust.confiante ? ilust.arte : 'produto';
-    const imagemLoja = row.imagemLojaUrl ?? row.imagemUrl;
+    const imagemLoja = urlImagemOpcional(row.imagemLojaUrl) ?? urlImagemOpcional(row.imagemUrl);
     for (const mercadoId of ids) {
       out.push({
         id: `${row.id}__${mercadoId}`,

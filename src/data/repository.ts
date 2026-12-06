@@ -6,7 +6,7 @@ import { normalizarPerfilComplementar, perfilComplementarVazio } from './perfilC
 import type { Avaliacao, Colaborador, Comentario, Conquista, EstadoUsuario, Mercado, Nivel, Oferta, Usuario } from './types';
 import gamificacao from './gamificacaoPadrao.json';
 import { apiCatalogoAtiva, carregarCatalogoApi } from './api';
-import { buscarDadosPublicos, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
+import { buscarContextoImagemPublico, buscarDadosPublicos, contextoImagemPublicoVazio, type OpcoesBuscaDadosPublicos } from './dadosPublicos';
 import type { ImagemProdutoExterna, ManifestIaImagens, TiposIlustracaoCatalogo } from './imagemOferta';
 
 export interface Catalogo {
@@ -118,16 +118,23 @@ class CatalogoApi implements CatalogoRepository {
 
   async carregar(_opcoes?: OpcoesBuscaDadosPublicos): Promise<Catalogo> {
     try {
-      const dados = await carregarCatalogoApi();
+      const [dados, ctxImg] = await Promise.all([
+        carregarCatalogoApi(),
+        buscarContextoImagemPublico().catch(() => contextoImagemPublicoVazio()),
+      ]);
       const base = metadadosGamificacao();
+      const tiposApi = dados.tiposIlustracao;
+      const manifestApi = dados.manifestIa;
       return {
         ...base,
         ...dados,
         mercados: dados.mercados ?? [],
         ofertas: dados.ofertas ?? [],
-        imagensProduto: dados.imagensProduto ?? {},
-        tiposIlustracao: dados.tiposIlustracao ?? { porChave: {}, tipos: {} },
-        manifestIa: dados.manifestIa ?? { version: 1, slugs: [] },
+        imagensProduto: { ...ctxImg.imagensProduto, ...(dados.imagensProduto ?? {}) },
+        tiposIlustracao: tiposApi?.porChave && Object.keys(tiposApi.porChave).length
+          ? tiposApi
+          : ctxImg.tiposIlustracao,
+        manifestIa: manifestApi?.slugs?.length ? manifestApi : ctxImg.manifestIa,
         colaboradores: Array.isArray(dados.colaboradores) ? dados.colaboradores : [],
         comentarios: Array.isArray(dados.comentarios) ? dados.comentarios : [],
         avaliacoes: Array.isArray(dados.avaliacoes) ? dados.avaliacoes : [],
