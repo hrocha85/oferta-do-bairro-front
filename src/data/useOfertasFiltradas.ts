@@ -20,6 +20,7 @@ export interface FiltrosOfertas {
   q: string;
   categoria: Categoria | null;
   lojaSelecionada: string | null;
+  campanha: string | null;
   abaSeguindo: boolean;
   ordemUsuario: OrdemOfertas | null;
 }
@@ -36,6 +37,7 @@ export function useOfertasFiltradas({
   q,
   categoria,
   lojaSelecionada,
+  campanha,
   abaSeguindo,
   ordemUsuario,
 }: FiltrosOfertas): ResultadoOfertasFiltradas {
@@ -64,10 +66,13 @@ export function useOfertasFiltradas({
     const visiveis = filtrarOfertasVisiveis(ofertas, ofertasOcultas);
     let l = buscaOfertas(visiveis, cat.mercados, q);
     if (categoria) l = l.filter((o) => o.categoria === categoria);
+    if (campanha) l = l.filter((o) => o.campanha === campanha);
     if (idsApi) {
       const minhas = new Set(e.contribuicoes.map((o) => o.id));
       const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
       l = visiveis.filter((o) => idsApi.has(o.id) || locais.has(o.id));
+      if (categoria) l = l.filter((o) => o.categoria === categoria);
+      if (campanha) l = l.filter((o) => o.campanha === campanha);
     }
     if (lojaSelecionada) {
       l = l.filter((o) => o.mercadoId === lojaSelecionada);
@@ -100,6 +105,7 @@ export function useOfertasFiltradas({
     ctxImagem,
     q,
     categoria,
+    campanha,
     lojaSelecionada,
     mercado,
     idsApi,

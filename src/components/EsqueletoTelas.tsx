@@ -66,7 +66,10 @@ function CartaoOfertaEsqueleto() {
         <Skeleton variant="rounded" animation="wave" width={88} height={84} sx={{ flex: 'none', borderRadius: '12px' }} />
         <Box sx={{ flex: 1, minWidth: 0, pt: '4px' }}>
           <Skeleton animation="wave" width="88%" height={22} />
-          <Skeleton animation="wave" width="40%" height={14} sx={{ mt: '6px' }} />
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', mt: '6px' }}>
+            <Skeleton animation="wave" variant="rounded" width={92} height={16} sx={{ borderRadius: '6px', bgcolor: 'rgba(255,140,40,.25)' }} />
+            <Skeleton animation="wave" width="36%" height={14} />
+          </Box>
           <Skeleton animation="wave" width={96} height={36} sx={{ mt: '10px', borderRadius: '8px' }} />
         </Box>
       </Box>
@@ -87,8 +90,8 @@ export function EsqueletoHome() {
         </Box>
         <Skeleton animation="wave" variant="rounded" height={48} sx={{ borderRadius: '14px', mb: '10px' }} />
         <Box sx={{ display: 'flex', gap: '8px', mb: '16px' }}>
-          {Array.from({ length: 4 }, (_, i) => (
-            <Skeleton key={i} animation="wave" variant="rounded" width={88} height={32} sx={{ borderRadius: '99px', flex: 'none' }} />
+          {Array.from({ length: 6 }, (_, i) => (
+            <Skeleton key={i} animation="wave" variant="rounded" width={i >= 4 ? 110 : 88} height={32} sx={{ borderRadius: '99px', flex: 'none' }} />
           ))}
         </Box>
         <Skeleton animation="wave" width={220} height={26} sx={{ mb: '14px' }} />
@@ -113,7 +116,10 @@ export function EsqueletoDetalhe() {
           </Box>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Skeleton animation="wave" width="90%" height={28} />
-            <Skeleton animation="wave" width="50%" height={18} sx={{ mt: 1 }} />
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', mt: 1 }}>
+              <Skeleton animation="wave" variant="rounded" width={110} height={18} sx={{ borderRadius: '6px', bgcolor: 'rgba(255,140,40,.25)' }} />
+              <Skeleton animation="wave" width="40%" height={18} />
+            </Box>
             <Skeleton animation="wave" width={140} height={48} sx={{ mt: 2, borderRadius: '8px' }} />
           </Box>
         </Box>
