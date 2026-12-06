@@ -1,0 +1,77 @@
+{
+  "atualizadoEm": "2026-12-06T07:02:00-03:00",
+  "redes": [
+    {
+      "rede": "Atacadão",
+      "nome": "Atacadão",
+      "tipoFonte": "Encartes oficiais",
+      "ultimaBuscaEm": "2026-12-06T06:59:30-03:00",
+      "ofertas": 296,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Assaí",
+      "nome": "Assaí",
+      "tipoFonte": "Encartes oficiais",
+      "ultimaBuscaEm": "2026-12-06T06:57:45-03:00",
+      "ofertas": 105,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Fort Atacadista",
+      "nome": "Fort Atacadista",
+      "tipoFonte": "Encartes oficiais",
+      "ultimaBuscaEm": "2026-12-06T06:58:10-03:00",
+      "ofertas": 162,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Extra",
+      "nome": "Extra",
+      "tipoFonte": "Encartes oficiais",
+      "ultimaBuscaEm": "2026-12-06T06:57:47-03:00",
+      "ofertas": 84,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Colosso",
+      "nome": "Colosso",
+      "tipoFonte": "Loja virtual e redes sociais",
+      "ultimaBuscaEm": "2026-12-06T06:58:00-03:00",
+      "ofertas": 125,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Rede Krill",
+      "nome": "Rede Krill",
+      "tipoFonte": "Redes sociais",
+      "ultimaBuscaEm": "2026-12-05T21:26:00-03:00",
+      "ofertas": 4,
+      "status": "atualizado"
+    },
+    {
+      "rede": "Viva la Fruta",
+      "nome": "Viva la Fruta",
+      "tipoFonte": "Redes sociais",
+      "ultimaBuscaEm": null,
+      "ofertas": 0,
+      "status": "sem-ofertas-publicas"
+    },
+    {
+      "rede": "Varandas",
+      "nome": "Varandas",
+      "tipoFonte": "Sem ofertas públicas",
+      "ultimaBuscaEm": null,
+      "ofertas": 0,
+      "status": "sem-ofertas-publicas"
+    },
+    {
+      "rede": "Babaloo",
+      "nome": "Babaloo",
+      "tipoFonte": "Sem ofertas públicas",
+      "ultimaBuscaEm": null,
+      "ofertas": 0,
+      "status": "sem-ofertas-publicas"
+    }
+  ]
+}
