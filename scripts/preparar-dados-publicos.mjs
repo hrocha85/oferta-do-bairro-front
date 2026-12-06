@@ -28,10 +28,33 @@ function dedupeKey(o) {
   ]);
 }
 
-function baseId(o, idx) {
+/**
+ * Id ESTÁVEL do grupo: só o que identifica a oferta (rede/origem, nome com marca e unidade, categoria, tipo de fonte, selo de clube / loja online)
+ * mais a primeira loja do grupo. Preço, "de", validade, link do encarte, nome da campanha e a lista de lojas NÃO entram: antes o id era um hash de
+ * tudo isso (dedupeKey), então qualquer campo novo no pacote (ou um preço que mudava) trocava o id e a API acumulava ofertas "fantasma"
+ * (06/12: 669 das 776 ofertas ganharam id novo quando precoClube/exigeClube/cashbackClube/lojaOnline entraram no hash).
+ * Mude esta chave e todos os ids mudam de uma vez: não faça isso sem avisar a API (o `completo: true` do importar limpa o que sobrar).
+ */
+function chaveEstavel(o) {
+  const ids = [...(o.mercadoIds ?? [o.mercadoId])].sort();
+  return JSON.stringify([o.origem ?? null, o.nome, o.categoria, o.fonte, o.exigeClube ?? null, !!o.lojaOnline, ids[0] ?? null]);
+}
+
+function baseId(o) {
   if (o.id && !o.id.endsWith(`-${o.mercadoId}`)) return o.id;
-  const h = createHash('sha1').update(dedupeKey(o)).digest('hex').slice(0, 12);
+  const h = createHash('sha1').update(chaveEstavel(o)).digest('hex').slice(0, 12);
   return `oferta-${h}`;
+}
+
+/** Dois grupos com a mesma chave estável (mesmo produto/primeira loja com preços ou validades diferentes): ganham -2, -3... em ordem determinística. */
+function desempatarIds(grupos) {
+  const porId = new Map();
+  for (const [k, g] of grupos) (porId.get(g.id) ?? porId.set(g.id, []).get(g.id)).push([k, g]);
+  for (const [id, lista] of porId) {
+    if (lista.length < 2) continue;
+    lista.sort(([ka, a], [kb, b]) => String(a.validadeFim).localeCompare(String(b.validadeFim)) || a.preco - b.preco || ka.localeCompare(kb));
+    lista.forEach(([, g], i) => { if (i > 0) g.id = `${id}-${i + 1}`; });
+  }
 }
 
 async function main() {
@@ -49,7 +72,7 @@ async function main() {
       grupos.set(k, {
         ...rest,
         mercadoIds,
-        id: baseId(row, grupos.size),
+        id: baseId(row),
       });
     } else {
       const g = grupos.get(k);
@@ -57,6 +80,7 @@ async function main() {
     }
   }
 
+  desempatarIds(grupos);
   const ofertasCompactas = [...grupos.values()].sort((a, b) => a.id.localeCompare(b.id));
   const meta = {
     atualizadoEm: new Date().toISOString(),
