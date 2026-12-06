@@ -9,6 +9,7 @@ import {
   rotuloValidade,
   type OfertaCompactaJson,
 } from './ofertasCatalogo';
+import { ofertaDeClube, rotuloSeloClube, TEXTO_ATIVACAO_CLUBE_DARE } from './clubeDare';
 import type { Oferta } from './types';
 import { hojeIsoSP, isoParaDdMm } from './tempoSP';
 
@@ -131,5 +132,44 @@ describe('rotuloColetadoEm e expandirOfertas', () => {
     expect(o.coletadoEm).toBe(`${hoje}T06:58:00-03:00`);
     expect(o.validadeFim).toBe(hoje);
     expect(o.validadeEnquantoEstoque).toBe(true);
+  });
+});
+
+describe('Clube Daré', () => {
+  it('propaga precoClube, exigeClube e o preço regular (precoDe) ao expandir', () => {
+    const row: OfertaCompactaJson = {
+      id: 'vinho-pata-negra',
+      mercadoIds: ['varandas-campo-grande', 'varandas-saboo'],
+      nome: 'Vinho espanhol Pata Negra 750 ml',
+      preco: 44.9,
+      precoDe: 54.9,
+      precoClube: 44.9,
+      exigeClube: 'Clube Daré',
+      mediaBairro: 54.9,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      validadeInicio: '2026-11-24',
+      validadeFim: '2026-12-31',
+    };
+    const lojas = [
+      { id: 'varandas-campo-grande', rede: 'Varandas', nome: 'Varandas Campo Grande', nomeCurto: 'Varandas' },
+      { id: 'varandas-saboo', rede: 'Varandas', nome: 'Varandas Saboó', nomeCurto: 'Varandas' },
+    ];
+    const ofertas = expandirOfertas([row], lojas);
+    expect(ofertas).toHaveLength(2);
+    expect(ofertas[0].preco).toBe(44.9);
+    expect(ofertas[0].precoDe).toBe(54.9);
+    expect(ofertas[0].precoClube).toBe(44.9);
+    expect(ofertas[0].exigeClube).toBe('Clube Daré');
+    expect(ofertaDeClube(ofertas[0])).toBe(true);
+    expect(rotuloSeloClube(ofertas[0])).toBe('Preço Clube Daré');
+    expect(TEXTO_ATIVACAO_CLUBE_DARE).toMatch(/CPF/);
+    expect(TEXTO_ATIVACAO_CLUBE_DARE).toMatch(/Meus Descontos/);
+  });
+
+  it('usa o selo de cashback quando só há cashback do clube', () => {
+    expect(rotuloSeloClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe('Cashback Clube Daré');
+    expect(ofertaDeClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe(true);
+    expect(ofertaDeClube({})).toBe(false);
   });
 });
