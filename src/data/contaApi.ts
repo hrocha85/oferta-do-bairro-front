@@ -5,6 +5,7 @@
 import type { UserLevel } from '../config/featureFlags';
 import { API_URL, apiAtiva } from './api';
 import type { Atividade, Comentario, EstadoUsuario, ItemLista, Mercado, Oferta, ReporteOferta, SolicitacaoVerificacaoLoja } from './types';
+import { quantidadeItem } from './listaOferta';
 
 const CHAVE_SESSAO = 'oferta-do-bairro:sessao:v1';
 const CHAVE_SINCRONIZADO = 'oferta-do-bairro:sincronizado:';
@@ -138,7 +139,10 @@ export function preferenciasDe(e: EstadoUsuario): Record<string, unknown> {
 }
 
 const listaDe = (e: EstadoUsuario) =>
-  e.lista.filter((i) => ID_OK.test(i.id) && i.texto.trim()).slice(0, 500).map((i) => ({ id: i.id, texto: corta(i.texto.trim(), 300), feito: i.feito }));
+  e.lista.filter((i) => ID_OK.test(i.id) && i.texto.trim()).slice(0, 500).map((i) => {
+    const q = quantidadeItem(i);
+    return { id: i.id, texto: corta(i.texto.trim(), 300), feito: i.feito, ...(q !== 1 ? { quantidade: q } : {}) };
+  });
 
 const atividadeDe = (a: Atividade) => ({
   id: a.id, tipo: a.tipo, titulo: corta(a.titulo, 300) || '-', detalhe: corta(a.detalhe ?? '', 300),
@@ -230,7 +234,12 @@ export function aplicarEstadoRemoto(e: EstadoUsuario, r: EstadoRemoto): EstadoUs
   return {
     ...e,
     ...prefs,
-    lista: r.lista.map((i): ItemLista => ({ id: i.id, texto: i.texto, feito: i.feito })),
+    lista: r.lista.map((i): ItemLista => ({
+      id: i.id,
+      texto: i.texto,
+      feito: i.feito,
+      ...(typeof i.quantidade === 'number' && i.quantidade > 1 ? { quantidade: Math.floor(i.quantidade) } : {}),
+    })),
     favoritos: r.favoritos,
     ofertasSeguidas: r.ofertasSeguidas,
     mercadosSeguidos: r.mercadosSeguidos,

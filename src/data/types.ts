@@ -84,6 +84,10 @@ export interface Oferta {
   validade?: string;     // "30/11"
   validadeInicio?: string; // YYYY-MM-DD
   validadeFim?: string;    // YYYY-MM-DD
+  /** Instante da coleta (ISO). */
+  coletadoEm?: string;
+  /** Loja hortifruti: preço do dia / enquanto durarem os estoques. */
+  validadeEnquantoEstoque?: boolean;
   confirmacoes: number;
   destaque?: boolean;
   criadaPeloUsuario?: boolean;
@@ -119,7 +123,7 @@ export interface Conquista { id: 'b_star' | 'b_eye' | 'b_sun' | 'b_radar' | 'b_b
 export interface Usuario { nome: string; genero: 'f' | 'm'; pontosIniciais: number; conquistas: Conquista['id'][] }
 
 export interface Atividade { id: string; tipo: 'foto' | 'joinha' | 'reporte' | 'comentario' | 'oferta'; titulo: string; detalhe: string; pontos: number; quando: string; pendente?: boolean }
-export interface ItemLista { id: string; texto: string; feito: boolean }
+export interface ItemLista { id: string; texto: string; feito: boolean; quantidade?: number }
 
 export type MotivoReporte = 'acabou' | 'divergente' | 'outro';
 

@@ -100,7 +100,7 @@ export async function buscarDadosPublicos(
     buscarContextoImagemPublico(opts),
   ]);
   const mercados = lojas.map(mapLoja);
-  const ofertas = expandirOfertas(compactas);
+  const ofertas = expandirOfertas(compactas, lojas);
   return {
     mercados,
     ofertas,

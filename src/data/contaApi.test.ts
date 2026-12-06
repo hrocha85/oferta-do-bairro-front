@@ -68,6 +68,7 @@ describe('primeiro login', () => {
     const e = aplicarEstadoRemoto(base(), remoto());
     expect(e.bairro).toBe('Boqueirão');
     expect(e.lista.map((i) => i.id)).toEqual(['l1', 'l9']);
+    expect(e.lista[1].quantidade).toBe(2);
     expect(e.favoritos).toEqual(['o1', 'o2', 'o7']);
     expect(e.ofertasOcultas).toEqual(['o8']);
     expect(e.atividades.map((a) => a.id)).toEqual(['a1', 'a2']);

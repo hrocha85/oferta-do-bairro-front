@@ -1,4 +1,5 @@
 import { fetchDadosJson } from './fetchDadosJson';
+import { formatarHoraSP, isoInstantParaDiaSP, isoParaDdMm } from './tempoSP';
 
 export interface MetaDados {
   atualizadoEm: string;
@@ -30,4 +31,21 @@ export function formatarAtualizadoEm(iso: string): string {
   } catch {
     return iso;
   }
+}
+/** Rótulo curto para a Home, no fuso de São Paulo: "Atualizado hoje às 07:02". */
+export function rotuloAtualizadoEm(iso: string, agora = new Date()): string {
+  const dia = isoInstantParaDiaSP(iso);
+  const hora = formatarHoraSP(iso);
+  if (!dia) return 'Atualizado recentemente';
+  const agoraIso = agora.toISOString();
+  const hoje = isoInstantParaDiaSP(agoraIso) ?? isoInstantParaDiaSP(new Date().toISOString());
+  const horaTxt = hora ?? '';
+  const suffix = horaTxt ? ` às ${horaTxt}` : '';
+  if (hoje && dia === hoje) return `Atualizado hoje${suffix}`.trim();
+  if (hoje) {
+    const [y, m, d] = hoje.split('-').map(Number);
+    const ontem = new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+    if (dia === ontem) return `Atualizado ontem${suffix}`.trim();
+  }
+  return `Atualizado em ${isoParaDdMm(dia)}${suffix}`.trim();
 }

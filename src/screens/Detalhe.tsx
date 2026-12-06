@@ -9,17 +9,16 @@ import { Art, FotoOferta, Icon, IconeLoja, LogoLoja, PrecoTag, Selo, Voltar } fr
 import { logoPublicoMercado } from '../data/lojaVerificacao';
 import { logoDaLoja } from '../data/logosRedes';
 import { abrirContato } from '../components/contato';
-import { useFeatureFlags, usePermissions } from '../config/useFeatureFlag';
+import { useFeatureFlags } from '../config/useFeatureFlag';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useConfirmacoes } from '../data/useConfirmacoes';
 import { useApp } from '../data/store';
 import { LIMITE_TEXTO_REPORTE, reporteValido } from '../data/reporteOferta';
 import type { MotivoReporte } from '../data/types';
-import { ofertaNaLista, toggleOfertaNaLista } from '../data/listaOferta';
-import { useListaAnimacao } from '../lista/ListaAnimacaoContext';
-import { tentarExibirConviteCompartilhar } from '../components/ConviteCompartilhar';
 import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
-import { precoAnterior, rotuloFonte, rotuloValidade } from '../data/ofertasCatalogo';
+import { BotaoDetalheLista } from '../components/BotaoDetalheLista';
+import { SeloValidadeOferta } from '../components/SeloValidadeOferta';
+import { precoAnterior, rotuloFonte } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { IconName } from '../art/art';
@@ -53,8 +52,6 @@ export default function Detalhe() {
   const { user, requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { distanciaEfetiva } = useGeolocalizacao();
-  const { guard } = usePermissions();
-  const { celebrarAdicaoLista } = useListaAnimacao();
   const nav = useNavigate();
   const o = oferta(id);
   const confirmacoesOferta = useConfirmacoes(o?.id, o?.confirmacoes ?? 0);
@@ -105,28 +102,6 @@ export default function Detalhe() {
     avisar(seguindo ? 'Você deixou de seguir esse item.' : 'Pronto! Vamos avisar quando esse item entrar em oferta.');
   };
 
-  const adicionarALista = () => {
-    guard(
-      'salvarLista',
-      () => {
-        if (ofertaNaLista(e.lista, o)) {
-          avisar('Este item já está na sua lista.');
-          return;
-        }
-        const { lista, adicionou } = toggleOfertaNaLista(e.lista, o);
-        if (!adicionou) return;
-        set((s) => ({ ...s, lista }));
-        celebrarAdicaoLista({
-          nomeProduto: o.nome,
-          cardOrigem: refCardLista.current,
-          aoAdicionar: tentarExibirConviteCompartilhar,
-        });
-        avisar('Adicionado à lista');
-      },
-      'Entre para salvar sua lista.',
-    );
-  };
-
   const entradaReporte = { motivo, precoVisto, texto: descricaoOutro };
   const podeEnviarReporte = reporteValido(entradaReporte);
 
@@ -163,21 +138,7 @@ export default function Detalhe() {
             display: { xs: 'block', md: 'none' },
           }}
         >
-          <Button
-            color="secondary"
-            fullWidth
-            onClick={() => adicionarALista()}
-            startIcon={<Icon name="plus" size={20} color="#fff" />}
-            sx={{
-              minHeight: 52,
-              fontSize: 17,
-              borderRadius: '14px',
-              fontFamily: fonts.title,
-              fontWeight: 800,
-            }}
-          >
-            Adicionar à lista
-          </Button>
+          <BotaoDetalheLista o={o} cardOrigemRef={refCardLista} />
         </Box>
       }
     >
@@ -277,9 +238,7 @@ export default function Detalhe() {
                   >
                     {o.nome}
                   </Typography>
-                  <Typography sx={{ fontSize: 13, fontWeight: 700, color: '#6b5600', mt: '4px' }}>
-                    {rotuloValidade(o)}
-                  </Typography>
+                  <SeloValidadeOferta o={o} mercado={m} />
                   <Box sx={{ display: 'flex', gap: '6px', mt: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                     {pct > 0 && (
                       <Box
@@ -513,15 +472,7 @@ export default function Detalhe() {
 
           {/* Botão CTA no Desktop */}
           <Box sx={{ display: { xs: 'none', md: 'block' }, mt: 2.5 }}>
-            <Button
-              color="secondary"
-              fullWidth
-              onClick={() => adicionarALista()}
-              startIcon={<Icon name="plus" size={20} color="#fff" />}
-              sx={{ minHeight: 52, fontSize: 17, borderRadius: '14px', fontFamily: fonts.title, fontWeight: 800 }}
-            >
-              Adicionar à lista
-            </Button>
+            <BotaoDetalheLista o={o} cardOrigemRef={refCardLista} />
           </Box>
         </Box>
 

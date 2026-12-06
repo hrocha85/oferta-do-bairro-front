@@ -37,3 +37,33 @@ export function isoParaDdMm(iso: string): string {
   const [, m, d] = iso.split('-');
   return d && m ? `${d}/${m}` : iso;
 }
+/** Converte um instante ISO para YYYY-MM-DD no fuso de São Paulo. */
+export function isoInstantParaDiaSP(iso: string): string | undefined {
+  const t = iso?.trim();
+  if (!t) return undefined;
+  const d = new Date(t);
+  if (Number.isNaN(d.getTime())) {
+    return /^\d{4}-\d{2}-\d{2}/.test(t) ? t.slice(0, 10) : undefined;
+  }
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d);
+}
+
+export function formatarHoraSP(iso: string): string | undefined {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return undefined;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(d);
+  const get = (tipo: string) => parts.find((p) => p.type === tipo)?.value ?? '';
+  const hora = get('hour').padStart(2, '0');
+  const minuto = get('minute').padStart(2, '0');
+  return `${hora}:${minuto}`;
+}
