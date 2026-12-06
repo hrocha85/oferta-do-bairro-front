@@ -4,24 +4,31 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
 import { CartaoOferta } from '../components/CartaoOferta';
+import { CartaoOfertaDeslizavel } from '../components/CartaoOfertaDeslizavel';
 import { Tela } from '../components/Layout';
 import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Logo, LogoLoja, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
-import { idsOfertasApi } from '../data/api';
 import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
-import { useApiQuery } from '../data/useApiQuery';
-import { agruparOfertasParaLista, type UnidadeOfertaAgrupada } from '../data/agruparOfertas';
-import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
-import { ordenarOfertasPorTierImagem } from '../data/tierImagemOferta';
+import { useOfertasFiltradas, type OrdemOfertas } from '../data/useOfertasFiltradas';
 import { hojeIsoSP, isoParaDdMm } from '../data/tempoSP';
-import { buscaOfertas } from '../data/util';
+import { useAdicionarOfertaLista } from '../lista/useAdicionarOfertaLista';
 import { c, fonts, sh } from '../theme';
 import type { ArtName } from '../art/art';
+
+function IconeModoRapido({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="6" y="4" width="12" height="16" rx="2.5" />
+      <path d="M3 8v9a2 2 0 0 0 2 2" />
+      <path d="M21 8v9a2 2 0 0 1-2 2" />
+    </svg>
+  );
+}
 
 const CATS: { id: Categoria; nome: string; arte: ArtName }[] = [
   { id: 'hortifruti', nome: 'Hortifrúti', arte: 'hortifruti' },
@@ -31,7 +38,8 @@ const CATS: { id: Categoria; nome: string; arte: ArtName }[] = [
 ];
 
 export default function Home() {
-  const { ofertas, cat, e, mercado, colaboradores, seguindoColaborador, toggleSeguirColaborador } = useApp();
+  const { cat, e, colaboradores, seguindoColaborador, toggleSeguirColaborador, ocultarOferta, restaurarOferta, avisar } = useApp();
+  const adicionarOfertaLista = useAdicionarOfertaLista();
   const { isAuthenticated, openLoginModal, requireAuth } = useAuth();
   const flags = useFeatureFlags();
   const { temLocalizacao, distanciaEfetiva, bairroGeocodado } = useGeolocalizacao();
@@ -45,12 +53,15 @@ export default function Home() {
   const hojeDdMm = isoParaDdMm(hojeIsoSP());
   const temBairro = temBairroCabecalho || !!e.bairro.trim();
   const tituloBairro = bairroGeocodado || e.bairro.trim();
-  const podeOrdenarDistancia = temLocalizacao || temBairro;
-  const [ordemUsuario, setOrdemUsuario] = useState<'preco' | 'recentes' | 'distancia' | null>(null);
-  const ordemPadrao: 'distancia' | 'preco' = podeOrdenarDistancia ? 'distancia' : 'preco';
-  const ordemEfetiva = ordemUsuario === null
-    ? ordemPadrao
-    : (!podeOrdenarDistancia && ordemUsuario === 'distancia' ? 'preco' : ordemUsuario);
+  const [ordemUsuario, setOrdemUsuario] = useState<OrdemOfertas | null>(null);
+
+  const { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds } = useOfertasFiltradas({
+    q,
+    categoria,
+    lojaSelecionada,
+    abaSeguindo,
+    ordemUsuario,
+  });
 
   const setAba = (seguindo: boolean) => {
     const p = new URLSearchParams(params);
@@ -85,72 +96,19 @@ export default function Home() {
     setParams(p, { replace: true });
   };
 
-  // Busca/filtro feitos pela API; sem API (ou enquanto carrega/falha) vale o filtro local.
-  const idsApi = useApiQuery(`${q.trim()}|${categoria ?? ''}`, (s) => idsOfertasApi({ q, categoria }, s));
+  const abrirModoRapido = () => {
+    const p = new URLSearchParams(params);
+    if (ordemUsuario) p.set('ordem', ordemUsuario);
+    const qs = p.toString();
+    nav(qs ? `/rapido?${qs}` : '/rapido');
+  };
 
-  const ctxImagem = useMemo(() => contextoImagemDoCatalogo(cat), [cat]);
-  const seguidosIds = useMemo(() => e.colaboradoresSeguidos ?? [], [e.colaboradoresSeguidos]);
   const colaboradoresSeguidos = useMemo(
     () => colaboradores.filter((col) => seguidosIds.includes(col.id)),
     [colaboradores, seguidosIds],
   );
 
-  const filtradas = useMemo(() => {
-    let l = buscaOfertas(ofertas, cat.mercados, q);
-    if (categoria) l = l.filter((o) => o.categoria === categoria);
-    if (idsApi) {
-      const minhas = new Set(e.contribuicoes.map((o) => o.id));
-      const locais = new Set(l.filter((o) => minhas.has(o.id)).map((o) => o.id));
-      l = ofertas.filter((o) => idsApi.has(o.id) || locais.has(o.id));
-    }
-    if (lojaSelecionada) {
-      l = l.filter((o) => o.mercadoId === lojaSelecionada);
-    }
-    const dist = (id: string) => distanciaEfetiva(mercado(id));
-    const comparadorPrimario = (a: typeof l[0], b: typeof l[0]) => {
-      if (ordemEfetiva === 'recentes') return 0;
-      if (ordemEfetiva === 'distancia') {
-        return dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes;
-      }
-      return a.preco - b.preco || b.confirmacoes - a.confirmacoes;
-    };
-    const ordenarLista = (lista: typeof l) =>
-      ordenarOfertasPorTierImagem(lista, comparadorPrimario, cat.imagensProduto, ctxImagem);
-
-    if (abaSeguindo) {
-      if (!isAuthenticated) return [];
-      const setSeguidos = new Set(seguidosIds);
-      // Ofertas anônimas nunca aparecem no feed de seguidos.
-      return ordenarLista(
-        l.filter((o) => !o.anonima && !o.emRevisao && !!o.autorId && setSeguidos.has(o.autorId)),
-      );
-    }
-    return ordenarLista(l);
-  }, [
-    ofertas,
-    cat.mercados,
-    cat.imagensProduto,
-    ctxImagem,
-    q,
-    categoria,
-    lojaSelecionada,
-    mercado,
-    idsApi,
-    e.contribuicoes,
-    ordemEfetiva,
-    distanciaEfetiva,
-    abaSeguindo,
-    isAuthenticated,
-    seguidosIds,
-  ]);
-
   const buscando = !!q.trim() || !!categoria || !!lojaSelecionada;
-  const lista = useMemo(() => {
-    if (abaSeguindo) {
-      return filtradas.map((oferta) => ({ oferta, outrasUnidades: [] as UnidadeOfertaAgrupada[] }));
-    }
-    return agruparOfertasParaLista(filtradas, mercado, distanciaEfetiva);
-  }, [filtradas, abaSeguindo, mercado, distanciaEfetiva]);
   const PAGE = 48;
   const [limite, setLimite] = useState(PAGE);
   useEffect(() => {
@@ -235,6 +193,22 @@ export default function Home() {
               '&::-webkit-scrollbar': { display: 'none' },
             }}
           >
+            <Chip
+              icon={<IconeModoRapido size={16} />}
+              label="Modo rápido"
+              clickable
+              onClick={abrirModoRapido}
+              aria-label="Abrir Modo rápido de ofertas"
+              sx={{
+                flex: 'none',
+                color: c.branco,
+                background: `linear-gradient(180deg, ${c.orange2}, ${c.orange3})`,
+                boxShadow: sh.raised,
+                fontWeight: 800,
+                '& .MuiChip-icon': { color: c.branco },
+                '&:hover': { background: `linear-gradient(180deg, ${c.orange2}, ${c.orange})` },
+              }}
+            />
             {podeOrdenarDistancia && (
               <Chip
                 icon={<Icon name="map" size={15} color={ordemEfetiva === 'distancia' ? '#fff' : c.navy} />}
@@ -548,7 +522,22 @@ export default function Home() {
 
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '14px', md: '18px' } }}>
               {listaPagina.map((item) => (
-                <CartaoOferta key={item.oferta.id} o={item.oferta} outrasUnidades={item.outrasUnidades} />
+                <CartaoOfertaDeslizavel
+                  key={item.oferta.id}
+                  onDeslizarDireita={(cardOrigem) => {
+                    adicionarOfertaLista(item.oferta, cardOrigem);
+                  }}
+                  onDeslizarEsquerda={() => {
+                    const idOculto = item.oferta.id;
+                    ocultarOferta(idOculto);
+                    avisar('Oferta ocultada', {
+                      label: 'Desfazer',
+                      onClick: () => restaurarOferta(idOculto),
+                    });
+                  }}
+                >
+                  <CartaoOferta o={item.oferta} outrasUnidades={item.outrasUnidades} />
+                </CartaoOfertaDeslizavel>
               ))}
             </Box>
 

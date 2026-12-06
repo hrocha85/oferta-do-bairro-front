@@ -8,6 +8,11 @@ import { useGeolocalizacao } from './geolocalizacao';
 import { ofertaVigente } from './ofertasCatalogo';
 import { mesclarMercado } from './lojaVerificacao';
 import {
+  ocultarOfertaNoEstado,
+  restaurarOfertaNoEstado,
+  restaurarTodasOfertasNoEstado,
+} from './deslizarOferta';
+import {
   aplicarReporteNoEstado,
   montarAtividadeReporte,
   reporteValido,
@@ -19,6 +24,11 @@ import { c, fonts } from '../theme';
 import { dadosQueryKeys } from './dadosQueryKeys';
 import { enviarJoinhaApi } from './joinhasApi';
 import { DadosAtualizacaoProvider, idsOfertasDoCatalogo } from './DadosAtualizacaoContext';
+
+export interface AcaoToast {
+  label: string;
+  onClick: () => void;
+}
 
 interface Ctx {
   cat: Catalogo;
@@ -36,8 +46,12 @@ interface Ctx {
   pontuar: (a: Omit<Atividade, 'id' | 'quando'>) => void;
   toggleJoinha: (o: Oferta) => boolean;
   registrarReporte: (o: Oferta, entrada: EntradaReporte) => boolean;
+  ocultarOferta: (id: string) => void;
+  restaurarOferta: (id: string) => void;
+  restaurarTodasOfertas: () => void;
   toast: string | null;
-  avisar: (msg: string) => void;
+  toastAcao: AcaoToast | null;
+  avisar: (msg: string, acao?: AcaoToast) => void;
   fecharAviso: () => void;
   resetar: () => void;
 }
@@ -82,6 +96,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const cat = catalogoQ.data ?? null;
   const [e, setE] = useState<EstadoUsuario>(() => estadoRepo.carregar());
   const [toast, setToast] = useState<string | null>(null);
+  const [toastAcao, setToastAcao] = useState<AcaoToast | null>(null);
   const flags = useFeatureFlags();
   const { coords } = useGeolocalizacao();
 
@@ -93,7 +108,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => { estadoRepo.salvar(e); }, [e]);
 
   const set = useCallback((fn: (e: EstadoUsuario) => EstadoUsuario) => setE(fn), []);
-  const avisar = useCallback((m: string) => setToast(m), []);
+  const avisar = useCallback((m: string, acao?: AcaoToast) => {
+    setToast(m);
+    setToastAcao(acao ?? null);
+  }, []);
+  const fecharAviso = useCallback(() => {
+    setToast(null);
+    setToastAcao(null);
+  }, []);
+  const ocultarOferta = useCallback((id: string) => {
+    setE((s) => ocultarOfertaNoEstado(s, id));
+  }, []);
+  const restaurarOferta = useCallback((id: string) => {
+    setE((s) => restaurarOfertaNoEstado(s, id));
+  }, []);
+  const restaurarTodasOfertas = useCallback(() => {
+    setE((s) => restaurarTodasOfertasNoEstado(s));
+  }, []);
 
   const pontuar = useCallback((a: Omit<Atividade, 'id' | 'quando'>) => {
     setE((s) => ({ ...s, pontos: s.pontos + (a.pendente ? 0 : a.pontos), atividades: [{ ...a, id: novoId(), quando: 'agora' }, ...s.atividades] }));
@@ -133,7 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const proxima = jaSegue ? lista.filter((x) => x !== id) : [...lista, id];
         return { ...s, colaboradoresSeguidos: proxima };
       });
-      setToast(jaSegue ? `Você deixou de seguir ${col.nome}.` : `Agora você segue ${col.nome}.`);
+      avisar(jaSegue ? `Você deixou de seguir ${col.nome}.` : `Agora você segue ${col.nome}.`);
       return !jaSegue;
     };
     const toggleJoinha = (o: Oferta) => {
@@ -151,7 +182,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return { ...s, joinhas: j, pontos: s.pontos + cat.pontos.joinha, atividades: [{ id: novoId(), tipo: 'joinha', titulo: `Joinha: ${o.nome}`, detalhe: m?.nomeCurto ?? '', pontos: cat.pontos.joinha, quando: 'agora' }, ...s.atividades] };
       });
       void enviarJoinhaApi(o.id, !tem); // otimista: o estado local já mudou; a API soma para todos (ou fica para sincronizar depois)
-      setToast(tem ? 'Joinha retirado.' : `Valeu! Você confirmou o preço e ganhou +${cat.pontos.joinha} pontos.`);
+      avisar(tem ? 'Joinha retirado.' : `Valeu! Você confirmou o preço e ganhou +${cat.pontos.joinha} pontos.`);
       return !tem;
     };
     const registrarReporte = (o: Oferta, entrada: EntradaReporte) => {
@@ -160,18 +191,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const nomeMercado = m?.nomeCurto ?? 'a loja';
       setE((s) => aplicarReporteNoEstado(s, o.id, entrada));
       pontuar(montarAtividadeReporte(o, nomeMercado, cat.pontos.reporte, entrada));
-      setToast(`Obrigado! Aviso registrado para ${nomeMercado}.`);
+      avisar(`Obrigado! Aviso registrado para ${nomeMercado}.`);
       return true;
     };
     return {
       cat: catAtual, e, ofertas, colaboradores, mercado, oferta, colaborador,
       seguindoColaborador, seguidoresColaborador, toggleSeguirColaborador,
-      set, pontuar, toggleJoinha, registrarReporte, toast, avisar,
+      set, pontuar, toggleJoinha, registrarReporte,
+      ocultarOferta, restaurarOferta, restaurarTodasOfertas,
+      toast, toastAcao, avisar,
       confirmacoes: (o) => o.confirmacoes + (e.joinhas[o.id] ? 1 : 0),
-      fecharAviso: () => setToast(null),
+      fecharAviso,
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },
     };
-  }, [cat, e, toast, set, pontuar, avisar, flags, coords]);
+  }, [cat, e, toast, toastAcao, set, pontuar, avisar, fecharAviso, ocultarOferta, restaurarOferta, restaurarTodasOfertas, flags, coords]);
 
   const erroCat = catalogoQ.isError
     ? 'Verifique sua conexão e tente novamente. Se o problema continuar, os dados podem estar sendo atualizados.'

@@ -14,11 +14,11 @@ import { temSeloVerificado } from '../config/featureFlags';
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { useApp } from '../data/store';
 import type { Conquista } from '../data/types';
-import { nivelAtual, pontosFmt } from '../data/util';
-import { c } from '../theme';
+import { brl, nivelAtual, pontosFmt } from '../data/util';
+import { c, sh } from '../theme';
 
 export default function Perfil() {
-  const { cat, e, set, resetar, avisar } = useApp();
+  const { cat, e, set, resetar, avisar, oferta, mercado, restaurarOferta, restaurarTodasOfertas } = useApp();
   const { user, openLoginModal, logout } = useAuth();
   const flags = useFeatureFlags();
   const nav = useNavigate();
@@ -45,6 +45,7 @@ export default function Perfil() {
   const faixa = (n: typeof atual) => (n.max === null ? `${pontosFmt(n.min)}+ pts` : `${pontosFmt(n.min)} a ${pontosFmt(n.max)} pts`);
   const verificado = temSeloVerificado(flags, { nivel: user?.nivel });
   const padraoAnonimo = !!e.postagemAnonimaPadrao;
+  const ocultasIds = e.ofertasOcultas ?? [];
 
   return (
     <Tela>
@@ -125,6 +126,77 @@ export default function Perfil() {
                 <Box component="b" sx={{ color: a.pendente ? c.cinza : c.verde, fontSize: 19 }}>{a.pendente ? `(+${a.pontos})` : `+${a.pontos}`}</Box>
               </Box>
             ))}
+
+            <Box sx={{ mt: 2.5, pt: 2, borderTop: `2px solid ${c.borda}` }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', mb: '8px', flexWrap: 'wrap' }}>
+                <Typography variant="sec" component="h2" sx={{ fontSize: 21 }}>
+                  Ofertas ocultadas ({ocultasIds.length})
+                </Typography>
+                {ocultasIds.length > 0 && (
+                  <Button
+                    variant="outlined"
+                    size="compact"
+                    onClick={() => {
+                      restaurarTodasOfertas();
+                      avisar('Todas as ofertas foram restauradas.');
+                    }}
+                    sx={{ minHeight: 38, px: '12px', fontSize: 13.5 }}
+                  >
+                    Mostrar todas
+                  </Button>
+                )}
+              </Box>
+              {ocultasIds.length === 0 ? (
+                <Typography sx={{ fontSize: 14.5, color: c.cinza, fontWeight: 700, py: 0.5 }}>
+                  Nenhuma oferta ocultada. Deslize um card para a esquerda para esconder ofertas do feed.
+                </Typography>
+              ) : (
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {ocultasIds.map((id) => {
+                    const o = oferta(id);
+                    const m = o ? mercado(o.mercadoId) : undefined;
+                    return (
+                      <Box
+                        key={id}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '10px',
+                          p: '10px 12px',
+                          borderRadius: '14px',
+                          bgcolor: c.paper,
+                          border: `1px solid ${c.borda}`,
+                          boxShadow: sh.raised,
+                        }}
+                      >
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                          <Typography sx={{ fontWeight: 800, fontSize: 15, color: c.navy }} noWrap>
+                            {o ? o.nome : 'Oferta encerrada'}
+                          </Typography>
+                          <Typography sx={{ fontSize: 13, color: c.cinza }} noWrap>
+                            {o
+                              ? `${brl(o.preco)}${m ? ` · ${m.nomeCurto}` : ''}`
+                              : 'Esta oferta não está mais no catálogo atual'}
+                          </Typography>
+                        </Box>
+                        <Button
+                          variant="outlined"
+                          size="compact"
+                          onClick={() => {
+                            restaurarOferta(id);
+                            avisar('Oferta restaurada.');
+                          }}
+                          sx={{ flex: 'none', minHeight: 38, px: '12px', fontSize: 13 }}
+                        >
+                          Restaurar
+                        </Button>
+                      </Box>
+                    );
+                  })}
+                </Box>
+              )}
+            </Box>
 
             <Box sx={{ mt: 2.5, pt: 2, borderTop: `2px solid ${c.borda}` }}>
               <Typography sx={{ fontWeight: 700, mb: 1 }}>Conta e suporte</Typography>

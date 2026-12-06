@@ -180,7 +180,7 @@ export function Tela({
 }) {
   const nav = useNavigate();
   const loc = useLocation();
-  const { e, toast, fecharAviso } = useApp();
+  const { e, toast, toastAcao, fecharAviso } = useApp();
   const rotaAtual = ABAS.find((a) => a.to === loc.pathname)?.to ?? false;
   const abaAtiva = (aba !== undefined && aba !== false) ? aba : rotaAtual;
   const mainRef = useRef<HTMLElement>(null);
@@ -287,9 +287,35 @@ export function Tela({
 
       <Snackbar
         open={!!toast}
-        autoHideDuration={3500}
+        autoHideDuration={toastAcao ? 5000 : 3500}
         onClose={fecharAviso}
         message={toast}
+        action={
+          toastAcao ? (
+            <ButtonBase
+              onClick={() => {
+                const fn = toastAcao.onClick;
+                fecharAviso();
+                fn();
+              }}
+              sx={{
+                color: c.tag,
+                fontFamily: 'inherit',
+                fontWeight: 800,
+                fontSize: 14,
+                px: '10px',
+                py: '6px',
+                minHeight: 36,
+                borderRadius: '8px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.4px',
+                '&:hover': { bgcolor: 'rgba(255,255,255,.12)' },
+              }}
+            >
+              {toastAcao.label}
+            </ButtonBase>
+          ) : undefined
+        }
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
         sx={{ top: { xs: 48, md: 24 } }}
       />

@@ -159,4 +159,6 @@ export interface EstadoUsuario {
   solicitacoesVerificacao?: SolicitacaoVerificacaoLoja[];
   /** Versão dos termos aceita neste aparelho (LGPD). */
   termosAceitosVersao?: string;
+  /** IDs de ofertas ocultadas pelo usuário no feed. */
+  ofertasOcultas?: string[];
 }

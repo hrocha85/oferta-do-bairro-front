@@ -85,6 +85,7 @@ export function estadoInicial(): EstadoUsuario {
     perfilComplementar: perfilComplementarVazio(),
     mercadosPatch: {},
     solicitacoesVerificacao: [],
+    ofertasOcultas: [],
   };
 }
 
