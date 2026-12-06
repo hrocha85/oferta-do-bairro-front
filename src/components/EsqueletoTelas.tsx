@@ -91,6 +91,15 @@ export function EsqueletoHome() {
             <Skeleton key={i} animation="wave" variant="rounded" width={88} height={32} sx={{ borderRadius: '99px', flex: 'none' }} />
           ))}
         </Box>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: '6px' }}>
+          <Skeleton animation="wave" width={140} height={16} />
+          <Skeleton animation="wave" width={72} height={16} />
+        </Box>
+        <Box sx={{ display: 'flex', gap: '8px', mb: '16px' }}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <Skeleton key={i} animation="wave" variant="rounded" width={118} height={40} sx={{ borderRadius: '99px', flex: 'none' }} />
+          ))}
+        </Box>
         <Skeleton animation="wave" width={220} height={26} sx={{ mb: '14px' }} />
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '14px', md: '18px' } }}>
           {Array.from({ length: 6 }, (_, i) => (
