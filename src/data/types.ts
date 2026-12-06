@@ -96,6 +96,8 @@ export interface Oferta {
   exigeClube?: string;
   /** Cashback em reais oferecido pelo clube, quando não há preço de gôndola exclusivo. */
   cashbackClube?: number;
+  /** Preço da loja virtual, válido só para compra no site. */
+  lojaOnline?: boolean;
   confirmacoes: number;
   destaque?: boolean;
   criadaPeloUsuario?: boolean;

@@ -2,6 +2,7 @@ import { Box } from '@mui/material';
 import type { Mercado, Oferta } from '../data/types';
 import { SeloCampanha } from './SeloCampanha';
 import { SeloClubeDare } from './SeloClubeDare';
+import { SeloLojaOnline } from './SeloLojaOnline';
 import { SeloValidadeOferta } from './SeloValidadeOferta';
 
 /** Campanha (quando a loja publicou um nome) ao lado do texto de validade. */
@@ -30,6 +31,7 @@ export function SelosOferta({
         <SeloValidadeOferta o={o} mercado={mercado} compacto={compacto} />
       </Box>
       <SeloClubeDare o={o} compacto={compacto} />
+      <SeloLojaOnline o={o} compacto={compacto} />
     </Box>
   );
 }

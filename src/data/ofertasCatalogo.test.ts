@@ -10,6 +10,7 @@ import {
   type OfertaCompactaJson,
 } from './ofertasCatalogo';
 import { ofertaDeClube, rotuloSeloClube, TEXTO_ATIVACAO_CLUBE_DARE } from './clubeDare';
+import { ofertaLojaOnline, ROTULO_PRECO_LOJA_ONLINE, TEXTO_PRECO_LOJA_ONLINE } from './lojaOnline';
 import type { Oferta } from './types';
 import { hojeIsoSP, isoParaDdMm } from './tempoSP';
 
@@ -199,5 +200,37 @@ describe('Clube Daré', () => {
     expect(rotuloSeloClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe('Cashback Clube Daré');
     expect(ofertaDeClube({ exigeClube: 'Clube Daré', cashbackClube: 20 })).toBe(true);
     expect(ofertaDeClube({})).toBe(false);
+  });
+});
+
+describe('Preço da loja online', () => {
+  it('propaga lojaOnline ao expandir e não mistura com o selo Clube Daré', () => {
+    const row: OfertaCompactaJson = {
+      id: 'varandas-online-cafe',
+      mercadoIds: ['varandas-campo-grande'],
+      nome: 'Café 500 g',
+      preco: 12.9,
+      precoDe: 15.9,
+      lojaOnline: true,
+      mediaBairro: 12.9,
+      categoria: 'mercearia',
+      fonte: 'Site',
+      validadeInicio: '2026-11-30',
+      validadeFim: '2026-12-10',
+    };
+    const lojas = [{ id: 'varandas-campo-grande', rede: 'Varandas', nome: 'Varandas Campo Grande', nomeCurto: 'Varandas' }];
+    const [o] = expandirOfertas([row], lojas);
+    expect(o.lojaOnline).toBe(true);
+    expect(ofertaLojaOnline(o)).toBe(true);
+    expect(ofertaDeClube(o)).toBe(false);
+    expect(ROTULO_PRECO_LOJA_ONLINE).toBe('Preço da loja online');
+    expect(TEXTO_PRECO_LOJA_ONLINE).toMatch(/só para compras no site/i);
+  });
+
+  it('não mostra o selo de loja online em oferta do Clube Daré, mesmo se lojaOnline vier no pacote', () => {
+    expect(ofertaLojaOnline({ lojaOnline: true, exigeClube: 'Clube Daré', precoClube: 44.9 })).toBe(false);
+    expect(ofertaDeClube({ lojaOnline: true, exigeClube: 'Clube Daré', precoClube: 44.9 })).toBe(true);
+    expect(ofertaLojaOnline({ lojaOnline: true })).toBe(true);
+    expect(ofertaLojaOnline({})).toBe(false);
   });
 });

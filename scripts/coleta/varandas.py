@@ -15,16 +15,19 @@ no HTML público de cada /produto/{id}/{slug}. Na prática, o preço do clube
 costuma vir nulo no e-commerce; as promoções da loja virtual são preço de
 oferta da internet (exclusivo para compra online, conforme o rodapé do site).
 
-Uso (rotina diária 07h):
-  python3 scripts/coleta/varandas.py --saida varandas.json
-  python3 scripts/coleta/varandas.py --saida varandas.json --com-loja-online
+Uso (rotina diária 19h, com loja online):
+  python3 scripts/coleta/varandas.py --saida <dir>/varandas.json --com-loja-online
 
-Saída no schema das coletas ODB, com precoClube e exigeClube.
+A saída é uma lista compacta no formato de public/dados/ofertas.json
+(id, mercadoIds das 6 lojas de Santos, coletadoEm com -03:00, primeiraVezEm,
+campanha "DARE Especial" só no encarte do clube, precoClube/exigeClube/lojaOnline).
+O resumo vai para stderr e para <stem>-resumo.json ao lado da saída.
 """
 
 from __future__ import annotations
 
 import argparse
+import unicodedata
 import json
 import re
 import ssl
@@ -376,6 +379,199 @@ def item_base(**kw: Any) -> dict[str, Any]:
     return out
 
 
+CAMPANHA_DARE = "DARE Especial"
+ID_MAX = 160
+
+_HORTI = (
+    "alface", "tomate", "banana", "batata", "cebola", "cenoura", "fruta",
+    "maçã", "maca ", "laranja", "mamão", "mamao", "melancia", "melão", "melao",
+    "pêssego", "pessego", "uva ", "uva s", "morango", "limão", "limao",
+    "horti", "verdura", "legume", "couve", "brócolis", "brocolis", "agrião",
+    "agriao", "pepino", "inhame", "milho verde", "ameixa bandeja", "cereja",
+    "salada",
+)
+_ACOUGUE = (
+    "bovino", "frango", "alcatra", "picanha", "filé", "file ", "filezinho",
+    "contrafilé", "contrafile", "linguiça", "linguica", "bacon", "presunto",
+    "costela", "costelinha", "lombo", "peito", "coxa", "asa ", "coxinha da asa",
+    "açougue", "acougue", "carne", "peru ", "chester", "tender", "salsicha",
+    "hambúrguer", "hamburguer", "salmão", "salmao", "peixe", "miolo",
+    "copa sadia", "salame",
+)
+_LIMPEZA = (
+    "detergente", "sabão", "sabao", "amaciante", "água sanitária", "agua sanitaria",
+    "desinfetante", "papel higi", "papel higien", "toalha de papel", "limpador",
+    "veja ", "omo ", "ypê", "ype ", "alvejante", "esponja", "sabonete",
+    "shampoo", "condicionador", "desodorante", "absorvente", "fralda",
+    "lava-roupas", "lava roupas",
+)
+
+
+def slug(s: str) -> str:
+    n = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
+    n = re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+    return n
+
+
+def pretty_name(s: str) -> str:
+    s = re.sub(r"\s+", " ", s or "").strip()
+    parts: list[str] = []
+    for w in s.split(" "):
+        if w.isupper() and len(w) <= 3:
+            parts.append(w)
+        else:
+            parts.append(w.capitalize() if w == w.upper() or w == w.lower() else w)
+    return " ".join(parts)
+
+
+def categoria_de(nome: str, unidade: str = "") -> str:
+    t = f"{nome} {unidade}".lower()
+    if any(k in t for k in _HORTI):
+        return "hortifruti"
+    if any(k in t for k in _ACOUGUE):
+        return "acougue"
+    if any(k in t for k in _LIMPEZA):
+        return "limpeza"
+    return "mercearia"
+
+
+def ddmm(iso: str | None) -> str | None:
+    if iso and re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso):
+        return f"{iso[8:10]}/{iso[5:7]}"
+    return None
+
+
+def produto_id_de_url(url: str | None) -> str | None:
+    if not url:
+        return None
+    m = re.search(r"/produto/(\d+)/", url)
+    return m.group(1) if m else None
+
+
+def id_oferta(item: dict[str, Any], tipo: str) -> str:
+    pid = produto_id_de_url(item.get("fonteUrl") if isinstance(item.get("fonteUrl"), str) else None)
+    if tipo == "online" and pid:
+        return f"varandas-online-{pid}"[:ID_MAX]
+    base = slug(f"{item.get('produto') or ''} {item.get('marca') or ''} {item.get('unidade') or ''}")
+    return f"varandas-{base}-{tipo}"[:ID_MAX]
+
+
+def e_oferta_clube(item: dict[str, Any]) -> bool:
+    return bool(item.get("exigeClube") or item.get("precoClube") is not None or item.get("precoCondicional"))
+
+
+def para_oferta_app(item: dict[str, Any]) -> dict[str, Any] | None:
+    """Converte o item interno para o formato compacto de public/dados/ofertas.json."""
+    preco = item.get("preco")
+    if preco is None:
+        return None
+    clube = e_oferta_clube(item)
+    tipo = "clube" if clube else "online"
+    validade_fim = item.get("validadeFim") if isinstance(item.get("validadeFim"), str) else None
+    validade = ddmm(validade_fim)
+    nome = pretty_name(str(item.get("produto") or ""))
+    unidade = item.get("unidade") or None
+    out: dict[str, Any] = {
+        "id": id_oferta(item, tipo),
+        "mercadoIds": list(MERCADO_IDS),
+        "nome": nome,
+        "preco": float(preco),
+        "mediaBairro": float(preco),
+        "categoria": categoria_de(nome, unidade or ""),
+        "foto": "ia",
+        "fonte": "Site",
+        "validade": validade,
+        "confirmacoes": 0,
+        "origem": "varandas",
+        "coletadoEm": item.get("coletadoEm"),
+        "primeiraVezEm": item.get("coletadoEm"),
+    }
+    if item.get("precoDe") is not None:
+        out["precoDe"] = item["precoDe"]
+    if item.get("fonteUrl"):
+        out["fonteUrl"] = item["fonteUrl"]
+    if item.get("validadeInicio"):
+        out["validadeInicio"] = item["validadeInicio"]
+    if validade_fim:
+        out["validadeFim"] = validade_fim
+    if unidade:
+        out["unidade"] = unidade
+    if item.get("marca"):
+        out["marca"] = item["marca"]
+    if item.get("observacao"):
+        out["observacao"] = item["observacao"]
+    if item.get("confianca"):
+        out["confianca"] = item["confianca"]
+    if item.get("imagemLojaUrl"):
+        out["imagemLojaUrl"] = item["imagemLojaUrl"]
+    if clube:
+        out["campanha"] = CAMPANHA_DARE
+        if item.get("precoClube") is not None:
+            out["precoClube"] = item["precoClube"]
+        if item.get("exigeClube"):
+            out["exigeClube"] = item["exigeClube"]
+        if item.get("precoCondicional") is not None:
+            out["cashbackClube"] = item["precoCondicional"]
+    else:
+        out["lojaOnline"] = True
+    return out
+
+
+def self_test_formato() -> None:
+    coletado = "2026-12-06T19:00:00-03:00"
+    clube = item_base(
+        produto="Vinho espanhol Pata Negra",
+        marca="Pata Negra",
+        unidade="750 ml",
+        preco=44.9,
+        precoDe=54.9,
+        precoClube=44.9,
+        exigeClube=CLUBE,
+        validadeInicio="2026-11-24",
+        validadeFim="2026-12-31",
+        fonteUrl=TIENDEO_LISTA,
+        coletadoEm=coletado,
+        observacao=OBS_CLUBE,
+    )
+    app_c = para_oferta_app(clube)
+    assert app_c is not None
+    assert app_c["id"].startswith("varandas-") and app_c["id"].endswith("-clube")
+    assert app_c["mercadoIds"] == MERCADO_IDS
+    assert app_c["campanha"] == CAMPANHA_DARE
+    assert app_c["exigeClube"] == CLUBE
+    assert app_c["precoClube"] == 44.9
+    assert "lojaOnline" not in app_c
+    assert app_c["validade"] == "31/12"
+    assert app_c["coletadoEm"].endswith("-03:00")
+    assert app_c["primeiraVezEm"] == coletado
+    assert app_c["fonte"] == "Site"
+    assert app_c["origem"] == "varandas"
+    online = item_base(
+        produto="CAFE TORRADO 500G",
+        marca="Pilão",
+        unidade="500 g",
+        preco=12.9,
+        precoDe=15.9,
+        validadeInicio="2026-11-30",
+        validadeFim="2026-12-10",
+        fonteUrl=f"{BASE_LOJA}/produto/48067/cafe-torrado-500g",
+        coletadoEm=coletado,
+        observacao=OBS_ONLINE,
+    )
+    app_o = para_oferta_app(online)
+    assert app_o is not None
+    assert app_o["id"] == "varandas-online-48067"
+    assert app_o["lojaOnline"] is True
+    assert "exigeClube" not in app_o
+    assert "campanha" not in app_o
+    assert app_o["nome"] == "Cafe Torrado 500g" or "Cafe" in app_o["nome"]
+    assert app_o["validade"] == "10/12"
+    sem = item_base(produto="X", preco=None, coletadoEm=coletado)
+    assert para_oferta_app(sem) is None
+    print("self-test formato: ok")
+
+
+
 def descobrir_encarte_tiendeo() -> dict[str, Any]:
     """Lê só a listagem pública (não /Catalogos/)."""
     code, html = get_text(TIENDEO_LISTA)
@@ -639,10 +835,15 @@ def coletar_loja_online(coletado: str, max_workers: int = 10) -> tuple[list[dict
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Coleta pública de ofertas do Varandas (Santos)")
-    ap.add_argument("--saida", default="varandas-amostra.json")
+    ap.add_argument("--saida", default="varandas.json")
     ap.add_argument("--com-loja-online", action="store_true", help="Percorre o sitemap e lê o HTML público de cada produto (milhares de pedidos).")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--self-test", action="store_true", help="Valida o formato do pacote do app e sai, sem rede.")
     args = ap.parse_args()
+
+    if args.self_test:
+        self_test_formato()
+        return 0
 
     coletado = agora_iso()
     t0 = time.time()
@@ -694,10 +895,34 @@ def main() -> int:
         "metaLojaOnline": meta_o,
         "duracaoSegundos": round(time.time() - t0, 1),
     }
-    saida = {"resumo": resumo, "ofertas": todos}
+    ofertas_app: list[dict[str, Any]] = []
+    ids_usados: set[str] = set()
+    puladas = 0
+    for it in todos:
+        o = para_oferta_app(it)
+        if o is None:
+            puladas += 1
+            continue
+        oid = o["id"]
+        if oid in ids_usados:
+            n = 2
+            while f"{oid}-{n}" in ids_usados:
+                n += 1
+            oid = f"{oid}-{n}"[:ID_MAX]
+            o["id"] = oid
+        ids_usados.add(oid)
+        ofertas_app.append(o)
+    resumo["totais"]["pacoteApp"] = len(ofertas_app)
+    resumo["totais"]["semPrecoPuladas"] = puladas
+
     path = Path(args.saida)
-    path.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(resumo["totais"] | {"saida": str(path), "duracaoSegundos": resumo["duracaoSegundos"]}, ensure_ascii=False, indent=2))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(ofertas_app, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    resumo_path = path.with_name(path.stem + "-resumo.json")
+    resumo_path.write_text(json.dumps(resumo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    linha = resumo["totais"] | {"saida": str(path), "resumo": str(resumo_path), "duracaoSegundos": resumo["duracaoSegundos"]}
+    print(json.dumps(linha, ensure_ascii=False, indent=2))
+    print(json.dumps(resumo, ensure_ascii=False, indent=2), file=sys.stderr)
     return 0
 
 

@@ -19,6 +19,7 @@ import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { BotaoDetalheLista } from '../components/BotaoDetalheLista';
 import { SelosOferta } from '../components/SelosOferta';
 import { NotaAtivacaoClubeDare } from '../components/SeloClubeDare';
+import { NotaPrecoLojaOnline } from '../components/SeloLojaOnline';
 import { precoAnterior, rotuloFonte } from '../data/ofertasCatalogo';
 import { brl, distancia, norm } from '../data/util';
 import { c, fonts, sh } from '../theme';
@@ -337,6 +338,7 @@ export default function Detalhe() {
                 </Box>
               </Box>
               <NotaAtivacaoClubeDare o={o} />
+              <NotaPrecoLojaOnline o={o} />
             </Box>
           </Box>
 
