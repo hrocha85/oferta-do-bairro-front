@@ -144,7 +144,7 @@
     },
     "ovos-caipiras-bandeja-com-20-unidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:05.152Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "amstel::cerveja-lager-amstel-lata-269-ml": {
       "status": "nomatch",
@@ -211,7 +211,7 @@
     },
     "peito-de-frango-com-osso-resfriado-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:22.837Z"
+      "queriedAt": "2026-12-06T22:18:00.229Z"
     },
     "del-valle-frut::bebida-mista-sabores-del-valle-frut-pet-1-5-l": {
       "status": "nomatch",
@@ -716,7 +716,7 @@
     },
     "mamao-papaia-a-granel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:40.404Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "heineken::cerveja-ultimate-sem-gluten-heineken-long-neck-330-ml": {
       "status": "nomatch",
@@ -900,7 +900,7 @@
     },
     "carne-suina-pernil-com-osso-fatiado-resfriada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:40.405Z"
+      "queriedAt": "2026-12-06T22:18:00.238Z"
     },
     "monster::energetico-monster-lata-473-ml": {
       "status": "match",
@@ -1111,7 +1111,7 @@
     },
     "coxinha-da-asa-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:54.402Z"
+      "queriedAt": "2026-12-06T22:18:00.232Z"
     },
     "paratudo::coquetel-raizes-amargas-paratudo-garrafa-900-ml": {
       "status": "nomatch",
@@ -1226,7 +1226,7 @@
     },
     "carne-suina-lombo-pedaco-bife-cubos-resfriada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:54.402Z"
+      "queriedAt": "2026-12-06T22:18:00.235Z"
     },
     "nescafe::cafe-soluvel-nescafe-varios-sabores-sache-40g": {
       "status": "nomatch",
@@ -1295,7 +1295,7 @@
     },
     "cesta-de-natal-classic-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:54.404Z"
+      "queriedAt": "2026-12-06T22:18:00.235Z"
     },
     "assai-bloom-marca-propria::lava-roupas-liquido-assai-bloom-marca-propria-galao-3-l": {
       "status": "nomatch",
@@ -1780,7 +1780,7 @@
     },
     "tomate-salada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:02:54.405Z"
+      "queriedAt": "2026-12-06T22:18:00.229Z"
     },
     "orloff::vodka-orloff-garrafa-1l": {
       "status": "nomatch",
@@ -2053,7 +2053,7 @@
     },
     "ovos-brancos-bandeja-20-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:08.283Z"
+      "queriedAt": "2026-12-06T22:18:00.228Z"
     },
     "varandas::cesta-de-natal-ouro-21-itens-varandas": {
       "status": "nomatch",
@@ -2464,7 +2464,7 @@
     },
     "alcatra-com-maminha-bovina-resfriada-peca-cry-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:13.185Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "mabel::biscoito-rosquinha-mabel-varios-sabores-pacote-300g": {
       "status": "nomatch",
@@ -3134,7 +3134,7 @@
     },
     "abacate-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:13.187Z"
+      "queriedAt": "2026-12-06T22:18:00.238Z"
     },
     "lacta::chocolate-em-barra-sabores-lacta-145-g": {
       "status": "nomatch",
@@ -3406,7 +3406,7 @@
     },
     "uva-branca-sem-semente-bandeja-500-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:25.327Z"
+      "queriedAt": "2026-12-06T22:18:00.235Z"
     },
     "ype::amaciante-fragrancias-ype-2-l": {
       "status": "nomatch",
@@ -3705,7 +3705,7 @@
     },
     "carne-bovina-moida-chuletao-congelada-pacote-500g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:25.327Z"
+      "queriedAt": "2026-12-06T22:18:00.236Z"
     },
     "perdigao::linguica-de-carne-suina-perdigao-kg": {
       "status": "match",
@@ -3814,7 +3814,7 @@
     },
     "lombo-canadense-tradicional-defumado-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:25.327Z"
+      "queriedAt": "2026-12-06T22:18:00.232Z"
     },
     "panco::bisnaguinha-panco-pacote-300g": {
       "status": "nomatch",
@@ -3982,7 +3982,7 @@
     },
     "pao-frances-tradicional-mini-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:25.328Z"
+      "queriedAt": "2026-12-06T22:18:00.231Z"
     },
     "seara::panelinhas-congeladas-sabores-seara-300-g": {
       "status": "nomatch",
@@ -4030,7 +4030,7 @@
     },
     "bobina-extrusa-30x38-500-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:51.662Z"
+      "queriedAt": "2026-12-06T22:18:00.231Z"
     },
     "quero::molho-de-tomate-quero-tradicional-sache-240-g": {
       "status": "nomatch",
@@ -4253,7 +4253,7 @@
     },
     "pessego-nacional-a-granel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:51.664Z"
+      "queriedAt": "2026-12-06T22:18:00.231Z"
     },
     "damare::chocolate-em-po-damare-50-cacau-pacote-1-010kg": {
       "status": "nomatch",
@@ -4392,7 +4392,7 @@
     },
     "limao-taiti-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:14.754Z"
+      "queriedAt": "2026-12-06T22:18:00.236Z"
     },
     "seara::hamburguer-bovino-texas-burger-seara-672-g": {
       "status": "nomatch",
@@ -4910,7 +4910,7 @@
     },
     "ameixa-seca-sem-caroco-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:13.187Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "omo::lava-roupas-em-po-lavanderia-profissional-omo-pacote-5-6-kg": {
       "status": "nomatch",
@@ -5287,7 +5287,7 @@
     },
     "copa-lombo-ou-barriga-suinas-resfriadas-corte-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.440Z"
+      "queriedAt": "2026-12-06T22:18:00.238Z"
     },
     "seven-boys::pao-de-forma-tradicional-seven-boys-pacote-450-g": {
       "status": "nomatch",
@@ -5311,7 +5311,7 @@
     },
     "cereja-importada-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.440Z"
+      "queriedAt": "2026-12-06T22:18:00.235Z"
     },
     "marilan::biscoito-marilan-pit-stop-original-pao-na-chapa-pacote-137g": {
       "status": "nomatch",
@@ -5464,11 +5464,11 @@
     },
     "pao-de-queijo-tradicional-coquetel-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "abobora-japonesa-cabotia-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.229Z"
     },
     "serramar::queijo-minas-frescal-peca-serramar-kg": {
       "status": "nomatch",
@@ -5482,7 +5482,7 @@
     },
     "fatia-hungara-varios-sabores-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.229Z"
     },
     "pantene::kit-shampoo-350-ml-condicionador-175-ml-varios-tipos-pantene": {
       "status": "nomatch",
@@ -5496,7 +5496,7 @@
     },
     "costela-bovina-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "massaleve::massa-fresca-capeletti-carne-massaleve-500-g": {
       "status": "nomatch",
@@ -5581,7 +5581,7 @@
     },
     "chaleira-eletrica-chic-1-8-l": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "heineken::cerveja-original-zero-heineken-lata-269-ml": {
       "status": "nomatch",
@@ -5679,7 +5679,7 @@
     },
     "cheiro-verde-maco": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.441Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "varandas::cesta-de-natal-bronze-11-itens-varandas": {
       "status": "nomatch",
@@ -5888,7 +5888,7 @@
     },
     "ovo-branco-grande-cinta-bandeja-60-unidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.442Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "perdigao::meu-menu-perdigao-congelado-feijoada-embalagem-300g": {
       "status": "match",
@@ -6000,7 +6000,7 @@
     },
     "batata-lavada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "ducoco::agua-de-coco-ducoco-tp-1-l": {
       "status": "nomatch",
@@ -6559,7 +6559,7 @@
     },
     "ovos-brancos-extra-bandeja-20-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.238Z"
     },
     "listerine::enxaguante-bucal-fragrancias-listerine-frasco-500-ml": {
       "status": "nomatch",
@@ -6603,7 +6603,7 @@
     },
     "peito-de-frango-sem-osso-e-sem-pele-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.228Z"
     },
     "salsaretti::passata-rustica-salsaretti-vidro-680-g": {
       "status": "nomatch",
@@ -6681,11 +6681,11 @@
     },
     "carne-bovina-costela-reserva-resfriada-quadrada-ripa-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.240Z"
     },
     "picanha-bovina-especial-resfriada-a-vacuo-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.238Z"
     },
     "seara::mac-cheese-sabores-seara-300-g": {
       "status": "nomatch",
@@ -6699,7 +6699,7 @@
     },
     "brocolis-ninja-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.228Z"
     },
     "seara::lasanha-air-fryer-sabores-seara-300-g": {
       "status": "nomatch",
@@ -6735,7 +6735,7 @@
     },
     "vinho-portugues-tinto-governador-douro-750-ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.236Z"
     },
     "hellmann-s::maionese-hellmann-s-tradicional-500-g": {
       "status": "nomatch",
@@ -6901,7 +6901,7 @@
     },
     "cachaca-51-com-casco-garrafa-965ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:04:43.444Z"
+      "queriedAt": "2026-12-06T22:18:00.237Z"
     },
     "original::cerveja-original-lata-269-ml": {
       "status": "nomatch",
@@ -7209,251 +7209,251 @@
     },
     "agriao-un-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "agua-mineral-minalba-s-gas-lt-269ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "alface-americana-140g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "alface-crespa-un-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "ameixa-bandeja-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "ameixa-s-caroco-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "aperitivo-de-frios-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "az-rivoli-verde-c-caroco-doy-pack-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "batata-bolinha-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "beb-lacta-nesquik-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "bebida-lactea-piracanjuba-zero-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "bisc-bauducco-cookies-96g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "biscoito-tucs-din-bacon-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "bombom-lacta-favoritos-250-6g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "brocolis-ninja-bandeja-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "cafe-com-aromas-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "caldo-po-sazon-bacon-32-5g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "capeletti-com-recheio-de-frango-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "capeletti-recheado-com-queijo-m-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "cerv-heineken-lt-zero-alcool-350ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "cerv-schornstein-kakao-ipa-473ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "choc-nestle-duo-80g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "chocolate-hersheys-77g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "copa-sadia-100-g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "couve-flor-250g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "cream-cheese-polenghi-light-150-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "creme-ricota-galbani-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "ervilha-partida-yoki-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "far-mandioca-kisabor-torrada-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "farofa-yoki-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "file-de-salmao-cong-seara-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "file-mignon-peca-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "flan-caramelo-carolina-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "flan-frutas-vermelhas-car-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "inhame-do-norte-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "iog-batavo-pense-zero-pedacos-morango-450g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "iog-molico-polpa-morango-360g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "iog-nestle-chamyto-go-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "iogurte-nestle-laranja-cenoura-mel-160g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "kit-yakissoba-350g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "leite-ferm-bob-esponja-morango-6x80g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "lentilha-tipo-1-camil-pacote-50-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "melancia-bola-und-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "milho-verde-bandeja-700g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "mist-bolo-dna-benta-fu-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "morango-bandeja-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "nissin-88g-carne-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "oig-nestle-natural-mel-160g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pao-panco-forma-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "peito-frango-embutido-sadia-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pepino-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pessego-nacional-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pipoca-micro-kisabor-bacon-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "po-gelatina-oetker-amora-20g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "presunto-de-file-mignon-fatiado-sadia-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "presunto-magro-perdigao-fat-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "qjo-mussarela-ralada-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "qjo-reino-piracanjuba-pedaco-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "racao-whiskas-peixe-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refr-po-tang-manga-18g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refri-pepsi-600ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "req-galbani-cremoso-190g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-lux-botanicals-flor-de-lotus-85g-unidade": {
       "status": "skip_sem_marca",
@@ -7461,39 +7461,39 @@
     },
     "salame-perdigao-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sazon-alho-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sorvete-nestle-moca-trio-1-5l-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "suco-verde-detox-polpanorte-100g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "temp-sazon-frango-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "temp-sazon-massas-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "tempero-sazon-saladas6-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "uva-s-semente-thompson-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "yoki-farofa-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "piracanjuba::leite-em-po-integral-instantaneo-piracanjuba-pacote-400-g": {
       "status": "nomatch",
@@ -7635,71 +7635,71 @@
     },
     "arroz-camil-t1-2k-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "bolo-panco-coco-300g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "capeletti-carne-massa-leve-400-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "costela-suina-fresca-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "iogurte-natural-fazenda-coco-170g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "maionese-hellmanns-tradicional-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "miolo-alcatra-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "molho-tom-heinz-trad-300g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "peito-frango-s-osso-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pizza-colosso-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pudim-leite-batavo-200g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "queijo-minas-frescal-serramar-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refresco-acai-guaraviton-500ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refrigerante-guarana-antarctica-2l-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refrigerante-guarana-antarctica-zero-2l-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "requeijao-paulista-tradicional-180g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "vinho-di-bartolo-tinto-suave-750ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sadia::linguica-toscana-sadia-kg": {
       "status": "nomatch",
@@ -7767,7 +7767,7 @@
     },
     "ovo-branco-grande-bandeja-30-unidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:13.185Z"
+      "queriedAt": "2026-12-06T22:18:00.236Z"
     },
     "seara::peru-congelado-temperado-seara-kg-na-peca": {
       "status": "nomatch",
@@ -7781,7 +7781,7 @@
     },
     "miolo-de-alcatra-peca-ou-pedaco-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:03:25.327Z"
+      "queriedAt": "2026-12-06T22:18:00.236Z"
     },
     "kuat::refrigerante-guarana-kuat-pet-2-l": {
       "status": "nomatch",
@@ -7861,59 +7861,977 @@
     },
     "bacon-manta-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.242Z"
     },
     "pao-alho-reserva-one-bolinha-300g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "pao-de-cara-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "queijo-mussarela-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "refri-coca-cola-tri-zero-lt-350ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-argila-e-eucalipto-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-esfoliacao-delicada-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-hidratacao-intensiva-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-leite-e-rosas-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-melancia-e-lichia-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sab-palmolive-toque-nutritivo-framboesa-e-amora-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sabonete-palmolive-aloe-oliva-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "sabonete-palmolive-karite-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
     },
     "suco-fazenda-laranja-900ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-06T10:05:23.715Z"
+      "queriedAt": "2026-12-06T22:18:00.243Z"
+    },
+    "pao-de-alho-reserva-one-300g-unidade": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:00.243Z"
+    },
+    "grambell::chopp-de-vinho-grambell": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:18:11.441Z",
+      "estrategias": [
+        "v2-br:brands_tags=grambell",
+        "v2-world:brands_tags=grambell",
+        "search:Grambell chopp vinho",
+        "v2-br:q=grambell 600 ml"
+      ]
+    },
+    "bisnaguinha-kim-300g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "papel-higienico-mili-prime-confort-folha-tripla-20m-com-12": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-concha-y-toro-rose-chile-750ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "peito-de-frango-com-osso-congelado": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suco-marata-caju-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suco-marata-laranja-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suco-marata-maracuja-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suco-marata-uva-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-pilao-500-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-pilao-a-vacuo-500-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-pilao-extra-forte-almofada-500-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-pilao-extra-forte-vacuo-500-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-reservado-choncha-y-toro-pedro-jimenez-750ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nectar-marata-goiaba-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nectar-marata-acerola-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nectar-marata-tangerina-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "panetone-veneza-gotas-de-chocolate-400g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "agua-mineral-sao-lourenco-com-gas-1-26l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nectar-marata-manga-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "panetone-veneza-frutas-cristalizadas-400g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "couve-flor-sadia-veg-amp-tal-300gr": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "ervilha-sadia-veg-amp-tal-300gr": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-torrado-e-moido-extraforte-pilao-pouch-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "linguica-seara-gourmet-pimenta-biquinho-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "queijo-vigor-parmesao-fatiado-200-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "coca-cola-e-fanta-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "shampoo-pantene-colageno-175ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "molho-de-tomate-tarantella-sache-300gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-po-itambe-desnatado-instantaneo-400g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-mix-vigor-granola-banana-mel-165g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-vigor-grego-tradicional-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "desinfetante-urca-lavanda-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "panettone-bauducco-908g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "aveia-naturale-flocos-finos-200g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-morango-com-cereais-vigor-mix-copo-140g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-vigor-viv-mix-granola-e-cacau-140g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "steak-seara-levissimo-110g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "palmito-acai-sandyla-tolete-300g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "tiara-bellesa-pedraria": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "capsula-cafe-lor-expresso-colombia-52g-c-10": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "gatorade-laranja-zero-caloria-350ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "farinha-aveia-naturale-200g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "aveia-naturale-flocos-grossos-200g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "capsula-cafe-lor-expresso-forza-52g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "farofa-tradicional-yoki-400gr": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "carne-coxao-mole": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "linguica-calabresa-perdigao": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "mortadela-perdigao-ouro-fatiada": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "peito-de-peru-defumado-light-sadia-fatiado": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "presunto-cozido-seara-fatiado": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "queijo-frescal-peca-mini-tirolez": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "chocolate-nestle-90g-barra-biscoito-amendoin-baunilha": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "chocolate-nestle-barra-biscoito-triplo-chocolate-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "kit-marco-boni-escova-pente-baby-menino": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "kit-marco-boni-escova-pente-baby-menina": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "escova-dental-klin-soft-care": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "papel-toalha-mili-com-3-gran-chef-multiuso": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "aperit-gin-qn-900ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "furador-de-coco-original-line-un": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suplemento-alimentar-hidrat-jungle-limao-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "farofa-mandioca-dchef-kisabor-bacon-ovos-300g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "macarrao-camil-espaguete-na-8-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "macarrao-camil-padre-nosso-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "macarrao-camil-parafuso-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "macarrao-camil-penne-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "saco-para-lixo-esfrebom-rolo-30l-com-30": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "jungle-low-carb-abacaxi-e-hortela-bebida-funcional-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cerveja-original-269ml-caixa-com-15": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "saco-para-lixo-esfrebom-rolo-50l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "saco-para-lixo-esfrebom-rolo-110l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "jungle-low-carb-melancia-e-limao-bebida-funcional-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "farelo-de-aveia-naturale-170g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "shampoo-pantene-biotinamina-b3-175ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "chocolate-ao-leite-recheio-avela-nestle-choco-trio-pacote-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "elasticos-soft-colors-pcte-100": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pote-transp-sanremo-sortidos-c-tampa-sr10-44": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "prato-fundo-oxford-canele-azul-22cm": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "jarra-vd-original-1100ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "passata-ita-gargano-690g-rosso": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-liquido-muriel-skin-maracuja-com-vitamina-a-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-liquido-muriel-skin-pessego-c-niacinamida-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-liquido-muriel-skin-ameixa-negra-com-vitamina-e-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-liquido-muriel-skin-pitaya-com-acido-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "torneira-lorenzetti-pia-longa-branca-f34": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "saco-para-lixo-tipo-a-preto-15l-esfrebom-40-unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "aveia-em-flocos-grosso-naturale-170g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-vigor-morango-1-150kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "tucs-salgadinhos-crocantes-320g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "prato-plasutil-arco-iris": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "prato-sobremesa-alleanza-botanica-21cm": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "feirinha-stitch-plasutil-un": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "shampoo-pantene-molecular-bond-rep-175ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "salada-crunch-br-spices-60g-curcuma-e-gengibre": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "salada-crunch-br-spices-60g-lemon-pepper": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nuggets-crocante-de-frango-sadia-300-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nuggets-sadia-queijo-300-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "nuggets-tradicional-sadia-300g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "bacon-perdigao": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "amaciante-ype-aconchego-2-litros": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "amaciante-ype-delicado-2-litros": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "hidrat-fl-ype-ameixa-fl-lotus-fr-400ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "hidrat-flor-de-ype-karite-fl-ama-400ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "amaciante-ype-fleur-ternura-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "chocolate-nestle-kit-kat-hero-tutti-frut41-5g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "conjunto-copos-glass-brazil-6unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "esc-cab-marco-boni-hp-sonserina": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "choc-trio-nestle-90g-cappuccino": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "feijao-preto-tio-jota-1kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "gatorade-limao-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "gatorade-morango-e-maracuja-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "gatorade-uva-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "arroz-camil-tipo-1-1kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "hamburguer-bovino-sadia-672-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "hamburguer-bovino-sadia-churrasco-672g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-nestle-grego-torta-tradicional-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-coca-cola-sem-acucar-2-litros": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "lasanha-seara-a-bolonhesa-600g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-condensado-italac-semidesnatado-395-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-condensado-piracanjuba-semi-desnatado-395g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cerveja-budweiser-pilsen-350ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-em-po-itambe-instantaneo-400-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-em-po-itambe-integral-400-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-em-po-molico-desnatado-280g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iog-vigor-grego-protein-220g-z-lact-frut-tropicais": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "massa-para-pastel-massaleve-400g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "azeite-andorinha-extra-virgem-portugues-500-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "azeite-de-oliva-andorinha-portugues-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pao-de-forma-kim-integral-400g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pao-de-forma-kim-tradicional-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pao-de-hot-dog-kim-com-10-500-gramas-donatello": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pessego-calda-gb-lata-425-gramas-el-greco": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "queijo-parmesao-ralado-vigor-50g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-lata-fanta-maracuja-350-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-coca-cola-2-litros": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-fanta-uva-2l-coca-cola": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-sukita-laranja-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-sukita-uva-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-francis-orquideas-de-bali-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-francis-lavanda-de-grasse-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-francis-rosas-de-versalles-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-francis-jasmim-do-nilo-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sobremesa-nestle-chandelle-chocolate-180g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-chileno-concha-ytoro-reservado-merlot-750-ml-concha-y-toro": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-chileno-concha-y-toro-reservado-carmenere-750-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-chileno-branco-reservado-sauvignon-blanc-concha-y-toro-750-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-concha-y-toro-reservado-malbec-tinto-750-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-fino-tinto-meio-seco-chileno-concha-y-toro-cabernet-sauvignon-750-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cerveja-imperio-puro-malte-269ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "detergente-liquido-ype-clear-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "detergente-liquido-ype-maca-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "detergente-liquido-ype-neutro-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "detergente-liquido-ype-capim-limao-500ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "shampoo-pantene-hidratacao-intensa-175ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "shampoo-pantene-pro-v-liso-extremo-175-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-sukita-tutti-frutti-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "sabonete-francis-luxo-preto-90g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "pao-de-forma-panco-integral-500-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "suco-vigor-laranja-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "fraldas-looney-tunes-jumbinho-tamanho-p-com-22-unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "fraldas-looney-tunes-jumbinho-tamanho-m-com-20-unidades": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "leite-condensado-campos-do-jordao-395g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrig-coca-cola-zero-mini-pet-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "bebida-lactea-piracanjuba-chocolate-zero-200ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "acucar-demerara-uniao-naturale-1kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "capsula-lor-espresso-lungo-extremo-52g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "capsula-lor-espresso-sontuoso-52g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cerveja-estrella-galicia-lager-premium-350ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "iogurte-vigor-mix-morango-color-ball-165g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "jeropiga-maravilha-950-ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "requeijao-cremoso-tirolez-trad-200gr": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-chileno-concha-y-toro-sweet-red-750ml": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-pergola-branco-suave-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "cafe-pilao-tradicional-abre-amp-fecha-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "vinho-pergola-selecao-tinto-seco-1l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "acucar-refinado-uniao-1kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "requeijao-tirolez-light-200-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "linguica-seara-gourmet-frango-e-bacon-500g": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "chocottone-bauducco-908-gramas": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "refrigerante-sukita-limao-2l": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-06T22:18:11.992Z"
+    },
+    "manosso::vinho-bordo-manosso-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:18:26.917Z",
+      "estrategias": [
+        "v2-br:brands_tags=manosso",
+        "v2-world:brands_tags=manosso",
+        "search:Manosso vinho bordo varios",
+        "v2-br:q=manosso 1000 ml"
+      ]
+    },
+    "armazem-1957::vinho-chileno-armazem-1957-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:18:36.748Z",
+      "estrategias": [
+        "v2-br:brands_tags=armazem",
+        "v2-world:brands_tags=armazem",
+        "search:Armazém 1957 vinho chileno varios",
+        "v2-br:q=armazem 750 ml"
+      ]
+    },
+    "santa-carolina::vinho-chileno-frisante-frizz-fruity-santa-carolina-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:18:52.701Z",
+      "estrategias": [
+        "v2-br:brands_tags=santa",
+        "v2-world:brands_tags=santa",
+        "search:Santa Carolina vinho chileno frisante",
+        "v2-br:q=santa 750 ml"
+      ]
+    },
+    "kabbalah::vinho-chileno-kabbalah-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:19:09.783Z",
+      "estrategias": [
+        "v2-br:brands_tags=kabbalah",
+        "v2-world:brands_tags=kabbalah",
+        "search:Kabbalah vinho chileno varios",
+        "v2-br:q=kabbalah 750 ml"
+      ]
+    },
+    "casillero-del-diablo::vinho-chileno-reserva-casillero-del-diablo-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:19:16.634Z",
+      "estrategias": [
+        "v2-br:brands_tags=casillero",
+        "v2-world:brands_tags=casillero",
+        "search:Casillero del Diablo vinho chileno reserva",
+        "v2-br:q=casillero 750 ml"
+      ]
+    },
+    "morande-terrarum::vinho-chileno-reserva-morande-terrarum-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:19:33.522Z",
+      "estrategias": [
+        "v2-br:brands_tags=morande",
+        "v2-world:brands_tags=morande",
+        "search:Morandé Terrarum vinho chileno reserva",
+        "v2-br:q=morande 750 ml"
+      ]
+    },
+    "santa-carolina::vinho-chileno-reservado-santa-carolina-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:19:47.779Z",
+      "estrategias": [
+        "v2-br:brands_tags=santa",
+        "v2-world:brands_tags=santa",
+        "search:Santa Carolina vinho chileno reservado",
+        "v2-br:q=santa 750 ml"
+      ]
+    },
+    "santa-angelica::vinho-chileno-santa-angelica-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:19:58.109Z",
+      "estrategias": [
+        "v2-br:brands_tags=santa",
+        "v2-world:brands_tags=santa",
+        "search:Santa Angélica vinho chileno varios",
+        "v2-br:q=santa 750 ml"
+      ]
+    },
+    "dom-bosco::vinho-dom-bosco-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:20:13.977Z",
+      "estrategias": [
+        "v2-br:brands_tags=dom",
+        "v2-world:brands_tags=dom",
+        "search:Dom Bosco vinho varios",
+        "v2-br:q=dom 750 ml"
+      ]
+    },
+    "pata-negra::vinho-espanhol-pata-negra-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:20:27.763Z",
+      "estrategias": [
+        "v2-br:brands_tags=pata",
+        "v2-world:brands_tags=pata",
+        "search:Pata Negra vinho espanhol varios",
+        "v2-br:q=pata 750 ml"
+      ]
+    },
+    "villa-fabrizia::vinho-italiano-lambrusco-villa-fabrizia-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:20:36.527Z",
+      "estrategias": [
+        "v2-br:brands_tags=villa",
+        "v2-world:brands_tags=villa",
+        "search:Villa Fabrizia vinho italiano lambrusco",
+        "v2-br:q=villa 750 ml"
+      ]
+    },
+    "pergola::vinho-pergola-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:20:43.432Z",
+      "estrategias": [
+        "v2-br:brands_tags=pergola",
+        "v2-world:brands_tags=pergola",
+        "search:Pérgola vinho varios",
+        "v2-br:q=pergola 1000 ml"
+      ]
+    },
+    "casal-garcia::vinho-portugues-casal-garcia-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:20:53.566Z",
+      "estrategias": [
+        "v2-br:brands_tags=casal",
+        "v2-world:brands_tags=casal",
+        "search:Casal Garcia vinho portugues varios",
+        "v2-br:q=casal 750 ml"
+      ]
+    },
+    "messias::vinho-portugues-messias-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:21:00.046Z",
+      "estrategias": [
+        "v2-br:brands_tags=messias",
+        "v2-world:brands_tags=messias",
+        "search:Messias vinho portugues varios",
+        "v2-br:q=messias 750 ml"
+      ]
+    },
+    "pardalito::vinho-portugues-pardalito-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:21:14.959Z",
+      "estrategias": [
+        "v2-br:brands_tags=pardalito",
+        "v2-world:brands_tags=pardalito",
+        "search:Pardalito vinho portugues varios",
+        "v2-br:q=pardalito 750 ml"
+      ]
+    },
+    "vieira-campos::vinho-portugues-vieira-campos-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:21:22.877Z",
+      "estrategias": [
+        "v2-br:brands_tags=vieira",
+        "v2-world:brands_tags=vieira",
+        "search:Vieira Campos vinho portugues varios",
+        "v2-br:q=vieira 750 ml"
+      ]
+    },
+    "san-tome::vinho-san-tome-tinto-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-06T22:21:30.239Z",
+      "estrategias": [
+        "v2-br:brands_tags=san",
+        "v2-world:brands_tags=san",
+        "search:San Tomé vinho tinto varios",
+        "v2-br:q=san 1000 ml"
+      ]
     }
   }
 }
