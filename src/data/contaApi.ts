@@ -2,6 +2,7 @@
  * Conta na API (`oferta-do-bairro-back`): login Google validado no servidor e sincronização dos dados do usuário.
  * Só age com `VITE_API_URL`; sem ela (ou sem login, ou offline) tudo continua só no localStorage.
  */
+import type { AuthUser } from '../auth/AuthContext';
 import type { UserLevel } from '../config/featureFlags';
 import { API_URL, apiAtiva } from './api';
 import type { Atividade, Comentario, EstadoUsuario, ItemLista, Mercado, Oferta, ReporteOferta, SolicitacaoVerificacaoLoja } from './types';
@@ -12,7 +13,12 @@ export const EVENTO_SESSAO = 'odb:sessao';
 
 export interface SessaoApi { token: string; expiraEm: string; usuarioId: string }
 
-export interface UsuarioApi { id: string; email: string; nome: string | null; foto: string | null; nivel: string; pontos: number }
+export interface UsuarioApi {
+  id: string; email: string; nome: string | null; foto: string | null; nivel: string; pontos: number;
+  /** e-mail comprovado (Google ou link do e-mail); ausente em servidor antigo */
+  emailVerificado?: boolean;
+  temSenha?: boolean;
+}
 
 export interface PostagemApi {
   id: string; clienteId: string; mercadoId: string | null; nome: string; preco: number; precoDe: number | null; categoria: string;
@@ -119,6 +125,105 @@ export async function entrarComGoogleApi(credential: string): Promise<UsuarioApi
   } catch {
     return null;
   }
+}
+
+// ---------- login com e-mail e senha
+
+/** Erro devolvido pela API de conta, com a mensagem em português pronta para mostrar. */
+export class ErroConta extends Error {
+  readonly status: number;
+  readonly codigo: string;
+  constructor(status: number, codigo: string, mensagem: string) {
+    super(mensagem);
+    this.status = status;
+    this.codigo = codigo;
+  }
+}
+
+const MSG_REDE = 'Não consegui falar com o servidor. Confira sua internet e tente de novo.';
+
+/** Chamada sem sessão (cadastro, entrar, esqueci/redefinir senha, confirmar e-mail). Lança `ErroConta`. */
+async function chamarPublica<T>(metodo: 'GET' | 'POST', caminho: string, corpo?: unknown, headers: Record<string, string> = {}): Promise<T> {
+  if (!apiAtiva) throw new ErroConta(0, 'SEM_API', 'O login por e-mail não está disponível agora.');
+  let r: Response;
+  try {
+    r = await fetch(`${API_URL}${caminho}`, {
+      method: metodo,
+      headers: { ...(corpo === undefined ? {} : { 'content-type': 'application/json' }), ...headers },
+      body: corpo === undefined ? undefined : JSON.stringify(corpo),
+    });
+  } catch {
+    throw new ErroConta(0, 'REDE', MSG_REDE);
+  }
+  let j: { erro?: string; codigo?: string; detalhes?: { campo?: string; mensagem?: string }[] } | null = null;
+  try { j = await r.json(); } catch { /* corpo vazio */ }
+  if (!r.ok) {
+    const detalhe = j?.detalhes?.find((d) => d.mensagem)?.mensagem;
+    const msg = r.status === 429 ? 'Muitas tentativas. Espere alguns minutos e tente de novo.'
+      : r.status >= 500 ? 'O servidor teve um problema. Tente de novo em instantes.'
+      : (detalhe ?? j?.erro ?? 'Não foi possível concluir. Tente de novo.');
+    throw new ErroConta(r.status, j?.codigo ?? `HTTP_${r.status}`, msg);
+  }
+  return j as T;
+}
+
+interface RespostaSessao { token: string; expiraEm: string; usuario: UsuarioApi; emailEnviado?: boolean }
+
+function guardarSessao(j: RespostaSessao): UsuarioApi {
+  salvarSessao({ token: j.token, expiraEm: j.expiraEm, usuarioId: j.usuario.id });
+  return j.usuario;
+}
+
+export interface ResultadoEmail { usuario: UsuarioApi; emailEnviado?: boolean }
+
+/** Usuário do app a partir do usuário da API (conta de e-mail). */
+export const paraAuthUser = (r: ResultadoEmail, nomeDigitado?: string): AuthUser => ({
+  nome: r.usuario.nome?.trim() || nomeDigitado?.trim() || r.usuario.email.split('@')[0] || 'Vizinho',
+  email: r.usuario.email,
+  ...(r.usuario.foto ? { foto: r.usuario.foto } : {}),
+  provedor: 'email',
+  nivel: nivelDoServidor(r.usuario.nivel),
+  emailVerificado: r.usuario.emailVerificado ?? false,
+});
+
+/** Cria a conta; já deixa a sessão aberta (e-mail ainda sem confirmar). */
+export async function cadastrarApi(d: { nome: string; email: string; senha: string }): Promise<ResultadoEmail> {
+  const j = await chamarPublica<RespostaSessao>('POST', '/api/auth/cadastro', { nome: d.nome.trim(), email: d.email.trim(), senha: d.senha });
+  return { usuario: guardarSessao(j), emailEnviado: j.emailEnviado };
+}
+
+export async function entrarComEmailApi(d: { email: string; senha: string }): Promise<ResultadoEmail> {
+  const j = await chamarPublica<RespostaSessao>('POST', '/api/auth/entrar', { email: d.email.trim(), senha: d.senha });
+  return { usuario: guardarSessao(j) };
+}
+
+export const esqueciSenhaApi = (email: string) =>
+  chamarPublica<{ ok: true; mensagem: string }>('POST', '/api/auth/esqueci-senha', { email: email.trim() });
+
+/** Define a senha nova pelo link do e-mail; o servidor já devolve a sessão. */
+export async function redefinirSenhaApi(token: string, senha: string): Promise<ResultadoEmail> {
+  const j = await chamarPublica<RespostaSessao>('POST', '/api/auth/redefinir-senha', { token, senha });
+  return { usuario: guardarSessao(j) };
+}
+
+export const confirmarEmailApi = (token: string) =>
+  chamarPublica<{ ok: true; jaConfirmado: boolean; email: string }>('POST', '/api/auth/confirmar-email', { token });
+
+/** Reenvia o e-mail de confirmação (precisa de sessão). */
+export async function reenviarConfirmacaoApi(): Promise<{ jaConfirmado: boolean; emailEnviado?: boolean }> {
+  const s = lerSessao();
+  if (!s) throw new SessaoExpirada('sem sessão');
+  return chamarPublica('POST', '/api/auth/reenviar-confirmacao', {}, { authorization: `Bearer ${s.token}` });
+}
+
+/** Valida o e-mail digitado antes de chamar a API (mesma regra simples do servidor). */
+export const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+
+/** Mensagem de erro da senha, ou `''` se estiver ok (o servidor confere de novo). */
+export function erroDeSenha(senha: string): string {
+  if (senha.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
+  if (senha.length > 128) return 'A senha pode ter no máximo 128 caracteres.';
+  return '';
 }
 
 // ---------- estado local <-> servidor

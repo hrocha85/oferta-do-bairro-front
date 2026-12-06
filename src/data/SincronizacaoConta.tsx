@@ -71,7 +71,10 @@ export function SincronizacaoConta() {
           : await chamarApi<EstadoRemoto>('GET', '/api/me');
         if (primeira) marcarSincronizado(sessao.usuarioId);
         const nivel = nivelDoServidor(remoto.usuario.nivel);
-        if (user.nivel !== nivel) updateUser({ nivel });
+        const emailVerificado = remoto.usuario.emailVerificado;
+        if (user.nivel !== nivel || (emailVerificado !== undefined && user.emailVerificado !== emailVerificado)) {
+          updateUser({ nivel, ...(emailVerificado !== undefined && user.provedor === 'email' ? { emailVerificado } : {}) });
+        }
         // retrato do que o servidor já tem (a partir do estado do início): o que surgiu no aparelho durante a chamada vai na próxima rodada
         enviado.current = retratar(aplicarEstadoRemoto(local, remoto));
         set((atual) => aplicarEstadoRemoto(atual, remoto));

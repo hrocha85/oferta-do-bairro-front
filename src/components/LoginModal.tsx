@@ -10,7 +10,9 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { apiAtiva } from '../data/api';
 import { entrarComGoogleApi } from '../data/contaApi';
+import { LoginEmailForm, type SucessoEmail } from './LoginEmailForm';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { AuthUser } from '../auth/AuthContext';
@@ -126,22 +128,20 @@ export function LoginModal({
   onClose: () => void;
   onAuthenticated: (user: AuthUser) => void;
 }) {
-  const { avisar, set } = useApp();
+  const { avisar, set, e: estadoApp } = useApp();
   const googleClientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID ?? '').trim();
 
   const [mostrarAvisoConfig, setMostrarAvisoConfig] = useState(false);
   const [gsiPronto, setGsiPronto] = useState(false);
   const [gsiErro, setGsiErro] = useState('');
   const [mostrarEmail, setMostrarEmail] = useState(false);
-  const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
   const [telefone, setTelefone] = useState('');
-  const [erroEmail, setErroEmail] = useState('');
   const [erroTelefone, setErroTelefone] = useState('');
   const [aguardandoTelefone, setAguardandoTelefone] = useState<AuthUser | null>(null);
+  const [mensagemFinal, setMensagemFinal] = useState<string | undefined>(undefined);
   const gsiContainerRef = useRef<HTMLDivElement>(null);
 
-  const finalizarLogin = (authUser: AuthUser, tel: string) => {
+  const finalizarLogin = (authUser: AuthUser, tel: string, mensagem?: string) => {
     const telLimpo = tel.trim();
     set((s) => ({
       ...s,
@@ -150,7 +150,7 @@ export function LoginModal({
         telefone: telLimpo,
       },
     }));
-    avisar(`Bem-vindo(a), ${authUser.nome}!`);
+    avisar(mensagem ?? `Bem-vindo(a), ${authUser.nome}!`);
     onAuthenticated(authUser);
     setAguardandoTelefone(null);
     setTelefone('');
@@ -161,10 +161,10 @@ export function LoginModal({
     if (!open) {
       setMostrarAvisoConfig(false);
       setGsiErro('');
-      setErroEmail('');
       setErroTelefone('');
       setMostrarEmail(false);
       setAguardandoTelefone(null);
+      setMensagemFinal(undefined);
       setTelefone('');
       return;
     }
@@ -239,33 +239,20 @@ export function LoginModal({
     }
   };
 
-  const handleEmailSubmit = (ev: FormEvent) => {
-    ev.preventDefault();
-    const emailLimpo = email.trim();
-    const nomeFinal = nome.trim();
-    const tel = telefone.trim();
-    if (!nomeFinal || nomeFinal.length < 2) {
-      setErroEmail('Informe seu nome.');
+  /** Conta de e-mail criada ou aberta na API: a sessão já foi guardada; falta (se ainda não tiver) o telefone de contato. */
+  const handleEmailSucesso = ({ user, novo, emailEnviado }: SucessoEmail) => {
+    const telefoneSalvo = normalizarPerfilComplementar(estadoApp.perfilComplementar).telefone?.trim() ?? '';
+    const mensagem = novo
+      ? emailEnviado === false
+        ? 'Conta criada! Não conseguimos enviar o e-mail de confirmação agora: use "Reenviar" no aviso do topo.'
+        : 'Conta criada! Enviamos um e-mail para você confirmar o endereço.'
+      : undefined;
+    if (telefoneSalvo.replace(/\D/g, '').length >= 10) {
+      finalizarLogin(user, telefoneSalvo, mensagem);
       return;
     }
-    if (!emailLimpo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpo)) {
-      setErroEmail('Digite um e-mail válido.');
-      return;
-    }
-    if (tel.replace(/\D/g, '').length < 10) {
-      setErroTelefone('Informe telefone ou WhatsApp com DDD.');
-      return;
-    }
-    setErroEmail('');
-    setErroTelefone('');
-    finalizarLogin(
-      {
-        nome: nomeFinal,
-        email: emailLimpo,
-        provedor: 'email',
-      },
-      tel,
-    );
+    setAguardandoTelefone(user);
+    setMensagemFinal(mensagem);
   };
 
   const handleTelefoneGoogleSubmit = (ev: FormEvent) => {
@@ -277,7 +264,8 @@ export function LoginModal({
       return;
     }
     setErroTelefone('');
-    finalizarLogin(aguardandoTelefone, tel);
+    finalizarLogin(aguardandoTelefone, tel, mensagemFinal);
+    setMensagemFinal(undefined);
   };
 
   const gbtnSx = {
@@ -426,63 +414,25 @@ export function LoginModal({
 
         <Divider sx={{ my: 1.75, color: c.muted, fontSize: 13, fontWeight: 700 }}>ou</Divider>
 
-        {/* Opção secundária: E-mail */}
-        {!mostrarEmail ? (
-          <Button
-            fullWidth
-            variant="outlined"
-            size="compact"
-            onClick={() => setMostrarEmail(true)}
-            sx={{ fontSize: 15 }}
-          >
-            Entrar com e-mail
-          </Button>
-        ) : (
-          <Box component="form" onSubmit={handleEmailSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, textAlign: 'left' }}>
-            <TextField
-              label="Seu nome"
-              value={nome}
-              onChange={(ev) => {
-                setNome(ev.target.value);
-                setErroEmail('');
-              }}
-              placeholder="Como os vizinhos te chamam"
-              required
-              autoFocus
+        {/* Opção secundária: e-mail e senha (precisa da API) */}
+        {apiAtiva ? (
+          !mostrarEmail ? (
+            <Button
               fullWidth
-            />
-            <TextField
-              label="Seu e-mail"
-              type="email"
-              value={email}
-              onChange={(ev) => {
-                setEmail(ev.target.value);
-                setErroEmail('');
-              }}
-              placeholder="voce@exemplo.com"
-              error={!!erroEmail}
-              helperText={erroEmail || undefined}
-              required
-              fullWidth
-            />
-            <TextField
-              label="Telefone / WhatsApp"
-              value={telefone}
-              onChange={(ev) => {
-                setTelefone(ev.target.value);
-                setErroTelefone('');
-              }}
-              placeholder="(13) 99999-9999"
-              error={!!erroTelefone}
-              helperText={erroTelefone || undefined}
-              required
-              fullWidth
-              slotProps={{ htmlInput: { inputMode: 'tel' } }}
-            />
-            <Button type="submit" fullWidth size="compact" sx={{ mt: 0.5 }}>
-              Criar conta / entrar
+              variant="outlined"
+              size="compact"
+              onClick={() => setMostrarEmail(true)}
+              sx={{ fontSize: 15 }}
+            >
+              Entrar com e-mail
             </Button>
-          </Box>
+          ) : (
+            <LoginEmailForm onSucesso={handleEmailSucesso} />
+          )
+        ) : (
+          <Typography sx={{ fontSize: 13.5, color: '#4a5570', fontWeight: 700 }}>
+            O login por e-mail não está disponível agora.
+          </Typography>
         )}
         </>
         )}

@@ -9,6 +9,8 @@ export interface AuthUser {
   provedor: 'google' | 'email';
   /** Nível de acesso; ausente = 'cadastrado'. Virá da API. */
   nivel?: import('../config/featureFlags').UserLevel;
+  /** Só para conta de e-mail: `false` mostra o aviso para confirmar o e-mail. Ausente = não precisa (Google). */
+  emailVerificado?: boolean;
 }
 
 interface OpenLoginOptions {
@@ -42,6 +44,7 @@ function loadStoredUser(): AuthUser | null {
         foto: typeof parsed.foto === 'string' ? parsed.foto : undefined,
         provedor: parsed.provedor === 'google' ? 'google' : 'email',
         nivel: parsed.nivel,
+        ...(typeof parsed.emailVerificado === 'boolean' ? { emailVerificado: parsed.emailVerificado } : {}),
       };
     }
   } catch {

@@ -15,6 +15,7 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { Icon, Logo, Pill } from './ui';
 import { AvisoResponsabilidade } from './AvisoResponsabilidade';
 import { BannerCookies } from './BannerCookies';
+import { BannerConfirmarEmail } from './BannerConfirmarEmail';
 import { PwaInstallPrompt } from './pwa/PwaInstallPrompt';
 import { IconeNavListaComContagem } from './IconeNavLista';
 import { RodapeLinks } from './RodapeLinks';
@@ -223,6 +224,7 @@ export function Tela({
           WebkitOverflowScrolling: 'touch',
         }}
       >
+        <BannerConfirmarEmail />
         {children}
         {!semAviso && !fixa && <AvisoResponsabilidade />}
         {!fixa && <RodapeLinks />}
