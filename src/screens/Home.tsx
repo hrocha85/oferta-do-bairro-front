@@ -1,4 +1,5 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
@@ -15,6 +16,8 @@ import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { useApp } from '../data/store';
 import type { Categoria } from '../data/types';
 import { useOfertasFiltradas, type OrdemOfertas } from '../data/useOfertasFiltradas';
+import { dadosQueryKeys } from '../data/dadosQueryKeys';
+import { buscarMetaDados, rotuloAtualizadoEm } from '../data/metaDados';
 import { hojeIsoSP, isoParaDdMm } from '../data/tempoSP';
 import { useAdicionarOfertaLista } from '../lista/useAdicionarOfertaLista';
 import { c, fonts, sh } from '../theme';
@@ -41,6 +44,16 @@ export default function Home() {
   const lojaSelecionada = params.get('loja');
   const abaSeguindo = flags.seguirColaboradores && params.get('aba') === 'seguindo';
   const hojeDdMm = isoParaDdMm(hojeIsoSP());
+  const metaQ = useQuery({
+    queryKey: dadosQueryKeys.meta,
+    queryFn: buscarMetaDados,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  const rotuloAtualizacao = metaQ.data?.atualizadoEm
+    ? rotuloAtualizadoEm(metaQ.data.atualizadoEm)
+    : null;
+  const carregandoMeta = metaQ.isPending && !rotuloAtualizacao;
+
   const temBairro = temBairroCabecalho || !!e.bairro.trim();
   const tituloBairro = bairroGeocodado || e.bairro.trim();
   const [ordemUsuario, setOrdemUsuario] = useState<OrdemOfertas | null>(null);
@@ -104,7 +117,7 @@ export default function Home() {
       <PullToRefreshAtivo habilitado>
       <Box sx={{ px: { xs: '16px', sm: '24px', md: '32px' }, py: { xs: '8px', md: 2.5 }, pb: 5, maxWidth: 1240, width: '100%', minWidth: 0, boxSizing: 'border-box', mx: 'auto' }}>
         {/* Cabeçalho no mobile */}
-        <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mb: '12px', gap: '8px' }}>
+        <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'space-between', alignItems: 'center', mb: '6px', gap: '8px' }}>
           <Logo size={20} />
           <Pill
             onClick={() => nav('/boas-vindas')}
@@ -113,6 +126,19 @@ export default function Home() {
           >
             <Icon name="map" size={16} color={c.orange} /> {bairroCabecalho}
           </Pill>
+        </Box>
+        <Box sx={{ mb: '10px', minHeight: 16, display: 'flex', alignItems: 'center' }}>
+          {carregandoMeta && (
+            <Box
+              aria-hidden
+              sx={{ height: 12, width: 176, borderRadius: '6px', bgcolor: 'rgba(60,45,10,.08)' }}
+            />
+          )}
+          {rotuloAtualizacao && (
+            <Typography sx={{ fontSize: 12, fontWeight: 700, color: c.muted, lineHeight: 1.2 }}>
+              {rotuloAtualizacao}
+            </Typography>
+          )}
         </Box>
 
         {/* Barra de Busca afundada (relevo interno) */}

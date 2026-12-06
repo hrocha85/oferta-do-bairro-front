@@ -5,7 +5,7 @@ import { catalogoRepo, estadoRepo, estadoInicial, type Catalogo } from './reposi
 import { useFeatureFlags } from '../config/useFeatureFlag';
 import { cidadeAtiva } from '../config/featureFlags';
 import { useGeolocalizacao } from './geolocalizacao';
-import { ofertaVigente } from './ofertasCatalogo';
+import { normalizarValidadeOferta, ofertaVisivelNoCatalogo } from './ofertasCatalogo';
 import { mesclarMercado } from './lojaVerificacao';
 import {
   ocultarOfertaNoEstado,
@@ -135,7 +135,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         .map((m) => mesclarMercado(m, patch[m.id])),
     );
     const idsOk = new Set(mercados.map((m) => m.id));
-    const ofertasCatalogo = cat.ofertas.filter((o) => idsOk.has(o.mercadoId) && ofertaVigente(o));
+    const ofertasCatalogo = cat.ofertas
+      .filter((o) => idsOk.has(o.mercadoId))
+      .map((o) => normalizarValidadeOferta(o, mercados.find((m) => m.id === o.mercadoId)))
+      .filter((o) => ofertaVisivelNoCatalogo(o));
     const catAtual: Catalogo = { ...cat, mercados, ofertas: ofertasCatalogo };
     const contrib = e.contribuicoes.filter((o) => idsOk.has(o.mercadoId));
     const ofertas = [...contrib, ...ofertasCatalogo];

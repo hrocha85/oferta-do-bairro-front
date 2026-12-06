@@ -7,12 +7,14 @@ import { useConfirmacoes } from '../data/useConfirmacoes';
 import { useApp } from '../data/store';
 import type { UnidadeOfertaAgrupada } from '../data/agruparOfertas';
 import type { Oferta } from '../data/types';
-import { precoAnterior, rotuloValidade } from '../data/ofertasCatalogo';
+import { ofertaNaLista } from '../data/listaOferta';
+import { precoAnterior } from '../data/ofertasCatalogo';
 import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
 import { BotaoListaOferta } from './BotaoListaOferta';
+import { SeloValidadeOferta } from './SeloValidadeOferta';
 import { Art, FotoOferta, Icon, LogoLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -29,6 +31,7 @@ export function CartaoOferta({
   const { guard } = usePermissions();
   const nav = useNavigate();
   const m = mercado(o.mercadoId);
+  const naLista = ofertaNaLista(e.lista, o);
   const dei = !!e.joinhas[o.id];
   const n = useConfirmacoes(o.id, o.confirmacoes);
   const distM = m ? distanciaEfetiva(m) : 0;
@@ -102,9 +105,26 @@ export function CartaoOferta({
             >
               {o.nome}
             </Typography>
-            <Typography sx={{ fontSize: 11.5, fontWeight: 700, color: '#6b5600', mt: '2px' }}>
-              {rotuloValidade(o)}
-            </Typography>
+            <SeloValidadeOferta o={o} mercado={m} compacto />
+            {naLista && (
+              <Box
+                component="span"
+                sx={{
+                  display: 'inline-block',
+                  mt: '3px',
+                  bgcolor: c.verde,
+                  color: '#fff',
+                  fontSize: 10.5,
+                  fontWeight: 800,
+                  px: '6px',
+                  py: '1px',
+                  borderRadius: '6px',
+                  lineHeight: 1.2,
+                }}
+              >
+                Na lista
+              </Box>
+            )}
             <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: '8px', mt: '4px', flexWrap: 'wrap' }}>
               <PrecoTag valor={o.preco} />
               <Box sx={{ position: 'relative', zIndex: 2 }}>

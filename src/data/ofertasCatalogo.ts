@@ -1,5 +1,6 @@
 import { inferirCategoriaIlustracao } from './categoriaIlustracao';
-import { hojeIsoSP, isoParaDdMm } from './tempoSP';
+import { isLojaHortifruti } from './lojaHortifruti';
+import { formatarHoraSP, hojeIsoSP, isoInstantParaDiaSP, isoParaDdMm } from './tempoSP';
 import type { Categoria, Fonte, Mercado, Oferta, TipoFoto } from './types';
 
 export interface LojaJson {
@@ -36,6 +37,51 @@ export interface OfertaCompactaJson {
   observacao?: string;
   imagemUrl?: string;
   imagemLojaUrl?: string;
+  coletadoEm?: string;
+}
+
+export type CamposValidade = Pick<
+  Oferta,
+  'validade' | 'validadeInicio' | 'validadeFim' | 'coletadoEm' | 'emRevisao' | 'validadeEnquantoEstoque' | 'mercadoId'
+>;
+
+export function dataColetaIso(o: Pick<Oferta, 'coletadoEm'>): string | undefined {
+  return o.coletadoEm ? isoInstantParaDiaSP(o.coletadoEm) : undefined;
+}
+
+/** Preenche validade com o dia da coleta em lojas hortifruti quando a data não veio no dado. */
+export function normalizarValidadeOferta(o: Oferta, loja?: { id?: string; rede?: string; nome?: string; nomeCurto?: string } | null): Oferta {
+  const horti = isLojaHortifruti(loja) || isLojaHortifruti({ id: o.mercadoId });
+  if (!horti) return o;
+  if (o.validadeFim) return { ...o, validadeEnquantoEstoque: true };
+  const dia = dataColetaIso(o);
+  if (!dia) return { ...o, validadeEnquantoEstoque: true };
+  return {
+    ...o,
+    validadeFim: dia,
+    validadeInicio: o.validadeInicio ?? dia,
+    validade: o.validade ?? isoParaDdMm(dia),
+    validadeEnquantoEstoque: true,
+  };
+}
+
+export function ofertaFutura(o: Pick<Oferta, 'validadeInicio' | 'emRevisao'>): boolean {
+  if (o.emRevisao) return false;
+  const hoje = hojeIsoSP();
+  return !!o.validadeInicio && o.validadeInicio > hoje;
+}
+
+export function ofertaDesatualizada(o: Pick<Oferta, 'validadeFim' | 'emRevisao'>): boolean {
+  if (o.emRevisao) return false;
+  const hoje = hojeIsoSP();
+  return !!o.validadeFim && o.validadeFim < hoje;
+}
+
+/** Visível no catálogo: esconde só revisão e ofertas que ainda não começaram. Vencidas permanecem. */
+export function ofertaVisivelNoCatalogo(o: Pick<Oferta, 'validadeInicio' | 'validadeFim' | 'emRevisao'>): boolean {
+  if (o.emRevisao) return false;
+  if (ofertaFutura(o)) return false;
+  return true;
 }
 
 export function ofertaVigente(o: Pick<Oferta, 'validadeInicio' | 'validadeFim' | 'emRevisao'>): boolean {
@@ -46,12 +92,35 @@ export function ofertaVigente(o: Pick<Oferta, 'validadeInicio' | 'validadeFim' |
   return true;
 }
 
-export function rotuloValidade(o: Pick<Oferta, 'validade' | 'validadeFim'>): string {
+export function rotuloValidade(
+  o: Pick<Oferta, 'validade' | 'validadeInicio' | 'validadeFim' | 'validadeEnquantoEstoque'>,
+  opts?: { hortifruti?: boolean },
+): string {
   const hoje = hojeIsoSP();
-  if (o.validadeFim === hoje) return 'Só hoje';
-  if (o.validadeFim) return `Válida até ${isoParaDdMm(o.validadeFim)}`;
-  if (o.validade) return `Válida até ${o.validade}`;
-  return 'Atualizado hoje';
+  const horti = !!(opts?.hortifruti || o.validadeEnquantoEstoque);
+  const estoque = horti ? ' · enquanto durarem os estoques' : '';
+  if (ofertaDesatualizada(o)) return 'Preço desatualizado';
+  if (o.validadeFim === hoje) return `Só hoje${estoque}`;
+  if (o.validadeFim) {
+    if (horti && o.validadeInicio && o.validadeInicio === o.validadeFim) {
+      return `Válida em ${isoParaDdMm(o.validadeFim)}${estoque}`;
+    }
+    return `Válida até ${isoParaDdMm(o.validadeFim)}${estoque}`;
+  }
+  if (o.validade) return `Válida até ${o.validade}${estoque}`;
+  return horti ? `Só hoje${estoque}` : 'Atualizado hoje';
+}
+
+export function rotuloColetadoEm(
+  o: Pick<Oferta, 'coletadoEm'>,
+  opts?: { compacto?: boolean },
+): string | null {
+  const dia = dataColetaIso(o);
+  if (!dia) return null;
+  const data = isoParaDdMm(dia);
+  if (opts?.compacto) return `Coletado em ${data}`;
+  const hora = o.coletadoEm ? formatarHoraSP(o.coletadoEm) : undefined;
+  return hora ? `Coletado em ${data} às ${hora}` : `Coletado em ${data}`;
 }
 
 export function precoAnterior(o: Pick<Oferta, 'precoDe' | 'mediaBairro' | 'preco'>): number | null {
@@ -65,7 +134,11 @@ function urlImagemOpcional(s?: string | null): string | undefined {
   return t ? t : undefined;
 }
 
-export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
+export function expandirOfertas(
+  compactas: OfertaCompactaJson[],
+  lojas: Pick<LojaJson, 'id' | 'rede' | 'nome' | 'nomeCurto'>[] = [],
+): Oferta[] {
+  const porId = new Map(lojas.map((l) => [l.id, l]));
   const out: Oferta[] = [];
   for (const row of compactas) {
     const ids = row.mercadoIds?.length ? row.mercadoIds : [];
@@ -77,7 +150,7 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
     const arte = ilust.confiante ? ilust.arte : 'produto';
     const imagemLoja = urlImagemOpcional(row.imagemLojaUrl) ?? urlImagemOpcional(row.imagemUrl);
     for (const mercadoId of ids) {
-      out.push({
+      const oferta: Oferta = {
         id: `${row.id}__${mercadoId}`,
         mercadoId,
         nome: row.nome,
@@ -95,8 +168,10 @@ export function expandirOfertas(compactas: OfertaCompactaJson[]): Oferta[] {
         validade: row.validade,
         validadeInicio: row.validadeInicio,
         validadeFim: row.validadeFim,
+        coletadoEm: row.coletadoEm,
         confirmacoes: row.confirmacoes ?? 0,
-      });
+      };
+      out.push(normalizarValidadeOferta(oferta, porId.get(mercadoId) ?? { id: mercadoId }));
     }
   }
   return out;

@@ -7,13 +7,14 @@ import { contextoImagemDoCatalogo } from './contextoImagemCatalogo';
 import { filtrarOfertasVisiveis } from './deslizarOferta';
 import { useGeolocalizacao } from './geolocalizacao';
 import { useApp } from './store';
+import { compararOfertasCatalogo, grupoCatalogoOferta, type OrdemOfertas } from './ordenarOfertas';
 import { ordenarOfertasPorTierImagem } from './tierImagemOferta';
 import type { Categoria, Oferta } from './types';
 import { useApiQuery } from './useApiQuery';
 import { useRotuloBairroCabecalho } from './useRotuloBairroCabecalho';
 import { buscaOfertas } from './util';
 
-export type OrdemOfertas = 'preco' | 'recentes' | 'distancia';
+export type { OrdemOfertas } from './ordenarOfertas';
 
 export interface FiltrosOfertas {
   q: string;
@@ -72,15 +73,16 @@ export function useOfertasFiltradas({
       l = l.filter((o) => o.mercadoId === lojaSelecionada);
     }
     const dist = (id: string) => distanciaEfetiva(mercado(id));
-    const comparadorPrimario = (a: Oferta, b: Oferta) => {
-      if (ordemEfetiva === 'recentes') return 0;
-      if (ordemEfetiva === 'distancia') {
-        return dist(a.mercadoId) - dist(b.mercadoId) || a.preco - b.preco || b.confirmacoes - a.confirmacoes;
-      }
-      return a.preco - b.preco || b.confirmacoes - a.confirmacoes;
-    };
+    const comparadorPrimario = (a: Oferta, b: Oferta) =>
+      compararOfertasCatalogo(a, b, ordemEfetiva, (mid) => dist(mid) ?? 9e9);
     const ordenarLista = (listaBase: Oferta[]) =>
-      ordenarOfertasPorTierImagem(listaBase, comparadorPrimario, cat.imagensProduto, ctxImagem);
+      ordenarOfertasPorTierImagem(
+        listaBase,
+        comparadorPrimario,
+        cat.imagensProduto,
+        ctxImagem,
+        (a, b) => grupoCatalogoOferta(a) - grupoCatalogoOferta(b),
+      );
 
     if (flags.seguirColaboradores && abaSeguindo) {
       if (!isAuthenticated) return [];

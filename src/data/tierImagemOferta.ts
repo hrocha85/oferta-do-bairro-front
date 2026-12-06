@@ -29,10 +29,13 @@ export function ordenarOfertasPorTierImagem(
   comparadorPrimario: (a: Oferta, b: Oferta) => number,
   imagensCatalogo: Record<string, ImagemProdutoExterna> | null | undefined,
   ctx?: ContextoImagemOferta,
+  comparadorAntes?: (a: Oferta, b: Oferta) => number,
 ): Oferta[] {
   const indice = new Map(ofertas.map((o, i) => [o.id, i]));
   const tier = (o: Oferta) => tierImagemOferta(o, imagensCatalogo, ctx);
   return [...ofertas].sort((a, b) => {
+    const antes = comparadorAntes?.(a, b) ?? 0;
+    if (antes !== 0) return antes;
     const td = tier(a) - tier(b);
     if (td !== 0) return td;
     const prim = comparadorPrimario(a, b);
