@@ -1,44 +1,44 @@
 {
-  "atualizadoEm": "2026-12-06T19:16:00-03:00",
+  "atualizadoEm": "2026-12-07T07:20:00-03:00",
   "redes": [
     {
       "rede": "Atacadão",
       "nome": "Atacadão",
       "tipoFonte": "Encartes oficiais",
-      "ultimaBuscaEm": "2026-12-06T18:50:40-03:00",
-      "ofertas": 296,
+      "ultimaBuscaEm": "2026-12-07T06:51:00-03:00",
+      "ofertas": 219,
       "status": "atualizado"
     },
     {
       "rede": "Assaí",
       "nome": "Assaí",
       "tipoFonte": "Encartes oficiais",
-      "ultimaBuscaEm": "2026-12-06T06:57:45-03:00",
-      "ofertas": 105,
-      "status": "atualizado"
+      "ultimaBuscaEm": "2026-12-07T06:51:30-03:00",
+      "ofertas": 0,
+      "status": "sem-ofertas-publicas"
     },
     {
       "rede": "Fort Atacadista",
       "nome": "Fort Atacadista",
       "tipoFonte": "Encartes oficiais",
-      "ultimaBuscaEm": "2026-12-06T06:58:10-03:00",
-      "ofertas": 162,
+      "ultimaBuscaEm": "2026-12-07T06:52:00-03:00",
+      "ofertas": 20,
       "status": "atualizado"
     },
     {
       "rede": "Extra",
       "nome": "Extra",
       "tipoFonte": "Encartes oficiais",
-      "ultimaBuscaEm": "2026-12-06T06:57:47-03:00",
-      "ofertas": 84,
+      "ultimaBuscaEm": "2026-12-07T06:56:00-03:00",
+      "ofertas": 23,
       "status": "atualizado"
     },
     {
       "rede": "Colosso",
       "nome": "Colosso",
       "tipoFonte": "Loja virtual e redes sociais",
-      "ultimaBuscaEm": "2026-12-06T18:52:00-03:00",
-      "ofertas": 125,
+      "ultimaBuscaEm": "2026-12-07T06:50:30-03:00",
+      "ofertas": 64,
       "status": "atualizado"
     },
     {
@@ -46,8 +46,8 @@
       "nome": "Rede Krill",
       "tipoFonte": "Redes sociais",
       "ultimaBuscaEm": "2026-12-05T21:26:00-03:00",
-      "ofertas": 4,
-      "status": "atualizado"
+      "ofertas": 0,
+      "status": "sem-ofertas-publicas"
     },
     {
       "rede": "Viva la Fruta",
@@ -61,8 +61,8 @@
       "rede": "Varandas",
       "nome": "Varandas",
       "tipoFonte": "Encarte e loja online",
-      "ultimaBuscaEm": "2026-12-06T19:15:00-03:00",
-      "ofertas": 197,
+      "ultimaBuscaEm": "2026-12-07T07:16:00-03:00",
+      "ofertas": 187,
       "status": "atualizado"
     },
     {
