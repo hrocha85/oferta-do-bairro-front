@@ -9330,6 +9330,259 @@
     "vinho-pergola-tinto-suave-1l": {
       "status": "skip_sem_marca",
       "queriedAt": "2026-12-07T10:23:50.430Z"
+    },
+    "ype::amaciante-de-roupas-ype-aconchego": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:26:22.527Z",
+      "estrategias": [
+        "v2-br:brands_tags=ype",
+        "v2-world:brands_tags=ype",
+        "search:Ypê amac amaciante roupas",
+        "v2-br:q=ype 2000 ml"
+      ]
+    },
+    "smirnoff::bebida-alcoolica-mista-smirnoff-ice-original": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:26:50.353Z",
+      "estrategias": [
+        "v2-br:brands_tags=smirnoff",
+        "v2-world:brands_tags=smirnoff",
+        "search:Smirnoff bebida alcoolica mista",
+        "v2-br:q=smirnoff 275 ml"
+      ]
+    },
+    "baruel::sabonete-liquido-infantil-baruel-varios-tipos": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:27:21.151Z",
+      "estrategias": [
+        "v2-br:brands_tags=baruel",
+        "v2-world:brands_tags=baruel",
+        "search:Baruel sabonete liquido infantil",
+        "v2-br:q=baruel 400 ml"
+      ]
+    },
+    "agua-mineral-petropolis": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:27:21.702Z"
+    },
+    "neve::papel-higienico-neve-folha-dupla-30-m": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:27:43.816Z",
+      "estrategias": [
+        "v2-br:brands_tags=neve",
+        "v2-world:brands_tags=neve",
+        "search:Neve papel higienico folha"
+      ]
+    },
+    "original::cerveja-original-lata": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:28:13.551Z",
+      "estrategias": [
+        "v2-br:brands_tags=original",
+        "v2-world:brands_tags=original",
+        "search:Original cerveja lata",
+        "v2-br:q=original 269 ml"
+      ]
+    },
+    "linguica-de-carne-suina-nobre-congelada": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:28:14.102Z"
+    },
+    "yoki::milho-para-pipoca-yoki": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:28:27.712Z",
+      "estrategias": [
+        "v2-br:brands_tags=yoki",
+        "v2-world:brands_tags=yoki",
+        "search:Yoki milho pipoca",
+        "v2-br:q=yoki 400 g"
+      ]
+    },
+    "h2oh::refresco-h2oh-varios-sabores": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:29:00.030Z",
+      "estrategias": [
+        "v2-br:brands_tags=h2oh",
+        "v2-world:brands_tags=h2oh",
+        "search:H2OH refresco h2oh varios",
+        "v2-br:q=h2oh 500 ml"
+      ]
+    },
+    "alklin::rodo-alklin-40-cm-sem-cabo": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:29:29.557Z",
+      "estrategias": [
+        "v2-br:brands_tags=alklin",
+        "v2-world:brands_tags=alklin",
+        "search:Alklin rodo cabo"
+      ]
+    },
+    "seven-boys::panettone-seven-boys-com-gotas-ou-frutas": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:30:34.926Z",
+      "estrategias": [
+        "v2-br:brands_tags=seven",
+        "v2-world:brands_tags=seven",
+        "search:Seven Boys panettone gotas frutas",
+        "v2-br:q=seven 400 g"
+      ]
+    },
+    "casa-tem::jogo-de-xicaras-casa-tem-90-ml": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:31:15.305Z",
+      "estrategias": [
+        "v2-br:brands_tags=casa",
+        "v2-world:brands_tags=casa",
+        "search:Casa Tem jogo xicaras",
+        "v2-br:q=casa 90 ml"
+      ]
+    },
+    "molho-de-tomate-tarantella-tradicional": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:31:15.855Z"
+    },
+    "ceratti::tender-bolinha-ceratti-preco-por-kg-na-peca": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:31:28.206Z",
+      "estrategias": [
+        "v2-br:brands_tags=ceratti",
+        "v2-world:brands_tags=ceratti",
+        "search:Ceratti tender bolinha preco"
+      ]
+    },
+    "pao-baguete-tradicional-mini-preco-por-kg": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:31:28.757Z"
+    },
+    "cerveja-heineken": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:31:28.757Z"
+    },
+    "elma-chips::batata-palha-elma-chips": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:31:58.837Z",
+      "estrategias": [
+        "v2-br:brands_tags=elma",
+        "v2-world:brands_tags=elma",
+        "search:Elma Chips batata palha",
+        "v2-br:q=elma 90 g"
+      ]
+    },
+    "mondial::caixa-amplificadora-mondial-xsound-300w": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:32:16.843Z",
+      "estrategias": [
+        "v2-br:brands_tags=mondial",
+        "v2-world:brands_tags=mondial",
+        "search:Mondial caixa amplificadora xsound"
+      ]
+    },
+    "allpha::bola-allpha-colecao-pro-evolution-futevolei": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:32:28.847Z",
+      "estrategias": [
+        "v2-br:brands_tags=allpha",
+        "v2-world:brands_tags=allpha",
+        "search:Allpha bola colecao pro"
+      ]
+    },
+    "suco-panizzon-uva-tinto": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:32:29.398Z"
+    },
+    "ponzan::farofa-pronta-ponzan": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:32:54.355Z",
+      "estrategias": [
+        "v2-br:brands_tags=ponzan",
+        "v2-world:brands_tags=ponzan",
+        "search:Ponzan farofa pronta",
+        "v2-br:q=ponzan 800 g"
+      ]
+    },
+    "bonifaz::toalha-de-papel-bc-bonifaz-interfolhas": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:33:14.578Z",
+      "estrategias": [
+        "v2-br:brands_tags=bonifaz",
+        "v2-world:brands_tags=bonifaz",
+        "search:Bonifaz toalha papel interfolhas"
+      ]
+    },
+    "5-estrelas::feijao-carioca-5-estrelas": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:33:50.206Z",
+      "estrategias": [
+        "v2-br:brands_tags=5",
+        "v2-world:brands_tags=5",
+        "search:5 Estrelas feijao carioca",
+        "v2-br:q=5 1000 g"
+      ]
+    },
+    "bauducco::pao-de-mel-bauducco": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:34:07.435Z",
+      "estrategias": [
+        "v2-br:brands_tags=bauducco",
+        "v2-world:brands_tags=bauducco",
+        "search:Bauducco pao mel",
+        "v2-br:q=bauducco 180 g"
+      ]
+    },
+    "cachaca-d-ouro": {
+      "status": "skip_sem_marca",
+      "queriedAt": "2026-12-13T10:34:07.985Z"
+    },
+    "caravelas::acucar-refinado-caravelas": {
+      "status": "match",
+      "rulesVersion": 5,
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:34:36.687Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/689/490/0235/front_pt.3.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896894900235",
+        "license": "CC BY-SA",
+        "offNome": "Açúcar Demerara Caravelas Pacote 1kg",
+        "offQuantity": "1kg",
+        "marca": "CARAVELAS"
+      },
+      "motivo": "exato",
+      "revisar": false,
+      "estrategias": [
+        "v2-br:brands_tags=caravelas",
+        "v2-world:brands_tags=caravelas",
+        "search:Caravelas acucar refinado",
+        "v2-br:q=caravelas 1000 g"
+      ]
+    },
+    "juliana::queijo-minas-frescal-juliana-corte": {
+      "status": "nomatch",
+      "queryVersion": 3,
+      "queriedAt": "2026-12-13T10:35:04.221Z",
+      "estrategias": [
+        "v2-br:brands_tags=juliana",
+        "v2-world:brands_tags=juliana",
+        "search:Juliana queijo minas frescal",
+        "v2-br:q=juliana 100 g"
+      ]
     }
   }
 }
