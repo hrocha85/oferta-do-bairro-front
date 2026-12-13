@@ -408,7 +408,7 @@ export default function Detalhe() {
                           component="img"
                           src={logoSrc}
                           alt=""
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                         />
                       </Box>

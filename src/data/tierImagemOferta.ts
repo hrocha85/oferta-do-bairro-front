@@ -31,15 +31,17 @@ export function ordenarOfertasPorTierImagem(
   ctx?: ContextoImagemOferta,
   comparadorAntes?: (a: Oferta, b: Oferta) => number,
 ): Oferta[] {
-  const indice = new Map(ofertas.map((o, i) => [o.id, i]));
-  const tier = (o: Oferta) => tierImagemOferta(o, imagensCatalogo, ctx);
-  return [...ofertas].sort((a, b) => {
-    const antes = comparadorAntes?.(a, b) ?? 0;
+  // O tier depende de resolver a imagem (normalização de texto, inferência de categoria): é calculado uma vez
+  // por oferta, e não a cada comparação do sort (antes eram dezenas de milhares de chamadas por render).
+  const itens = ofertas.map((o, i) => ({ o, i, tier: tierImagemOferta(o, imagensCatalogo, ctx) }));
+  itens.sort((a, b) => {
+    const antes = comparadorAntes?.(a.o, b.o) ?? 0;
     if (antes !== 0) return antes;
-    const td = tier(a) - tier(b);
+    const td = a.tier - b.tier;
     if (td !== 0) return td;
-    const prim = comparadorPrimario(a, b);
+    const prim = comparadorPrimario(a.o, b.o);
     if (prim !== 0) return prim;
-    return (indice.get(a.id) ?? 0) - (indice.get(b.id) ?? 0);
+    return a.i - b.i;
   });
+  return itens.map((x) => x.o);
 }

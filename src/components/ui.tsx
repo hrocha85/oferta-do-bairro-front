@@ -41,7 +41,7 @@ export function Art({
         position: 'relative', display: 'inline-flex', width: w, height: h ?? w, flex: 'none',
         borderRadius: radius, overflow: 'hidden', bgcolor: c.paper2, ...sx,
       }}>
-        <Box component="img" src={foto} alt="" loading="lazy" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <Box component="img" src={foto} alt="" loading="lazy" decoding="async" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         {!semSelo && <Selo tipo="ia" tamanho={seloTam} />}
       </Box>
     );
@@ -96,7 +96,7 @@ export function LojaArt({
           component="img"
           src={logoSrc}
           alt={`Logo de ${m.nomeCurto}`}
-          loading="lazy"
+          loading="lazy" decoding="async"
           sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
         />
         {mostrarSelo && m.verificada && (
@@ -158,7 +158,7 @@ export function LogoLoja({
           component="img"
           src={src}
           alt=""
-          loading="lazy"
+          loading="lazy" decoding="async"
           sx={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
         />
       </Box>
@@ -308,7 +308,7 @@ export function FotoOferta({
             ref={refImagem}
             src={img.src}
             alt={img.modo === 'openfoodfacts' ? `Embalagem: ${o.nome}` : fotoComunidade ? `Foto enviada: ${o.nome}` : o.nome}
-            loading="lazy"
+            loading="lazy" decoding="async"
             onLoad={onLoad}
             onError={onError}
             sx={{

@@ -8,7 +8,17 @@ export function grupoCatalogoOferta(o: Pick<Oferta, 'validadeInicio' | 'validade
   return ofertaDesatualizada(o) ? 1 : 0;
 }
 
+const cacheRecencia = new WeakMap<object, number>();
+
 export function recenciaOferta(o: Pick<Oferta, 'coletadoEm' | 'validadeFim'>): number {
+  const c = cacheRecencia.get(o);
+  if (c !== undefined) return c;
+  const v = calcularRecencia(o);
+  cacheRecencia.set(o, v);
+  return v;
+}
+
+function calcularRecencia(o: Pick<Oferta, 'coletadoEm' | 'validadeFim'>): number {
   if (o.coletadoEm) {
     const t = Date.parse(o.coletadoEm);
     if (!Number.isNaN(t)) return t;

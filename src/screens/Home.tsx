@@ -1,6 +1,6 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
@@ -62,8 +62,10 @@ export default function Home() {
   const tituloBairro = bairroGeocodado || e.bairro.trim();
   const [ordemUsuario, setOrdemUsuario] = useState<OrdemOfertas | null>(null);
 
+  // O campo de busca atualiza na hora; o filtro das ofertas roda com prioridade baixa para não travar a digitação.
+  const qFiltro = useDeferredValue(q);
   const { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds } = useOfertasFiltradas({
-    q,
+    q: qFiltro,
     categoria,
     lojaSelecionada,
     campanha,
