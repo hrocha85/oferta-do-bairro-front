@@ -122,30 +122,45 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setE((s) => ({ ...s, pontos: s.pontos + (a.pendente ? 0 : a.pontos), atividades: [{ ...a, id: novoId(), quando: 'agora' }, ...s.atividades] }));
   }, []);
 
-  const value = useMemo<Ctx | null>(() => {
+  // Parte derivada do catálogo: só muda quando o catálogo, as flags, a localização ou as lojas/contribuições
+  // do usuário mudam. Antes era refeita a cada toast ou mudança de estado (lista, joinha, ocultar), recriando
+  // milhares de objetos de oferta e invalidando todos os filtros e cards.
+  const mercadosAdicionados = e.mercadosAdicionados;
+  const mercadosPatch = e.mercadosPatch;
+  const contribuicoes = e.contribuicoes;
+  const base = useMemo(() => {
     if (!cat) return null;
     const ordenarMercados = (lista: Mercado[]) =>
       [...lista].sort(
         (a, b) => distanciaMercadoM(a, coords) - distanciaMercadoM(b, coords) || a.nome.localeCompare(b.nome, 'pt-BR'),
       );
-    const patch = e.mercadosPatch ?? {};
+    const patch = mercadosPatch ?? {};
     const mercados = ordenarMercados(
-      [...(e.mercadosAdicionados ?? []), ...cat.mercados]
+      [...(mercadosAdicionados ?? []), ...cat.mercados]
         .filter((m) => cidadeAtiva(flags, m.cidadeIbge))
         .map((m) => mesclarMercado(m, patch[m.id])),
     );
-    const idsOk = new Set(mercados.map((m) => m.id));
+    const porIdMercado = new Map<string, Mercado>();
+    for (const m of mercados) if (!porIdMercado.has(m.id)) porIdMercado.set(m.id, m);
     const ofertasCatalogo = cat.ofertas
-      .filter((o) => idsOk.has(o.mercadoId))
-      .map((o) => normalizarValidadeOferta(o, mercados.find((m) => m.id === o.mercadoId)))
+      .filter((o) => porIdMercado.has(o.mercadoId))
+      .map((o) => normalizarValidadeOferta(o, porIdMercado.get(o.mercadoId)))
       .filter((o) => ofertaVisivelNoCatalogo(o));
     const catAtual: Catalogo = { ...cat, mercados, ofertas: ofertasCatalogo };
-    const contrib = e.contribuicoes.filter((o) => idsOk.has(o.mercadoId));
+    const contrib = contribuicoes.filter((o) => porIdMercado.has(o.mercadoId));
     const ofertas = [...contrib, ...ofertasCatalogo];
+    const porIdOferta = new Map<string, Oferta>();
+    for (const o of ofertas) if (!porIdOferta.has(o.id)) porIdOferta.set(o.id, o);
+    const mercado = (id: string) => porIdMercado.get(id);
+    const oferta = (id: string) => porIdOferta.get(id);
+    return { catAtual, ofertas, mercado, oferta };
+  }, [cat, flags, coords, mercadosAdicionados, mercadosPatch, contribuicoes]);
+
+  const value = useMemo<Ctx | null>(() => {
+    if (!cat || !base) return null;
+    const { catAtual, ofertas, mercado, oferta } = base;
     const colaboradores = cat.colaboradores ?? [];
     const seguidosSet = new Set(e.colaboradoresSeguidos ?? []);
-    const mercado = (id: string) => mercados.find((m) => m.id === id);
-    const oferta = (id: string) => ofertas.find((o) => o.id === id);
     const colaborador = (id?: string) => (id ? colaboradores.find((c) => c.id === id) : undefined);
     const seguindoColaborador = (id: string) => seguidosSet.has(id);
     const seguidoresColaborador = (col: Colaborador) => col.seguidores + (seguidosSet.has(col.id) ? 1 : 0);
@@ -199,7 +214,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       fecharAviso,
       resetar: () => { estadoRepo.limpar(); setE(estadoInicial()); },
     };
-  }, [cat, e, toast, toastAcao, set, pontuar, avisar, fecharAviso, ocultarOferta, restaurarOferta, restaurarTodasOfertas, flags, coords]);
+  }, [cat, base, e, toast, toastAcao, set, pontuar, avisar, fecharAviso, ocultarOferta, restaurarOferta, restaurarTodasOfertas, flags, coords]);
+
+  const ofertasCat = value?.cat.ofertas;
+  const idsCatalogo = useMemo(() => (ofertasCat ? idsOfertasDoCatalogo(ofertasCat) : new Set<string>()), [ofertasCat]);
 
   const erroCat = catalogoQ.isError
     ? 'Verifique sua conexão e tente novamente. Se o problema continuar, os dados podem estar sendo atualizados.'
@@ -209,8 +227,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return <ErroCatalogo mensagem={erroCat} tentando={catalogoQ.isFetching} onTentar={recarregarCatalogo} />;
   }
   if (!value) return <EsqueletoCatalogo />;
-
-  const idsCatalogo = idsOfertasDoCatalogo(value.cat.ofertas);
 
   return (
     <C.Provider value={value}>

@@ -1,5 +1,5 @@
 import { Box, Button, ButtonBase, Drawer, InputAdornment, InputBase, Skeleton, Typography } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { montarGruposFolhaLojas, rotuloContagemOfertas, type LojaListaItem } from '../data/lojasHome';
 import type { Mercado, Oferta } from '../data/types';
 import { distancia } from '../data/util';
@@ -28,10 +28,15 @@ export function FolhaTodasLojas({
   carregando?: boolean;
 }) {
   const [q, setQ] = useState('');
-  const grupos = useMemo(
-    () => montarGruposFolhaLojas(mercados, ofertas, dist, q),
-    [mercados, ofertas, dist, q],
+  // A folha fica montada (keepMounted), mas a contagem por loja só é feita com ela aberta;
+  // fechada, mantém o último resultado para a animação de saída não piscar.
+  const ultimosGrupos = useRef<ReturnType<typeof montarGruposFolhaLojas> | null>(null);
+  const gruposAbertos = useMemo(
+    () => (aberto ? montarGruposFolhaLojas(mercados, ofertas, dist, q) : null),
+    [aberto, mercados, ofertas, dist, q],
   );
+  if (gruposAbertos) ultimosGrupos.current = gruposAbertos;
+  const grupos = gruposAbertos ?? ultimosGrupos.current ?? [];
   const total = grupos.reduce((s, g) => s + g.itens.length, 0);
 
   return (

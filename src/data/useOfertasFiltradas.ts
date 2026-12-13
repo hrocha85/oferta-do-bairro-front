@@ -77,7 +77,13 @@ export function useOfertasFiltradas({
     if (lojaSelecionada) {
       l = l.filter((o) => o.mercadoId === lojaSelecionada);
     }
-    const dist = (id: string) => distanciaEfetiva(mercado(id));
+    const cacheDist = new Map<string, number | null | undefined>();
+    const dist = (id: string) => {
+      if (cacheDist.has(id)) return cacheDist.get(id);
+      const d = distanciaEfetiva(mercado(id));
+      cacheDist.set(id, d);
+      return d;
+    };
     const comparadorPrimario = (a: Oferta, b: Oferta) =>
       compararOfertasCatalogo(a, b, ordemEfetiva, (mid) => dist(mid) ?? 9e9);
     const ordenarLista = (listaBase: Oferta[]) =>
