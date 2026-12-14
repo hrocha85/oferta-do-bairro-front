@@ -12,6 +12,7 @@ import { ordenarOfertasPorTierImagem } from './tierImagemOferta';
 import type { Categoria, Oferta } from './types';
 import { useApiQuery } from './useApiQuery';
 import { useRotuloBairroCabecalho } from './useRotuloBairroCabecalho';
+import { buscaTolerante, obterIndiceBusca } from './indiceBusca';
 import { buscaOfertas } from './util';
 
 export type { OrdemOfertas } from './ordenarOfertas';
@@ -31,6 +32,8 @@ export interface ResultadoOfertasFiltradas {
   ordemEfetiva: OrdemOfertas;
   podeOrdenarDistancia: boolean;
   seguidosIds: string[];
+  /** Quando a busca exata não achou nada e mostramos resultados parecidos (erro de digitação). */
+  buscaAproximada: { digitado: string; corrigida: string } | null;
 }
 
 export function useOfertasFiltradas({
@@ -62,9 +65,19 @@ export function useOfertasFiltradas({
   const seguidosIds = useMemo(() => e.colaboradoresSeguidos ?? [], [e.colaboradoresSeguidos]);
   const ofertasOcultas = useMemo(() => e.ofertasOcultas ?? [], [e.ofertasOcultas]);
 
+  const visiveis = useMemo(() => filtrarOfertasVisiveis(ofertas, ofertasOcultas), [ofertas, ofertasOcultas]);
+
+  // Busca exata (sem acento e sem diferença de maiúsculas); se não achar nada, tenta resultados parecidos.
+  const busca = useMemo(() => {
+    const exata = buscaOfertas(visiveis, cat.mercados, q);
+    if (exata.length || !q.trim()) return { ofertas: exata, aproximada: null };
+    const tol = buscaTolerante(obterIndiceBusca(ofertas, cat.mercados), visiveis, q);
+    if (!tol) return { ofertas: exata, aproximada: null };
+    return { ofertas: tol.ofertas, aproximada: { digitado: q.trim(), corrigida: tol.corrigida } };
+  }, [visiveis, ofertas, cat.mercados, q]);
+
   const filtradas = useMemo(() => {
-    const visiveis = filtrarOfertasVisiveis(ofertas, ofertasOcultas);
-    let l = buscaOfertas(visiveis, cat.mercados, q);
+    let l = busca.ofertas;
     if (categoria) l = l.filter((o) => o.categoria === categoria);
     if (campanha) l = l.filter((o) => o.campanha === campanha);
     if (idsApi) {
@@ -104,12 +117,11 @@ export function useOfertasFiltradas({
     }
     return ordenarLista(l);
   }, [
-    ofertas,
-    ofertasOcultas,
+    visiveis,
+    busca,
     cat.mercados,
     cat.imagensProduto,
     ctxImagem,
-    q,
     categoria,
     campanha,
     lojaSelecionada,
@@ -131,5 +143,5 @@ export function useOfertasFiltradas({
     return agruparOfertasParaLista(filtradas, mercado, distanciaEfetiva);
   }, [filtradas, flags.seguirColaboradores, abaSeguindo, mercado, distanciaEfetiva]);
 
-  return { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds };
+  return { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds, buscaAproximada: busca.aproximada };
 }
