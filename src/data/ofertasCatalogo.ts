@@ -1,4 +1,5 @@
 import { campanhaDaFonte } from './campanhaOferta';
+import { extrairTamanhoProduto } from './tamanhoProduto';
 import { inferirCategoriaIlustracao } from './categoriaIlustracao';
 import { isLojaHortifruti } from './lojaHortifruti';
 import { formatarHoraSP, hojeIsoSP, isoInstantParaDiaSP, isoParaDdMm } from './tempoSP';
@@ -40,6 +41,8 @@ export interface OfertaCompactaJson {
   lojaOnline?: boolean;
   confirmacoes?: number;
   unidade?: string;
+  /** Tamanho já calculado pela coleta; quando falta, o app lê do nome/embalagem. */
+  tamanho?: string | null;
   marca?: string;
   observacao?: string;
   imagemUrl?: string;
@@ -155,6 +158,7 @@ export function expandirOfertas(
       : 'Site') as Fonte;
     const ilust = inferirCategoriaIlustracao(row.nome, row.marca);
     const arte = ilust.confiante ? ilust.arte : 'produto';
+    const tamanho = extrairTamanhoProduto(row.nome, row.unidade)?.texto;
     const imagemLoja = urlImagemOpcional(row.imagemLojaUrl) ?? urlImagemOpcional(row.imagemUrl);
     for (const mercadoId of ids) {
       const oferta: Oferta = {
@@ -169,6 +173,7 @@ export function expandirOfertas(
         arte,
         marca: row.marca,
         unidade: row.unidade,
+        tamanho: row.tamanho?.trim() || tamanho,
         imagemLojaUrl: imagemLoja,
         fonte,
         fonteUrl: row.fonteUrl,

@@ -79,6 +79,8 @@ export interface Oferta {
   imagemLojaUrl?: string;
   marca?: string;
   unidade?: string;
+  /** Tamanho do produto lido do nome ou da embalagem: "200 ml", "500 g", "12 rolos", "por kg". */
+  tamanho?: string;
   fonte: Fonte;
   fonteUrl?: string;
   /** Nome da promoção publicado pela loja. Preço de clube é campo separado. */

@@ -228,7 +228,7 @@
     "seara::lasanha-congelada-sabores-seara-600-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:34:59.687Z",
+      "queriedAt": "2026-12-14T18:31:49.498Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -2596,7 +2596,7 @@
     "seara::coxinha-de-frango-empanada-congelada-seara-400-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:41:01.647Z",
+      "queriedAt": "2026-12-14T18:35:34.544Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -2628,11 +2628,12 @@
     "seara::empanado-de-frango-recheado-levissimo-presunto-e-queijo-seara-110-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T20:47:21.158Z",
+      "queriedAt": "2026-12-14T18:28:24.723Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara empanado frango recheado"
+        "search:Seara empanado frango recheado",
+        "v2-br:q=seara 110 g"
       ]
     },
     "sadia::linguica-calabresa-curada-sadia-2-5-kg": {
@@ -3987,7 +3988,7 @@
     "seara::panelinhas-congeladas-sabores-seara-300-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:44:45.616Z",
+      "queriedAt": "2026-12-14T18:33:26.210Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -5640,11 +5641,12 @@
     "seara::marmita-sabores-seara-300-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:08:28.072Z",
+      "queriedAt": "2026-12-14T18:27:01.008Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara marmita sabores 300"
+        "search:Seara marmita sabores 300",
+        "v2-br:q=seara 300 g"
       ]
     },
     "seda::mascara-de-tratamento-capilar-seda-300-g": {
@@ -5725,11 +5727,12 @@
     "seara::pizza-air-fryer-congelada-sabores-seara-220-250-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:08:51.983Z",
+      "queriedAt": "2026-12-14T18:33:32.593Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
-        "search:Seara pizza air fryer"
+        "search:Seara pizza air fryer",
+        "v2-br:q=seara 250 g"
       ]
     },
     "intimus::absorvente-gel-com-abas-intimus-32-un": {
@@ -6704,7 +6707,7 @@
     "seara::lasanha-air-fryer-sabores-seara-300-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:51:26.745Z",
+      "queriedAt": "2026-12-14T18:30:55.021Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -7200,7 +7203,7 @@
     "seara::mortadela-defumada-gourmet-peca-seara-kg": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:19:32.479Z",
+      "queriedAt": "2026-12-14T18:29:21.045Z",
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -7245,7 +7248,7 @@
     },
     "beb-lacta-nesquik-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "bebida-lactea-piracanjuba-zero-unidade": {
       "status": "skip_sem_marca",
@@ -7273,7 +7276,7 @@
     },
     "caldo-po-sazon-bacon-32-5g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "capeletti-com-recheio-de-frango-unidade": {
       "status": "skip_sem_marca",
@@ -7297,7 +7300,7 @@
     },
     "chocolate-hersheys-77g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "copa-sadia-100-g-unidade": {
       "status": "skip_sem_marca",
@@ -7321,11 +7324,11 @@
     },
     "far-mandioca-kisabor-torrada-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "farofa-yoki-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "file-de-salmao-cong-seara-500g-unidade": {
       "status": "skip_sem_marca",
@@ -7357,7 +7360,7 @@
     },
     "iog-nestle-chamyto-go-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "iogurte-nestle-laranja-cenoura-mel-160g-unidade": {
       "status": "skip_sem_marca",
@@ -7373,7 +7376,7 @@
     },
     "lentilha-tipo-1-camil-pacote-50-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "melancia-bola-und-unidade": {
       "status": "skip_sem_marca",
@@ -7393,7 +7396,7 @@
     },
     "nissin-88g-carne-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "oig-nestle-natural-mel-160g-unidade": {
       "status": "skip_sem_marca",
@@ -7441,11 +7444,11 @@
     },
     "racao-whiskas-peixe-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "refr-po-tang-manga-18g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "refri-pepsi-600ml-unidade": {
       "status": "skip_sem_marca",
@@ -7477,15 +7480,15 @@
     },
     "temp-sazon-frango-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "temp-sazon-massas-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "tempero-sazon-saladas6-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "uva-s-semente-thompson-500g-unidade": {
       "status": "skip_sem_marca",
@@ -7493,7 +7496,7 @@
     },
     "yoki-farofa-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "piracanjuba::leite-em-po-integral-instantaneo-piracanjuba-pacote-400-g": {
       "status": "nomatch",
@@ -7580,9 +7583,20 @@
       ]
     },
     "seara::presunto-cozido-peca-seara-kg": {
-      "status": "nomatch",
+      "status": "match",
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-05T21:05:43.982Z",
+      "queriedAt": "2026-12-14T18:31:34.998Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/627/817/8908/front_pt.3.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7896278178908",
+        "license": "CC BY-SA",
+        "offNome": "Presunto cozido sem capa de gordura fatiado",
+        "offQuantity": "500g",
+        "marca": "Seara"
+      },
+      "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=seara",
         "v2-world:brands_tags=seara",
@@ -7885,7 +7899,7 @@
     },
     "sab-palmolive-esfoliacao-delicada-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "sab-palmolive-hidratacao-intensiva-85g-unidade": {
       "status": "skip_sem_marca",
@@ -7905,7 +7919,7 @@
     },
     "sabonete-palmolive-aloe-oliva-85g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "sabonete-palmolive-karite-85g-unidade": {
       "status": "skip_sem_marca",
@@ -8084,7 +8098,7 @@
     },
     "tiara-bellesa-pedraria": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "capsula-cafe-lor-expresso-colombia-52g-c-10": {
       "status": "skip_sem_marca",
@@ -8148,11 +8162,11 @@
     },
     "kit-marco-boni-escova-pente-baby-menina": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "escova-dental-klin-soft-care": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "papel-toalha-mili-com-3-gran-chef-multiuso": {
       "status": "skip_sem_marca",
@@ -8164,7 +8178,7 @@
     },
     "furador-de-coco-original-line-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "suplemento-alimentar-hidrat-jungle-limao-500ml": {
       "status": "skip_sem_marca",
@@ -8228,15 +8242,15 @@
     },
     "elasticos-soft-colors-pcte-100": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "pote-transp-sanremo-sortidos-c-tampa-sr10-44": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "prato-fundo-oxford-canele-azul-22cm": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "jarra-vd-original-1100ml": {
       "status": "skip_sem_marca",
@@ -8284,15 +8298,15 @@
     },
     "prato-plasutil-arco-iris": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "prato-sobremesa-alleanza-botanica-21cm": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.094Z"
     },
     "feirinha-stitch-plasutil-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.094Z"
     },
     "shampoo-pantene-molecular-bond-rep-175ml": {
       "status": "skip_sem_marca",
@@ -8352,7 +8366,7 @@
     },
     "esc-cab-marco-boni-hp-sonserina": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.207Z"
+      "queriedAt": "2026-12-14T18:25:31.094Z"
     },
     "choc-trio-nestle-90g-cappuccino": {
       "status": "skip_sem_marca",
@@ -8835,7 +8849,7 @@
     },
     "bolo-decorado-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "alho-graudo-kg": {
       "status": "skip_sem_marca",
@@ -8844,7 +8858,7 @@
     "ype::lava-louca-em-po-para-maquina-ype-pote-450-g": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-07T10:18:48.217Z",
+      "queriedAt": "2026-12-14T18:27:41.110Z",
       "estrategias": [
         "v2-br:brands_tags=ype",
         "v2-world:brands_tags=ype",
@@ -8854,7 +8868,7 @@
     },
     "tranca-dois-amores-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:09:59.418Z"
+      "queriedAt": "2026-12-14T18:28:40.655Z"
     },
     "ekma::molho-de-tomate-tradicional-pizza-ekma-pouch-1-7-kg": {
       "status": "nomatch",
@@ -8869,7 +8883,7 @@
     },
     "kit-prosperidade-ceia-3-a-4-pessoas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:44.952Z"
+      "queriedAt": "2026-12-14T18:29:21.596Z"
     },
     "cepera::ketchup-tradicional-cepera-bombona-3-5-kg": {
       "status": "nomatch",
@@ -8906,7 +8920,7 @@
     },
     "manta-de-pernil-com-batata-e-alecrim-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:59.863Z"
+      "queriedAt": "2026-12-14T18:30:11.743Z"
     },
     "ype::saponaceo-cremoso-original-ype-frasco-300-ml": {
       "status": "nomatch",
@@ -8932,7 +8946,7 @@
     },
     "salpicao-de-frango-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "aurora::blesser-aurora-congelado-temperado-kg-na-peca": {
       "status": "nomatch",
@@ -8946,12 +8960,12 @@
     },
     "paotone-com-gotas-de-chocolate-400-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:16.798Z"
+      "queriedAt": "2026-12-14T18:32:41.367Z"
     },
     "ype::amaciante-para-roupas-ype-pro-azul-bombona-7-l": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-07T10:20:39.756Z",
+      "queriedAt": "2026-12-14T18:33:06.094Z",
       "estrategias": [
         "v2-br:brands_tags=ype",
         "v2-world:brands_tags=ype",
@@ -8983,7 +8997,7 @@
     "flor-de-ype::locao-hidratante-flor-de-ype-varias-fragrancias-frasco-200-ml": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-07T10:21:14.279Z",
+      "queriedAt": "2026-12-14T18:34:24.181Z",
       "estrategias": [
         "v2-br:brands_tags=flor",
         "v2-world:brands_tags=flor",
@@ -8994,7 +9008,7 @@
     "tixan-ype::lava-roupa-liquido-tixan-varios-tipos-tixan-ype-bombona-3-l": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-07T10:21:21.169Z",
+      "queriedAt": "2026-12-14T18:34:47.168Z",
       "estrategias": [
         "v2-br:brands_tags=tixan",
         "v2-world:brands_tags=tixan",
@@ -9004,11 +9018,11 @@
     },
     "rabanada-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:35.903Z"
+      "queriedAt": "2026-12-14T18:35:11.255Z"
     },
     "bolo-trufado-com-doce-de-leite-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "lider::sidra-tradicional-maca-lider-garrafa-660-ml": {
       "status": "nomatch",
@@ -9023,16 +9037,16 @@
     },
     "ave-natalina-recheada-com-frutas-em-calda-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "bolo-delicia-creme-de-avela-com-leite-em-po-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:20:20.535Z"
+      "queriedAt": "2026-12-14T18:35:44.186Z"
     },
     "ype::desinfetante-bak-floral-lavanda-ype-frasco-500-ml": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-07T10:21:55.159Z",
+      "queriedAt": "2026-12-14T18:36:12.931Z",
       "estrategias": [
         "v2-br:brands_tags=ype",
         "v2-world:brands_tags=ype",
@@ -9064,11 +9078,11 @@
     },
     "arroz-com-lentilha-linguica-e-cebola-dourada-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "kit-acompanhamento-ceia-3-a-4-pessoas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ype::lustra-moveis-jasmim-lavanda-ype-frasco-200-ml": {
       "status": "nomatch",
@@ -9083,7 +9097,7 @@
     },
     "lagarto-assado-fatiado-ao-molho-de-alho-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:26:15.763Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ype::amaciante-para-roupas-concentrado-ype-varios-tipos-frasco-1-5-l": {
       "status": "nomatch",
@@ -9109,7 +9123,7 @@
     },
     "bolo-de-morango-com-geleia-vermelha-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:49.241Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "bulnez::queijo-mussarela-f4-bulnez-kg-peca": {
       "status": "nomatch",
@@ -9145,19 +9159,19 @@
     },
     "bolo-de-nozes-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:02.388Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "pote-de-abacaxi-com-doce-de-leite-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:24.326Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "panetone-brigadeiro-600-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:37.140Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "kit-classico-ceia-4-a-5-pessoas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:35:36.808Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "flor-de-ype::sabonete-flor-de-ype-varias-fragrancias-unidade": {
       "status": "nomatch",
@@ -9171,15 +9185,15 @@
     },
     "arroz-de-festa-com-passas-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:24.128Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "rosca-de-calabresa-com-azeitona-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:38:56.934Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "maionese-de-legumes-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:39:50.796Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "assolan::la-de-aco-assolan-pacote-45-g": {
       "status": "nomatch",
@@ -9205,11 +9219,11 @@
     },
     "farofa-de-linguica-defumada-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:40:22.831Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "batata-assada-com-alecrim-100-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "ac-caravelas-1kg-ref-unidade": {
       "status": "skip_sem_marca",
@@ -9309,11 +9323,11 @@
     },
     "veja-gold-multiuso-original-squ-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "presilha-kids-bico-de-pato-1-unidade-bellesa": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "suplemento-alimentar-hidrat-jungle-tangerina-500ml": {
       "status": "skip_sem_marca",
@@ -9356,7 +9370,7 @@
     "baruel::sabonete-liquido-infantil-baruel-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:27:21.151Z",
+      "queriedAt": "2026-12-14T18:26:12.459Z",
       "estrategias": [
         "v2-br:brands_tags=baruel",
         "v2-world:brands_tags=baruel",
@@ -9366,12 +9380,12 @@
     },
     "agua-mineral-petropolis": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.108Z"
+      "queriedAt": "2026-12-14T18:26:13.010Z"
     },
     "neve::papel-higienico-neve-folha-dupla-30-m": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:27:43.816Z",
+      "queriedAt": "2026-12-14T18:26:20.995Z",
       "estrategias": [
         "v2-br:brands_tags=neve",
         "v2-world:brands_tags=neve",
@@ -9396,7 +9410,7 @@
     "yoki::milho-para-pipoca-yoki": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:28:27.712Z",
+      "queriedAt": "2026-12-14T18:26:28.175Z",
       "estrategias": [
         "v2-br:brands_tags=yoki",
         "v2-world:brands_tags=yoki",
@@ -9407,7 +9421,7 @@
     "h2oh::refresco-h2oh-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:29:00.030Z",
+      "queriedAt": "2026-12-14T18:26:42.315Z",
       "estrategias": [
         "v2-br:brands_tags=h2oh",
         "v2-world:brands_tags=h2oh",
@@ -9418,7 +9432,7 @@
     "alklin::rodo-alklin-40-cm-sem-cabo": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:29:29.557Z",
+      "queriedAt": "2026-12-14T18:26:47.304Z",
       "estrategias": [
         "v2-br:brands_tags=alklin",
         "v2-world:brands_tags=alklin",
@@ -9449,12 +9463,12 @@
     },
     "molho-de-tomate-tarantella-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:26:47.855Z"
     },
     "ceratti::tender-bolinha-ceratti-preco-por-kg-na-peca": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:31:28.206Z",
+      "queriedAt": "2026-12-14T18:27:09.556Z",
       "estrategias": [
         "v2-br:brands_tags=ceratti",
         "v2-world:brands_tags=ceratti",
@@ -9463,7 +9477,7 @@
     },
     "pao-baguete-tradicional-mini-preco-por-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:27:10.107Z"
     },
     "cerveja-heineken": {
       "status": "skip_sem_marca",
@@ -9483,7 +9497,7 @@
     "mondial::caixa-amplificadora-mondial-xsound-300w": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:32:16.843Z",
+      "queriedAt": "2026-12-14T18:27:16.316Z",
       "estrategias": [
         "v2-br:brands_tags=mondial",
         "v2-world:brands_tags=mondial",
@@ -9493,7 +9507,7 @@
     "allpha::bola-allpha-colecao-pro-evolution-futevolei": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-13T10:32:28.847Z",
+      "queriedAt": "2026-12-14T18:27:18.661Z",
       "estrategias": [
         "v2-br:brands_tags=allpha",
         "v2-world:brands_tags=allpha",
@@ -9586,27 +9600,27 @@
     },
     "rodo-condor-plastico-eva-com-cabo-30-cm": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:26:21.549Z"
     },
     "atum-ralado-gomes-da-costa-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:26:21.549Z"
     },
     "limpador-perfumado-veja-concentrado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:26:47.855Z"
     },
     "mop-giratorio-chic-lar-3-em-1": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "biscoito-pit-stop-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "biscoito-wafer-minueto-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:47.109Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "piracanjuba::creme-de-leite-piracanjuba": {
       "status": "nomatch",
@@ -9621,16 +9635,16 @@
     },
     "papel-higienico-max-pure-folha-dupla-neutro-compacto-30-m-lv24-pg21": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:55.691Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "whisky-johnnie-walker-red-label": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:08:55.691Z"
+      "queriedAt": "2026-12-14T18:27:19.214Z"
     },
     "dove::desodorante-roll-on-dove-varias-fragrancias": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:09:10.632Z",
+      "queriedAt": "2026-12-14T18:27:32.263Z",
       "estrategias": [
         "v2-br:brands_tags=dove",
         "v2-world:brands_tags=dove",
@@ -9641,7 +9655,7 @@
     "johnson-s::sabonete-johnson-s-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:09:24.771Z",
+      "queriedAt": "2026-12-14T18:27:51.795Z",
       "estrategias": [
         "v2-br:brands_tags=johnson",
         "v2-world:brands_tags=johnson",
@@ -9652,7 +9666,7 @@
     "nestle::farinha-lactea-nestle": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:09:33.542Z",
+      "queriedAt": "2026-12-14T18:28:08.244Z",
       "estrategias": [
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
@@ -9664,7 +9678,7 @@
     },
     "esponja-wish-embalagem-economica": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:09:34.093Z"
+      "queriedAt": "2026-12-14T18:28:08.795Z"
     },
     "bonare::mostarda-bonare-com-mel": {
       "status": "nomatch",
@@ -9680,7 +9694,7 @@
     "minuano::sabao-em-pedaco-minuano-glicerinado-neutro": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:09:52.576Z",
+      "queriedAt": "2026-12-14T18:28:31.194Z",
       "estrategias": [
         "v2-br:brands_tags=minuano",
         "v2-world:brands_tags=minuano",
@@ -9691,7 +9705,7 @@
     "urca::amaciante-para-roupas-urca-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:09:58.868Z",
+      "queriedAt": "2026-12-14T18:28:40.103Z",
       "estrategias": [
         "v2-br:brands_tags=urca",
         "v2-world:brands_tags=urca",
@@ -9701,12 +9715,12 @@
     },
     "papel-higienico-neve-folha-dupla-20-m": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:09:59.418Z"
+      "queriedAt": "2026-12-14T18:28:40.654Z"
     },
     "toddy::biscoito-cookies-toddy-baunilha-malhado": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:10:16.649Z",
+      "queriedAt": "2026-12-14T18:28:56.549Z",
       "estrategias": [
         "v2-br:brands_tags=toddy",
         "v2-world:brands_tags=toddy",
@@ -9716,12 +9730,12 @@
     },
     "sorvete-nobrelli-creme-flocos-napolitano": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:17.199Z"
+      "queriedAt": "2026-12-14T18:28:57.099Z"
     },
     "pilao::cafe-em-capsula-pilao-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:10:27.447Z",
+      "queriedAt": "2026-12-14T18:29:10.663Z",
       "estrategias": [
         "v2-br:brands_tags=pilao",
         "v2-world:brands_tags=pilao",
@@ -9731,27 +9745,27 @@
     },
     "panettone-festtone-chocolate-frutas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "folha-de-aluminio-pratsy-0-30x7-5m": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "sabonete-francis-intenso": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "desodorante-roll-on-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "molho-de-tomate-salsaretti-tradicional-pouch": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "espumante-casa-perini-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:27.998Z"
+      "queriedAt": "2026-12-14T18:29:11.214Z"
     },
     "ceratti::copa-ceratti-fatiada": {
       "status": "nomatch",
@@ -9777,12 +9791,12 @@
     },
     "shampoo-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:10:44.952Z"
+      "queriedAt": "2026-12-14T18:29:21.595Z"
     },
     "festtone::panettone-festtone-chocolate-frutas": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:10:55.524Z",
+      "queriedAt": "2026-12-14T18:29:37.845Z",
       "estrategias": [
         "v2-br:brands_tags=festtone",
         "v2-world:brands_tags=festtone",
@@ -9791,9 +9805,20 @@
       ]
     },
     "heinz::ketchup-heinz": {
-      "status": "nomatch",
+      "status": "match",
+      "rulesVersion": 5,
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:11:12.816Z",
+      "queriedAt": "2026-12-14T18:29:45.841Z",
+      "match": {
+        "imageUrl": "https://images.openfoodfacts.org/images/products/789/103/140/9091/front_pt.34.400.jpg",
+        "produtoUrl": "https://br.openfoodfacts.org/produto/7891031409091",
+        "license": "CC BY-SA",
+        "offNome": "Hemmer ketchup tradicional",
+        "offQuantity": "1 kg",
+        "marca": "Heinz"
+      },
+      "motivo": "exato",
+      "revisar": false,
       "estrategias": [
         "v2-br:brands_tags=heinz",
         "v2-world:brands_tags=heinz",
@@ -9803,12 +9828,12 @@
     },
     "papel-higienico-personal-vip-km-folha-dupla-50m": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:13.367Z"
+      "queriedAt": "2026-12-14T18:29:46.391Z"
     },
     "plenitud::roupa-intima-plenitud-classic-varios-tamanhos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:11:18.875Z",
+      "queriedAt": "2026-12-14T18:30:00.068Z",
       "estrategias": [
         "v2-br:brands_tags=plenitud",
         "v2-world:brands_tags=plenitud",
@@ -9839,16 +9864,16 @@
     },
     "bombom-nestle-especialidades": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:43.557Z"
+      "queriedAt": "2026-12-14T18:30:00.619Z"
     },
     "fralda-huggies-supreme-care": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:43.557Z"
+      "queriedAt": "2026-12-14T18:30:00.619Z"
     },
     "powerade::isotonico-powerade-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:11:59.312Z",
+      "queriedAt": "2026-12-14T18:30:11.193Z",
       "estrategias": [
         "v2-br:brands_tags=powerade",
         "v2-world:brands_tags=powerade",
@@ -9858,11 +9883,11 @@
     },
     "oleo-capilar-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:59.863Z"
+      "queriedAt": "2026-12-14T18:30:11.743Z"
     },
     "ice-51-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:11:59.863Z"
+      "queriedAt": "2026-12-14T18:30:11.743Z"
     },
     "azeitona-verde-bulnez": {
       "status": "skip_sem_marca",
@@ -9871,7 +9896,7 @@
     "above::desodorante-aerossol-above-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:12:10.632Z",
+      "queriedAt": "2026-12-14T18:30:19.979Z",
       "estrategias": [
         "v2-br:brands_tags=above",
         "v2-world:brands_tags=above",
@@ -9881,24 +9906,24 @@
     },
     "massa-para-pastel-essasim": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:11.182Z"
+      "queriedAt": "2026-12-14T18:30:20.530Z"
     },
     "gin-apogee-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:11.182Z"
+      "queriedAt": "2026-12-14T18:30:20.530Z"
     },
     "alho-a-granel-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:11.182Z"
+      "queriedAt": "2026-12-14T18:30:20.531Z"
     },
     "chocolate-lacta-bis-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:11.182Z"
+      "queriedAt": "2026-12-14T18:30:20.531Z"
     },
     "mondial::forno-eletrico-mondial-127v-220v-42-l": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:12:23.071Z",
+      "queriedAt": "2026-12-14T18:30:30.510Z",
       "estrategias": [
         "v2-br:brands_tags=mondial",
         "v2-world:brands_tags=mondial",
@@ -9908,12 +9933,12 @@
     },
     "lava-roupas-em-po-tixan-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:23.622Z"
+      "queriedAt": "2026-12-14T18:30:31.062Z"
     },
     "elefante::extrato-de-tomate-elefante": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:12:40.284Z",
+      "queriedAt": "2026-12-14T18:30:37.458Z",
       "estrategias": [
         "v2-br:brands_tags=elefante",
         "v2-world:brands_tags=elefante",
@@ -9923,7 +9948,7 @@
     },
     "condicionador-dove": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:12:40.840Z"
+      "queriedAt": "2026-12-14T18:30:38.009Z"
     },
     "copacol::file-de-tilapia-copacol-congelado": {
       "status": "match",
@@ -9961,7 +9986,7 @@
     "soya::oleo-de-girassol-soya": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:13:12.671Z",
+      "queriedAt": "2026-12-14T18:31:11.467Z",
       "estrategias": [
         "v2-br:brands_tags=soya",
         "v2-world:brands_tags=soya",
@@ -9975,11 +10000,11 @@
     },
     "maionese-liza-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:13.221Z"
+      "queriedAt": "2026-12-14T18:31:12.018Z"
     },
     "sapolio-radium": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:13.221Z"
+      "queriedAt": "2026-12-14T18:31:12.018Z"
     },
     "bulnez::farofa-bulnez-tradicional": {
       "status": "nomatch",
@@ -9994,11 +10019,11 @@
     },
     "pepininho-em-conserva-ponzan-medio-vidro": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:20.622Z"
+      "queriedAt": "2026-12-14T18:31:12.018Z"
     },
     "cereal-matinal-nescau-lv-770-g-pg-620-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:20.622Z"
+      "queriedAt": "2026-12-14T18:31:12.018Z"
     },
     "italac::bebida-lactea-italac-chocolate": {
       "status": "match",
@@ -10025,7 +10050,7 @@
     "mabel::biscoito-rosquinha-mabel-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:13:48.815Z",
+      "queriedAt": "2026-12-14T18:31:16.691Z",
       "estrategias": [
         "v2-br:brands_tags=mabel",
         "v2-world:brands_tags=mabel",
@@ -10036,7 +10061,7 @@
     "bulnez::biscoito-bulnez-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:13:57.214Z",
+      "queriedAt": "2026-12-14T18:31:28.215Z",
       "estrategias": [
         "v2-br:brands_tags=bulnez",
         "v2-world:brands_tags=bulnez",
@@ -10046,19 +10071,19 @@
     },
     "macarrao-instantaneo-lamen-panco-varios-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:57.765Z"
+      "queriedAt": "2026-12-14T18:31:35.549Z"
     },
     "fralda-plenitud-adulto-protect-plus": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:57.765Z"
+      "queriedAt": "2026-12-14T18:31:35.549Z"
     },
     "limpador-sanitario-harpic-lv-pg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:57.765Z"
+      "queriedAt": "2026-12-14T18:31:35.549Z"
     },
     "creme-de-queijo-quata-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:13:57.765Z"
+      "queriedAt": "2026-12-14T18:31:35.549Z"
     },
     "damare::creme-culinario-vegetal-damare": {
       "status": "nomatch",
@@ -10073,7 +10098,7 @@
     },
     "cerveja-petra-puro-malte": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:14:09.954Z"
+      "queriedAt": "2026-12-14T18:31:35.549Z"
     },
     "parana::prendedor-de-roupa-parana-madeira": {
       "status": "nomatch",
@@ -10088,7 +10113,7 @@
     "lux::sabonete-liquido-lux-varias-fragrancias": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:14:28.408Z",
+      "queriedAt": "2026-12-14T18:31:42.966Z",
       "estrategias": [
         "v2-br:brands_tags=lux",
         "v2-world:brands_tags=lux",
@@ -10102,15 +10127,15 @@
     },
     "absorvente-intimus-gel-noturno-com-abas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:14:28.959Z"
+      "queriedAt": "2026-12-14T18:31:43.518Z"
     },
     "vinho-chileno-concha-y-toro-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:14:28.959Z"
+      "queriedAt": "2026-12-14T18:31:43.518Z"
     },
     "hamburguer-condessa-congelado-de-carne-bovina": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:14:28.959Z"
+      "queriedAt": "2026-12-14T18:31:43.518Z"
     },
     "aurora::auroggets-aurora-tradicional-congelado": {
       "status": "nomatch",
@@ -10126,7 +10151,7 @@
     "tio-joao::arroz-tio-joao-agulhinha-tipo-1": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:14:54.862Z",
+      "queriedAt": "2026-12-14T18:32:10.631Z",
       "estrategias": [
         "v2-br:brands_tags=tio-joao",
         "v2-world:brands_tags=tio-joao",
@@ -10138,7 +10163,7 @@
     },
     "vodka-skyy": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:14:55.413Z"
+      "queriedAt": "2026-12-14T18:32:11.183Z"
     },
     "nescau::achocolatado-em-po-nescau": {
       "status": "nomatch",
@@ -10155,16 +10180,16 @@
     },
     "aparelho-depilatorio-venus-refil": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:16.288Z"
+      "queriedAt": "2026-12-14T18:32:11.183Z"
     },
     "amaciante-para-roupas-baby-soft-toque-de-carinho": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:16.288Z"
+      "queriedAt": "2026-12-14T18:32:11.183Z"
     },
     "maggi::caldo-maggi-galinha-carne": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:15:34.315Z",
+      "queriedAt": "2026-12-14T18:32:16.253Z",
       "estrategias": [
         "v2-br:brands_tags=maggi",
         "v2-world:brands_tags=maggi",
@@ -10196,7 +10221,7 @@
     },
     "limpador-veja-perfumado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:41.640Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "friboi::jerked-beef-friboi-dianteiro": {
       "status": "nomatch",
@@ -10211,23 +10236,23 @@
     },
     "amaciante-de-roupas-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "biscoito-recheado-plugados-adria-chocolate-morango": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "sabonete-liquido-dove-refil": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "cesta-de-natal-santa-edwiges-vitoria-18-itens": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "fiesta-temperado-seara-congelado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:49.791Z"
+      "queriedAt": "2026-12-14T18:32:16.804Z"
     },
     "suco-campo-largo-uva-tinto": {
       "status": "skip_sem_marca",
@@ -10236,7 +10261,7 @@
     "antarctica::refrigerantes-antarctica-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:15:57.635Z",
+      "queriedAt": "2026-12-14T18:32:32.405Z",
       "estrategias": [
         "v2-br:brands_tags=antarctica",
         "v2-world:brands_tags=antarctica",
@@ -10254,11 +10279,11 @@
     },
     "lampada-kian-led-bivolt-9w": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:58.185Z"
+      "queriedAt": "2026-12-14T18:32:32.955Z"
     },
     "bacon-manta-sadia": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:15:58.185Z"
+      "queriedAt": "2026-12-14T18:32:32.955Z"
     },
     "alca-foods::cereal-matinal-alca-foods-choco-boll-corn-sugar": {
       "status": "nomatch",
@@ -10273,12 +10298,12 @@
     },
     "suco-nectar-pioneira-laranja": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:05.667Z"
+      "queriedAt": "2026-12-14T18:32:32.955Z"
     },
     "bulnez-granja-lobo::ovo-branco-grande-bulnez-granja-lobo": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:16:16.247Z",
+      "queriedAt": "2026-12-14T18:32:40.815Z",
       "estrategias": [
         "v2-br:brands_tags=bulnez",
         "v2-world:brands_tags=bulnez",
@@ -10291,7 +10316,7 @@
     },
     "iogurte-vigor-viv-natural-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:16.798Z"
+      "queriedAt": "2026-12-14T18:32:41.367Z"
     },
     "seara::sobrecoxa-de-frango-seara-congelada": {
       "status": "match",
@@ -10322,7 +10347,7 @@
     "costa-sul::salmao-em-pedacos-costa-sul-congelado": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:16:41.196Z",
+      "queriedAt": "2026-12-14T18:32:50.014Z",
       "estrategias": [
         "v2-br:brands_tags=costa",
         "v2-world:brands_tags=costa",
@@ -10332,7 +10357,7 @@
     },
     "batata-palha-yoki-tradicional-extra-fina": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:41.747Z"
+      "queriedAt": "2026-12-14T18:32:50.565Z"
     },
     "bulnez::azeitona-verde-bulnez-com-caroco": {
       "status": "nomatch",
@@ -10347,15 +10372,15 @@
     },
     "lava-roupas-em-po-omo-lavanderia-profissional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:57.120Z"
+      "queriedAt": "2026-12-14T18:32:50.565Z"
     },
     "agua-sanitaria-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:57.120Z"
+      "queriedAt": "2026-12-14T18:32:50.565Z"
     },
     "macarrao-instantaneo-cup-noodles-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:16:57.120Z"
+      "queriedAt": "2026-12-14T18:32:50.565Z"
     },
     "castelo::vinagre-de-alcool-castelo": {
       "status": "match",
@@ -10382,7 +10407,7 @@
     "nobre::empanado-de-frango-nobrinhos-tradicional-congelado": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:17:17.884Z",
+      "queriedAt": "2026-12-14T18:33:18.648Z",
       "estrategias": [
         "v2-br:brands_tags=nobre",
         "v2-world:brands_tags=nobre",
@@ -10392,7 +10417,7 @@
     },
     "bebida-mista-kapo-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:18.435Z"
+      "queriedAt": "2026-12-14T18:33:19.204Z"
     },
     "borges::azeite-de-oliva-borges-extra-virgem": {
       "status": "match",
@@ -10418,7 +10443,7 @@
     },
     "queijo-coalho-scala-sem-espeto": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:27.468Z"
+      "queriedAt": "2026-12-14T18:33:26.761Z"
     },
     "sidra-lider-tradicional-maca": {
       "status": "skip_sem_marca",
@@ -10426,11 +10451,11 @@
     },
     "jogo-de-copos-casa-tem-diamond": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:27.468Z"
+      "queriedAt": "2026-12-14T18:33:26.761Z"
     },
     "file-de-coxa-e-sobrecoxa-aurora-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:27.468Z"
+      "queriedAt": "2026-12-14T18:33:26.761Z"
     },
     "yakult::suco-de-maca-yakult-integral": {
       "status": "nomatch",
@@ -10445,20 +10470,20 @@
     },
     "mistura-creme-de-leite-mococa": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:42.403Z"
+      "queriedAt": "2026-12-14T18:33:26.761Z"
     },
     "saco-para-lixo-dover-pia-banheiro": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:42.404Z"
+      "queriedAt": "2026-12-14T18:33:26.761Z"
     },
     "lasanha-rezende-bolonhesa-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:42.404Z"
+      "queriedAt": "2026-12-14T18:33:33.143Z"
     },
     "sazon::tempero-sazon-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:17:49.644Z",
+      "queriedAt": "2026-12-14T18:33:49.092Z",
       "estrategias": [
         "v2-br:brands_tags=sazon",
         "v2-world:brands_tags=sazon",
@@ -10468,7 +10493,7 @@
     },
     "filezinho-sassami-copacol-iqf-congelado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:50.195Z"
+      "queriedAt": "2026-12-14T18:33:49.642Z"
     },
     "celeste::mop-balde-celeste-giratorio": {
       "status": "match",
@@ -10493,7 +10518,7 @@
     },
     "panetone-bulnez-chocolate-frutas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:17:58.109Z"
+      "queriedAt": "2026-12-14T18:33:49.643Z"
     },
     "plasvale::pote-linha-mais-plasvale-710-ml-ref-1849": {
       "status": "nomatch",
@@ -10509,7 +10534,7 @@
     "costa-sul::camarao-costa-sul-congelado-cozido-sem-cabeca-45-80": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:18:16.388Z",
+      "queriedAt": "2026-12-14T18:33:56.701Z",
       "estrategias": [
         "v2-br:brands_tags=costa",
         "v2-world:brands_tags=costa",
@@ -10520,7 +10545,7 @@
     "friboi::carne-bovina-acem-sem-osso-reserva-resfriado-preco-por-kg": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:18:22.865Z",
+      "queriedAt": "2026-12-14T18:34:01.704Z",
       "estrategias": [
         "v2-br:brands_tags=friboi",
         "v2-world:brands_tags=friboi",
@@ -10541,7 +10566,7 @@
     "casa-perfume::limpador-casa-perfume-sensualidade": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:18:46.376Z",
+      "queriedAt": "2026-12-14T18:34:09.959Z",
       "estrategias": [
         "v2-br:brands_tags=casa",
         "v2-world:brands_tags=casa",
@@ -10551,7 +10576,7 @@
     },
     "biscoito-recheado-visconti-chocolate-morango": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:18:46.927Z"
+      "queriedAt": "2026-12-14T18:34:10.510Z"
     },
     "aurora::apresuntado-fatiado-aurora-preco-por-kg": {
       "status": "match",
@@ -10576,20 +10601,20 @@
     },
     "ave-supreme-temperada-sadia-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:18:53.521Z"
+      "queriedAt": "2026-12-14T18:34:10.511Z"
     },
     "arroz-branco-picinin-tipo-1": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:18:53.521Z"
+      "queriedAt": "2026-12-14T18:34:10.511Z"
     },
     "biscoito-recheado-negresco-ou-bono-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:18:53.521Z"
+      "queriedAt": "2026-12-14T18:34:24.731Z"
     },
     "pom-pom::fralda-descartavel-pom-pom-protek-hiper-varios-tamanhos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:19:00.087Z",
+      "queriedAt": "2026-12-14T18:34:32.960Z",
       "estrategias": [
         "v2-br:brands_tags=pom",
         "v2-world:brands_tags=pom",
@@ -10610,7 +10635,7 @@
     "mccain::batata-pre-frita-mccain-classicas-congelada": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:19:24.335Z",
+      "queriedAt": "2026-12-14T18:35:04.683Z",
       "estrategias": [
         "v2-br:brands_tags=mccain",
         "v2-world:brands_tags=mccain",
@@ -10621,7 +10646,7 @@
     "tacto::sabonete-liquido-tacto-erva-doce-neutro": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:19:35.352Z",
+      "queriedAt": "2026-12-14T18:35:10.704Z",
       "estrategias": [
         "v2-br:brands_tags=tacto",
         "v2-world:brands_tags=tacto",
@@ -10631,11 +10656,11 @@
     },
     "creme-dental-oral-b-sabores-pack-3-un": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:35.903Z"
+      "queriedAt": "2026-12-14T18:35:11.254Z"
     },
     "lava-loucas-liquido-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:35.903Z"
+      "queriedAt": "2026-12-14T18:35:11.255Z"
     },
     "toalha-umedecida-piquitucho-unidades": {
       "status": "skip_sem_marca",
@@ -10644,7 +10669,7 @@
     "tacto::sabonete-intimo-tacto-feminino-barbatimao": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:19:45.487Z",
+      "queriedAt": "2026-12-14T18:35:18.527Z",
       "estrategias": [
         "v2-br:brands_tags=tacto",
         "v2-world:brands_tags=tacto",
@@ -10654,11 +10679,11 @@
     },
     "creme-condicionante-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:46.038Z"
+      "queriedAt": "2026-12-14T18:35:19.078Z"
     },
     "salgadinho-kro-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:46.038Z"
+      "queriedAt": "2026-12-14T18:35:19.078Z"
     },
     "urca::lava-roupas-em-po-urca-maxx": {
       "status": "nomatch",
@@ -10674,7 +10699,7 @@
     "baruel::tenys-pe-jato-seco-baruel-varios-tipos": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:19:59.110Z",
+      "queriedAt": "2026-12-14T18:35:28.597Z",
       "estrategias": [
         "v2-br:brands_tags=baruel",
         "v2-world:brands_tags=baruel",
@@ -10684,59 +10709,59 @@
     },
     "limpador-multiuso-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.147Z"
     },
     "toalha-umedecida-natural-baby": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.147Z"
     },
     "panettone-visconti-chocolate-frutas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.147Z"
     },
     "flocao-de-milho-jureia": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.147Z"
     },
     "mascara-capilar-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.147Z"
     },
     "pao-de-queijo-sertaozinho-congelado-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:29.148Z"
     },
     "antisseptico-bucal-colgate-plax-lv-500-ml-pg-400-ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "escova-dental-oral-b-pro-saude-macia-lv2-pg1": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "lava-roupas-brilhante-liquido-refil": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "biscoito-vitarella-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "locao-hidratante-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "margarina-delicia-creme-de-leite-com-ou-sem-sal": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "massa-pronta-de-tapioca-da-terrinha": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "esponja-multiuso-alklin": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:19:59.661Z"
+      "queriedAt": "2026-12-14T18:35:35.095Z"
     },
     "seara::seleta-seara-congelada": {
       "status": "nomatch",
@@ -10752,7 +10777,7 @@
     "aurora::apresuntado-aurora-preco-por-kg-na-peca": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:20:19.984Z",
+      "queriedAt": "2026-12-14T18:35:43.635Z",
       "estrategias": [
         "v2-br:brands_tags=aurora",
         "v2-world:brands_tags=aurora",
@@ -10762,7 +10787,7 @@
     "nestle::bebida-lactea-nestle-varios-sabores": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:20:37.513Z",
+      "queriedAt": "2026-12-14T18:35:52.563Z",
       "estrategias": [
         "v2-br:brands_tags=nestle",
         "v2-world:brands_tags=nestle",
@@ -10775,7 +10800,7 @@
     "marilan::biscoito-marilan-pit-stop-original-pao-na-chapa": {
       "status": "nomatch",
       "queryVersion": 3,
-      "queriedAt": "2026-12-14T10:20:43.121Z",
+      "queriedAt": "2026-12-14T18:36:01.265Z",
       "estrategias": [
         "v2-br:brands_tags=marilan",
         "v2-world:brands_tags=marilan",
@@ -10807,15 +10832,15 @@
     },
     "oleo-capilar-pantene-pump": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:20:54.943Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "creme-de-leite-piracanjuba": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:20:54.943Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "shampoo-infantil-huggies-fragrancias": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:20:54.943Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "everlast::suplemento-alimentar-creatina-everlast-monohidratada": {
       "status": "nomatch",
@@ -10830,7 +10855,7 @@
     },
     "absorvente-intimus-gel-com-abas-lv-pg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:21:06.260Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "proauto::lava-auto-proauto-com-cera": {
       "status": "nomatch",
@@ -10849,11 +10874,11 @@
     },
     "desinfetante-lysoform": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:21:16.555Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ovos-de-codorna-jureia-conserva-vidro": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:21:16.555Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "grano::brocolis-grano-congelado": {
       "status": "nomatch",
@@ -10879,7 +10904,7 @@
     },
     "petit-suisse-nestle": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:21:48.026Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "salon-line::creme-para-pentear-salon-line-varios-tipos": {
       "status": "nomatch",
@@ -10905,7 +10930,7 @@
     },
     "cerveja-brahma-duplo-malte": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:22:04.422Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "itubaina::refrigerante-itubaina-guarana-zero-original": {
       "status": "nomatch",
@@ -10931,7 +10956,7 @@
     },
     "pizza-perdigao-frango-com-bacon-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:22:33.697Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "marilan::biscoito-amanteigado-marilan-baunilha-chocolate": {
       "status": "nomatch",
@@ -10957,7 +10982,7 @@
     },
     "arroz-agulhinha-blue-ville-tipo-1": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:22:56.540Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ducoco::agua-de-coco-ducoco-blend": {
       "status": "nomatch",
@@ -11016,7 +11041,7 @@
     },
     "farinha-de-trigo-nita-tipo-1-plastico": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:23:45.017Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ype::agua-sanitaria-ype": {
       "status": "nomatch",
@@ -11031,7 +11056,7 @@
     },
     "pao-de-forma-kim-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:23:52.425Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "maggi::tempero-meu-segredo-maggi-varios-tipos": {
       "status": "nomatch",
@@ -11057,11 +11082,11 @@
     },
     "shampoo-pantene-fragrancias": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "desodorante-above-varias-fragrancias": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "biscoito-rancheiro-cream-cracker": {
       "status": "skip_sem_marca",
@@ -11069,11 +11094,11 @@
     },
     "limpador-em-po-cif-limpeza-pesada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "tira-manchas-gel-vanish-refil": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:25.554Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "tortuguita::biscoito-recheado-tortuguita-chocolate-morango": {
       "status": "nomatch",
@@ -11088,11 +11113,11 @@
     },
     "azeitona-verde-campo-belo-fatiada-sem-caroco": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:35.056Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "batata-frita-ruffles-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:35.057Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "ole::extrato-de-tomate-ole-decorado": {
       "status": "match",
@@ -11128,7 +11153,7 @@
     },
     "saponaceo-cremoso-cif-original-laranja": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:24:51.004Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "seara::carne-suina-lombo-pedaco-bife-cubos-seara-reserva-resfriada-preco-por-kg": {
       "status": "nomatch",
@@ -11184,7 +11209,7 @@
     },
     "cesta-de-natal-santa-edwiges-barcelona-18-itens": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:25:36.865Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "jack-daniel-s::whisky-jack-daniel-s-bebida-alcoolica-18": {
       "status": "nomatch",
@@ -11214,7 +11239,7 @@
     },
     "vassoura-condor-multiuso-v35-com-cabo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:26:00.311Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "porto-feliz::embalagem-para-pizza-porto-feliz-oitavada-25-cm": {
       "status": "nomatch",
@@ -11265,7 +11290,7 @@
     },
     "isotonico-gatorade-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:26:34.300Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "nutriz::alho-nutriz-congelado-inteiro-picado": {
       "status": "nomatch",
@@ -11316,11 +11341,11 @@
     },
     "papel-toalha-natureza-multiuso": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:27:11.531Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "vinho-chileno-g7-varietal-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:27:11.531Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "costa-sul::lombo-de-bacalhau-costa-sul-congelado-dessalgado": {
       "status": "nomatch",
@@ -11335,7 +11360,7 @@
     },
     "linguica-tipo-calabresa-sulita": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:27:19.526Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "eisenbahn::cerveja-eisenbahn-pilsen-unfiltered": {
       "status": "nomatch",
@@ -11382,7 +11407,7 @@
     },
     "folha-de-aluminio-pratsy-30cm-x-4m": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:07.371Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "proauto::aditivo-para-radiador-proauto-prorad": {
       "status": "nomatch",
@@ -11430,23 +11455,23 @@
     },
     "batata-pre-frita-copacol-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:41.421Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "farofa-pronta-ponzan-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:41.422Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "shampoo-dove-350-ml-370-ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:41.422Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "refresco-liquido-maguary-varios-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:41.422Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "chester-perdigao-congelado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:41.422Z"
+      "queriedAt": "2026-12-14T18:25:31.090Z"
     },
     "doce-de-leite-italac": {
       "status": "skip_sem_marca",
@@ -11465,7 +11490,7 @@
     },
     "creme-dental-oral-b-4-em-1-lv-6-pg-5": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:28:54.088Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "nestle::cereal-matinal-nestle-varios-sabores": {
       "status": "nomatch",
@@ -11519,23 +11544,23 @@
     },
     "lava-roupas-em-po-brilhante": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:30:51.995Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "feijao-carioca-picinin-premium-tipo-1": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:30:51.996Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "macarrao-adria-com-ovos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:30:51.996Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "panettone-romanato": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:30:51.996Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "lava-roupas-liquido-tixan-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:30:51.996Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "uniao::cafe-uniao-tradicional-extra-forte-almofada-vacuo": {
       "status": "nomatch",
@@ -11576,7 +11601,7 @@
     },
     "achocolatado-em-po-nescau-lv-350-g-pg-330-g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:34.571Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "torrada-bauducco-tradicional": {
       "status": "skip_sem_marca",
@@ -11595,23 +11620,23 @@
     },
     "pneu-westlake-175-75-r13-z108": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:41.959Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "sabonete-albany-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:41.959Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "limpa-vidros-veja-gatilho-30-de-desconto": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:41.959Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "queijo-mussarela-president-fatiado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:41.959Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "lava-roupas-brilhante-liquido": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:31:41.959Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "bom-sabor::sal-lebre-bom-sabor": {
       "status": "nomatch",
@@ -11637,11 +11662,11 @@
     },
     "panetone-bulnez-frutas-gotas-de-chocolate": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:32:04.251Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "copo-descartavel-kerocopo-branco-transparente": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:32:04.251Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "monster::energetico-monster-energy-varios-sabores": {
       "status": "nomatch",
@@ -11656,11 +11681,11 @@
     },
     "kit-shampoo-condicionador-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:32:14.390Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "cafe-3-coracoes-tradicional-ou-extraforte": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:32:14.390Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "seara::file-de-peixe-tilapia-seara-congelado": {
       "status": "nomatch",
@@ -11675,7 +11700,7 @@
     },
     "maca-nacional-fuji-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:32:21.323Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "luar::alcool-luar-varios-tipos": {
       "status": "nomatch",
@@ -11789,11 +11814,11 @@
     },
     "odorizador-de-roupas-comfort-boom-fragrancias": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:33:34.442Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "pao-de-alho-mestre-pao-tradicional": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:33:34.442Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "garoto::chocolate-garoto-varios-sabores": {
       "status": "nomatch",
@@ -11830,11 +11855,11 @@
     },
     "batata-palha-amarelinha": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:15.267Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "fralda-huggies-tripla-hiper": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:15.267Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "maionese-hellmann-s": {
       "status": "skip_sem_marca",
@@ -11885,11 +11910,11 @@
     },
     "agua-mineral-crystal-sem-gas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:37.139Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "agua-de-coco-ducoco": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:34:37.140Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "listerine::antisseptico-bucal-listerine-varios-tipos": {
       "status": "nomatch",
@@ -11948,7 +11973,7 @@
     },
     "iogurte-frutap-tamanho-familia-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:35:36.808Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "marilan::biscoito-tortinhas-marilan-chocolate-morango": {
       "status": "nomatch",
@@ -11985,11 +12010,11 @@
     },
     "hamburguer-bovino-sadia-congelado": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:13.864Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "limpador-veja": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:13.864Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "cossari::doce-cossari-cocada-branca": {
       "status": "nomatch",
@@ -12004,7 +12029,7 @@
     },
     "lava-roupas-em-po-ace": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:23.812Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "bauducco::biscoito-bauducco-varios-sabores": {
       "status": "nomatch",
@@ -12023,11 +12048,11 @@
     },
     "gelatina-capilar-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:31.370Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "cesta-de-natal-santa-edwiges-firenze-14-itens": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:31.370Z"
+      "queriedAt": "2026-12-14T18:25:31.091Z"
     },
     "amelia::creme-de-chantilly-amelia-tradicional": {
       "status": "nomatch",
@@ -12042,7 +12067,7 @@
     },
     "mandioca-aipim-quilo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:36:41.659Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "danone::iogurte-danone-varios-sabores": {
       "status": "nomatch",
@@ -12093,15 +12118,15 @@
     },
     "refrigerante-kuat-guarana": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:13.163Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "musculo-bovino-pedaco-ou-moido": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:13.164Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "azeitona-verde-campo-belo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:13.164Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "baruel::shampoo-infantil-baruel-baby-varios-tipos": {
       "status": "nomatch",
@@ -12116,7 +12141,7 @@
     },
     "kit-pote-dup-hermetico-500-ml-lv4-pg3": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:24.128Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "pescador::sardinha-pescador-tomate-oleo": {
       "status": "nomatch",
@@ -12131,11 +12156,11 @@
     },
     "cesta-de-natal-santa-edwiges-milao-24-itens": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:35.664Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "polenta-deuttner-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:35.665Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "panco::bolo-panco-varios-sabores": {
       "status": "nomatch",
@@ -12161,23 +12186,23 @@
     },
     "tira-manchas-em-po-vanish": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "coxinha-da-asa-lar-congelada-iqf": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "mascara-capilar-tratamento-dove": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "desodorante-dove-aerossol": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "biscoito-recheado-nestle-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "cereal-matinal-nescau-nestle": {
       "status": "skip_sem_marca",
@@ -12185,7 +12210,7 @@
     },
     "filtro-de-papel-brigitta-102-ou-103": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:37:54.319Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "bulnez::palmito-de-pupunha-bulnez-inteiro": {
       "status": "nomatch",
@@ -12222,11 +12247,11 @@
     },
     "sabonete-infantil-huggies-fragrancias": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:38:22.527Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "tender-bolinha-ceratti": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:38:22.528Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "danone::requeijao-danone": {
       "status": "nomatch",
@@ -12263,7 +12288,7 @@
     },
     "energetico-red-bull-sabores": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:38:51.010Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "condessa::hamburguer-condessa-carne-bovina-e-frango": {
       "status": "nomatch",
@@ -12333,7 +12358,7 @@
     },
     "lava-roupas-em-po-tixan-primavera-maciez": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:39:42.017Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "ducoco::coco-ralado-ducoco": {
       "status": "nomatch",
@@ -12348,11 +12373,11 @@
     },
     "cupim-bovino-friboi-resfriado-a-vacuo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:39:50.796Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "ervilha-ou-milho-predilecta-lata": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:39:50.796Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "pleion::pote-multiuso-pleion-com-tampa-9-5-l-ref-515": {
       "status": "nomatch",
@@ -12367,7 +12392,7 @@
     },
     "condicionador-skala-varios-tipos": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:39:59.061Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "yakult::leite-fermentado-yakult": {
       "status": "nomatch",
@@ -12393,7 +12418,7 @@
     },
     "file-de-tilapia-seara-congelado-iqf": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:40:22.831Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "marilan::biscoito-marilan-teens-choco-biscuit-ao-leite": {
       "status": "nomatch",
@@ -12419,7 +12444,7 @@
     },
     "inseticida-aerossol-proinset-multi-inseticida": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:40:37.771Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "rancheiro::biscoito-rancheiro-cream-cracker": {
       "status": "nomatch",
@@ -12445,19 +12470,19 @@
     },
     "racao-para-gatos-qualidy": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "panettone-forneria-italia-chocolate-frutas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "desinfetante-bak-ype": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "panceta-suina-frimesa-congelada": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "pessego-em-calda-schramm": {
       "status": "skip_sem_marca",
@@ -12465,7 +12490,7 @@
     },
     "achocolatado-nescau-350g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "acuccar-refinado-uniao-1kg-unidade": {
       "status": "skip_sem_marca",
@@ -12473,43 +12498,43 @@
     },
     "agua-coco-sococo-1lt-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "agua-sanitaria-suprema-1l-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "amaciante-downy-brisa-suave-500ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "beb-lactea-yopro-shake-banana-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "cerveja-skol-350ml-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "choc-ioio-mix-duo-41-9g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "copa-lombo-sobrepaleta-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "coxa-c-sobrecoxa-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "coxao-mole-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "farinha-de-rosca-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "grao-bico-yoki-400g-unidade": {
       "status": "skip_sem_marca",
@@ -12521,31 +12546,31 @@
     },
     "melao-pele-de-sapo-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "mortadela-sadia-defumada-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "pao-frances-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "peito-frango-embutido-sadia-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "po-de-cafe-melitta-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "queijo-prato-pj-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.092Z"
     },
     "rabo-bovino-kg-kg": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "refrigerante-pepsi-2lt-unidade": {
       "status": "skip_sem_marca",
@@ -12553,23 +12578,23 @@
     },
     "refrigerante-pepsi-zero-2lt-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "salgadinho-torcida-sabor-cebola-60g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "suco-marata-sabores-1lt-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "tapioca-terrinha-500g-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "toalhas-de-papel-kitchen-multiuso-2-uni-unidade": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "biscoito-tuc-x27-s-churrasco-100-gramas": {
       "status": "skip_sem_marca",
@@ -12593,7 +12618,7 @@
     },
     "cafe-tres-coracoes-gourmet-cerrado-250g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "cafe-3-coracoes-gourmet-mogiana-250g": {
       "status": "skip_sem_marca",
@@ -12613,11 +12638,11 @@
     },
     "bombom-ferrero-rocher-100-gramas": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "condicionador-mais-cachos-skala": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "mac-amp-cheese-seara-cheddar-e-bacon-300g": {
       "status": "skip_sem_marca",
@@ -12633,7 +12658,7 @@
     },
     "doce-de-coco-sococo": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "agua-de-coco-sococo-1l": {
       "status": "skip_sem_marca",
@@ -12737,7 +12762,7 @@
     },
     "cr-pent-skala-amido-de-milho": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "linguica-toscana-sadia-kg": {
       "status": "skip_sem_marca",
@@ -12769,7 +12794,7 @@
     },
     "palmito-palmeira-real-sandyla-tolet-300g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "tablete-meio-amargo-82g-hersheys": {
       "status": "skip_sem_marca",
@@ -12805,7 +12830,7 @@
     },
     "tomate-argentino-pelado-di-felisatti-lt-910g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "milho-pipoca-yoki-premium-400gr": {
       "status": "skip_sem_marca",
@@ -12857,15 +12882,15 @@
     },
     "biscoito-tucs-crackers-cebola-salsa-100g": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "santa-angelica-cabernet-sauvignon": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "vinho-santa-angelica-carmenere": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.093Z"
     },
     "vinho-angelica-merlot-750ml": {
       "status": "skip_sem_marca",
@@ -12941,7 +12966,7 @@
     },
     "amaciante-downy-concentrado-frescor-da-primavera-500ml": {
       "status": "skip_sem_marca",
-      "queriedAt": "2026-12-14T10:41:02.206Z"
+      "queriedAt": "2026-12-14T18:25:31.094Z"
     },
     "amaciante-concentrado-downy-lirios-do-campo-500-ml": {
       "status": "skip_sem_marca",
