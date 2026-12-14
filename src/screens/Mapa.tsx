@@ -3,6 +3,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { useNavigate } from 'react-router-dom';
 import { usePermissions } from '../config/useFeatureFlag';
 import { Tela } from '../components/Layout';
+import { PainelArrastavel } from '../components/PainelArrastavel';
 import { SeloLojaVerificada } from '../components/SeloLojaVerificada';
 import { Icon, LogoLoja, LojaArt } from '../components/ui';
 import { contagemMercadosApi } from '../data/api';
@@ -25,26 +26,27 @@ export default function Mapa() {
   const nav = useNavigate();
   const [selId, setSelId] = useState<string | null>(null);
   const [selSeq, setSelSeq] = useState(0);
-  const [ate1kmUsuario, setAte1kmUsuario] = useState<boolean | null>(null);
+  // Padrão "Todos": o mapa mostra todas as lojas. "Até 1 km" é um filtro que o usuário escolhe.
+  const [ate1km, setAte1km] = useState(false);
+  const [painelAberto, setPainelAberto] = useState(false);
+  const [alturaPainel, setAlturaPainel] = useState(96);
   const [aberto, setAberto] = useState(false);
   const [categoria, setCategoria] = useState<Categoria | null>(null);
   const [menu, setMenu] = useState<HTMLElement | null>(null);
   const [q, setQ] = useState('');
   const isCompacto = useMediaQuery((theme: Theme) => theme.breakpoints.down('md'));
   const chipRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const carrosselRef = useRef<HTMLDivElement>(null);
 
   const selecionarLoja = useCallback((id: string) => {
     setSelId(id);
     setSelSeq((s) => s + 1);
   }, []);
-
-  // Sem permissão: mantém "Até 1 km" ativo (comportamento atual em Santos).
-  // Com permissão: ativa por padrão só se houver loja dentro de 1 km, evitando tela vazia se o usuário estiver longe.
-  const existeDentro1km = useMemo(
-    () => cat.mercados.some((m) => distanciaEfetiva(m) <= 1000),
-    [cat.mercados, distanciaEfetiva],
-  );
-  const ate1km = ate1kmUsuario !== null ? ate1kmUsuario : (!temLocalizacao || existeDentro1km);
+  // Tocar num pino também abre o painel, para mostrar o card da loja
+  const selecionarPino = useCallback((id: string) => {
+    selecionarLoja(id);
+    setPainelAberto(true);
+  }, [selecionarLoja]);
 
   // Contagem de ofertas por mercado calculada pela API; sem API (ou enquanto carrega/falha) vale o cálculo local.
   const contagemApi = useApiQuery(
@@ -54,6 +56,8 @@ export default function Mapa() {
 
   const visiveis = useMemo(() => {
     const lista = cat.mercados
+      // sem coordenadas a loja não tem como aparecer no mapa nem ter distância
+      .filter((m) => typeof m.lat === 'number' && typeof m.lng === 'number')
       .map((m) => {
         const contar = (osLista: Oferta[]) => {
           let os = osLista.filter((o) => o.mercadoId === m.id);
@@ -66,7 +70,8 @@ export default function Mapa() {
         // com API: catálogo vem dela; contribuições do usuário (só no aparelho) somam localmente
         const n = contagemApi ? (contagemApi.get(m.id) ?? 0) + contar(e.contribuicoes) : contar(ofertas);
         const distM = distanciaEfetiva(m);
-        const ok = (!ate1km || distM <= 1000) && (!aberto || m.abertoAgora) && n > 0;
+        const temFiltroOfertas = !!categoria || !!q.trim();
+        const ok = (!ate1km || distM <= 1000) && (!aberto || m.abertoAgora) && (!temFiltroOfertas || n > 0);
         return { m, n, distM, ok };
       })
       .filter((x) => x.ok);
@@ -85,15 +90,19 @@ export default function Mapa() {
         m,
         ofertasCount: n,
         destaque: temLocalizacao && idx === 0,
-        selecionado: sel?.m.id === m.id,
+        // o balão com o nome só aparece depois que o usuário escolhe uma loja (pino ou carrossel)
+        selecionado: selSeq > 0 && sel?.m.id === m.id,
       })),
-    [visiveis, temLocalizacao, sel?.m.id],
+    [visiveis, temLocalizacao, sel?.m.id, selSeq],
   );
 
   useEffect(() => {
     if (!sel?.m.id) return;
     const chipEl = chipRefs.current.get(sel.m.id);
-    chipEl?.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const cont = carrosselRef.current;
+    if (!chipEl || !cont) return;
+    // rola só o carrossel (scrollIntoView poderia mexer na tela inteira)
+    cont.scrollTo?.({ left: Math.max(0, chipEl.offsetLeft - (cont.clientWidth - chipEl.offsetWidth) / 2), behavior: 'smooth' });
   }, [sel?.m.id]);
 
   return (
@@ -114,8 +123,9 @@ export default function Mapa() {
               pontos={pontosMapa}
               mercadoSelecionadoId={sel?.m.id}
               selecaoSeq={selSeq}
-              paddingInferior={isCompacto ? 248 : 28}
-              onSelecionar={selecionarLoja}
+              paddingInferior={isCompacto ? alturaPainel : 28}
+              controlesAcimaDoPainel={isCompacto}
+              onSelecionar={selecionarPino}
             />
           </Suspense>
 
@@ -127,7 +137,8 @@ export default function Mapa() {
               sx={{ background: 'linear-gradient(180deg, #eceae2, #fbfaf6 40%)', borderRadius: '14px', height: 50, px: '14px', fontSize: 16, fontWeight: 700, boxShadow: 'inset 0 2px 5px rgba(13,42,92,.22), 0 4px 14px rgba(13,42,92,.2)', '& input::placeholder': { color: '#7b8498', opacity: 1 } }} />
             <Box sx={{ display: 'flex', gap: '8px', mt: '10px', overflowX: 'auto', scrollbarWidth: 'none' }}>
               {[
-                { l: 'Até 1 km', on: ate1km, f: () => setAte1kmUsuario(!ate1km) },
+                { l: 'Todos', on: !ate1km, f: () => setAte1km(false) },
+                { l: 'Até 1 km', on: ate1km, f: () => setAte1km(true) },
                 { l: 'Aberto agora', on: aberto, f: () => setAberto((v) => !v) },
               ].map((x) => <Chip key={x.l} label={x.l} onClick={x.f} aria-pressed={x.on} sx={chip(x.on)} />)}
               <Chip label={categoria ? NOMES_CAT[categoria] : 'Categorias'} onClick={(ev) => setMenu(ev.currentTarget)} aria-haspopup="menu" sx={chip(!!categoria)} />
@@ -144,87 +155,100 @@ export default function Mapa() {
             </Box>
           </Box>
 
-          {/* Card Flutuante Inferior (apenas no Mobile) */}
-          <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 5, background: 'linear-gradient(180deg, var(--paper), #f4efe2)', borderRadius: '24px 24px 0 0', boxShadow: '0 -1px 0 #fff inset, 0 -6px 20px rgba(13,42,92,.22)', p: '10px 16px 14px' }}>
-            <Box sx={{ width: 56, height: 6, borderRadius: 3, bgcolor: '#C9D0DA', mx: 'auto', mb: '8px' }} />
-
-            {/* Lista horizontal de lojas ordenadas por distância */}
-            {visiveis.length > 0 && (
-              <Box
-                role="list"
-                aria-label="Lojas ordenadas por distância"
-                sx={{
-                  display: 'flex',
-                  gap: '6px',
-                  overflowX: 'auto',
-                  pb: '8px',
-                  mb: '8px',
-                  borderBottom: `1px solid ${c.borda}`,
-                  scrollbarWidth: 'none',
-                  '&::-webkit-scrollbar': { display: 'none' },
-                }}
-              >
-                {visiveis.map(({ m, distM }, idx) => {
-                  const ativo = sel?.m.id === m.id;
-                  const destaque = temLocalizacao && idx === 0;
-                  return (
-                    <ButtonBase
-                      key={m.id}
-                      ref={(el: HTMLButtonElement | null) => {
-                        if (el) chipRefs.current.set(m.id, el);
-                        else chipRefs.current.delete(m.id);
-                      }}
-                      role="listitem"
-                      aria-pressed={ativo}
-                      onClick={() => selecionarLoja(m.id)}
+          {/* Painel inferior arrastável (apenas no Mobile): puxe para baixo para recolher e ver o mapa todo */}
+          <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+            <PainelArrastavel
+              aberto={painelAberto}
+              onAbertoChange={setPainelAberto}
+              onAlturaVisivel={setAlturaPainel}
+              topo={
+                <>
+                  <Typography data-testid="contagem-mercados" sx={{ px: '16px', pb: '4px', fontSize: 13, fontWeight: 700, color: c.cinza }}>
+                    {visiveis.length === 1 ? '1 mercado no mapa' : `${visiveis.length} mercados no mapa`}{visiveis.length > 0 ? ' · por distância' : ''}
+                  </Typography>
+                  {visiveis.length === 0 && (
+                    <Typography sx={{ textAlign: 'center', px: '16px', py: 1, fontWeight: 700 }}>Nenhum mercado com esses filtros. Tente tirar um filtro.</Typography>
+                  )}
+                  {/* Lista horizontal de lojas ordenadas por distância */}
+                  {visiveis.length > 0 && (
+                    <Box
+                      ref={carrosselRef}
+                      role="list"
+                      aria-label="Lojas ordenadas por distância"
                       sx={{
-                        flex: 'none',
-                        px: '10px',
-                        py: '5px',
-                        borderRadius: '12px',
-                        border: `1.5px solid ${ativo ? c.azul : destaque ? c.verde : c.borda}`,
-                        bgcolor: ativo ? c.azulClaro : destaque ? c.verdeClaro : '#FAFAFA',
-                        color: c.grafite,
-                        fontFamily: 'inherit',
-                        fontSize: 13.5,
-                        fontWeight: 700,
-                        whiteSpace: 'nowrap',
-                        gap: '5px',
+                        display: 'flex',
+                        gap: '6px',
+                        overflowX: 'auto',
+                        pb: '4px',
+                        px: '16px',
+                        position: 'relative',
+                        touchAction: 'pan-x',
+                        scrollbarWidth: 'none',
+                        '&::-webkit-scrollbar': { display: 'none' },
                       }}
                     >
-                      <LogoLoja m={m} size={20} fallback="nenhum" />
-                      <span>{m.nomeCurto}</span>
-                      <Box component="span" sx={{ color: destaque ? c.verde : c.cinza, fontWeight: 700 }}>
-                        · {distancia(distM)}
+                      {visiveis.map(({ m, distM }, idx) => {
+                        const ativo = sel?.m.id === m.id;
+                        const destaque = temLocalizacao && idx === 0;
+                        return (
+                          <ButtonBase
+                            key={m.id}
+                            ref={(el: HTMLButtonElement | null) => {
+                              if (el) chipRefs.current.set(m.id, el);
+                              else chipRefs.current.delete(m.id);
+                            }}
+                            role="listitem"
+                            aria-pressed={ativo}
+                            onClick={() => selecionarLoja(m.id)}
+                            sx={{
+                              flex: 'none',
+                              px: '10px',
+                              py: '5px',
+                              borderRadius: '12px',
+                              border: `1.5px solid ${ativo ? c.azul : destaque ? c.verde : c.borda}`,
+                              bgcolor: ativo ? c.azulClaro : destaque ? c.verdeClaro : '#FAFAFA',
+                              color: c.grafite,
+                              fontFamily: 'inherit',
+                              fontSize: 13.5,
+                              fontWeight: 700,
+                              whiteSpace: 'nowrap',
+                              gap: '5px',
+                            }}
+                          >
+                            <LogoLoja m={m} size={20} fallback="nenhum" />
+                            <span>{m.nomeCurto}</span>
+                            <Box component="span" sx={{ color: destaque ? c.verde : c.cinza, fontWeight: 700 }}>
+                              · {distancia(distM)}
+                            </Box>
+                          </ButtonBase>
+                        );
+                      })}
+                    </Box>
+                  )}
+                </>
+              }
+            >
+              {sel && (<>
+                  <Box sx={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                    <LojaArt m={sel.m} w={64} h={54} />
+                    <Box sx={{ minWidth: 0, flex: 1 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                        <Typography variant="h4" component="h2" sx={{ fontSize: 19, lineHeight: 1.15 }}>{sel.m.nome}</Typography>
+                        {sel.m.verificada && <SeloLojaVerificada compacto />}
+                        {idMaisPerto === sel.m.id && (
+                          <Chip label="Mais perto" size="small" sx={{ bgcolor: c.verdeClaro, color: c.verde, fontWeight: 800, height: 22, fontSize: 12 }} />
+                        )}
                       </Box>
-                    </ButtonBase>
-                  );
-                })}
-              </Box>
-            )}
-
-            {sel ? (<>
-              <Box sx={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                <LojaArt m={sel.m} w={84} h={70} />
-                <Box sx={{ minWidth: 0 }}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <Typography variant="h4" component="h2" sx={{ fontSize: 22 }}>{sel.m.nome}</Typography>
-                    {sel.m.verificada && <SeloLojaVerificada compacto />}
-                    {idMaisPerto === sel.m.id && (
-                      <Chip label="Mais perto" size="small" sx={{ bgcolor: c.verdeClaro, color: c.verde, fontWeight: 800, height: 22, fontSize: 12 }} />
-                    )}
+                      <Typography sx={{ fontSize: 15, mt: '2px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}><Box component="b" sx={{ color: sel.m.abertoAgora ? c.verde : c.vermelho }}>{sel.m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {sel.m.abertoAgora ? sel.m.horario.replace('até', 'fecha às') : sel.m.horario}</Typography>
+                      <Typography sx={{ fontSize: 15, color: c.cinza }}>{distancia(sel.distM)} · {sel.n === 0 ? 'Sem ofertas ativas no momento' : `${sel.n} ${sel.n === 1 ? 'oferta' : 'ofertas'} ${categoria || q ? 'nesse filtro' : 'ativas'}`}</Typography>
+                    </Box>
                   </Box>
-                  <Typography sx={{ fontSize: 17, mt: '2px' }}><Box component="b" sx={{ color: sel.m.abertoAgora ? c.verde : c.vermelho }}>{sel.m.abertoAgora ? 'Aberto agora' : 'Fechado'}</Box> · {sel.m.abertoAgora ? sel.m.horario.replace('até', 'fecha às') : sel.m.horario}</Typography>
-                  <Typography sx={{ fontSize: 17, color: c.cinza }}>{distancia(sel.distM)} · {sel.n} ofertas {categoria || q ? 'nesse filtro' : 'ativas'}</Typography>
-                </Box>
-              </Box>
-              <Box sx={{ display: 'flex', gap: '10px', mt: '10px' }}>
-                <Button size="compact" sx={{ flex: 1 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
-                <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
-              </Box>
-            </>) : (
-              <Typography sx={{ textAlign: 'center', py: 2, fontWeight: 700 }}>Nenhum mercado com esses filtros. Tente tirar um filtro.</Typography>
-            )}
+                  <Box sx={{ display: 'flex', gap: '10px', mt: '10px' }}>
+                    <Button size="compact" sx={{ flex: 1 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver ofertas</Button>
+                    <Button size="compact" variant="outlined" sx={{ flex: 1 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
+                  </Box>
+              </>)}
+            </PainelArrastavel>
           </Box>
         </Box>
 
@@ -249,7 +273,7 @@ export default function Mapa() {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, mt: 3 }}>
-                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>Ver todas as {sel.n} ofertas</Button>
+                <Button sx={{ flex: 1.2, minHeight: 52 }} onClick={() => guard('verDetalhe', () => nav(`/mercado/${sel.m.id}`), 'Entre para ver todas as ofertas deste mercado.')}>{sel.n === 0 ? 'Ver a página da loja' : `Ver todas as ${sel.n} ofertas`}</Button>
                 <Button variant="outlined" sx={{ flex: 1, minHeight: 52 }} startIcon={<Icon name="route" size={24} />} onClick={() => abrirContato(sel.m, 'rota', avisar)}>Traçar rota</Button>
               </Box>
             </Box>

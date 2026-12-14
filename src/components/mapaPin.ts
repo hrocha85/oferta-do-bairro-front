@@ -171,8 +171,9 @@ export function criarElementoPino({ m, ofertasCount, destaque, selecionado }: Po
   badge.style.minWidth = '22px';
   badge.style.padding = '1px 5px';
   badge.style.borderRadius = '999px';
-  badge.style.background = c.tag;
-  badge.style.color = c.navy;
+  // loja sem ofertas no momento: badge apagado ("0"), para não parecer que há promoção
+  badge.style.background = ofertasCount === 0 ? '#E3E7EE' : c.tag;
+  badge.style.color = ofertasCount === 0 ? c.cinza : c.navy;
   badge.style.border = `2px solid ${c.paper}`;
   badge.style.fontFamily = fonts.body;
   badge.style.fontSize = '11.5px';
