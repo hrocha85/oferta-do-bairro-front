@@ -19,6 +19,7 @@ import {
 } from './lib/off-busca.mjs';
 import { avaliarMatchOff, extrairQuantidade, tipoProdutoCompativel } from './lib/validar-off-match.mjs';
 import { marcaOffEstrita } from './lib/marca-off.mjs';
+import { extrairTamanhoProduto } from '../src/data/tamanhoProduto.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -33,6 +34,9 @@ const QUERY_VERSION = 3;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FORCE = process.argv.includes('--force');
+/** Limite de tempo total: ao estourar, grava o que já tem e termina (a rotina nunca fica presa no OFF). */
+const iArgMin = process.argv.indexOf('--max-minutos');
+const MAX_MS = (iArgMin >= 0 ? Number(process.argv[iArgMin + 1]) : 10) * 60_000;
 
 function imageUrl400(product) {
   const raw =
@@ -228,6 +232,8 @@ async function main() {
     if (v?.status === 'error') delete cache.entries[k];
   }
 
+  const inicioExec = Date.now();
+  let interrompidoPorTempo = false;
   let consultas = 0;
   let matches = 0;
   let semMarca = 0;
@@ -236,7 +242,19 @@ async function main() {
 
   const beforeMatches = Object.values(cache.entries).filter((e) => e.status === 'match').length;
 
+  // Produtos que já têm foto da própria loja (ou por EAN) com o mesmo tamanho não precisam de consulta ao OFF.
+  const atualImgs = (await loadJson(IMAGENS_PATH, { imagens: {} })).imagens ?? {};
+  let jaComFotoDaLoja = 0;
   for (const item of unicos) {
+    const tam = extrairTamanhoProduto(item.nome, item.unidade)?.chave;
+    if (tam && atualImgs[`${item.chave}@${tam}`]) {
+      jaComFotoDaLoja += 1;
+      continue;
+    }
+    if (Date.now() - inicioExec > MAX_MS) {
+      interrompidoPorTempo = true;
+      break;
+    }
     const { chave, nome, marca, unidade } = item;
     const oferta = { nome, marca, unidade };
 
@@ -346,10 +364,15 @@ async function main() {
   novosMatches.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   matches = listaMatches.length;
 
+  // Preserva o que outros scripts gravaram: fotos das lojas (license "loja") e entradas com tamanho ("chave@200ml").
+  const anterior = await loadJson(IMAGENS_PATH, { imagens: {} });
+  for (const [k, v] of Object.entries(anterior.imagens ?? {})) {
+    if (v?.license === 'loja' || k.includes('@')) imagens[k] = v;
+  }
   const out = {
     version: 1,
     atualizadoEm: new Date().toISOString(),
-    fonte: 'Open Food Facts (CC BY-SA)',
+    fonte: 'Fotos das lojas (Atacadão, Varandas) e Open Food Facts (CC BY-SA)',
     regrasVersao: RULES_VERSION,
     imagens,
   };
@@ -367,7 +390,9 @@ async function main() {
         matchesAntes: beforeMatches,
         matchesDepois: matches,
         taxaMatchPct: taxa,
+        jaComFotoDaLoja,
         consultasApiNovas: consultas,
+        interrompidoPorTempo,
         revalidadosRemovidos,
         novosMatches,
         matchesFinais: listaMatches,
