@@ -4587,6 +4587,32 @@
     "offNome": "ADOCANTE UNIAO LIQUIDO SUCRALOSE 65ML",
     "marca": ""
    }
+  },
+  "amaciante-roupa-downy-concentrado-500ml-verao-tropical@500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-14T22:14:00.046Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1761322675710.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/318862/amaciante-roupa-downy-concentrado-500ml-verao-tropical",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "AMACIANTE ROUPA DOWNY CONCENTRADO 500ML VERAO TROPICAL",
+    "marca": ""
+   }
+  },
+  "tempero-para-feijao-kitano-mais-sabor-30-menos-sodio-60-gramas@60g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-14T22:14:01.416Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891095150304.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/74507/tempero-para-feijao-kitano-mais-sabor-30-menos-sodio-60-gramas",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "TEMPERO PARA FEIJÃO KITANO MAIS SABOR 30% MENOS SÓDIO 60 GRAMAS",
+    "marca": ""
+   }
   }
  }
 }

@@ -1,11 +1,11 @@
 {
- "atualizadoEm": "2026-12-14T07:12:00-03:00",
+ "atualizadoEm": "2026-12-14T19:20:00-03:00",
  "redes": [
   {
    "rede": "Atacadão",
    "nome": "Atacadão",
    "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-14T06:54:00-03:00",
+   "ultimaBuscaEm": "2026-12-14T18:51:00-03:00",
    "ofertas": 288,
    "status": "atualizado"
   },
@@ -21,7 +21,7 @@
    "rede": "Fort Atacadista",
    "nome": "Fort Atacadista",
    "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-14T06:54:30-03:00",
+   "ultimaBuscaEm": "2026-12-14T18:51:10-03:00",
    "ofertas": 145,
    "status": "atualizado"
   },
@@ -29,7 +29,7 @@
    "rede": "Extra",
    "nome": "Extra",
    "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-14T06:53:00-03:00",
+   "ultimaBuscaEm": "2026-12-14T18:51:20-03:00",
    "ofertas": 23,
    "status": "atualizado"
   },
@@ -37,8 +37,8 @@
    "rede": "Colosso",
    "nome": "Colosso",
    "tipoFonte": "Loja virtual e redes sociais",
-   "ultimaBuscaEm": "2026-12-14T06:53:05-03:00",
-   "ofertas": 46,
+   "ultimaBuscaEm": "2026-12-14T18:51:03-03:00",
+   "ofertas": 89,
    "status": "atualizado"
   },
   {
@@ -61,8 +61,8 @@
    "rede": "Varandas",
    "nome": "Varandas",
    "tipoFonte": "Encarte e loja online",
-   "ultimaBuscaEm": "2026-12-14T07:07:00-03:00",
-   "ofertas": 214,
+   "ultimaBuscaEm": "2026-12-14T19:09:00-03:00",
+   "ofertas": 199,
    "status": "atualizado"
   },
   {

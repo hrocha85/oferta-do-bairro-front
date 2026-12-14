@@ -203,6 +203,279 @@
    "ean": "7891132019274",
    "em": "2026-12-14T18:25:17.867Z",
    "motivo": "OFF sem tamanho"
+  },
+  "alface-americana-140g@140g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "1502",
+   "em": "2026-12-14T22:14:04.977Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "alho-granel-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10207",
+   "em": "2026-12-14T22:14:05.775Z",
+   "motivo": "não está no OFF"
+  },
+  "banana-nanica-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10368",
+   "em": "2026-12-14T22:14:06.571Z",
+   "motivo": "não está no OFF"
+  },
+  "banana-prata-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10382",
+   "em": "2026-12-14T22:14:07.363Z",
+   "motivo": "não está no OFF"
+  },
+  "batata-doce-roxa-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11303",
+   "em": "2026-12-14T22:14:08.154Z",
+   "motivo": "não está no OFF"
+  },
+  "batata-lavada-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11273",
+   "em": "2026-12-14T22:14:08.946Z",
+   "motivo": "não está no OFF"
+  },
+  "brocolis-ninja-bandeja-180g@180g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "2431",
+   "em": "2026-12-14T22:14:09.738Z",
+   "motivo": "não está no OFF"
+  },
+  "cebola-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11358",
+   "em": "2026-12-14T22:14:10.531Z",
+   "motivo": "não está no OFF"
+  },
+  "cenoura-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11396",
+   "em": "2026-12-14T22:14:11.323Z",
+   "motivo": "não está no OFF"
+  },
+  "cereja-natal-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "62503",
+   "em": "2026-12-14T22:14:12.121Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "chuchu-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11402",
+   "em": "2026-12-14T22:14:12.921Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "copa-lombo-sobrepaleta-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "74230",
+   "em": "2026-12-14T22:14:13.716Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "couve-flor-250g@250g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898644130114",
+   "em": "2026-12-14T22:14:14.513Z",
+   "motivo": "não está no OFF"
+  },
+  "coxa-c-sobrecoxa-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "16704",
+   "em": "2026-12-14T22:14:19.672Z",
+   "motivo": "não está no OFF"
+  },
+  "coxao-mole-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "14793",
+   "em": "2026-12-14T22:14:25.192Z",
+   "motivo": "não está no OFF"
+  },
+  "farinha-de-rosca-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "12928",
+   "em": "2026-12-14T22:14:26.240Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "goiaba-vermelha-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10504",
+   "em": "2026-12-14T22:14:27.031Z",
+   "motivo": "sem foto no OFF"
+  },
+  "laranja-pera-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "70904",
+   "em": "2026-12-14T22:14:32.249Z",
+   "motivo": "sem foto no OFF"
+  },
+  "limao-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10641",
+   "em": "2026-12-14T22:14:33.306Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "maca-gala@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "23825",
+   "em": "2026-12-14T22:14:34.098Z",
+   "motivo": "sem foto no OFF"
+  },
+  "mandioquinha-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11464",
+   "em": "2026-12-14T22:14:34.884Z",
+   "motivo": "não está no OFF"
+  },
+  "manga-palmer-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10764",
+   "em": "2026-12-14T22:14:35.678Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "melao-amarelo-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10849",
+   "em": "2026-12-14T22:14:36.473Z",
+   "motivo": "não está no OFF"
+  },
+  "melao-pele-de-sapo-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10863",
+   "em": "2026-12-14T22:14:37.271Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "milho-verde-bandeja-700g@700g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "43",
+   "em": "2026-12-14T22:14:38.077Z",
+   "motivo": "não está no OFF"
+  },
+  "morango-bandeja-200g@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898937753013",
+   "em": "2026-12-14T22:14:38.902Z",
+   "motivo": "não está no OFF"
+  },
+  "mortadela-sadia-defumada-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "57318",
+   "em": "2026-12-14T22:14:39.688Z",
+   "motivo": "não está no OFF"
+  },
+  "ovos-brancos-pavao-c-20@20un": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898125580193",
+   "em": "2026-12-14T22:14:40.476Z",
+   "motivo": "não está no OFF"
+  },
+  "pao-de-alho-reserva-one-300g@300g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898337980620",
+   "em": "2026-12-14T22:14:41.261Z",
+   "motivo": "não está no OFF"
+  },
+  "pao-frances-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "21739",
+   "em": "2026-12-14T22:14:42.048Z",
+   "motivo": "não está no OFF"
+  },
+  "peito-frango-embutido-sadia-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "20930",
+   "em": "2026-12-14T22:14:47.192Z",
+   "motivo": "não está no OFF"
+  },
+  "pitaya-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10979",
+   "em": "2026-12-14T22:14:48.375Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "queijo-minas-frescal-serramar-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "737",
+   "em": "2026-12-14T22:14:49.171Z",
+   "motivo": "não está no OFF"
+  },
+  "queijo-prato-pj-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "57264",
+   "em": "2026-12-14T22:14:49.967Z",
+   "motivo": "não está no OFF"
+  },
+  "rabanete-bandeja-200g-shimoda@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898015890869",
+   "em": "2026-12-14T22:14:50.762Z",
+   "motivo": "não está no OFF"
+  },
+  "rabo-bovino-kg-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "14502",
+   "em": "2026-12-14T22:14:51.570Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "tomate-pizzadoro-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "53587",
+   "em": "2026-12-14T22:14:56.790Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "tomate-sweet-grape-roxo-200g@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898725520360",
+   "em": "2026-12-14T22:14:58.029Z",
+   "motivo": "não está no OFF"
+  },
+  "uva-s-semente-thompson-500g@500g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898951009127",
+   "em": "2026-12-14T22:14:58.820Z",
+   "motivo": "não está no OFF"
   }
  }
 }
