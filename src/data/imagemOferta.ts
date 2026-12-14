@@ -1,5 +1,6 @@
 import type { ArtName } from '../art/art';
 import { chaveProdutoImagem } from './chaveProduto';
+import { extrairTamanhoProduto } from './tamanhoProduto';
 import { inferirCategoriaIlustracao } from './categoriaIlustracao';
 import { resolverImagemGerada } from './imagemGerada';
 import type { Oferta } from './types';
@@ -7,9 +8,14 @@ import type { Oferta } from './types';
 export interface ImagemProdutoExterna {
   imageUrl: string;
   produtoUrl: string;
-  license: 'CC BY-SA';
+  /** "CC BY-SA" = Open Food Facts; "loja" = foto do catálogo/site da própria loja (sem selo ilustrativo). */
+  license: 'CC BY-SA' | 'loja';
   offNome?: string;
+  /** Embalagem informada pela fonte da foto (ex.: "200 ml"); usada para não mostrar a foto de outro tamanho. */
+  offQuantity?: string;
   marca?: string;
+  /** Loja de onde veio a foto, quando license = "loja". */
+  fonteLoja?: string;
 }
 
 export interface ManifestIaImagens {
@@ -78,8 +84,30 @@ function srcIlustracaoIa(
   return urlImagemUtilizavel(src, srcsInvalidos) ? src : null;
 }
 
+/**
+ * Foto do catálogo para esta oferta. Primeiro a chave com tamanho ("marca::nome@200ml", vinda das lojas);
+ * depois a chave sem tamanho (Open Food Facts), descartada se a embalagem da foto for de outro tamanho.
+ */
+export function entradaCatalogoImagem(
+  o: Pick<Oferta, 'nome' | 'marca' | 'unidade'>,
+  imagensCatalogo: Record<string, ImagemProdutoExterna> | null | undefined,
+): ImagemProdutoExterna | undefined {
+  if (!imagensCatalogo) return undefined;
+  const chave = chaveProdutoImagem(o.nome, o.marca);
+  const tam = extrairTamanhoProduto(o.nome, o.unidade);
+  const exata = tam ? imagensCatalogo[`${chave}@${tam.chave}`] : undefined;
+  if (exata) return exata;
+  const geral = imagensCatalogo[chave];
+  if (!geral) return undefined;
+  if (tam && geral.offQuantity) {
+    const daFoto = extrairTamanhoProduto(geral.offQuantity, null);
+    if (daFoto && daFoto.chave !== tam.chave && daFoto.chave !== 'por-kg' && tam.chave !== 'por-kg') return undefined;
+  }
+  return geral;
+}
+
 export function resolverImagemOferta(
-  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'>,
+  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'> & { unidade?: string },
   imagensCatalogo: Record<string, ImagemProdutoExterna> | null | undefined,
   ctx?: ContextoImagemOferta,
   opcoes?: OpcoesResolverImagemOferta,
@@ -92,8 +120,11 @@ export function resolverImagemOferta(
   }
 
   const chave = chaveProdutoImagem(o.nome, o.marca);
-  const off = imagensCatalogo?.[chave];
+  const off = entradaCatalogoImagem(o, imagensCatalogo);
   const offUrl = off?.imageUrl;
+  if (off && urlImagemUtilizavel(offUrl, invalidos) && off.license === 'loja') {
+    return { modo: 'loja', src: offUrl.trim(), mostrarSeloIlustrativo: false };
+  }
   if (off && urlImagemUtilizavel(offUrl, invalidos)) {
     return {
       modo: 'openfoodfacts',

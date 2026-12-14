@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "entries": {
+  "acuccar-refinado-uniao-1kg-unidade@1000g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891910000197",
+   "em": "2026-12-14T18:23:08.112Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/191/000/0197/front_pt.6.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891910000197",
+    "license": "CC BY-SA",
+    "offNome": "União Refinado",
+    "offQuantity": "1 kg",
+    "marca": "Tio João, União"
+   }
+  },
+  "achocolatado-nescau-350g-unidade@350g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891000053508",
+   "em": "2026-12-14T18:23:08.216Z",
+   "motivo": "tamanho diferente (400 g)"
+  },
+  "agua-coco-sococo-1lt-unidade@1000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896004401409",
+   "em": "2026-12-14T18:23:08.617Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "agua-sanitaria-suprema-1l-unidade@1000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896524726457",
+   "em": "2026-12-14T18:23:08.714Z",
+   "motivo": "não está no OFF"
+  },
+  "amaciante-downy-brisa-suave-500ml-unidade@500ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7500435243612",
+   "em": "2026-12-14T18:23:09.115Z",
+   "motivo": "não está no OFF"
+  },
+  "caldo-po-sazon-bacon-32-5g-unidade@33g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891132006410",
+   "em": "2026-12-14T18:23:09.216Z",
+   "motivo": "tamanho diferente (37,5 g)"
+  },
+  "cerveja-skol-350ml-unidade@350ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891149200504",
+   "em": "2026-12-14T18:23:09.616Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "choc-ioio-mix-duo-41-9g-unidade@42g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898292883974",
+   "em": "2026-12-14T18:23:09.712Z",
+   "motivo": "não está no OFF"
+  },
+  "chocolate-hersheys-77g-unidade@77g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7899970402883",
+   "em": "2026-12-14T18:23:10.125Z",
+   "motivo": "tamanho diferente (75 g)"
+  },
+  "ervilha-partida-yoki-500g-unidade@500g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891095100361",
+   "em": "2026-12-14T18:23:10.206Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/510/0361/front_pt.3.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891095100361",
+    "license": "CC BY-SA",
+    "offNome": "Ervilha Partida Tipo 2 Yoki Pacote 500g",
+    "offQuantity": "500g",
+    "marca": "Yoki"
+   }
+  },
+  "grao-bico-yoki-400g-unidade@400g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891095911295",
+   "em": "2026-12-14T18:23:10.625Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/109/591/1295/front_pt.8.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891095911295",
+    "license": "CC BY-SA",
+    "offNome": "Grão-de-bico",
+    "offQuantity": "400 g",
+    "marca": "Yoki"
+   }
+  },
+  "racao-whiskas-peixe-500g-unidade@500g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896029007020",
+   "em": "2026-12-14T18:23:12.524Z",
+   "motivo": "não está no OFF"
+  },
+  "sabonete-palmolive-aloe-oliva-85g-unidade@85g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891024034767",
+   "em": "2026-12-14T18:23:16.506Z",
+   "motivo": "não está no OFF"
+  },
+  "temp-sazon-massas-60g-unidade@60g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891132019717",
+   "em": "2026-12-14T18:23:20.143Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "leite-piracanjuba-zero-lact-395g-unidade@395g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7898215151999",
+   "em": "2026-12-14T18:25:10.636Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/1999/front_en.5.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7898215151999",
+    "license": "CC BY-SA",
+    "offNome": "Leite Condensado Zero Lactose Piracanjuba",
+    "offQuantity": "395 g",
+    "marca": "Piracanjuba"
+   }
+  },
+  "nissin-88g-carne-unidade@88g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891079000205",
+   "em": "2026-12-14T18:25:11.442Z",
+   "motivo": "tamanho diferente (85 g)"
+  },
+  "refr-po-tang-manga-18g-unidade@18g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7622300861957",
+   "em": "2026-12-14T18:25:12.244Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "refrigerante-pepsi-2lt-unidade@2000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7892840800000",
+   "em": "2026-12-14T18:25:13.055Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/284/080/0000/front_pt.3.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7892840800000",
+    "license": "CC BY-SA",
+    "offNome": "Refrigerante De Cola Pepsi 2l",
+    "offQuantity": "2l",
+    "marca": "Pepsi"
+   }
+  },
+  "refrigerante-pepsi-zero-2lt-unidade@2000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7892840813444",
+   "em": "2026-12-14T18:25:13.855Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "sab-palmolive-esfoliacao-delicada-85g-unidade@85g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891024034880",
+   "em": "2026-12-14T18:25:14.662Z",
+   "motivo": "não está no OFF"
+  },
+  "salgadinho-torcida-sabor-cebola-60g-unidade@60g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7892840822606",
+   "em": "2026-12-14T18:25:15.462Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "suco-marata-sabores-1lt-unidade@1000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898378180829",
+   "em": "2026-12-14T18:25:16.264Z",
+   "motivo": "sem foto no OFF"
+  },
+  "tapioca-terrinha-500g-unidade@500g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898994081623",
+   "em": "2026-12-14T18:25:17.067Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "temp-sazon-frango-60g-unidade@60g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891132019274",
+   "em": "2026-12-14T18:25:17.867Z",
+   "motivo": "OFF sem tamanho"
+  }
+ }
+}

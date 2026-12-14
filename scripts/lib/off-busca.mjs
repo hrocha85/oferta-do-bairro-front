@@ -56,10 +56,28 @@ export function tagsMarcaOff(marca) {
   return [principal || m].filter(Boolean);
 }
 
+/** Cada requisição ao OFF tem no máximo 8 s: sem isso uma consulta pendurada travava a coleta inteira (13/12 19h). */
+export const TIMEOUT_MS = 8000;
+
 export async function fetchJson(url, retries = 3) {
+  let ultimo = null;
   for (let i = 0; i < retries; i++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
-    if (res.ok) return res.json();
+    let res;
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    } catch (e) {
+      ultimo = e;
+      await sleep(800 * (i + 1));
+      continue;
+    }
+    if (res.ok) {
+      try {
+        return await res.json();
+      } catch (e) {
+        ultimo = e;
+        continue;
+      }
+    }
     if (res.status === 422) throw new Error('OFF HTTP 422');
     if (res.status === 503 || res.status === 429) {
       await sleep(800 * (i + 1));
@@ -67,7 +85,7 @@ export async function fetchJson(url, retries = 3) {
     }
     throw new Error(`OFF HTTP ${res.status}`);
   }
-  throw new Error('OFF HTTP timeout/503');
+  throw new Error(ultimo ? `OFF sem resposta (${ultimo.name ?? ultimo})` : 'OFF HTTP timeout/503');
 }
 
 function formatBrands(brands) {

@@ -233,6 +233,9 @@ def _objeto_apos(html: str, ancora: str) -> str | None:
     return None
 
 
+MEDIDA_NO_NOME = re.compile(r"\d+(?:[.,]\d+)?\s*(?:kg|g|gr|gramas?|ml|l|litros?)\b", re.I)
+
+
 def parse_pagina_produto(html: str, url: str) -> dict[str, Any] | None:
     m = re.search(r"/produto/(\d+)/", url)
     if not m:
@@ -293,16 +296,30 @@ def parse_pagina_produto(html: str, url: str) -> dict[str, Any] | None:
         unidade = frac_m.group(1)
     elif emb_m and emb_m.group(1) not in {"UN", "UNIDADE"}:
         unidade = emb_m.group(1)
+    # A "fração" de venda (ex.: 200g) não é o tamanho da embalagem: quando o nome já traz a medida
+    # (ex.: "Café 250g"), o nome vale e a fração não vai para o app (evita "250g" no nome e "200g" na unidade).
+    if unidade and MEDIDA_NO_NOME.search(produto.get("prod_descricao") or ""):
+        unidade = None
     imagem = produto.get("prod_imagem") or produto.get("prod_imagem_2")
+    if imagem and "produto_default" in imagem:
+        imagem = None
     marca = (produto.get("prod_marca") or "").strip() or None
     if not marca:
         mm = re.search(r'prod_marca\?":\?"([^"\\]*)', janela)
         if mm and mm.group(1) and mm.group(1) != "null":
             marca = unescape_js(mm.group(1)).strip() or None
     if not imagem:
-        im = re.search(r'prod_imagem\?":\?"(https?:[^"\\]+)', janela)
-        if im:
-            imagem = unescape_js(im.group(1))
+        # A foto fica fora da janela do preço: procura no HTML todo (og:image e prod_imagem da própria página).
+        for padrao in (
+            r'property="og:image" content="(https?:[^"]+)"',
+            r'prod_imagem\\?":\\?"(https?:[^"\\]+)',
+        ):
+            im = re.search(padrao, html)
+            if im:
+                cand = unescape_js(im.group(1))
+                if "produto_default" not in cand and "/img/logo/" not in cand:
+                    imagem = cand
+                    break
     return {
         "id": pid,
         "url": url,
