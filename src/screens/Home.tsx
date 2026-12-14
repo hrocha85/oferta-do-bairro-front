@@ -1,13 +1,13 @@
 import { Box, Button, ButtonBase, Chip, InputAdornment, InputBase, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { SeloVerificado } from '../components/AutorOferta';
-import { CartaoOferta } from '../components/CartaoOferta';
-import { CartaoOfertaDeslizavel } from '../components/CartaoOfertaDeslizavel';
+import { GradeOfertas } from '../components/GradeOfertas';
 import { FolhaTodasLojas } from '../components/FolhaTodasLojas';
 import { Tela } from '../components/Layout';
+import { ID_LISTA_SUGESTOES, idSugestao, SugestoesBusca } from '../components/SugestoesBusca';
 import { PullToRefreshAtivo } from '../components/PullToRefresh';
 import { Art, Icon, Logo, LogoLoja, Pill } from '../components/ui';
 import { temSeloVerificado } from '../config/featureFlags';
@@ -16,9 +16,11 @@ import { useGeolocalizacao } from '../data/geolocalizacao';
 import { useRotuloBairroCabecalho } from '../data/useRotuloBairroCabecalho';
 import { listarCampanhas } from '../data/campanhaOferta';
 import { useApp } from '../data/store';
-import type { Categoria } from '../data/types';
+import type { Categoria, Oferta } from '../data/types';
 import { chipsLojasVisiveis } from '../data/lojasHome';
 import { useOfertasFiltradas, type OrdemOfertas } from '../data/useOfertasFiltradas';
+import { corrigirConsulta, obterIndiceBusca, palavrasPopulares } from '../data/indiceBusca';
+import { useSugestoesBusca, useValorComPausa } from '../data/useSugestoesBusca';
 import { dadosQueryKeys } from '../data/dadosQueryKeys';
 import { buscarMetaDados, rotuloAtualizadoEm } from '../data/metaDados';
 import { hojeIsoSP, isoParaDdMm } from '../data/tempoSP';
@@ -62,9 +64,11 @@ export default function Home() {
   const tituloBairro = bairroGeocodado || e.bairro.trim();
   const [ordemUsuario, setOrdemUsuario] = useState<OrdemOfertas | null>(null);
 
-  // O campo de busca atualiza na hora; o filtro das ofertas roda com prioridade baixa para não travar a digitação.
-  const qFiltro = useDeferredValue(q);
-  const { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds } = useOfertasFiltradas({
+  // O campo de busca atualiza na hora; a lista só refiltra quando a pessoa faz uma pausa curta na digitação
+  // (e com prioridade baixa), para não redesenhar os cartões a cada letra.
+  const qPausado = useValorComPausa(q, 250);
+  const qFiltro = useDeferredValue(qPausado);
+  const { filtradas, lista, ordemEfetiva, podeOrdenarDistancia, seguidosIds, buscaAproximada } = useOfertasFiltradas({
     q: qFiltro,
     categoria,
     lojaSelecionada,
@@ -72,6 +76,36 @@ export default function Home() {
     abaSeguindo,
     ordemUsuario,
   });
+
+  // Sugestões logo abaixo do campo (contam só as ofertas que ainda aparecem com os filtros atuais).
+  const [focoBusca, setFocoBusca] = useState(false);
+  const [sugFechada, setSugFechada] = useState(false);
+  const [sugAtiva, setSugAtiva] = useState(-1);
+  const ocultasSet = useMemo(() => new Set(e.ofertasOcultas ?? []), [e.ofertasOcultas]);
+  const filtroSugestoes = useMemo(
+    () => (o: Oferta) =>
+      (!categoria || o.categoria === categoria) &&
+      (!campanha || o.campanha === campanha) &&
+      (!lojaSelecionada || o.mercadoId === lojaSelecionada) &&
+      !ocultasSet.has(o.id),
+    [categoria, campanha, lojaSelecionada, ocultasSet],
+  );
+  const { sugestoes, carregando: carregandoSugestoes } = useSugestoesBusca(q, focoBusca && !sugFechada && !abaSeguindo, filtroSugestoes);
+  const sugestoesAbertas = focoBusca && !sugFechada && !abaSeguindo && (carregandoSugestoes || sugestoes.length > 0);
+
+  const aplicarBusca = (val: string) => {
+    setQ(val);
+    const p = new URLSearchParams(params);
+    if (val) p.set('q', val); else p.delete('q');
+    setParams(p, { replace: true });
+  };
+
+  const escolherSugestao = (texto: string) => {
+    aplicarBusca(texto);
+    setSugFechada(true);
+    setSugAtiva(-1);
+    (document.activeElement as HTMLElement | null)?.blur?.();
+  };
 
   const setAba = (seguindo: boolean) => {
     const p = new URLSearchParams(params);
@@ -130,13 +164,35 @@ export default function Home() {
     [colaboradores, seguidosIds],
   );
 
-  const buscando = !!q.trim() || !!categoria || !!lojaSelecionada || !!campanha;
+  // Nada encontrado: sugere a grafia certa ("Você quis dizer") ou o que o catálogo tem.
+  const { quisDizer, populares } = useMemo(() => {
+    if (filtradas.length > 0 || !qFiltro.trim()) return { quisDizer: null, populares: [] as string[] };
+    const indice = obterIndiceBusca(ofertas, cat.mercados);
+    return {
+      quisDizer: corrigirConsulta(indice, qFiltro) ?? corrigirConsulta(indice, qFiltro, 1),
+      populares: palavrasPopulares(indice, 8),
+    };
+  }, [filtradas.length, qFiltro, ofertas, cat.mercados]);
+
+  const buscando = !!qFiltro.trim() || !!categoria || !!lojaSelecionada || !!campanha;
   const PAGE = 48;
   const [limite, setLimite] = useState(PAGE);
   useEffect(() => {
     setLimite(PAGE);
   }, [q, categoria, lojaSelecionada, campanha, ordemEfetiva, abaSeguindo]);
   const listaPagina = useMemo(() => lista.slice(0, limite), [lista, limite]);
+
+  // Ações dos cartões com identidade estável (assim a grade memoizada não redesenha a cada letra digitada).
+  const acoesCartao = useRef({ adicionarOfertaLista, ocultarOferta, restaurarOferta, avisar });
+  useEffect(() => { acoesCartao.current = { adicionarOfertaLista, ocultarOferta, restaurarOferta, avisar }; });
+  const adicionarNaLista = useCallback((oferta: Oferta, cardOrigem: HTMLElement | null) => {
+    acoesCartao.current.adicionarOfertaLista(oferta, cardOrigem);
+  }, []);
+  const ocultarComDesfazer = useCallback((oferta: Oferta) => {
+    const { ocultarOferta: ocultar, restaurarOferta: restaurar, avisar: aviso } = acoesCartao.current;
+    ocultar(oferta.id);
+    aviso('Oferta ocultada', { label: 'Desfazer', onClick: () => restaurar(oferta.id) });
+  }, []);
 
   return (
     <Tela>
@@ -169,25 +225,40 @@ export default function Home() {
 
         {/* Barra de Busca afundada (relevo interno) */}
         <Box sx={{ mb: '10px' }}>
+          <Box sx={{ position: 'relative' }}>
           <InputBase
             value={q}
             onChange={(ev) => {
-              const val = ev.target.value;
-              setQ(val);
-              const p = new URLSearchParams(params);
-              if (val) p.set('q', val); else p.delete('q');
-              setParams(p, { replace: true });
+              aplicarBusca(ev.target.value);
+              setSugFechada(false);
+              setSugAtiva(-1);
+            }}
+            onFocus={() => { setFocoBusca(true); setSugFechada(false); }}
+            onBlur={() => { setFocoBusca(false); setSugAtiva(-1); }}
+            onKeyDown={(ev) => {
+              if (!sugestoesAbertas || !sugestoes.length) return;
+              if (ev.key === 'ArrowDown') { ev.preventDefault(); setSugAtiva((i) => (i + 1) % sugestoes.length); }
+              else if (ev.key === 'ArrowUp') { ev.preventDefault(); setSugAtiva((i) => (i <= 0 ? sugestoes.length - 1 : i - 1)); }
+              else if (ev.key === 'Enter' && sugAtiva >= 0) { ev.preventDefault(); escolherSugestao(sugestoes[sugAtiva].texto); }
+              else if (ev.key === 'Escape') { setSugFechada(true); setSugAtiva(-1); }
             }}
             placeholder="Buscar produto ou mercado (ex.: café, arroz...)"
             type="search"
             fullWidth
-            inputProps={{ 'aria-label': 'O que você quer comprar hoje?', enterKeyHint: 'search' }}
+            inputProps={{
+              'aria-label': 'O que você quer comprar hoje?',
+              enterKeyHint: 'search',
+              autoComplete: 'off',
+              'aria-autocomplete': 'list',
+              'aria-controls': sugestoesAbertas ? ID_LISTA_SUGESTOES : undefined,
+              'aria-activedescendant': sugestoesAbertas && sugAtiva >= 0 ? idSugestao(sugAtiva) : undefined,
+            }}
             startAdornment={<InputAdornment position="start"><Icon name="search" size={20} color={c.navy} /></InputAdornment>}
             endAdornment={
               q ? (
                 <InputAdornment position="end">
                   <ButtonBase
-                    onClick={() => { setQ(''); const p = new URLSearchParams(params); p.delete('q'); setParams(p, { replace: true }); }}
+                    onClick={() => { aplicarBusca(''); setSugAtiva(-1); }}
                     sx={{ minWidth: 44, minHeight: 44, borderRadius: '50%', color: c.muted }}
                     aria-label="Limpar busca"
                   >
@@ -211,6 +282,10 @@ export default function Home() {
               '& input::placeholder': { color: '#7b8498', opacity: 1 },
             }}
           />
+          {sugestoesAbertas && (
+            <SugestoesBusca sugestoes={sugestoes} carregando={carregandoSugestoes} ativa={sugAtiva} onEscolher={escolherSugestao} />
+          )}
+          </Box>
 
           {/* Filtros de categoria e ordenação */}
           <Box
@@ -519,6 +594,25 @@ export default function Home() {
           </Typography>
         </Box>
 
+        {!abaSeguindo && buscaAproximada && (
+          <Box
+            role="status"
+            sx={{ mb: '10px', p: '10px 12px', borderRadius: '14px', bgcolor: c.laranjaClaro, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 10px' }}
+          >
+            <Typography sx={{ fontSize: 13, fontWeight: 700, color: c.muted, flex: '1 1 160px' }}>
+              {filtradas.length > 0
+                ? <>Não achei “{buscaAproximada.digitado}”. Mostrando resultados parecidos.</>
+                : <>Nenhuma oferta parecida com “{buscaAproximada.digitado}” neste filtro.</>}
+            </Typography>
+            <ButtonBase
+              onClick={() => aplicarBusca(buscaAproximada.corrigida)}
+              sx={{ minHeight: 44, px: '4px', fontFamily: 'inherit', fontWeight: 800, fontSize: 14.5, color: c.orange3, textAlign: 'left' }}
+            >
+              <span>Você quis dizer: <u>{buscaAproximada.corrigida}</u>?</span>
+            </ButtonBase>
+          </Box>
+        )}
+
         {abaSeguindo && !isAuthenticated ? (
           <Box sx={{ textAlign: 'center', py: 4, px: 2, background: `linear-gradient(180deg, ${c.branco}, ${c.paper2})`, boxShadow: sh.card, borderRadius: '20px', mt: 1 }}>
             <Typography sx={{ fontFamily: fonts.title, fontWeight: 800, fontSize: 22, color: c.navy }}>
@@ -614,26 +708,7 @@ export default function Home() {
               </Box>
             )}
 
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: '14px', md: '18px' } }}>
-              {listaPagina.map((item) => (
-                <CartaoOfertaDeslizavel
-                  key={item.oferta.id}
-                  onDeslizarDireita={(cardOrigem) => {
-                    adicionarOfertaLista(item.oferta, cardOrigem);
-                  }}
-                  onDeslizarEsquerda={() => {
-                    const idOculto = item.oferta.id;
-                    ocultarOferta(idOculto);
-                    avisar('Oferta ocultada', {
-                      label: 'Desfazer',
-                      onClick: () => restaurarOferta(idOculto),
-                    });
-                  }}
-                >
-                  <CartaoOferta o={item.oferta} outrasUnidades={item.outrasUnidades} />
-                </CartaoOfertaDeslizavel>
-              ))}
-            </Box>
+            <GradeOfertas itens={listaPagina} onAdicionar={adicionarNaLista} onOcultar={ocultarComDesfazer} />
 
             {lista.length > limite && (
               <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
@@ -654,6 +729,28 @@ export default function Home() {
                     ? 'Quem você segue ainda não publicou ofertas públicas que combinem com este filtro. Ofertas anônimas não aparecem aqui.'
                     : 'Não encontramos essa oferta no momento. Viu esse produto barato em algum mercado? Envie uma foto da etiqueta e ajude seus vizinhos!'}
                 </Typography>
+                {!abaSeguindo && qFiltro.trim() && (
+                  <Box sx={{ mt: 1.5 }}>
+                    {quisDizer && !buscaAproximada && (
+                      <ButtonBase
+                        onClick={() => aplicarBusca(quisDizer)}
+                        sx={{ minHeight: 44, px: '12px', fontFamily: 'inherit', fontWeight: 800, fontSize: 16, color: c.orange3 }}
+                      >
+                        <span>Você quis dizer: <u>{quisDizer}</u>?</span>
+                      </ButtonBase>
+                    )}
+                    {(!quisDizer || buscaAproximada) && populares.length > 0 && (
+                      <>
+                        <Typography sx={{ color: c.muted, fontSize: 14, fontWeight: 700, mb: '6px' }}>Que tal buscar por:</Typography>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }}>
+                          {populares.map((nome) => (
+                            <Chip key={nome} label={nome} clickable onClick={() => aplicarBusca(nome)} />
+                          ))}
+                        </Box>
+                      </>
+                    )}
+                  </Box>
+                )}
                 <Button variant="contained" color="secondary" onClick={() => nav('/contribuir')} sx={{ mt: 2.5, minHeight: 48, borderRadius: '24px' }} startIcon={<Icon name="plus" size={20} color={c.branco} />}>
                   Contribuir com oferta
                 </Button>
