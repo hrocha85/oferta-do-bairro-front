@@ -41,6 +41,21 @@ node scripts/imagens-openfoodfacts.mjs --force
 
 Regras de match: mesma marca, quantidade compatível (tolerância 10%), mesmo tipo de embalagem (lata, garrafa, TP, etc.) e, para carnes/frios vendidos por kg, mesmo corte/tipo no nome OFF — na dúvida, o match é descartado.
 
+#### Fotos das lojas, EAN e ilustrações (ordem na rotina)
+
+Depois de `preparar-dados-publicos.mjs`, nesta ordem (cada script tem timeout de 8 s por requisição e limite de tempo total, então uma fonte travada não prende a rotina):
+
+```bash
+node scripts/imagens-lojas.mjs                       # foto do catálogo do Atacadão + página do produto no Varandas (marca, nome e TAMANHO iguais)
+node scripts/imagens-ean.mjs --colosso-dir <dia>/fontes   # Colosso: foto do Open Food Facts por código de barras (barcode)
+node scripts/imagens-openfoodfacts.mjs --max-minutos 8     # Open Food Facts por marca e nome (não consulta o que já tem foto da loja)
+node scripts/tipos-ilustracao.mjs                    # ilustração por tipo (com trava: só vale se a primeira palavra do nome combina)
+```
+
+Chaves de `imagens.json`: `marca::nome` (Open Food Facts) e `marca::nome@200ml` (foto de uma loja ou por EAN, só para aquele tamanho). O app usa primeiro a chave com tamanho e descarta foto cuja embalagem seja de outro tamanho.
+
+Medir cobertura (foto real, ilustração, ícone e tamanho, por loja): `npx tsx scripts/medir-cobertura.mjs`.
+
 Relatório rápido: `npx tsx scripts/relatorio-imagens.mjs`.
 
 ## Rotas (as 8 telas)

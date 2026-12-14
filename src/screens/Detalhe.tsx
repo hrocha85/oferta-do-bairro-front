@@ -18,10 +18,12 @@ import type { MotivoReporte } from '../data/types';
 import { contextoImagemDoCatalogo } from '../data/contextoImagemCatalogo';
 import { BotaoDetalheLista } from '../components/BotaoDetalheLista';
 import { SelosOferta } from '../components/SelosOferta';
+import { TamanhoOferta } from '../components/TamanhoOferta';
+import { identidadeProduto, mesmoProduto } from '../data/mesmoProduto';
 import { NotaAtivacaoClubeDare } from '../components/SeloClubeDare';
 import { NotaPrecoLojaOnline } from '../components/SeloLojaOnline';
 import { precoAnterior, rotuloFonte } from '../data/ofertasCatalogo';
-import { brl, distancia, norm } from '../data/util';
+import { brl, distancia } from '../data/util';
 import { c, fonts, sh } from '../theme';
 import type { IconName } from '../art/art';
 
@@ -64,12 +66,13 @@ export default function Detalhe() {
   const [comentario, setComentario] = useState('');
   const refCardLista = useRef<HTMLDivElement>(null);
 
+  // "Também tem aqui": só o mesmo produto (nome e marca) e o mesmo tamanho, em outra loja.
   const outraOferta = useMemo(() => {
     if (!o) return undefined;
-    const primeiraPalavra = norm(o.nome).split(/\s+/)[0];
-    if (!primeiraPalavra) return undefined;
+    const alvo = identidadeProduto(o);
+    if (!alvo.palavras) return undefined;
     return ofertas
-      .filter((x) => x.id !== o.id && x.mercadoId !== o.mercadoId && norm(x.nome).includes(primeiraPalavra))
+      .filter((x) => x.id !== o.id && x.mercadoId !== o.mercadoId && mesmoProduto(alvo, identidadeProduto(x)))
       .sort((a, b) => a.preco - b.preco)[0];
   }, [o, ofertas]);
 
@@ -240,6 +243,7 @@ export default function Detalhe() {
                   >
                     {o.nome}
                   </Typography>
+                  <TamanhoOferta o={o} />
                   <SelosOferta o={o} mercado={m} />
                   <Box sx={{ display: 'flex', gap: '6px', mt: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                     {pct > 0 && (

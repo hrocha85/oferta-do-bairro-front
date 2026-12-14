@@ -9,12 +9,16 @@ import {
   DEFINICOES_TIPOS,
   classificarTipoIlustracao,
 } from './lib/tipos-ilustracao-catalogo.mjs';
+import { slugConfiavel } from './lib/tipo-confiavel.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 
 function temFotoReal(chave, ofertas, imagensOff) {
   if (imagensOff[chave]?.imageUrl) return true;
+  // Foto da loja gravada com o tamanho ("marca::nome@200ml").
+  const comTamanho = chave + '@';
+  if (Object.keys(imagensOff).some((k) => k.startsWith(comTamanho))) return true;
   for (const o of ofertas) {
     const c = chaveProdutoImagem(o.nome, o.marca);
     if (c !== chave) continue;
@@ -46,14 +50,15 @@ async function main() {
   for (const row of ofertas) {
     const chave = chaveProdutoImagem(row.nome, row.marca);
     if (!vistos.has(chave)) {
-      vistos.set(chave, { nome: row.nome, marca: row.marca ?? '', categoria: row.categoria });
+      vistos.set(chave, { nome: row.nome, marca: row.marca ?? '', categoria: row.categoria, unidade: row.unidade ?? '' });
     }
   }
 
   for (const [chave, info] of vistos) {
     if (temFotoReal(chave, ofertas, imagensOff)) continue;
     const texto = textoSemMarca(info.nome, info.marca);
-    const slug = classificarTipoIlustracao(texto);
+    // O classificador por texto casa trechos soltos ("lata" em "achocolatado"): a trava confere a primeira palavra do nome.
+    const slug = slugConfiavel(classificarTipoIlustracao(texto), info.nome, info.categoria);
     if (!DEFINICOES_TIPOS[slug]) {
       console.warn('Slug sem definição:', slug, info.nome);
       continue;

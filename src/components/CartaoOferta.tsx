@@ -15,6 +15,7 @@ import { c, fonts, sh } from '../theme';
 import { AutorOferta } from './AutorOferta';
 import { BotaoListaOferta } from './BotaoListaOferta';
 import { SelosOferta } from './SelosOferta';
+import { TamanhoOferta } from './TamanhoOferta';
 import { Art, FotoOferta, Icon, LogoLoja, PrecoTag } from './ui';
 
 /** Cartão de oferta da Home: etiqueta de gôndola amarela com entalhe + canhoto creme */
@@ -105,6 +106,7 @@ export function CartaoOferta({
             >
               {o.nome}
             </Typography>
+            <TamanhoOferta o={o} compacto />
             <SelosOferta o={o} mercado={m} compacto />
             {naLista && (
               <Box

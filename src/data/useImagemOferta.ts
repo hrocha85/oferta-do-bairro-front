@@ -17,9 +17,9 @@ export interface UsoImagemOferta {
 }
 
 function identidadeOferta(
-  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl'>,
+  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl'> & { unidade?: string },
 ): string {
-  return `${o.nome}|${o.marca ?? ''}|${o.foto ?? ''}|${o.fotoUrl ?? ''}|${o.imagemLojaUrl ?? ''}`;
+  return `${o.nome}|${o.marca ?? ''}|${o.unidade ?? ''}|${o.foto ?? ''}|${o.fotoUrl ?? ''}|${o.imagemLojaUrl ?? ''}`;
 }
 
 /**
@@ -27,7 +27,7 @@ function identidadeOferta(
  * (loja → Open Food Facts → IA → ícone) sem loop de onError.
  */
 export function useImagemOferta(
-  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'>,
+  o: Pick<Oferta, 'nome' | 'marca' | 'foto' | 'fotoUrl' | 'imagemLojaUrl' | 'arte'> & { unidade?: string },
   imagensProduto?: Record<string, ImagemProdutoExterna> | null,
   contextoImagem?: ContextoImagemOferta,
 ): UsoImagemOferta {
@@ -46,7 +46,7 @@ export function useImagemOferta(
     () => resolverImagemOferta(o, imagensProduto, contextoImagem, { srcsInvalidos }),
     // Campos que alteram a resolução; o objeto `o` muda de identidade a cada render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [o.nome, o.marca, o.foto, o.fotoUrl, o.imagemLojaUrl, o.arte, imagensProduto, contextoImagem, srcsInvalidos],
+    [o.nome, o.marca, o.unidade, o.foto, o.fotoUrl, o.imagemLojaUrl, o.arte, imagensProduto, contextoImagem, srcsInvalidos],
   );
 
   const srcAtual = img.src;
