@@ -34,6 +34,8 @@ import {
   type PedidoSouLojista,
 } from '../data/souLojista';
 import { c } from '../theme';
+import { CampoTelefone } from '../components/CampoTelefone';
+import { erroTelefone, telefoneParaSalvar } from '../utils/telefone';
 
 export default function SouLojista() {
   const [nomeLoja, setNomeLoja] = useState('');
@@ -41,6 +43,7 @@ export default function SouLojista() {
   const [cnpjErro, setCnpjErro] = useState('');
   const [nomeResponsavel, setNomeResponsavel] = useState('');
   const [telefone, setTelefone] = useState('');
+  const [erroTel, setErroTel] = useState('');
   const [email, setEmail] = useState('');
   const [cidadeIbge, setCidadeIbge] = useState<CidadeSouLojistaIbge>(IBGE_PADRAO_SO_LOJISTA);
   const [endereco, setEndereco] = useState('');
@@ -57,7 +60,7 @@ export default function SouLojista() {
     nomeLoja,
     cnpj,
     nomeResponsavel,
-    telefone,
+    telefone: telefoneParaSalvar(telefone),
     email,
     cidadeIbge,
     endereco,
@@ -123,8 +126,14 @@ export default function SouLojista() {
   };
 
   const validarFormulario = (): boolean => {
+    const erroNumero = erroTelefone(telefone);
+    setErroTel(erroNumero);
+    if (erroNumero) {
+      setErroEnvio(erroNumero);
+      return false;
+    }
     if (!pedidoSouLojistaValido(montarPedido())) {
-      setErroEnvio('Revise os campos obrigatórios: loja, CNPJ válido, responsável, telefone, e-mail, cidade e endereço.');
+      setErroEnvio(erroNumero || 'Revise os campos obrigatórios: loja, CNPJ válido, responsável, telefone, e-mail, cidade e endereço.');
       return false;
     }
     if (!cnpjDigitosValidos(cnpj)) {
@@ -243,13 +252,18 @@ export default function SouLojista() {
             required
             fullWidth
           />
-          <TextField
+          <CampoTelefone
             label="WhatsApp / telefone"
             value={telefone}
-            onChange={(ev) => setTelefone(ev.target.value)}
+            onValueChange={(v) => {
+              setTelefone(v);
+              setErroTel('');
+            }}
+            onBlur={() => setErroTel(telefone ? erroTelefone(telefone) : '')}
+            error={!!erroTel}
+            helperText={erroTel || undefined}
             required
             fullWidth
-            slotProps={{ htmlInput: { inputMode: 'tel' } }}
           />
           <TextField
             label="E-mail"
