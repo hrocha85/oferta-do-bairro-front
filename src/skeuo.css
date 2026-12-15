@@ -12,21 +12,23 @@
   filter: drop-shadow(0 1px 1px rgba(80, 55, 0, 0.32)) drop-shadow(0 8px 10px rgba(80, 55, 0, 0.15));
 }
 
+/* Entalhes laterais na divisa entre a parte amarela e a branca: cada parte desenha a sua metade
+   do círculo no próprio topo/base, então o entalhe acompanha a altura (flexível) da parte amarela. */
 .skeuo-ticket-body {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  -webkit-mask:
-    radial-gradient(circle 9px at 0 var(--ny, 114px), #0000 97%, #000) left/51% 100% no-repeat,
-    radial-gradient(circle 9px at 100% var(--ny, 114px), #0000 97%, #000) right/51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 9px at 0 var(--ny, 114px), #0000 97%, #000) left/51% 100% no-repeat,
-    radial-gradient(circle 9px at 100% var(--ny, 114px), #0000 97%, #000) right/51% 100% no-repeat;
 }
 
 .skeuo-tag {
   position: relative;
-  min-height: var(--ny, 114px);
+  min-height: 114px;
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 100%, #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 100%, #0000 97%, #000) right/51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 100%, #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 100%, #0000 97%, #000) right/51% 100% no-repeat;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 3px, rgba(255, 255, 255, 0.05) 3px 4px),
     linear-gradient(180deg, #ffe56e 0, var(--tag) 45%, var(--tag-2) 100%);
@@ -58,6 +60,12 @@
 }
 
 .skeuo-stub {
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 0, #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 0, #0000 97%, #000) right/51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 0, #0000 97%, #000) left/51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 0, #0000 97%, #000) right/51% 100% no-repeat;
   background: linear-gradient(180deg, #fffefb, var(--paper-2));
   box-shadow: inset 0 1px 0 #fff;
 }

@@ -55,22 +55,23 @@ function CartaoOfertaEsqueleto() {
   return (
     <Box
       sx={{
-        borderRadius: '18px',
+        borderRadius: '16px',
         overflow: 'hidden',
-        background: 'linear-gradient(180deg, #f7e9a8, #f3e08a 55%, #f6efdc)',
         boxShadow: sh.card,
-        minHeight: 180,
       }}
     >
-      <Box sx={{ display: 'flex', gap: '12px', p: '12px', height: 114, alignItems: 'flex-start' }}>
+      {/* Mesma estrutura do CartaoOferta: parte amarela com altura flexível (mínimo 114) e o chip de tamanho. */}
+      <Box className="skeuo-tag" sx={{ display: 'flex', gap: '12px', px: '12px', pt: '12px', pb: '10px', minHeight: 114, alignItems: 'flex-start', boxSizing: 'border-box' }}>
         <Skeleton variant="rounded" animation="wave" width={88} height={84} sx={{ flex: 'none', borderRadius: '12px' }} />
-        <Box sx={{ flex: 1, minWidth: 0, pt: '4px' }}>
-          <Skeleton animation="wave" width="88%" height={22} />
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', mt: '6px' }}>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Skeleton animation="wave" width="88%" height={19} sx={{ mt: '1px' }} />
+          <Skeleton animation="wave" width="62%" height={19} />
+          <Skeleton animation="wave" variant="rounded" width={44} height={18} sx={{ mt: '3px', borderRadius: '8px' }} />
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px', mt: '2px' }}>
+            <Skeleton animation="wave" width={84} height={14} />
             <Skeleton animation="wave" variant="rounded" width={92} height={16} sx={{ borderRadius: '6px', bgcolor: 'rgba(255,140,40,.25)' }} />
-            <Skeleton animation="wave" width="36%" height={14} />
           </Box>
-          <Skeleton animation="wave" width={96} height={36} sx={{ mt: '10px', borderRadius: '8px' }} />
+          <Skeleton animation="wave" width={96} height={39} sx={{ mt: '4px', borderRadius: '8px' }} />
         </Box>
       </Box>
       <Box sx={{ px: '12px', py: '12px', background: 'linear-gradient(180deg, #f7f3e8, #efe9d8)' }}>
