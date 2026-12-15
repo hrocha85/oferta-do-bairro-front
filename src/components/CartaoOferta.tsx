@@ -45,7 +45,7 @@ export function CartaoOferta({
 
   return (
     <Box className="skeuo-ticket" data-lista-card-origem="" sx={{ minWidth: 0, maxWidth: '100%' }}>
-      <Box className="skeuo-ticket-body" sx={{ '--ny': o.campanha ? '136px' : '114px', minWidth: 0, maxWidth: '100%' }}>
+      <Box className="skeuo-ticket-body" sx={{ minWidth: 0, maxWidth: '100%' }}>
         {/* Parte amarela: etiqueta de preço (overlay ButtonBase evita <button> aninhado com BotaoListaOferta) */}
         <Box
           className="skeuo-tag"
@@ -55,7 +55,9 @@ export function CartaoOferta({
             maxWidth: '100%',
             minWidth: 0,
             boxSizing: 'border-box',
-            height: o.campanha ? 136 : 114,
+            // Altura flexível: a parte amarela cresce com o conteúdo (tamanho, selos, "Na lista"),
+            // para o preço nunca ficar cortado pela parte branca. O mínimo mantém o visual de antes.
+            minHeight: o.campanha ? 136 : 114,
             px: '12px',
             pt: '12px',
             pb: '10px',
@@ -65,7 +67,6 @@ export function CartaoOferta({
             textAlign: 'left',
             gap: '12px',
             fontFamily: 'inherit',
-            overflow: 'hidden',
             cursor: 'pointer',
           }}
         >
