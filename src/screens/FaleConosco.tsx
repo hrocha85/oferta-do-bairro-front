@@ -17,6 +17,8 @@ import {
 import { apiFormulariosAtiva } from '../data/api';
 import { useApp } from '../data/store';
 import { c } from '../theme';
+import { CampoTelefone } from '../components/CampoTelefone';
+import { erroTelefone, formatarTelefone, telefoneParaSalvar } from '../utils/telefone';
 
 const TIPOS = Object.keys(ROTULO_TIPO_CONTATO) as TipoContato[];
 
@@ -33,7 +35,8 @@ export default function FaleConosco() {
   const [nota, setNota] = useState<number | null>(null);
   const [nome, setNome] = useState(user?.nome ?? '');
   const [email, setEmail] = useState(user?.email ?? '');
-  const [telefone, setTelefone] = useState(perfil.telefone ?? '');
+  const [telefone, setTelefone] = useState(formatarTelefone(perfil.telefone));
+  const [erroTel, setErroTel] = useState('');
   const [enviando, setEnviando] = useState(false);
 
   const payload = () => ({
@@ -43,12 +46,18 @@ export default function FaleConosco() {
     nota: nota ?? undefined,
     nome: nome.trim() || undefined,
     email: email.trim() || undefined,
-    telefone: telefone.trim() || undefined,
+    telefone: telefoneParaSalvar(telefone) || undefined,
   });
 
   const validar = () => {
     if (mensagem.trim().length < 10) {
       avisar('Escreva uma mensagem com pelo menos 10 caracteres.');
+      return false;
+    }
+    const erroNumero = erroTelefone(telefone, false);
+    if (erroNumero) {
+      setErroTel(erroNumero);
+      avisar(erroNumero);
       return false;
     }
     return true;
@@ -122,7 +131,18 @@ export default function FaleConosco() {
           <Typography sx={{ fontWeight: 800, fontSize: 14, color: c.cinza }}>Contato (pré-preenchido se você estiver logado)</Typography>
           <TextField label="Nome" value={nome} onChange={(ev) => setNome(ev.target.value)} fullWidth />
           <TextField label="E-mail" type="email" value={email} onChange={(ev) => setEmail(ev.target.value)} fullWidth />
-          <TextField label="Telefone / WhatsApp" value={telefone} onChange={(ev) => setTelefone(ev.target.value)} fullWidth />
+          <CampoTelefone
+            label="Telefone / WhatsApp"
+            value={telefone}
+            onValueChange={(v) => {
+              setTelefone(v);
+              setErroTel('');
+            }}
+            onBlur={() => setErroTel(erroTelefone(telefone, false))}
+            error={!!erroTel}
+            helperText={erroTel || undefined}
+            fullWidth
+          />
           <Button fullWidth disabled={enviando} onClick={enviar}>
             {apiFormulariosAtiva ? 'Enviar mensagem' : 'Enviar por e-mail'}
           </Button>

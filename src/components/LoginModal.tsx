@@ -18,6 +18,8 @@ import { normalizarPerfilComplementar } from '../data/perfilComplementar';
 import { useApp } from '../data/store';
 import { c, fonts, sh } from '../theme';
 import { Icon, LogoBadge } from './ui';
+import { CampoTelefone } from './CampoTelefone';
+import { erroTelefone as validarTelefone, telefoneParaSalvar } from '../utils/telefone';
 
 interface GoogleCredentialResponse {
   credential?: string;
@@ -142,7 +144,7 @@ export function LoginModal({
   const gsiContainerRef = useRef<HTMLDivElement>(null);
 
   const finalizarLogin = (authUser: AuthUser, tel: string) => {
-    const telLimpo = tel.trim();
+    const telLimpo = telefoneParaSalvar(tel);
     set((s) => ({
       ...s,
       perfilComplementar: {
@@ -244,6 +246,7 @@ export function LoginModal({
     const emailLimpo = email.trim();
     const nomeFinal = nome.trim();
     const tel = telefone.trim();
+    const erroTel = validarTelefone(telefone);
     if (!nomeFinal || nomeFinal.length < 2) {
       setErroEmail('Informe seu nome.');
       return;
@@ -252,8 +255,8 @@ export function LoginModal({
       setErroEmail('Digite um e-mail válido.');
       return;
     }
-    if (tel.replace(/\D/g, '').length < 10) {
-      setErroTelefone('Informe telefone ou WhatsApp com DDD.');
+    if (erroTel) {
+      setErroTelefone(erroTel);
       return;
     }
     setErroEmail('');
@@ -272,8 +275,9 @@ export function LoginModal({
     ev.preventDefault();
     if (!aguardandoTelefone) return;
     const tel = telefone.trim();
-    if (tel.replace(/\D/g, '').length < 10) {
-      setErroTelefone('Informe telefone ou WhatsApp com DDD.');
+    const erroTel = validarTelefone(telefone);
+    if (erroTel) {
+      setErroTelefone(erroTel);
       return;
     }
     setErroTelefone('');
@@ -376,7 +380,7 @@ export function LoginModal({
 
         {aguardandoTelefone ? (
           <Box component="form" onSubmit={handleTelefoneGoogleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, textAlign: 'left', mt: 2 }}>
-            <TextField label="Telefone / WhatsApp" value={telefone} onChange={(ev) => { setTelefone(ev.target.value); setErroTelefone(''); }} required fullWidth autoFocus slotProps={{ htmlInput: { inputMode: 'tel' } }} error={!!erroTelefone} helperText={erroTelefone || undefined} />
+            <CampoTelefone label="Telefone / WhatsApp" value={telefone} onValueChange={(v) => { setTelefone(v); setErroTelefone(''); }} onBlur={() => telefone && setErroTelefone(validarTelefone(telefone))} required fullWidth autoFocus error={!!erroTelefone} helperText={erroTelefone || undefined} />
             <Button type="submit" fullWidth size="compact">Concluir cadastro</Button>
           </Box>
         ) : (
@@ -465,19 +469,18 @@ export function LoginModal({
               required
               fullWidth
             />
-            <TextField
+            <CampoTelefone
               label="Telefone / WhatsApp"
               value={telefone}
-              onChange={(ev) => {
-                setTelefone(ev.target.value);
+              onValueChange={(v) => {
+                setTelefone(v);
                 setErroTelefone('');
               }}
-              placeholder="(13) 99999-9999"
+              onBlur={() => telefone && setErroTelefone(validarTelefone(telefone))}
               error={!!erroTelefone}
               helperText={erroTelefone || undefined}
               required
               fullWidth
-              slotProps={{ htmlInput: { inputMode: 'tel' } }}
             />
             <Button type="submit" fullWidth size="compact" sx={{ mt: 0.5 }}>
               Criar conta / entrar

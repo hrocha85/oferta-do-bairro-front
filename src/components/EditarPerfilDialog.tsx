@@ -5,6 +5,8 @@ import { camposCadastroIncompletos, normalizarPerfilComplementar, perfilCadastro
 import { useApp } from '../data/store';
 import type { RelacaoComLoja } from '../data/types';
 import { c } from '../theme';
+import { CampoTelefone } from './CampoTelefone';
+import { erroTelefone, formatarTelefone, telefoneParaSalvar } from '../utils/telefone';
 
 async function reduzirFotoPerfil(file: File): Promise<string> {
   const url = URL.createObjectURL(file);
@@ -41,7 +43,8 @@ export function EditarPerfilDialog({
   const { e, set, avisar } = useApp();
   const base = normalizarPerfilComplementar(e.perfilComplementar);
   const [nome, setNome] = useState(user?.nome ?? '');
-  const [telefone, setTelefone] = useState(base.telefone);
+  const [telefone, setTelefone] = useState(formatarTelefone(base.telefone));
+  const [erroTel, setErroTel] = useState('');
   const [bairro, setBairro] = useState(base.bairroPerfil ?? e.bairro ?? '');
   const [dataNasc, setDataNasc] = useState(base.dataNascimento ?? '');
   const [relacao, setRelacao] = useState<RelacaoComLoja | ''>(base.relacaoComLoja ?? '');
@@ -50,7 +53,8 @@ export function EditarPerfilDialog({
     if (!open) return;
     setNome(user?.nome ?? '');
     const p = normalizarPerfilComplementar(e.perfilComplementar);
-    setTelefone(p.telefone);
+    setTelefone(formatarTelefone(p.telefone));
+    setErroTel('');
     setBairro(p.bairroPerfil ?? e.bairro ?? '');
     setDataNasc(p.dataNascimento ?? '');
     setRelacao(p.relacaoComLoja ?? '');
@@ -66,8 +70,10 @@ export function EditarPerfilDialog({
       avisar('Informe seu nome.');
       return;
     }
-    if (telefone.replace(/\D/g, '').length < 10) {
-      avisar('Informe um telefone ou WhatsApp válido.');
+    const erroNumero = erroTelefone(telefone);
+    if (erroNumero) {
+      setErroTel(erroNumero);
+      avisar(erroNumero);
       return;
     }
     const fotoAtual = normalizarPerfilComplementar(e.perfilComplementar).fotoPerfil;
@@ -77,7 +83,7 @@ export function EditarPerfilDialog({
       bairro: bairro.trim() || s.bairro,
       perfilComplementar: {
         ...normalizarPerfilComplementar(s.perfilComplementar),
-        telefone: telefone.trim(),
+        telefone: telefoneParaSalvar(telefone),
         bairroPerfil: bairro.trim() || undefined,
         dataNascimento: dataNasc || undefined,
         relacaoComLoja: relacao || '',
@@ -104,12 +110,16 @@ export function EditarPerfilDialog({
         )}
         <TextField label="Nome" value={nome} onChange={(ev) => setNome(ev.target.value)} required fullWidth disabled={!user} />
         <TextField label="E-mail" value={user?.email ?? ''} disabled fullWidth />
-        <TextField
+        <CampoTelefone
           label="Telefone / WhatsApp"
           value={telefone}
-          onChange={(ev) => setTelefone(ev.target.value)}
-          placeholder="(13) 99999-9999"
-          slotProps={{ htmlInput: { inputMode: 'tel' } }}
+          onValueChange={(v) => {
+            setTelefone(v);
+            setErroTel('');
+          }}
+          onBlur={() => setErroTel(telefone ? erroTelefone(telefone) : '')}
+          error={!!erroTel}
+          helperText={erroTel || undefined}
           required
           fullWidth
           disabled={!user}
