@@ -6928,6 +6928,586 @@
     "offNome": "LASANHA SEARA PRESUNTO/QUEIJO 600G",
     "marca": ""
    }
+  },
+  "lombo-suino-temperado-aurora-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:01.493Z"
+  },
+  "vinho-argentino-canciller-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:01.516Z"
+  },
+  "vinho-chileno-exportacion-selecto-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:01.524Z"
+  },
+  "goma-de-mandioca-da-terrinha@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:02.122Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2329636-400-400/g.jpg.jpg?v=639326010951700000",
+    "produtoUrl": "https://www.atacadao.com.br/goma-de-mandioca-da-terrinha-pacote-com-1kg-48106/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Goma de Mandioca Da Terrinha 1kg",
+    "marca": "Da Terrinha",
+    "ean": "7898994081630"
+   }
+  },
+  "cafe-em-capsula-l-or-varios-tipos@52g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:02.187Z"
+  },
+  "cappuccino-soluvel-l-or-caramelo-chocolate@20-20g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:02.276Z"
+  },
+  "sidra-cereser-tradicional@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:02.806Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311254-400-400/g.jpg.png?v=639325911181030000",
+    "produtoUrl": "https://www.atacadao.com.br/sidra-cereser-tradicional-1706/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Sidra Cereser Tradicional 660ml",
+    "marca": "Cereser",
+    "ean": "7896072911145"
+   }
+  },
+  "queijo-mussarela-soberano@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:02.919Z"
+  },
+  "cafe-soluvel-l-or-varios-tipos@84g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:03.155Z"
+  },
+  "apresuntado-perdigao@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:03.314Z"
+  },
+  "espumante-garibaldi-vero-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:03.591Z"
+  },
+  "cafe-em-capsulas-pilao-especial-12-capsulas@104g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:03.962Z"
+  },
+  "fritadeira-sem-oleo-mondial-5l-127v-220v@5000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.162Z"
+  },
+  "vinho-portugues-galitos-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.260Z"
+  },
+  "goma-de-mandioca-da-terrinha@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.370Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2329637-400-400/g.jpg.jpg?v=639326010952800000",
+    "produtoUrl": "https://www.atacadao.com.br/goma-de-mandioca-da-terrinha-pacote-com-500g-48105/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Goma de Mandioca Da Terrinha 500g",
+    "marca": "Da Terrinha",
+    "ean": "7898994081623"
+   }
+  },
+  "espumante-aurora-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.665Z"
+  },
+  "cafe-l-or-varios-tipos@250g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.821Z"
+  },
+  "cafe-em-graos-pilao-especial-espresso@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:04.929Z"
+  },
+  "requeijao-culinario-ipanema@1500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:05.175Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2313261-400-400/g.jpg.jpg?v=639325921258830000",
+    "produtoUrl": "https://www.atacadao.com.br/requeijao-culinario-ipanema-4384/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Requeijão Culinário Ipanema 1,5kg",
+    "marca": "Ipanema (Ipanema Laticínios)",
+    "ean": "7896114101718"
+   }
+  },
+  "espumante-garibaldi-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:05.191Z"
+  },
+  "espumante-saint-germain-varios-tipos@660ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:05.642Z"
+  },
+  "sidra-cider-varios-tipos@660ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.093Z"
+  },
+  "espumante-san-martin-varios-tipos@660ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.134Z"
+  },
+  "vinho-chileno-casillero-del-diablo-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.189Z"
+  },
+  "cappuccino-pilao-varios-tipos@200g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.487Z"
+  },
+  "panettone-romanatto-la-diore-frutas-gotas-de-chocolate@300g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.672Z"
+  },
+  "cafe-soluvel-pilao-vidro@100g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:06.776Z"
+  },
+  "cafe-descafeinado-pilao-varios@250g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:07.177Z"
+  },
+  "fritadeira-air-fryer-eletrica-forno-oven-mondial-12l-127v-220v@12000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:07.227Z"
+  },
+  "espumante-monte-paschoal-varios-tipos@660ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:07.508Z"
+  },
+  "cafe-soluvel-l-or-intense@40g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:07.649Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367597-400-400/g.jpg.png?v=639331786448900000",
+    "produtoUrl": "https://www.atacadao.com.br/cafe-soluvel-l-or-intense-86205/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Café Solúvel L'OR Intense 40g",
+    "marca": "L'OR",
+    "ean": "7896089089912"
+   }
+  },
+  "maionese-vigor@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:07.675Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2336320-400-400/g.jpg.jpg?v=639326047642870000",
+    "produtoUrl": "https://www.atacadao.com.br/maionese-vigor-bisnaga-com-1kg-61316/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Maionese Vigor 1kg",
+    "marca": "Vigor",
+    "ean": "7891999015648"
+   }
+  },
+  "espumante-salton-classic-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:08.400Z"
+  },
+  "cafe-em-capsulas-l-or-ristretto-espresso-colombia@104g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:08.501Z"
+  },
+  "cafe-em-capsulas-pilao-varios-tipos@10x5g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:09.070Z"
+  },
+  "arroz-meu-biju-agulhinha-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:09.386Z"
+  },
+  "cafe-pilao-cafeteria-cafeterias-espresso@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:09.533Z"
+  },
+  "cafe-soluvel-pilao-sache@40g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:09.633Z"
+  },
+  "detergente-liquido-minuano-varios-tipos@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:10.110Z"
+  },
+  "canela-em-po-kisabor@30g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:10.168Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2339220-400-400/g.jpg.jpg?v=639326063660270000",
+    "produtoUrl": "https://www.atacadao.com.br/canela-em-po-kisabor-65257/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Canela em Pó Kisabor 30g",
+    "marca": "Kisabor",
+    "ean": "7898416523335"
+   }
+  },
+  "filtrado-lider-varios-tipos@660ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-21T10:47:10.274Z"
+  },
+  "kit-ox-shampoo-375ml-condicionador-170ml-reconstrucao-profunda@375ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:11.331Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7908324400878.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/174806/kit-ox-shampoo-375ml-condicionador-170ml-reconstrucao-profunda",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "KIT OX SHAMPOO 375ML+ CONDICIONADOR 170ML RECONSTRUÇÃO PROFUNDA",
+    "marca": ""
+   }
+  },
+  "bebida-vegetal-a-tal-da-castanha-barista-crema-1l@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:11.430Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1771511490786.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/138838/bebida-vegetal-a-tal-da-castanha-barista-crema-1l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "BEBIDA VEGETAL A TAL DA CASTANHA BARISTA CREMA 1L",
+    "marca": ""
+   }
+  },
+  "kit-ox-shampoo-e-condicionador-nutricao-intensa-375ml@375ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:11.484Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7908324400847.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/184352/kit-ox-shampoo-e-condicionador-nutricao-intensa-375ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "KIT OX SHAMPOO E CONDICIONADOR NUTRIÇÃO INTENSA 375ML",
+    "marca": ""
+   }
+  },
+  "iogurte-vigor-grego-zero-morango-90g@90g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:12.382Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1658514745127.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/200527/iogurte-vigor-grego-zero-morango-90g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "IOGURTE VIGOR GREGO ZERO MORANGO 90G",
+    "marca": ""
+   }
+  },
+  "cafe-torrado-e-moido-gourmet-dark-roast-3-coracoes-250g@250g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:12.526Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1682556509473.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/209987/cafe-torrado-e-moido-gourmet-dark-roast-3-coracoes-250g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CAFÉ TORRADO E MOÍDO GOURMET DARK ROAST 3 CORAÇÕES 250G",
+    "marca": ""
+   }
+  },
+  "kit-ox-shampoo-375-condicionador-170ml-longos@170ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:12.571Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1707237793598.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/222758/kit-ox-shampoo-375condicionador-170ml-longos",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "KIT OX SHAMPOO 375+CONDICIONADOR 170ML LONGOS",
+    "marca": ""
+   }
+  },
+  "kit-shampoo-200ml-e-condicionador-170ml-ox-cosmeticos-micelar-produto@200ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:13.883Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1758314973471.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/256740/kit-shampoo-200ml-e-condicionador-170ml-ox-cosmeticos-micelar-produto",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "KIT SHAMPOO 200ML E CONDICIONADOR 170ML OX COSMÉTICOS MICELAR PRODUTO",
+    "marca": ""
+   }
+  },
+  "kit-shampoo-200ml-e-condicionador-170ml-ox-cosmeticos-colageno@200ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:14.280Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1758315142673.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/256785/kit-shampoo-200ml-e-condicionador-170ml-ox-cosmeticos-colageno",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "KIT SHAMPOO 200ML E CONDICIONADOR 170ML OX COSMÉTICOS COLÁGENO",
+    "marca": ""
+   }
+  },
+  "bebida-gaseificada-cereser-pessego-sem-alcool-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:14.541Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1733777107389.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/273117/bebida-gaseificada-cereser-pessego-sem-alcool-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "BEBIDA GASEIFICADA CERESER PESSEGO SEM ALCOOL 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-maca-sem-alcool-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:15.636Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/BEBIDACERESE1589063054493.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35124/sidra-cereser-maca-sem-alcool-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MAÇÃ SEM ÁLCOOL 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-morango-sem-alcool-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:15.761Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7896072922387.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35121/sidra-cereser-morango-sem-alcool-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MORANGO SEM ÁLCOOL 660ML",
+    "marca": ""
+   }
+  },
+  "ice-crystal-275ml-caju@275ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:15.762Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1778933957919.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/338912/ice-crystal-275ml-caju",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "ICE CRYSTAL 275ML CAJU",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-morango-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:16.776Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7896072911480.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35134/sidra-cereser-morango-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MORANGO 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-maca-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:16.858Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1767024016411.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35142/sidra-cereser-maca-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MAÇÃ 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-pessego-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:16.908Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/BEBIDAFERMEN1589062332299.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35135/sidra-cereser-pessego-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER PÊSSEGO 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-maca-verde-sem-alcool-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:17.799Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1683673177382.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35148/sidra-cereser-maca-verde-sem-alcool-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MAÇÃ VERDE SEM ÁLCOOL 660ML",
+    "marca": ""
+   }
+  },
+  "sidra-cereser-maca-verde-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:18.437Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7896072902808.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35155/sidra-cereser-maca-verde-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SIDRA CERESER MAÇÃ VERDE 660ML",
+    "marca": ""
+   }
+  },
+  "gelatina-bretzke-abacaxi-30-gramas@30g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:18.440Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/GELATINABRET1588892061719.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/41521/gelatina-bretzke-abacaxi-30-gramas",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "GELATINA BRETZKE ABACAXI 30 GRAMAS",
+    "marca": ""
+   }
+  },
+  "iogurte-nestle-natural-cenoura-laranja-e-mel-170g@170g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:19.401Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1756141490970.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/43945/iogurte-nestle-natural-cenoura-laranja-e-mel-170g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "IOGURTE NESTLÉ NATURAL CENOURA, LARANJA E MEL 170G",
+    "marca": ""
+   }
+  },
+  "panetone-visconti-com-gotas-chocolate-400g@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:19.438Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891962027418.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/57151/panetone-visconti-com-gotas-chocolate-400g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PANETONE VISCONTI COM GOTAS CHOCOLATE 400G",
+    "marca": ""
+   }
+  },
+  "ling-calab-calemba-300g@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:19.503Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1792516473221.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/501501/ling-calab-calemba-300g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "LING CALAB CALEMBA 300G",
+    "marca": ""
+   }
+  },
+  "panetone-frutas-bauducco-400-gr@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:20.593Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/179442789328211.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/57164/panetone-frutas-bauducco-400-gr",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PANETONE FRUTAS BAUDUCCO 400 GR",
+    "marca": ""
+   }
+  },
+  "panetone-de-frutas-visconti-400g@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:20.702Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891962027401.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/57184/panetone-de-frutas-visconti-400g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PANETONE DE FRUTAS VISCONTI 400G",
+    "marca": ""
+   }
+  },
+  "schweppes-tonica-zero-lata-350-ml@350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-21T10:47:20.836Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/SCHWEPPESTON1588890518663.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/88113/schweppes-tonica-zero-lata-350-ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SCHWEPPES TÔNICA ZERO LATA 350 ML",
+    "marca": ""
+   }
   }
  }
 }

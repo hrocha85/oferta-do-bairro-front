@@ -476,6 +476,209 @@
    "ean": "7898951009127",
    "em": "2026-12-14T22:14:58.820Z",
    "motivo": "não está no OFF"
+  },
+  "abacaxi-calda-cananeia-rodela-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898959899140",
+   "em": "2026-12-21T10:47:21.755Z",
+   "motivo": "não está no OFF"
+  },
+  "ameixa-s-caroco-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "12669",
+   "em": "2026-12-21T10:47:22.551Z",
+   "motivo": "não está no OFF"
+  },
+  "azeitona-verde-s-caroco-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "18739",
+   "em": "2026-12-21T10:47:23.352Z",
+   "motivo": "sem foto no OFF"
+  },
+  "bisc-panco-maisena-200g@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891203058119",
+   "em": "2026-12-21T10:47:24.152Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "cerveja-heineken-350ml@350ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7896045523412",
+   "em": "2026-12-21T10:47:24.953Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/604/552/3412/front_en.17.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7896045523412",
+    "license": "CC BY-SA",
+    "offNome": "Cerveza Heineken",
+    "offQuantity": "350 ml",
+    "marca": "Heineken"
+   }
+  },
+  "chantilly-amelia-mix-1l@1000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7896096007688",
+   "em": "2026-12-21T10:47:25.752Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/609/600/7688/front_pt.3.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7896096007688",
+    "license": "CC BY-SA",
+    "offNome": "Chantilly Creme Amélia Chanty Mix Caixa 1l",
+    "offQuantity": "1l",
+    "marca": "AMELIA"
+   }
+  },
+  "coxa-c-sobrecoxa-desossada-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "63562",
+   "em": "2026-12-21T10:47:26.547Z",
+   "motivo": "não está no OFF"
+  },
+  "coxao-duro-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "14762",
+   "em": "2026-12-21T10:47:27.342Z",
+   "motivo": "não está no OFF"
+  },
+  "energ-red-bull-sugar-free-maca-250ml@250ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "9002490290450",
+   "em": "2026-12-21T10:47:28.144Z",
+   "motivo": "sem foto no OFF"
+  },
+  "leite-de-coco-menina-200-ml@200ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7896028014494",
+   "em": "2026-12-21T10:47:28.950Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/602/801/4494/front_pt.10.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7896028014494",
+    "license": "CC BY-SA",
+    "offNome": "Leite de Coco Menina 200 ml",
+    "offQuantity": "200 mL",
+    "marca": "Ducoco Alimentos S.A., Menina"
+   }
+  },
+  "leite-piracanjuba-zero-lact-395g@395g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7898215151999",
+   "em": "2026-12-21T10:47:29.752Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/821/515/1999/front_en.5.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7898215151999",
+    "license": "CC BY-SA",
+    "offNome": "Leite Condensado Zero Lactose Piracanjuba",
+    "offQuantity": "395 g",
+    "marca": "Piracanjuba"
+   }
+  },
+  "nozes-mariposa@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "18937",
+   "em": "2026-12-21T10:47:30.553Z",
+   "motivo": "sem foto no OFF"
+  },
+  "ovos-codorna-desc-converv-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "489",
+   "em": "2026-12-21T10:47:31.349Z",
+   "motivo": "não está no OFF"
+  },
+  "panetone-tommy-chocolate-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891962018553",
+   "em": "2026-12-21T10:47:36.587Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "panettone-tommy-frutas-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891962018546",
+   "em": "2026-12-21T10:47:42.215Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "papel-toalha-pratica-c-2un@2un": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898644830342",
+   "em": "2026-12-21T10:47:43.365Z",
+   "motivo": "não está no OFF"
+  },
+  "pessego-calda-cananeia-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898959899171",
+   "em": "2026-12-21T10:47:44.156Z",
+   "motivo": "não está no OFF"
+  },
+  "postas-bacalhau-seara-800g@800g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7894904261437",
+   "em": "2026-12-21T10:47:49.445Z",
+   "motivo": "não está no OFF"
+  },
+  "refrigerante-guarana-antarctica-2l@2000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891991001342",
+   "em": "2026-12-21T10:47:50.536Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/199/100/1342/front_pt.11.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891991001342",
+    "license": "CC BY-SA",
+    "offNome": "Guarana 2L",
+    "offQuantity": "2 l",
+    "marca": "Antarctica"
+   }
+  },
+  "refrigerante-guarana-antarctica-zero-2l@2000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891991001373",
+   "em": "2026-12-21T10:47:51.336Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "requeijao-nestle-200g@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891000084649",
+   "em": "2026-12-21T10:47:52.137Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "shimeij-branco-200gr@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898170362058",
+   "em": "2026-12-21T10:47:52.932Z",
+   "motivo": "não está no OFF"
+  },
+  "suco-aurora-uva-tinto-1-5l@1500ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891141019838",
+   "em": "2026-12-21T10:47:53.733Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/114/101/9838/front_pt.14.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891141019838",
+    "license": "CC BY-SA",
+    "offNome": "",
+    "offQuantity": "1,5 l",
+    "marca": "Aurora, COOPERATIVA VINICOLA AURORA LTDA"
+   }
   }
  }
 }
