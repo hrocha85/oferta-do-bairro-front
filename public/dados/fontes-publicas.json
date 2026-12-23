@@ -1,74 +1,74 @@
 {
- "atualizadoEm": "2026-12-21T07:46:29-03:00",
+ "atualizadoEm": "2026-12-23T07:50:00-03:00",
  "redes": [
   {
    "rede": "Atacadão",
    "nome": "Atacadão",
-   "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-21T07:27:06-03:00",
-   "ofertas": 307,
+   "tipoFonte": "encarte",
+   "ultimaBuscaEm": "2026-12-23T07:25:41-03:00",
+   "ofertas": 341,
    "status": "atualizado"
   },
   {
    "rede": "Assaí",
    "nome": "Assaí",
-   "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-21T07:28:08-03:00",
+   "tipoFonte": "encarte",
+   "ultimaBuscaEm": "2026-12-23T07:24:59-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
   {
    "rede": "Fort Atacadista",
    "nome": "Fort Atacadista",
-   "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-21T07:28:20-03:00",
-   "ofertas": 78,
+   "tipoFonte": "encarte",
+   "ultimaBuscaEm": "2026-12-23T07:25:00-03:00",
+   "ofertas": 244,
    "status": "atualizado"
   },
   {
    "rede": "Extra",
    "nome": "Extra",
-   "tipoFonte": "Encartes oficiais",
-   "ultimaBuscaEm": "2026-12-21T07:28:42-03:00",
-   "ofertas": 131,
+   "tipoFonte": "encarte",
+   "ultimaBuscaEm": "2026-12-23T07:26:00-03:00",
+   "ofertas": 178,
    "status": "atualizado"
   },
   {
    "rede": "Colosso",
    "nome": "Colosso",
-   "tipoFonte": "Loja virtual e redes sociais",
-   "ultimaBuscaEm": "2026-12-21T07:26:25-03:00",
-   "ofertas": 35,
+   "tipoFonte": "site",
+   "ultimaBuscaEm": "2026-12-23T07:24:58-03:00",
+   "ofertas": 118,
    "status": "atualizado"
   },
   {
    "rede": "Rede Krill",
    "nome": "Rede Krill",
-   "tipoFonte": "Redes sociais",
-   "ultimaBuscaEm": "2026-12-05T21:26:00-03:00",
+   "tipoFonte": "instagram",
+   "ultimaBuscaEm": "2026-12-23T07:33:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
   {
    "rede": "Viva la Fruta",
    "nome": "Viva la Fruta",
-   "tipoFonte": "Redes sociais",
-   "ultimaBuscaEm": null,
+   "tipoFonte": "instagram",
+   "ultimaBuscaEm": "2026-12-23T07:33:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
   {
    "rede": "Varandas",
    "nome": "Varandas",
-   "tipoFonte": "Encarte e loja online",
-   "ultimaBuscaEm": "2026-12-21T07:45:00-03:00",
-   "ofertas": 203,
+   "tipoFonte": "encarte",
+   "ultimaBuscaEm": "2026-12-23T07:24:34-03:00",
+   "ofertas": 75,
    "status": "atualizado"
   },
   {
    "rede": "Babaloo",
    "nome": "Babaloo",
-   "tipoFonte": "Sem ofertas públicas",
+   "tipoFonte": "site",
    "ultimaBuscaEm": null,
    "ofertas": 0,
    "status": "sem-ofertas-publicas"

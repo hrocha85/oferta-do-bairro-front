@@ -110,7 +110,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891024034767",
-   "em": "2026-12-14T18:23:16.506Z",
+   "em": "2026-12-23T10:49:27.957Z",
    "motivo": "não está no OFF"
   },
   "temp-sazon-massas-60g-unidade@60g": {
@@ -145,7 +145,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7622300861957",
-   "em": "2026-12-14T18:25:12.244Z",
+   "em": "2026-12-23T10:49:19.319Z",
    "motivo": "OFF sem tamanho"
   },
   "refrigerante-pepsi-2lt-unidade@2000ml": {
@@ -173,14 +173,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891024034880",
-   "em": "2026-12-14T18:25:14.662Z",
+   "em": "2026-12-23T10:49:27.133Z",
    "motivo": "não está no OFF"
   },
   "salgadinho-torcida-sabor-cebola-60g-unidade@60g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7892840822606",
-   "em": "2026-12-14T18:25:15.462Z",
+   "em": "2026-12-23T10:49:28.754Z",
    "motivo": "OFF sem tamanho"
   },
   "suco-marata-sabores-1lt-unidade@1000ml": {
@@ -201,7 +201,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891132019274",
-   "em": "2026-12-14T18:25:17.867Z",
+   "em": "2026-12-23T10:49:29.552Z",
    "motivo": "OFF sem tamanho"
   },
   "alface-americana-140g@140g": {
@@ -215,21 +215,21 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "10207",
-   "em": "2026-12-14T22:14:05.775Z",
+   "em": "2026-12-23T10:48:25.089Z",
    "motivo": "não está no OFF"
   },
   "banana-nanica-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "10368",
-   "em": "2026-12-14T22:14:06.571Z",
+   "em": "2026-12-23T10:48:26.681Z",
    "motivo": "não está no OFF"
   },
   "banana-prata-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "10382",
-   "em": "2026-12-14T22:14:07.363Z",
+   "em": "2026-12-23T10:48:27.475Z",
    "motivo": "não está no OFF"
   },
   "batata-doce-roxa-kg@por-kg": {
@@ -243,21 +243,21 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "11273",
-   "em": "2026-12-14T22:14:08.946Z",
+   "em": "2026-12-23T10:48:29.068Z",
    "motivo": "não está no OFF"
   },
   "brocolis-ninja-bandeja-180g@180g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "2431",
-   "em": "2026-12-14T22:14:09.738Z",
+   "em": "2026-12-23T10:48:31.462Z",
    "motivo": "não está no OFF"
   },
   "cebola-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "11358",
-   "em": "2026-12-14T22:14:10.531Z",
+   "em": "2026-12-23T10:48:32.258Z",
    "motivo": "não está no OFF"
   },
   "cenoura-kg@por-kg": {
@@ -271,14 +271,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "62503",
-   "em": "2026-12-14T22:14:12.121Z",
+   "em": "2026-12-23T10:48:33.059Z",
    "motivo": "oferta sem tamanho"
   },
   "chuchu-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "11402",
-   "em": "2026-12-14T22:14:12.921Z",
+   "em": "2026-12-23T10:48:33.869Z",
    "motivo": "oferta sem tamanho"
   },
   "copa-lombo-sobrepaleta-kg-kg@por-kg": {
@@ -292,7 +292,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898644130114",
-   "em": "2026-12-14T22:14:14.513Z",
+   "em": "2026-12-23T10:48:39.042Z",
    "motivo": "não está no OFF"
   },
   "coxa-c-sobrecoxa-kg-kg@por-kg": {
@@ -313,14 +313,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "12928",
-   "em": "2026-12-14T22:14:26.240Z",
+   "em": "2026-12-23T10:48:40.124Z",
    "motivo": "oferta sem tamanho"
   },
   "goiaba-vermelha-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "10504",
-   "em": "2026-12-14T22:14:27.031Z",
+   "em": "2026-12-23T10:48:40.987Z",
    "motivo": "sem foto no OFF"
   },
   "laranja-pera-kg@por-kg": {
@@ -334,7 +334,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "10641",
-   "em": "2026-12-14T22:14:33.306Z",
+   "em": "2026-12-23T10:48:48.097Z",
    "motivo": "oferta sem tamanho"
   },
   "maca-gala@por-kg": {
@@ -355,14 +355,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "10764",
-   "em": "2026-12-14T22:14:35.678Z",
+   "em": "2026-12-23T10:48:51.286Z",
    "motivo": "oferta sem tamanho"
   },
   "melao-amarelo-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "10849",
-   "em": "2026-12-14T22:14:36.473Z",
+   "em": "2026-12-23T10:48:52.882Z",
    "motivo": "não está no OFF"
   },
   "melao-pele-de-sapo-kg-kg@por-kg": {
@@ -397,7 +397,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898125580193",
-   "em": "2026-12-14T22:14:40.476Z",
+   "em": "2026-12-23T10:48:55.276Z",
    "motivo": "não está no OFF"
   },
   "pao-de-alho-reserva-one-300g@300g": {
@@ -425,14 +425,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "10979",
-   "em": "2026-12-14T22:14:48.375Z",
+   "em": "2026-12-23T10:49:16.678Z",
    "motivo": "oferta sem tamanho"
   },
   "queijo-minas-frescal-serramar-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "737",
-   "em": "2026-12-14T22:14:49.171Z",
+   "em": "2026-12-23T10:49:17.732Z",
    "motivo": "não está no OFF"
   },
   "queijo-prato-pj-kg@por-kg": {
@@ -460,21 +460,21 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "53587",
-   "em": "2026-12-14T22:14:56.790Z",
+   "em": "2026-12-23T10:49:30.352Z",
    "motivo": "oferta sem tamanho"
   },
   "tomate-sweet-grape-roxo-200g@200g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898725520360",
-   "em": "2026-12-14T22:14:58.029Z",
+   "em": "2026-12-23T10:49:35.427Z",
    "motivo": "não está no OFF"
   },
   "uva-s-semente-thompson-500g@500g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898951009127",
-   "em": "2026-12-14T22:14:58.820Z",
+   "em": "2026-12-23T10:49:37.371Z",
    "motivo": "não está no OFF"
   },
   "abacaxi-calda-cananeia-rodela-400g@400g": {
@@ -679,6 +679,237 @@
     "offQuantity": "1,5 l",
     "marca": "Aurora, COOPERATIVA VINICOLA AURORA LTDA"
    }
+  },
+  "achocolatado-nescau-350g@350g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891000053508",
+   "em": "2026-12-23T10:48:24.293Z",
+   "motivo": "tamanho diferente (400 g)"
+  },
+  "azeitona-preta-azapa-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "46152",
+   "em": "2026-12-23T10:48:25.886Z",
+   "motivo": "não está no OFF"
+  },
+  "batata-bolinha@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11280",
+   "em": "2026-12-23T10:48:28.270Z",
+   "motivo": "não está no OFF"
+  },
+  "bife-ancho-peca-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "204",
+   "em": "2026-12-23T10:48:29.863Z",
+   "motivo": "não está no OFF"
+  },
+  "bombom-lacta-favoritos-250-6g@251g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7622210596413",
+   "em": "2026-12-23T10:48:30.667Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/762/221/059/6413/front_pt.21.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7622210596413",
+    "license": "CC BY-SA",
+    "offNome": "Wafers, barras recheadas e tabletes sortidos",
+    "offQuantity": "250.6g",
+    "marca": "Lacta, Mondelez, Mondelez International"
+   }
+  },
+  "iogurte-natural-fazenda-coco-170g@170g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896229800278",
+   "em": "2026-12-23T10:48:46.225Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "lagarto-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "14977",
+   "em": "2026-12-23T10:48:47.298Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "linguica-toscana-sadia-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "16308",
+   "em": "2026-12-23T10:48:48.894Z",
+   "motivo": "não está no OFF"
+  },
+  "lombo-suino@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "36290",
+   "em": "2026-12-23T10:48:49.687Z",
+   "motivo": "não está no OFF"
+  },
+  "maionese-hellmanns-tradicional-500g@500g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7894000050034",
+   "em": "2026-12-23T10:48:50.489Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "melacia-baby@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10412",
+   "em": "2026-12-23T10:48:52.085Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "melao-pele-de-sapo-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10863",
+   "em": "2026-12-23T10:48:53.680Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "nissin-88g-carne@88g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891079012963",
+   "em": "2026-12-23T10:48:54.478Z",
+   "motivo": "tamanho diferente (85 g)"
+  },
+  "palmito-cananeia-pic-300g@300g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898921424271",
+   "em": "2026-12-23T10:48:56.071Z",
+   "motivo": "não está no OFF"
+  },
+  "pao-de-forma-tradicional-seven-boys-450g@450g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891193010074",
+   "em": "2026-12-23T10:48:56.873Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/119/301/0074/front_pt.21.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891193010074",
+    "license": "CC BY-SA",
+    "offNome": "Pão de Sanduíche Forma",
+    "offQuantity": "450g",
+    "marca": "Seven Boys, Wickbold"
+   }
+  },
+  "peito-frango-c-osso-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "16650",
+   "em": "2026-12-23T10:49:02.196Z",
+   "motivo": "sem foto no OFF"
+  },
+  "pepino-japones-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11488",
+   "em": "2026-12-23T10:49:03.405Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "picanha-bovina-bassi-pc-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "84",
+   "em": "2026-12-23T10:49:04.202Z",
+   "motivo": "não está no OFF"
+  },
+  "pimentao-amarelo-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11525",
+   "em": "2026-12-23T10:49:04.993Z",
+   "motivo": "não está no OFF"
+  },
+  "pimentao-verde-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11532",
+   "em": "2026-12-23T10:49:05.782Z",
+   "motivo": "não está no OFF"
+  },
+  "pimentao-vermelho-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11549",
+   "em": "2026-12-23T10:49:11.015Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "queijo-prato-pj@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "57264",
+   "em": "2026-12-23T10:49:18.522Z",
+   "motivo": "não está no OFF"
+  },
+  "refrigerante-coca-cola-2l@2000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7894900027013",
+   "em": "2026-12-23T10:49:20.114Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/002/7013/front_pt.60.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7894900027013",
+    "license": "CC BY-SA",
+    "offNome": "Refrigerante Coca Cola Original Garrafa 2l",
+    "offQuantity": "2l",
+    "marca": "Coca-Cola"
+   }
+  },
+  "refrigerante-coca-cola-zero-2l@2000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7894900701517",
+   "em": "2026-12-23T10:49:20.910Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/490/070/1517/front_pt.38.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7894900701517",
+    "license": "CC BY-SA",
+    "offNome": "Coca-Cola Zero Açúcar",
+    "offQuantity": "2 L",
+    "marca": "Coca-Cola"
+   }
+  },
+  "requeijao-cremoso-catupiry-bisnaga-250g@250g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7896353300033",
+   "em": "2026-12-23T10:49:26.062Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/635/330/0033/front_pt.31.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7896353300033",
+    "license": "CC BY-SA",
+    "offNome": "Catupiry",
+    "offQuantity": "250g",
+    "marca": "catupiry"
+   }
+  },
+  "uva-passas-preta@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "59114",
+   "em": "2026-12-23T10:49:36.577Z",
+   "motivo": "não está no OFF"
+  },
+  "vinho-chileno-santa-loreto-tinto-seco-750ml@750ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7808765700356",
+   "em": "2026-12-23T10:49:42.614Z",
+   "motivo": "não está no OFF"
+  },
+  "vinho-merlot-santa-carolina-750ml@750ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7804350008012",
+   "em": "2026-12-23T10:49:43.672Z",
+   "motivo": "não está no OFF"
   }
  }
 }

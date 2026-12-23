@@ -500,7 +500,7 @@
   "vinho-chileno-concha-y-toro-varios-tipos@750ml": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-14T18:22:45.318Z"
+   "em": "2026-12-23T10:47:04.298Z"
   },
   "maggi::caldo-maggi-galinha-carne@152g": {
    "status": "sem-foto",
@@ -933,9 +933,18 @@
    "em": "2026-12-14T18:22:54.550Z"
   },
   "creme-de-leite-piracanjuba@200g": {
-   "status": "sem-foto",
+   "status": "achou",
    "regras": 3,
-   "em": "2026-12-14T18:22:55.065Z"
+   "em": "2026-12-23T10:47:06.277Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323555-400-400/g.jpg.jpg?v=639325976514200000",
+    "produtoUrl": "https://www.atacadao.com.br/creme-de-leite-piracanjuba-23290/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Creme de Leite Piracanjuba 200g",
+    "marca": "Piracanjuba",
+    "ean": "7898215151784"
+   }
   },
   "ype::desinfetante-bak-floral-lavanda-ype-frasco-500-ml@500ml": {
    "status": "sem-foto",
@@ -1397,7 +1406,7 @@
   "vinho-chileno-g7-varietal-varios-tipos@750ml": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-14T18:23:05.548Z"
+   "em": "2026-12-23T10:48:00.570Z"
   },
   "friboi::carne-bovina-fraldinha-friboi-resfriada-preco-por-kg@por-kg": {
    "status": "sem-foto",
@@ -1609,7 +1618,7 @@
   "panetone-bulnez-frutas-gotas-de-chocolate@400g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-14T18:23:12.100Z"
+   "em": "2026-12-23T10:47:58.571Z"
   },
   "copo-descartavel-kerocopo-branco-transparente@100un": {
    "status": "sem-foto",
@@ -4636,17 +4645,17 @@
   "biscoito-recheado-chocolicia@132g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:02.629Z"
+   "em": "2026-12-23T10:47:12.729Z"
   },
   "agua-mineral-minalba-com-gas@510ml": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:02.639Z"
+   "em": "2026-12-23T10:47:19.046Z"
   },
   "carne-bovina-coxao-mole-reserva-resfriada@por-kg": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:02.772Z"
+   "em": "2026-12-23T10:47:30.574Z"
   },
   "garrafa-termica-soprano-cristal-1l@1000ml": {
    "status": "achou",
@@ -4714,7 +4723,7 @@
   "camarao-costa-sul-congelado-descascado-cozido-45-80@300g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:06.115Z"
+   "em": "2026-12-23T10:48:02.994Z"
   },
   "bisnaguinha-pullman-artesano-bisnaga-na-chapa-original-brioche@300g": {
    "status": "sem-foto",
@@ -4763,7 +4772,7 @@
   "salgadinho-chips-de-arroz-kodilar-varios-sabores@70g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:08.271Z"
+   "em": "2026-12-23T10:47:10.149Z"
   },
   "pao-sovado-panco@500g": {
    "status": "sem-foto",
@@ -4919,7 +4928,7 @@
   "salmao-em-pedacos-costa-sul-congelado@400g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:11.525Z"
+   "em": "2026-12-23T10:47:10.079Z"
   },
   "lasanha-forno-de-minas-congelada-bolonhesa@600g": {
    "status": "achou",
@@ -5066,7 +5075,7 @@
   "biscoito-belvita-leite-mel-e-cacau@225g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:15.354Z"
+   "em": "2026-12-23T10:47:45.530Z"
   },
   "linguica-de-carne-suina-nobre-congelada@5000g": {
    "status": "achou",
@@ -5171,7 +5180,7 @@
   "melao-amarelo@por-kg": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:18.125Z"
+   "em": "2026-12-23T10:47:27.705Z"
   },
   "farofa-pronta-da-terrinha-tradicional@400g": {
    "status": "achou",
@@ -5313,7 +5322,7 @@
   "agua-mineral-minalba-sem-gas@10000ml": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:21.541Z"
+   "em": "2026-12-23T10:47:11.430Z"
   },
   "linguica-toscana-seara-congelada@600g": {
    "status": "achou",
@@ -5342,7 +5351,7 @@
   "biscoito-mabel-leite-maisena@300g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:22.609Z"
+   "em": "2026-12-23T10:47:04.163Z"
   },
   "canela-em-casca-kisabor@20g": {
    "status": "achou",
@@ -5589,7 +5598,7 @@
   "ervilha-bonare@170g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:29.751Z"
+   "em": "2026-12-23T10:47:31.909Z"
   },
   "frango-a-passarinho-iqf-lar-congelado@1000g": {
    "status": "achou",
@@ -5797,7 +5806,7 @@
   "sopa-kodilar-creme-de-cebola@65g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:33.790Z"
+   "em": "2026-12-23T10:47:38.571Z"
   },
   "biscoito-triunfo-salpet-tradicional@100g": {
    "status": "achou",
@@ -5933,7 +5942,7 @@
   "granola-kodilar-varios-sabores@300g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:35.734Z"
+   "em": "2026-12-23T10:47:41.044Z"
   },
   "biscoito-adria-tortinhas-limao-chocolate@140g": {
    "status": "sem-foto",
@@ -6332,7 +6341,7 @@
   "gin-rock-s-tradicional-strawberry@1000ml": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:45.218Z"
+   "em": "2026-12-23T10:47:06.409Z"
   },
   "toalha-de-papel-snob-360-folhas@3rolos": {
    "status": "achou",
@@ -6365,7 +6374,7 @@
   "batata-palha-bulnez@400g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:45.984Z"
+   "em": "2026-12-23T10:48:04.653Z"
   },
   "cerveja-budweiser-original-zero@330ml": {
    "status": "sem-foto",
@@ -6706,7 +6715,7 @@
   "tempero-facil-kodilar-varios-tipos@60g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:53.551Z"
+   "em": "2026-12-23T10:48:03.993Z"
   },
   "biscoito-de-polvilho-amavita-salgado@100g": {
    "status": "achou",
@@ -7506,6 +7515,2114 @@
     "license": "loja",
     "fonteLoja": "Varandas",
     "offNome": "SCHWEPPES TÔNICA ZERO LATA 350 ML",
+    "marca": ""
+   }
+  },
+  "pao-sovado-kim@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:04.104Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2328905-400-400/g.jpg.jpg?v=639326006994530000",
+    "produtoUrl": "https://www.atacadao.com.br/pao-sovado-kim-pacote-com-500g-45823/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Pão Sovado Kim 500g",
+    "marca": "Kim",
+    "ean": "7897972006993"
+   }
+  },
+  "batata-pre-frita-bulnez-congelada@2000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.013Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2319661-400-400/g.jpg.jpg?v=639325954111600000",
+    "produtoUrl": "https://www.atacadao.com.br/batata-pre-frita-bulnez-congelada-13936/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Batata Pré-Frita Bulnez Congelada 2kg",
+    "marca": "Bulnez",
+    "ean": "7898733710500"
+   }
+  },
+  "bolo-seven-boys-varios-sabores@250g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.107Z"
+  },
+  "copa-lombo-recheada-aurora-congelada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.350Z"
+  },
+  "uva-niagara@1300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.596Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367497-400-400/g.jpg.png?v=639330922724530000",
+    "produtoUrl": "https://www.atacadao.com.br/uva-niagara-56245/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Uva Niágara 1,3kg",
+    "marca": "Atacadão S/A",
+    "ean": "7896292903524"
+   }
+  },
+  "bebida-alcoolica-mista-xeque-mate@362ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.783Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311054-400-400/g.jpg.jpg?v=639325910350270000",
+    "produtoUrl": "https://www.atacadao.com.br/bebida-alcoolica-mista-xeque-mate-1539/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Bebida Alcoólica Mista Xeque Mate 362ml",
+    "marca": "Xeque Mate",
+    "ean": "798190259659"
+   }
+  },
+  "molho-de-tomate-tomadoro@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:05.818Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2365653-400-400/g.jpg.jpg?v=639326210313970000",
+    "produtoUrl": "https://www.atacadao.com.br/molho-de-tomate-tomadoro-96767/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Molho de Tomate Tomadoro 300g",
+    "marca": "Tomadoro",
+    "ean": "7899659901331"
+   }
+  },
+  "linguica-toscana-sabor-braganca-congelada@3000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:06.372Z"
+  },
+  "lombo-temperado-frimesa-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:06.831Z"
+  },
+  "cola-instantanea-super-bonder-power-flex-gel@2g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:06.931Z"
+  },
+  "peru-perdigao-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:06.933Z"
+  },
+  "biscoito-cracker-adria-varios-sabores@170g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:08.118Z"
+  },
+  "macarrao-com-ovos-adria-espaguete-parafuso-pena@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:08.307Z"
+  },
+  "bombom-ferrero-raffaello-t9@9un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:08.638Z"
+  },
+  "agua-mineral-clarissima-sem-gas@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:08.851Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2340518-400-400/g.jpg.jpg?v=639326070630870000",
+    "produtoUrl": "https://www.atacadao.com.br/agua-mineral-clarissima-sem-gas-66831/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Água Mineral Claríssima Sem gás 1,5L",
+    "marca": "Claríssima",
+    "ean": "7898906467309"
+   }
+  },
+  "vodka-balalaika@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:09.307Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2328517-400-400/g.jpg.jpg?v=639326004793270000",
+    "produtoUrl": "https://www.atacadao.com.br/vodka-balalaika-garrafa-com-1l-44757/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Vodka Balalaika 1L",
+    "marca": "Balalaika",
+    "ean": "7896273100263"
+   }
+  },
+  "fiesta-assa-facil-seara-congelado-temperado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:09.443Z"
+  },
+  "locao-hidratante-corporal-neutrogena-hidrata-e-suaviza-hidrata-revitaliza@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:09.608Z"
+  },
+  "cerveja-stella-artois-pure-gold@330ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:10.146Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2360154-400-400/g.jpg.png?v=639326180649170000",
+    "produtoUrl": "https://www.atacadao.com.br/cerveja-stella-artois-pure-gold-90220/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cerveja Stella Artois Pure Gold 330ml",
+    "marca": "Stella Artois",
+    "ean": "7891991304870"
+   }
+  },
+  "toalha-umedecida-johnson-s-baby@44un": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:10.705Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2340382-400-400/g.jpg.jpg?v=639326069869900000",
+    "produtoUrl": "https://www.atacadao.com.br/toalha-umedecida-johnson-s-baby-66671/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Toalha Umedecida Johnson's Baby 4x44 un",
+    "marca": "Johnson's",
+    "ean": "7891010247348"
+   }
+  },
+  "assadeira-de-aluminio-globopack-descartavel-oval-4-l@4000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:10.706Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367348-400-400/g.jpg.png?v=639329194420030000",
+    "produtoUrl": "https://www.atacadao.com.br/assadeira-de-aluminio-globopack-descartavel-oval-4l-82576/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Assadeira de Alumínio Globopack Descartável Oval 4L Un",
+    "marca": "Globopack",
+    "ean": "7898083662856"
+   }
+  },
+  "tamara-freakin-awesome-khalas-com-caroco@200g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:10.753Z"
+  },
+  "ameixa-nacional@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:11.143Z"
+  },
+  "alho-descascado@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:11.215Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367827-400-400/g.jpg.png?v=639335242543370000",
+    "produtoUrl": "https://www.atacadao.com.br/alho-descascado-51821/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Alho Descascado 1kg",
+    "marca": "Atacadão S/A",
+    "ean": "7896292900998"
+   }
+  },
+  "molho-de-tomate-bulnez-tradicional@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:11.618Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2319770-400-400/g.jpg.jpg?v=639325954726400000",
+    "produtoUrl": "https://www.atacadao.com.br/molho-de-tomate-bulnez-tradicional-14175/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Molho de Tomate Bulnez Tradicional 300g",
+    "marca": "Bulnez",
+    "ean": "7896292302228"
+   }
+  },
+  "biscoito-rosquinha-mabel-varios-sabores@300g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:12.000Z"
+  },
+  "goiabada-val@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:12.126Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2332937-400-400/g.jpg.png?v=639326029221100000",
+    "produtoUrl": "https://www.atacadao.com.br/goiabada-val-55436/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Goiabada Val 300g",
+    "marca": "Val",
+    "ean": "7898045700336"
+   }
+  },
+  "molho-de-tomate-pomarola-tradicional@300g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:12.230Z"
+  },
+  "coxinha-da-asa-de-frango-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:12.496Z"
+  },
+  "agua-mineral-minalba-sem-gas@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:12.753Z"
+  },
+  "tender-bolinha-nobre@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.001Z"
+  },
+  "chocolate-nestle-varios-sabores@80-85g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.155Z"
+  },
+  "iogurte-frutap-varios-sabores@800g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.204Z"
+  },
+  "salsicha-hot-dog-sadia-resfriada@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.506Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2330078-400-400/g.jpg.jpg?v=639326013366270000",
+    "produtoUrl": "https://www.atacadao.com.br/salsicha-hot-dog-sadia-resfriada-49270/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Salsicha Hot Dog Sadia Resfriada 500g",
+    "marca": "Sadia",
+    "ean": "7893000135529"
+   }
+  },
+  "shampoo-seda-varios-tipos@560ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.590Z"
+  },
+  "alho-a-granel@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:13.907Z"
+  },
+  "cola-instantanea-super-bonder-precisao@5g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:14.042Z"
+  },
+  "energetico-red-bull-varios-sabores-sem-acucar@250ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:14.421Z"
+  },
+  "macarrao-com-ovos-todeschini-varios-sabores@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:14.570Z"
+  },
+  "linguica-toscana-alegra-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:14.604Z"
+  },
+  "asa-de-frango-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:14.919Z"
+  },
+  "pepino-comum@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:15.301Z"
+  },
+  "mistura-para-bolo-itaiquara-varios-sabores@390g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:15.525Z"
+  },
+  "absorvente-interno-o-b-super-medio@16un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:16.384Z"
+  },
+  "bebida-alcoolica-dom-tapparo-doce-de-leite-pistache@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:16.544Z"
+  },
+  "milho-verde-bonare@170g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:16.982Z"
+  },
+  "kit-monange-shampoo-300-ml-condicionador-170-ml-lisos-hidratacao@300ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:17.367Z"
+  },
+  "bombom-ferrero-rocher@8un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:17.452Z"
+  },
+  "protetor-diario-carefree-todo-dia-protecao-com-perfume@40un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:17.744Z"
+  },
+  "carvao-vegetal-bulnez@3000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:18.147Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2304714-400-400/g.jpg.png?v=639300682006070000",
+    "produtoUrl": "https://www.atacadao.com.br/carvao-vegetal-bulnez-17600/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Carvão Vegetal Bulnez 3kg",
+    "marca": "Bulnez",
+    "ean": "7896097212029"
+   }
+  },
+  "molho-de-tomate-heinz-tradicional@240g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:18.583Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311396-400-400/g.jpg.jpg?v=639325911847200000",
+    "produtoUrl": "https://www.atacadao.com.br/molho-de-tomate-heinz-tradicional-1866/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Molho de Tomate Heinz Tradicional 240g",
+    "marca": "Heinz",
+    "ean": "7896102503814"
+   }
+  },
+  "tender-perdigao-resfriado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:18.639Z"
+  },
+  "carne-bovina-contra-file-friboi-porcionada-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:19.241Z"
+  },
+  "tender-bolinha-seara-resfriado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:19.298Z"
+  },
+  "chocolate-em-po-damare-50-cacau@1010g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:19.681Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311356-400-400/g.jpg.png?v=639325911691400000",
+    "produtoUrl": "https://www.atacadao.com.br/chocolate-em-po-damare-50--cacau-1828/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Chocolate em Pó Damare 50% Cacau 1,010kg",
+    "marca": "Damare",
+    "ean": "7898945133944"
+   }
+  },
+  "azeite-de-oliva-andorinha-extra-virgem@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:20.154Z"
+  },
+  "barra-de-proteina-emana-chocolate-pacoca@40g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:20.593Z"
+  },
+  "bife-ancho-bovino-maturatta-resfriado-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:20.652Z"
+  },
+  "tempero-meu-segredo-maggi@49g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:20.675Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2316545-400-400/g.jpg.jpg?v=639325937690670000",
+    "produtoUrl": "https://www.atacadao.com.br/tempero-meu-segredo-maggi-9186/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Tempero Meu Segredo Maggi 49g",
+    "marca": "Maggi",
+    "ean": "7891000006689"
+   }
+  },
+  "sorvete-nobrelli-varios-sabores@1300ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:21.238Z"
+  },
+  "cloro-granulado-atcllor@10000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:21.320Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2349061-400-400/g.jpg.jpg?v=639326119461270000",
+    "produtoUrl": "https://www.atacadao.com.br/cloro-granulado-atcllor-balde-com-10kg-76412/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cloro Granulado Atcllor 10kg",
+    "marca": "Atcllor",
+    "ean": "751320017536"
+   }
+  },
+  "pernil-sem-osso-aurora-congelado-temperado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:21.669Z"
+  },
+  "lombo-temperado-sadia-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.039Z"
+  },
+  "uva-thompson@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.105Z"
+  },
+  "agua-mineral-minalba-com-gas@1500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.173Z"
+  },
+  "carne-bovina-moida-friboi-congelada@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.535Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2333226-400-400/g.jpg.jpg?v=639326030786970000",
+    "produtoUrl": "https://www.atacadao.com.br/carne-bovina-moida-friboi-congelada-55993/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Carne Bovina Moída Friboi Congelada 500g",
+    "marca": "Friboi",
+    "ean": "7899567209536"
+   }
+  },
+  "locao-hidratante-corporal-neutrogena-hidrata-repara-hidrata-revitaliza@400ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.802Z"
+  },
+  "cachaca-praianinha@970ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:22.950Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2334424-400-400/g.jpg.jpg?v=639326037378800000",
+    "produtoUrl": "https://www.atacadao.com.br/cachaca-praianinha-58073/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cachaça Praianinha 970ml",
+    "marca": "Praianinha",
+    "ean": "7896022660000"
+   }
+  },
+  "carne-bovina-fraldinha-reserva-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:23.097Z"
+  },
+  "carne-bovina-miolo-da-alcatra-reserva-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:23.684Z"
+  },
+  "doce-pastoso-com-leite-triangulo@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:23.700Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2324355-400-400/g.jpg.jpg?v=639325981170670000",
+    "produtoUrl": "https://www.atacadao.com.br/doce-pastoso-com-leite-triangulo-27861/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Doce Pastoso com Leite Triângulo 400g",
+    "marca": "Triângulo",
+    "ean": "7896434920471"
+   }
+  },
+  "refrigerante-coca-cola-original-sem-acucar@1000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:23.766Z"
+  },
+  "whisky-chivas-12-anos@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:24.238Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2333264-400-400/g.jpg.png?v=639326030993600000",
+    "produtoUrl": "https://www.atacadao.com.br/whisky-chivas-12-anos-56048/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Whisky Chivas 12 anos 1L",
+    "marca": "Chivas",
+    "ean": "80432400432"
+   }
+  },
+  "amaciante-de-roupas-baby-soft-carinho-azul@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:24.339Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323367-400-400/g.jpg.jpg?v=639325975364970000",
+    "produtoUrl": "https://www.atacadao.com.br/amaciante-de-roupas-baby-soft-carinho-azul-22145/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Amaciante de Roupas Baby Soft Carinho Azul 2L",
+    "marca": "Baby Soft",
+    "ean": "7896075990727"
+   }
+  },
+  "amaciante-para-roupas-concentrado-mon-bijou-varias-fragrancias@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:24.442Z"
+  },
+  "hamburguer-texas-burger-carne-de-frango-e-bovina@672g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:24.795Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2322994-400-400/g.jpg.jpg?v=639325973347970000",
+    "produtoUrl": "https://www.atacadao.com.br/hamburguer-texas-burger-carne-de-frango-e-bovina-19394/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Hambúrguer Texas Burger Carne de Frango e Bovina 672g",
+    "marca": "Texas Burguer",
+    "ean": "7894904002450"
+   }
+  },
+  "refrigerante-schin-itubaina@350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:24.940Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2329050-400-400/g.jpg.jpg?v=639326007804430000",
+    "produtoUrl": "https://www.atacadao.com.br/refrigerante-schin-itubaina-46183/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Refrigerante Schin Itubaína 350ml",
+    "marca": "Schin",
+    "ean": "7896052604975"
+   }
+  },
+  "fritadeira-sem-oleo-mondial-110v-220v-5-l@5000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:25.153Z"
+  },
+  "ave-millenium-ad-oro-temperada-congelada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:25.510Z"
+  },
+  "amendoim-mendorato-santa-helena-japones@1010g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:25.557Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2331246-400-400/g.jpg.jpg?v=639326019882100000",
+    "produtoUrl": "https://www.atacadao.com.br/amendoim-mendorato-santa-helena-tipo-japones-pacote-com-1-010kg-51761/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Amendoim Mendorato Santa Helena Tipo Japonês 1,010kg",
+    "marca": "Santa Helena",
+    "ean": "7896336008062"
+   }
+  },
+  "palmito-de-pupunha-riviera-inteiro@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:25.862Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2351116-400-400/g.jpg.jpg?v=639326131210270000",
+    "produtoUrl": "https://www.atacadao.com.br/palmito-de-pupunha-riviera-inteiro-vidro-com-300g-78743/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Palmito de Pupunha Riviera Inteiro 300g",
+    "marca": "Riviera",
+    "ean": "618341242982"
+   }
+  },
+  "antisseptico-enxaguante-bucal-listerine-cuidado-total-suave-antitartaro@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:26.159Z"
+  },
+  "energetico-zero-monster-varios-sabores@473ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:26.314Z"
+  },
+  "macarrao-com-ovos-dona-benta-espaguete-parafuso-pena@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:26.551Z"
+  },
+  "queijo-gorgonzola-quata@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:26.765Z"
+  },
+  "batata-pre-frita-cancao-congelada@2000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:26.886Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2320774-400-400/g.jpg.jpg?v=639325960155770000",
+    "produtoUrl": "https://www.atacadao.com.br/batata-pre-frita-cancao-congelada-15710/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Batata Pré-Frita Canção Congelada 2kg",
+    "marca": "Canção",
+    "ean": "7897200607671"
+   }
+  },
+  "peru-sadia-congelado-temperado-manteiga-e-ervas@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:27.307Z"
+  },
+  "seleta-de-legumes-predilecta@170g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:27.375Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2341356-400-400/g.jpg.png?v=639326075195030000",
+    "produtoUrl": "https://www.atacadao.com.br/seleta-de-legumes-predilecta-67796/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Seleta de Legumes Predilecta 170g",
+    "marca": "Predilecta",
+    "ean": "7896292347786"
+   }
+  },
+  "camarao-descascado-qualimar-congelado-eviscerado-35-55@300g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:27.465Z"
+  },
+  "nutella-creme-de-avela@140g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:27.868Z"
+  },
+  "massa-durepoxi@50g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:28.017Z"
+  },
+  "caldo-maggi-galinha-carne@152g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:28.188Z"
+  },
+  "coxinha-da-asa-de-frango-aurora-congelada-temperada@800g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:28.501Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2351989-400-400/g.jpg.jpg?v=639326136049430000",
+    "produtoUrl": "https://www.atacadao.com.br/coxinha-da-asa-de-frango-aurora-congelada-temperada-pacote-com-800g-80788/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Coxinha da Asa de Frango Aurora Congelada Temperada 800g",
+    "marca": "Aurora",
+    "ean": "7891164017569"
+   }
+  },
+  "caixa-termica-tropical-soprano-mor-varias-cores-26-l-28-l@26000-28000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:28.539Z"
+  },
+  "maionese-hellmann-s@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:28.699Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2337777-400-400/g.jpg.png?v=639326055355800000",
+    "produtoUrl": "https://www.atacadao.com.br/maionese-hellmann-s-63365/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Maionese Hellmann's 400g",
+    "marca": "Hellmann's",
+    "ean": "7891150056916"
+   }
+  },
+  "coco-ralado-ducoco@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:29.236Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2324759-400-400/g.jpg.jpg?v=639325983572530000",
+    "produtoUrl": "https://www.atacadao.com.br/coco-ralado-ducoco-29705/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Coco Ralado Ducoco 100g",
+    "marca": "Ducoco",
+    "ean": "7896016601217"
+   }
+  },
+  "mandioca-aipim@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:29.654Z"
+  },
+  "shampoo-infantil-johnson-s-varios-tipos@400ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:29.795Z"
+  },
+  "macarrao-com-ovos-todeschini-varios-tipos@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:30.598Z"
+  },
+  "chuchu@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:30.991Z"
+  },
+  "salgadinho-batata-chips-bulnez-natural-cebola-e-salsa@45g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:31.308Z"
+  },
+  "oleo-composto-carmelita-tradicional@500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:31.624Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2303305-400-400/g.jpg.png?v=639294633746730000",
+    "produtoUrl": "https://www.atacadao.com.br/oleo-composto-carmelita-tradicional-7260/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Óleo Composto Carmelita Tradicional 500ml",
+    "marca": "Carmelita",
+    "ean": "7896096041651"
+   }
+  },
+  "panettone-tommy-frutas-gotas-de-chocolate@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:32.526Z"
+  },
+  "carne-bovina-contrafile-reserva-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:32.607Z"
+  },
+  "sabonete-vegetal-giovanna-baby-varias-fragrancias@90g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:32.695Z"
+  },
+  "cerveja-heineken-ultimate-sem-gluten@330ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.185Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2321721-400-400/g.jpg.png?v=639325965211500000",
+    "produtoUrl": "https://www.atacadao.com.br/cerveja-heineken-ultimate-sem-gluten-17242/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cerveja Heineken Ultimate sem Glúten 330ml",
+    "marca": "Heineken",
+    "ean": "7896045507696"
+   }
+  },
+  "extrato-de-tomate-elefante@275g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.191Z"
+  },
+  "azeitona-verde-bulnez-fatiada-sem-caroco@120g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.328Z"
+  },
+  "bisnaguinha-seven-boys-original@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.603Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2325072-400-400/g.jpg.png?v=639325985513200000",
+    "produtoUrl": "https://www.atacadao.com.br/bisnaguinha-seven-boys-32144/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Bisnaguinha Seven Boys Original 300g",
+    "marca": "Seven Boys",
+    "ean": "7891193010012"
+   }
+  },
+  "biscoito-porto-alegre-champagne@150g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.681Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2329431-400-400/g.jpg.jpg?v=639326009838800000",
+    "produtoUrl": "https://www.atacadao.com.br/biscoito-porto-alegre-champagne-pacote-com-150g-47406/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Biscoito Porto Alegre Champagne 150g",
+    "marca": "Porto Alegre",
+    "ean": "7898950172150"
+   }
+  },
+  "limao-taiti@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.901Z"
+  },
+  "sabonete-francis-varias-fragrancias@80g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:33.988Z"
+  },
+  "nozes-com-casca@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:34.200Z"
+  },
+  "flocos-de-milho-marata@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:34.376Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2327475-400-400/g.jpg.png?v=639325998914570000",
+    "produtoUrl": "https://www.atacadao.com.br/flocos-de-milho-marata-41519/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Flocos de Milho Maratá 500g",
+    "marca": "Maratá",
+    "ean": "7898932426035"
+   }
+  },
+  "lombo-de-salmao-costa-sul-congelado@450g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:34.855Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2319662-400-400/g.jpg.jpg?v=639325954111900000",
+    "produtoUrl": "https://www.atacadao.com.br/lombo-de-salmao-costa-sul-congelado-13932/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Lombo de Salmão Costa Sul Congelado 450g",
+    "marca": "Costa Sul",
+    "ean": "7896082509455"
+   }
+  },
+  "coracao-de-frango-resfriado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:34.857Z"
+  },
+  "linguica-toscana-frimesa-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:35.374Z"
+  },
+  "tender-mini-sadia-resfriado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:36.228Z"
+  },
+  "lava-roupas-liquido-mon-bijou-azul-verde@3000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:36.294Z"
+  },
+  "carne-bovina-fraldinha-friboi-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:36.584Z"
+  },
+  "carne-suina-costela-mini-ripas-serrada-pedaco-fatiada-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:36.816Z"
+  },
+  "panettone-chocottone-bauducco-frutas-chocolate@908g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:37.304Z"
+  },
+  "presunto-cozido-aurora-fatiado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:37.384Z"
+  },
+  "sabonete-dove-erva-doce-original@4x90g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:37.506Z"
+  },
+  "pao-baguete-tradicional-mini@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:37.893Z"
+  },
+  "arroz-tio-joao-agulhinha-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:38.108Z"
+  },
+  "desodorante-roll-on-nivea-varias-fragrancias@2x50ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:38.390Z"
+  },
+  "espumante-salton-varios-tipos@750ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:38.779Z"
+  },
+  "guardanapo-de-papel-bellevue-20x22-5-cm@50un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:38.782Z"
+  },
+  "energetico-long-one-drink@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:39.195Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2337411-400-400/g.jpg.jpg?v=639326053385870000",
+    "produtoUrl": "https://www.atacadao.com.br/energetico-long-one-drink-62868/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Energético Long One Drink 2L",
+    "marca": "Long One",
+    "ean": "7898221852804"
+   }
+  },
+  "torrada-bauducco-adria-varios-sabores@142g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:39.323Z"
+  },
+  "bacon-defumado-seara@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:39.353Z"
+  },
+  "assadeira-de-aluminio-globopack-descartavel-oval-7-l@7000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:39.743Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367349-400-400/g.jpg.png?v=639329194420670000",
+    "produtoUrl": "https://www.atacadao.com.br/assadeira-de-aluminio-globopack-descartavel-oval-7l-82547/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Assadeira de Alumínio Globopack Descartável Oval 7L Un",
+    "marca": "Globopack",
+    "ean": "7898083662863"
+   }
+  },
+  "pessego-nacional@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:39.844Z"
+  },
+  "carvao-vegetal-bulnez-premium@5000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:40.279Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2320175-400-400/g.jpg.png?v=639325956957530000",
+    "produtoUrl": "https://www.atacadao.com.br/carvao-vegetal-bulnez-premium-14880/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Carvão Vegetal Bulnez Premium 5kg",
+    "marca": "Bulnez",
+    "ean": "7896097212012"
+   }
+  },
+  "desodorante-aerossol-rexona-varias-fragrancias@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:40.584Z"
+  },
+  "farinha-de-mandioca-yoki-temperada@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:40.632Z"
+  },
+  "queijo-mussarela-soberano-fatiado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:40.919Z"
+  },
+  "garrafa-termica-celeste-color-1-2-l@1200ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:41.051Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2316755-400-400/g.jpg.png?v=639325938776870000",
+    "produtoUrl": "https://www.atacadao.com.br/garrafa-termica-celeste-color-1-2l-9553/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Garrafa Térmica Celeste Color 1,2L un",
+    "marca": "Celeste",
+    "ean": "7898578192776"
+   }
+  },
+  "lava-roupas-em-po-tixan-primavera-maciez@1600g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:41.698Z"
+  },
+  "feijao-carioca-bulnez-tipo-1@1000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:41.754Z"
+  },
+  "tender-sem-osso-frimesa-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:42.244Z"
+  },
+  "lava-roupas-em-po-tixan-primavera-maciez@700g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:42.278Z"
+  },
+  "arroz-prato-fino-agulhinha-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:42.677Z"
+  },
+  "biscoito-adria-mousse-varios-sabores@130g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:42.975Z"
+  },
+  "cafe-pilao-melitta-almofada-vacuo-tradicional-extra-forte@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.061Z"
+  },
+  "farinha-de-trigo-venturelli-tipo-1@1000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.331Z"
+  },
+  "ovo-branco-grande@20un": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.494Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2367821-400-400/g.jpg.jpg?v=639335242503730000",
+    "produtoUrl": "https://www.atacadao.com.br/ovo-branco-grande-45984/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Ovo Branco Grande 20 un",
+    "marca": "Atacadão S/A",
+    "ean": "45984906"
+   }
+  },
+  "cola-instantanea-super-bonder@3g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.506Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323606-400-400/g.jpg.jpg?v=639325976784770000",
+    "produtoUrl": "https://www.atacadao.com.br/cola-instantanea-super-bonder-unidade-com-3g-23542/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cola Instantânea Super Bonder 3g",
+    "marca": "Super Bonder",
+    "ean": "7891200190942"
+   }
+  },
+  "meio-da-asa-de-frango-seara-congelada-zip@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.834Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2334628-400-400/g.jpg.jpg?v=639326038342370000",
+    "produtoUrl": "https://www.atacadao.com.br/meio-da-asa-de-frango-seara-congelada-58580/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Meio da Asa de Frango Seara Congelada ZIP 1kg",
+    "marca": "Seara",
+    "ean": "7894904958610"
+   }
+  },
+  "cenoura@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:43.959Z"
+  },
+  "vagem-macarrao@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:44.401Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2326392-400-400/g.jpg.jpg?v=639325993051070000",
+    "produtoUrl": "https://www.atacadao.com.br/vagem-macarrao-36904/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Vagem Macarrão 400g",
+    "marca": "Atacadão S/A",
+    "ean": "7898239720157"
+   }
+  },
+  "lombo-de-bacalhau-dessalgado-bom-porto-congelado@600g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:44.670Z"
+  },
+  "assadeira-marinex-opaline-1-4-l@1400ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:45.221Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2340681-400-400/g.jpg.jpg?v=639326071468330000",
+    "produtoUrl": "https://www.atacadao.com.br/assadeira-marinex-opaline-1-4l-66991/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Assadeira Marinex Opaline 1,4L un",
+    "marca": "Marinex",
+    "ean": "7891155072706"
+   }
+  },
+  "cereal-matinal-nestle-snow-flakes@800g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:45.988Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2334271-400-400/g.jpg.jpg?v=639326036564500000",
+    "produtoUrl": "https://www.atacadao.com.br/cereal-matinal-nestle-snow-flakes-57876/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cereal Matinal Nestlé Snow Flakes 800g",
+    "marca": "Nestlé",
+    "ean": "7891000249611"
+   }
+  },
+  "coquetel-paratudo-raizes-amargas@900ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:45.992Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2348642-400-400/g.jpg.jpg?v=639326117224230000",
+    "produtoUrl": "https://www.atacadao.com.br/coquetel-paratudo-raizes-amargas-garrafa-com-900ml-75965/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Coquetel Paratudo Raízes Amargas 900ml",
+    "marca": "Paratudo",
+    "ean": "7896685200063"
+   }
+  },
+  "pao-de-alho-maturatta@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:46.044Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2322332-400-400/g.jpg.png?v=639325969049770000",
+    "produtoUrl": "https://www.atacadao.com.br/pao-de-alho-maturatta-18119/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Pão de Alho Maturatta 300g",
+    "marca": "Maturatta",
+    "ean": "7896031265227"
+   }
+  },
+  "inseticida-mat-inset-varios-tipos@360ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:46.840Z"
+  },
+  "pao-cervejinha-roseta@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:47.180Z"
+  },
+  "cerveja-heineken-original-zero@250ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:47.267Z"
+  },
+  "sabonete-liquido-johnson-s-baby-varias-fragrancias@400ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:47.851Z"
+  },
+  "papel-higienico-neve-folha-dupla-30-m@12rolos": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.145Z"
+  },
+  "copo-de-plastico-descartavel-cristalcopo-180-ml-branco-transparente@180ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.262Z"
+  },
+  "queijo-mussarela-president-fatiado@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.385Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2345463-400-400/g.jpg.png?v=639326099645130000",
+    "produtoUrl": "https://www.atacadao.com.br/queijo-mussarela-president-fatiado-72354/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Queijo Mussarela Président Fatiado 300g",
+    "marca": "Président",
+    "ean": "7891097103841"
+   }
+  },
+  "margarina-dualis-com-sal@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.639Z"
+  },
+  "asa-de-frango-sadia-congelada@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.907Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2320295-400-400/g.jpg.jpg?v=639325957628170000",
+    "produtoUrl": "https://www.atacadao.com.br/asa-de-frango-sadia-congelada-15062/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Asa de Frango Sadia Congelada 1kg",
+    "marca": "Sadia",
+    "ean": "7893000005938"
+   }
+  },
+  "panetone-la-diore-chocolate-frutas@300g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:48.928Z"
+  },
+  "lasanha-perdigao-bolonhesa@350g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:49.443Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2318360-400-400/g.jpg.jpg?v=639325947318570000",
+    "produtoUrl": "https://www.atacadao.com.br/lasanha-bolonhesa-perdigao-11983/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Lasanha Perdigão Bolonhesa 350g",
+    "marca": "Perdigão",
+    "ean": "7891515644826"
+   }
+  },
+  "suco-de-uva-panizzon-tinto@1350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:49.461Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2316620-400-400/g.jpg.jpg?v=639325938107800000",
+    "produtoUrl": "https://www.atacadao.com.br/suco-panizzon-uva-tinto-9368/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Suco Panizzon Uva Tinto 1,35L",
+    "marca": "Panizzon",
+    "ean": "7896267700691"
+   }
+  },
+  "azeite-de-oliva-oliveira-da-serra-extra-virgem@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:49.591Z"
+  },
+  "leite-condensado-moca-semidesnatado@395g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:50.002Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2349264-400-400/g.jpg.jpg?v=639326120577470000",
+    "produtoUrl": "https://www.atacadao.com.br/leite-condensado-moca-semidesnatado-76636/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Leite Condensado Moça Semidesnatado 395g",
+    "marca": "Moça",
+    "ean": "7891000065440"
+   }
+  },
+  "ice-leonoff-pineberry-limao@275ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:50.070Z"
+  },
+  "cafe-uniao-tradicional-extra-forte-pouch-almofada-vacuo@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:50.176Z"
+  },
+  "doce-de-leite-oliveira@900g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:50.607Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2335577-400-400/g.jpg.jpg?v=639326043631230000",
+    "produtoUrl": "https://www.atacadao.com.br/doce-de-leite-oliveira-60176/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Doce de Leite Oliveira 900g",
+    "marca": "Oliveira",
+    "ean": "7896202891491"
+   }
+  },
+  "linguica-tipo-calabresa-sadia@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:50.665Z"
+  },
+  "linguica-toscana-perdigao-na-brasa@700g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:51.056Z"
+  },
+  "refrigerante-sukita-varios-sabores@2000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:51.057Z"
+  },
+  "atum-ralado-coqueiro-oleo-natural@120g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:51.380Z"
+  },
+  "creme-de-chantilly-amelia-tradicional@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:51.534Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2315139-400-400/g.jpg.jpg?v=639325930512070000",
+    "produtoUrl": "https://www.atacadao.com.br/creme-de-chantilly-amelia-tradicional-7147/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Creme de Chantilly Amélia Tradicional 1L",
+    "marca": "Amélia",
+    "ean": "7896096007688"
+   }
+  },
+  "linguica-toscana-pamplona-congelada@4000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:51.627Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2354716-400-400/g.jpg.jpg?v=639326151159830000",
+    "produtoUrl": "https://www.atacadao.com.br/linguica-toscana-pamplona-congelada-pacote-com-4kg-83950/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Linguiça Toscana Pamplona Congelada 4kg",
+    "marca": "Pamplona",
+    "ean": "7896716313151"
+   }
+  },
+  "creme-de-leite-damare-leve@200g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:52.106Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2364192-400-400/g.jpg.jpg?v=639326202395800000",
+    "produtoUrl": "https://www.atacadao.com.br/creme-de-leite-damare-leve-94876/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Creme de Leite Damare Leve 200g",
+    "marca": "Damare",
+    "ean": "7898945133692"
+   }
+  },
+  "leite-longa-vida-italac-semidesnatado-desnatado@1000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:52.145Z"
+  },
+  "leite-em-po-itambe-integral-integral-instantaneo@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:52.416Z"
+  },
+  "doce-de-leite-oliveira@360g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:52.635Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2362766-400-400/g.jpg.jpg?v=639326194736070000",
+    "produtoUrl": "https://www.atacadao.com.br/doce-de-leite-oliveira-93206/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Doce de Leite Oliveira 360g",
+    "marca": "Oliveira",
+    "ean": "7896202891484"
+   }
+  },
+  "espeto-de-queijo-coalho-buritis@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:52.714Z"
+  },
+  "peito-de-peru-recheado-seara-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:53.161Z"
+  },
+  "pao-frances-tradicional-mini@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:53.196Z"
+  },
+  "linguica-calabresa-marba-resfriada-defumada@2500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:53.210Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2341290-400-400/g.jpg.jpg?v=639326074826800000",
+    "produtoUrl": "https://www.atacadao.com.br/linguica-calabresa-marba-resfriada-defumada-67689/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Linguiça Calabresa Marba Resfriada Defumada 2,5kg",
+    "marca": "Marba",
+    "ean": "7897268101869"
+   }
+  },
+  "peito-de-peru-temperado-sadia-congelado-sem-osso@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:53.831Z"
+  },
+  "absorvente-sempre-livre-adapt-suave-com-abas@32un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:54.591Z"
+  },
+  "cerveja-original@269ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:54.679Z"
+  },
+  "refrigerante-guarana-antarctica-original-zero@2500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:55.052Z"
+  },
+  "refrigerante-coca-cola-original-sem-acucar@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:55.136Z"
+  },
+  "camarao-descascado-costa-sul-congelado-iqf@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:55.255Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2310159-400-400/g.jpg.png?v=639324873753000000",
+    "produtoUrl": "https://www.atacadao.com.br/camarao-descascado-costa-sul-congelado-iqf-9513/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Camarão Descascado Costa Sul Congelado IQF 400g",
+    "marca": "Costa Sul",
+    "ean": "7896082500575"
+   }
+  },
+  "margarina-claybom-com-sal@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:55.610Z"
+  },
+  "bisteca-suina-aurora-congelada-fatiada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:55.783Z"
+  },
+  "toalha-de-papel-sorella-60-folhas@2rolos": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:56.106Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2324820-400-400/g.jpg.jpg?v=639325983892230000",
+    "produtoUrl": "https://www.atacadao.com.br/toalha-de-papel-sorella-60-folhas-pacote-com-2-rolos-29983/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Toalha de Papel Sorella 60 Folhas 2 rolos",
+    "marca": "Sorella",
+    "ean": "7896053460044"
+   }
+  },
+  "cafe-pilao-tradicional-extra-forte-almofada-vacuo@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:56.247Z"
+  },
+  "amaciante-para-roupas-concentrado-downy-varias-fragrancias@500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:56.660Z"
+  },
+  "refrigerante-coca-cola-original-sem-acucar@2500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:56.762Z"
+  },
+  "whisky-johnnie-walker-red-label@750ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:56.771Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2338760-400-400/g.jpg.png?v=639326061106400000",
+    "produtoUrl": "https://www.atacadao.com.br/whisky-johnnie-walker-red-label-64662/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Whisky Johnnie Walker Red Label 750ml",
+    "marca": "Johnnie Walker",
+    "ean": "5000267014005"
+   }
+  },
+  "batata-doce@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.304Z"
+  },
+  "peito-de-fiesta-seara-congelado-air-fryer@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.309Z"
+  },
+  "chester-perdigao-temperado-congelado-tradicional-azeite-ervas-finas@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.371Z"
+  },
+  "farinha-de-mandioca-yoki-temperada@800g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.687Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2354950-400-400/g.jpg.jpg?v=639326152378400000",
+    "produtoUrl": "https://www.atacadao.com.br/farinha-de-mandioca-yoki-temperada-84184/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Farinha de Mandioca Yoki Temperada 800g",
+    "marca": "Yoki",
+    "ean": "7891095911394"
+   }
+  },
+  "frango-defumado-perdigao-resfriado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.809Z"
+  },
+  "sal-para-churrasco-lebre@1000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:57.853Z"
+  },
+  "bebida-lactea-italac-chocolate@200ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:58.369Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323585-400-400/g.jpg.jpg?v=639325976672830000",
+    "produtoUrl": "https://www.atacadao.com.br/bebida-lactea-chocolate-italac-23424/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Bebida Láctea Italac Chocolate 200ml",
+    "marca": "Italac",
+    "ean": "7898080640239"
+   }
+  },
+  "hastes-flexiveis-johnson-s@75un": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:58.432Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323646-400-400/g.jpg.jpg?v=639325977013070000",
+    "produtoUrl": "https://www.atacadao.com.br/hastes-flexiveis-johnson’s-23838/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Hastes Flexíveis Johnson’s 75 un",
+    "marca": "Johnson's",
+    "ean": "7891010560737"
+   }
+  },
+  "lava-roupas-em-po-bulnez@1600g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:58.922Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2319510-400-400/g.jpg.jpg?v=639325953293800000",
+    "produtoUrl": "https://www.atacadao.com.br/lava-roupas-em-po-bulnez-13758/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Lava Roupas em Pó Bulnez 1,6kg",
+    "marca": "Bulnez",
+    "ean": "7896060402808"
+   }
+  },
+  "leite-de-coco-bom-coco@500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:47:59.069Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2322021-400-400/g.jpg.png?v=639325967062970000",
+    "produtoUrl": "https://www.atacadao.com.br/leite-de-coco-bom-coco-17671/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Leite de Coco Bom Coco 500ml",
+    "marca": "Bom Coco",
+    "ean": "7898406780762"
+   }
+  },
+  "lombo-suino-aurora-sadia-congelado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:47:59.995Z"
+  },
+  "refrigerante-antarctica-soda-limonada-zero@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:00.658Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2315088-400-400/g.jpg.jpg?v=639325930302230000",
+    "produtoUrl": "https://www.atacadao.com.br/refrigerante-antarctica-soda-limonada-zero-7095/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Refrigerante Antarctica Soda Limonada Zero 2L",
+    "marca": "Antarctica",
+    "ean": "7891991001380"
+   }
+  },
+  "agua-mineral-pedra-bella@1500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:01.049Z"
+  },
+  "sabonete-liquido-johnson-s-baby-varias-fragrancias@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:01.151Z"
+  },
+  "maionese-hellmann-s@2x500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:01.528Z"
+  },
+  "farinha-de-mandioca-campo-belo-grossa@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:01.795Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2317326-400-400/g.jpg.jpg?v=639325941715900000",
+    "produtoUrl": "https://www.atacadao.com.br/farinha-de-mandioca-campo-belo-grossa-pacote-com-1kg-10481/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Farinha de Mandioca Campo Belo Grossa 1kg",
+    "marca": "Campo Belo",
+    "ean": "7896064101301"
+   }
+  },
+  "ovo-grande-granja-lobo-vermelho@12un": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:02.067Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311168-400-400/g.jpg.jpg?v=639325910828930000",
+    "produtoUrl": "https://www.atacadao.com.br/ovo-grande-granja-lobo-vermelho-polpa-1627/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Ovo Grande Granja Lobo Vermelho Polpa 12 un",
+    "marca": "Granja Lobo",
+    "ean": "7898101010058"
+   }
+  },
+  "panettone-visconti-frutas-gotas-sabor-chocolate@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:02.370Z"
+  },
+  "agua-de-coco-sococo@200ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:02.611Z"
+  },
+  "biscoito-recheado-tortuguita-chocolate-morango@86g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:02.871Z"
+  },
+  "linguica-calabresa-aurora@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:03.390Z"
+  },
+  "desodorante-roll-on-rexona-varias-fragrancias@50ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:03.535Z"
+  },
+  "limpador-casa-perfume-sensualidad@5000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:04.121Z"
+  },
+  "pessego-em-calda-bulnez@485g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:04.751Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2320165-400-400/g.jpg.png?v=639325956902000000",
+    "produtoUrl": "https://www.atacadao.com.br/pessego-em-calda-bulnez-14861/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Pêssego em Calda Bulnez 485g",
+    "marca": "Bulnez",
+    "ean": "7908152302894"
+   }
+  },
+  "agua-de-coco-kero-coco@200ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:05.018Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2321169-400-400/g.jpg.png?v=639325962175270000",
+    "produtoUrl": "https://www.atacadao.com.br/agua-de-coco-kero-coco-16350/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Água de Coco Kero Coco 200ml",
+    "marca": "Kero Coco",
+    "ean": "7896828000017"
+   }
+  },
+  "sabonete-johnson-s-baby-varias-fragrancias@80g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:05.468Z"
+  },
+  "pao-caseiro-panco-varios-sabores@350-500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:05.503Z"
+  },
+  "mistura-lactea-condensada-triangulo@395g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:05.643Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2330842-400-400/g.jpg.jpg?v=639326017663930000",
+    "produtoUrl": "https://www.atacadao.com.br/mistura-lactea-condensada-triangulo-51027/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Mistura Láctea Condensada Triângulo 395g",
+    "marca": "Triângulo",
+    "ean": "7896434920778"
+   }
+  },
+  "cerveja-stella-artois-pure-gold@269ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:06.001Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2363447-400-400/g.jpg.png?v=639326198256900000",
+    "produtoUrl": "https://www.atacadao.com.br/cerveja-stella-artois-pure-gold-93953/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cerveja Stella Artois Pure Gold 269ml",
+    "marca": "Stella Artois",
+    "ean": "7891991306461"
+   }
+  },
+  "alho-triturado-super-alho-bulnez-rainha-garlic-foods@2000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:06.251Z"
+  },
+  "papel-higienico-fofinho-folha-dupla-30-m@12rolos": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:06.355Z"
+  },
+  "milho-verde-predilecta@170g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:06.661Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2341350-400-400/g.jpg.png?v=639326075166070000",
+    "produtoUrl": "https://www.atacadao.com.br/milho-verde-predilecta-lata-com-170g-67793/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Milho Verde Predilecta 170g",
+    "marca": "Predilecta",
+    "ean": "7896292340503"
+   }
+  },
+  "cachaca-pedra-90@500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:07.040Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2311630-400-400/g.jpg.jpg?v=639325912952870000",
+    "produtoUrl": "https://www.atacadao.com.br/cachaca-pedra-90-pet-com-500ml-2168/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cachaça Pedra 90 500ml",
+    "marca": "Pedra 90",
+    "ean": "7897110000500"
+   }
+  },
+  "achocolatado-em-po-nescau@350g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:07.078Z"
+  },
+  "kiwi@550g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:07.962Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2326372-400-400/g.jpg.jpg?v=639325992961230000",
+    "produtoUrl": "https://www.atacadao.com.br/kiwi-bandeja-com-550g-36874/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Kiwi 550g",
+    "marca": "Atacadão S/A",
+    "ean": "7898060740744"
+   }
+  },
+  "costela-suina-na-brasa-perdigao-congelada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:08.188Z"
+  },
+  "cereal-matinal-nestle-snow-flakes@120g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:08.570Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2332423-400-400/g.jpg.jpg?v=639326026469030000",
+    "produtoUrl": "https://www.atacadao.com.br/cereal-matinal-nestle-snow-flakes-54326/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cereal Matinal Nestlé Snow Flakes 120g",
+    "marca": "Nestlé",
+    "ean": "7891000050880"
+   }
+  },
+  "querosene-bufalo-tradicional@500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:08.640Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2321456-400-400/g.jpg.jpg?v=639325963719800000",
+    "produtoUrl": "https://www.atacadao.com.br/querosene-bufalo-tradicional-frasco-com-500ml-16776/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Querosene Búfalo Tradicional 500ml",
+    "marca": "Búfalo",
+    "ean": "7896097604039"
+   }
+  },
+  "batata-pre-frita-mccain-congelada-corte-fino@1500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:08.982Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2353010-400-400/g.jpg.jpg?v=639326141654170000",
+    "produtoUrl": "https://www.atacadao.com.br/batata-pre-frita-mccain-congelada-corte-fino-82071/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Batata Pré-Frita McCain Congelada Corte Fino 1,5kg",
+    "marca": "McCain",
+    "ean": "7896105801030"
+   }
+  },
+  "bebida-lactea-whey-piracanjuba-varios-sabores@250ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-23T10:48:10.339Z"
+  },
+  "pera-portuguesa@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:11.569Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680476888906.jpeg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/154050/pera-portuguesa",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PERA PORTUGUESA",
+    "marca": ""
+   }
+  },
+  "laranja-pera@150g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:12.651Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1677097696423.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/210535/laranja-pera",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "LARANJA PERA",
+    "marca": ""
+   }
+  },
+  "maca-imp-red@250g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:14.500Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680472506215.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215506/maca-imp-red",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MAÇA IMP. RED",
+    "marca": ""
+   }
+  },
+  "limao-taiti@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:14.500Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680472325774.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215504/limao-taiti",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "LIMAO TAITI",
+    "marca": ""
+   }
+  },
+  "melao-amarelo-7-8@2000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:15.244Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680475865554.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215514/melao-amarelo-78",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MELÃO AMARELO 7/8",
+    "marca": ""
+   }
+  },
+  "presunto-cozido-sadia-fatiado@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:18.543Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1684767076902.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215979/presunto-cozido-sadia-fatiado",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PRESUNTO COZIDO SADIA FATIADO",
+    "marca": ""
+   }
+  },
+  "mortadela-defumada-seara-fatiada@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:19.074Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1684767138823.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215966/mortadela-defumada-seara-fatiada",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MORTADELA DEFUMADA SEARA FATIADA",
+    "marca": ""
+   }
+  },
+  "queijo-frescal-peca-mini-tirolez@250g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:19.524Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1684768911384.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215997/queijo-frescal-peca-mini-tirolez",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "QUEIJO FRESCAL PEÇA MINI TIROLEZ",
+    "marca": ""
+   }
+  },
+  "uva-thompson-500g@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:21.178Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1751986311704.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/229523/uva-thompson-500g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "UVA THOMPSON 500G",
+    "marca": ""
+   }
+  },
+  "bebida-mista-the-natural-one-900ml-amb-fresh-uva@900ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:21.765Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1772634103318.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/326223/bebida-mista-the-natural-one-900ml-amb-fresh-uva",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "BEBIDA MISTA THE NATURAL ONE 900ML AMB FRESH UVA",
+    "marca": ""
+   }
+  },
+  "leite-uht-shefa-integral-1l@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:21.942Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/LEITELONGAV1588894097894.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/47941/leite-uht-shefa-integral-1l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "LEITE UHT SHEFA INTEGRAL 1L",
+    "marca": ""
+   }
+  },
+  "chocottone-bauducco-gotas-400g@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-23T10:48:23.416Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/179442581016114.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/48678/chocottone-bauducco-gotas-400g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CHOCOTTONE BAUDUCCO GOTAS 400G",
     "marca": ""
    }
   }
