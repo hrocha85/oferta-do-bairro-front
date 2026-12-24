@@ -910,6 +910,34 @@
    "ean": "7804350008012",
    "em": "2026-12-23T10:49:43.672Z",
    "motivo": "não está no OFF"
+  },
+  "ameixa-nacinal-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "4190",
+   "em": "2026-12-24T10:47:10.560Z",
+   "motivo": "não está no OFF"
+  },
+  "mamao-formosa-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10733",
+   "em": "2026-12-24T10:47:11.360Z",
+   "motivo": "sem foto no OFF"
+  },
+  "pessego-nacional-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "10962",
+   "em": "2026-12-24T10:47:12.154Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "suco-fazenda-laranja-900ml@900ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896229800032",
+   "em": "2026-12-24T10:47:13.080Z",
+   "motivo": "não está no OFF"
   }
  }
 }

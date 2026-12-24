@@ -9625,6 +9625,139 @@
     "offNome": "CHOCOTTONE BAUDUCCO GOTAS 400G",
     "marca": ""
    }
+  },
+  "bombom-ferrero-rocher@12un": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:07.584Z"
+  },
+  "acai-polpanorte-congelado-tradicional@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:07.777Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2343319-400-400/g.jpg.jpg?v=639326086605970000",
+    "produtoUrl": "https://www.atacadao.com.br/acai-polpanorte-congelado-tradicional-69877/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Açaí Polpanorte Congelado Tradicional 1,5L",
+    "marca": "Polpanorte",
+    "ean": "7898181475280"
+   }
+  },
+  "acai-origem-congelado-toda-hora@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.067Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2314381-400-400/g.jpg.jpg?v=639325926615300000",
+    "produtoUrl": "https://www.atacadao.com.br/acai-origem-congelado-toda-hora-5823/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Açaí Origem Congelado Toda Hora 1,5L",
+    "marca": "Origem (Grupo Zeppone)",
+    "ean": "7898181474092"
+   }
+  },
+  "panettone-bauducco-frutas-gotas-de-chocolate@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.186Z"
+  },
+  "sorvete-jundia-varios-sabores@2000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.315Z"
+  },
+  "creme-de-cupuacu-polpanorte@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.541Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2351811-400-400/g.jpg.jpg?v=639326135039000000",
+    "produtoUrl": "https://www.atacadao.com.br/creme-de-cupuacu-polpanorte-80470/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Creme de Cupuaçu Polpanorte 1,5L",
+    "marca": "Polpanorte",
+    "ean": "7898181473057"
+   }
+  },
+  "sorvete-nestle-varios-sabores@1500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.579Z"
+  },
+  "acai-polpanorte-congelado-tradicional@5000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:08.733Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2310199-400-400/g.jpg.jpg?v=639324874116200000",
+    "produtoUrl": "https://www.atacadao.com.br/acai-polpanorte-congelado-tradicional-balde-com-5kg-56790/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Açaí Polpanorte Congelado Tradicional 5kg",
+    "marca": "Polpanorte",
+    "ean": "56790956"
+   }
+  },
+  "acai-origem-congelado-tradicional@3400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.034Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2348667-400-400/g.jpg.jpg?v=639326117354830000",
+    "produtoUrl": "https://www.atacadao.com.br/acai-origem-congelado-tradicional-75987/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Açaí Origem Congelado Tradicional 3,4kg",
+    "marca": "Origem (Grupo Zeppone)",
+    "ean": "7898181474061"
+   }
+  },
+  "cerveja-amstel-sleek-lata@350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.136Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2309508-400-400/g.jpg.png?v=639319691163370000",
+    "produtoUrl": "https://www.atacadao.com.br/cerveja-amstel-sleek-86708/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cerveja Amstel Sleek 350ml",
+    "marca": "Amstel",
+    "ean": "7896045506934"
+   }
+  },
+  "sorvete-kibon-varios-sabores@2000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.197Z"
+  },
+  "cerveja-amstel-sleek-lata@269ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.448Z"
+  },
+  "sorvete-kibon-varios-sabores@1500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.579Z"
+  },
+  "sorvete-kibon-eski-bon-mini-bombom@92g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-24T10:47:09.712Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2361132-400-400/g.jpg.jpg?v=639326185739800000",
+    "produtoUrl": "https://www.atacadao.com.br/sorvete-kibon-eski-bon-mini-bombom-91374/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Sorvete Kibon Eski-bon Mini Bombom 92g",
+    "marca": "Kibon",
+    "ean": "91374985"
+   }
   }
  }
 }
