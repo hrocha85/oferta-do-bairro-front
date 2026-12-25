@@ -9758,6 +9758,84 @@
     "marca": "Kibon",
     "ean": "91374985"
    }
+  },
+  "mamao-papaia@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:15.561Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680472646737.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/151645/mamao-papaia",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MAMÃO PAPAIA",
+    "marca": ""
+   }
+  },
+  "maca-pacote-1kg-un@1000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:15.573Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7896304000173.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/117502/maca-pacote-1kg-un",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MAÇÃ PACOTE 1KG UN",
+    "marca": ""
+   }
+  },
+  "abacaxi-perola-un-t5@4000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:15.585Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1787665404612.PNG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215407/abacaxi-perola-un-t5",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "ABACAXI PEROLA UN T5",
+    "marca": ""
+   }
+  },
+  "cenoura@150g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:16.680Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680464851370.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215492/cenoura",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CENOURA",
+    "marca": ""
+   }
+  },
+  "pepino-japones@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:16.738Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680476737129.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215525/pepino-japones",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PEPINO JAPONES",
+    "marca": ""
+   }
+  },
+  "peito-de-frango-sem-osso-congelado@1800g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-25T10:43:16.739Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1682173679517.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215917/peito-de-frango-sem-osso-congelado",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PEITO DE FRANGO SEM OSSO CONGELADO",
+    "marca": ""
+   }
   }
  }
 }

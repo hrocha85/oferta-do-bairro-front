@@ -938,6 +938,13 @@
    "ean": "7896229800032",
    "em": "2026-12-24T10:47:13.080Z",
    "motivo": "não está no OFF"
+  },
+  "rosbife-ceratti@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "23",
+   "em": "2026-12-25T10:43:18.751Z",
+   "motivo": "não está no OFF"
   }
  }
 }

@@ -1,19 +1,19 @@
 {
- "atualizadoEm": "2026-12-24T07:45:00-03:00",
+ "atualizadoEm": "2026-12-25T07:41:36-03:00",
  "redes": [
   {
    "rede": "Atacadão",
    "nome": "Atacadão",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-24T07:19:25-03:00",
-   "ofertas": 349,
+   "ultimaBuscaEm": "2026-12-25T07:24:51-03:00",
+   "ofertas": 246,
    "status": "atualizado"
   },
   {
    "rede": "Assaí",
    "nome": "Assaí",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-24T07:18:36-03:00",
+   "ultimaBuscaEm": "2026-12-25T07:25:30-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -21,31 +21,31 @@
    "rede": "Fort Atacadista",
    "nome": "Fort Atacadista",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-24T07:18:38-03:00",
-   "ofertas": 216,
+   "ultimaBuscaEm": "2026-12-25T07:26:05-03:00",
+   "ofertas": 122,
    "status": "atualizado"
   },
   {
    "rede": "Extra",
    "nome": "Extra",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-24T07:21:32-03:00",
-   "ofertas": 193,
+   "ultimaBuscaEm": "2026-12-25T07:27:04-03:00",
+   "ofertas": 195,
    "status": "atualizado"
   },
   {
    "rede": "Colosso",
    "nome": "Colosso",
    "tipoFonte": "site",
-   "ultimaBuscaEm": "2026-12-24T07:19:00-03:00",
-   "ofertas": 156,
+   "ultimaBuscaEm": "2026-12-25T07:24:53-03:00",
+   "ofertas": 16,
    "status": "atualizado"
   },
   {
    "rede": "Rede Krill",
    "nome": "Rede Krill",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-24T07:30:00-03:00",
+   "ultimaBuscaEm": "2026-12-25T07:45:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -53,7 +53,7 @@
    "rede": "Viva la Fruta",
    "nome": "Viva la Fruta",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-24T07:30:00-03:00",
+   "ultimaBuscaEm": "2026-12-25T07:45:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -61,8 +61,8 @@
    "rede": "Varandas",
    "nome": "Varandas",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-24T07:17:12-03:00",
-   "ofertas": 65,
+   "ultimaBuscaEm": "2026-12-25T07:40:25-03:00",
+   "ofertas": 61,
    "status": "atualizado"
   },
   {
