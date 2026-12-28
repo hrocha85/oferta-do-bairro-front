@@ -945,6 +945,125 @@
    "ean": "23",
    "em": "2026-12-25T10:43:18.751Z",
    "motivo": "não está no OFF"
+  },
+  "alcool-tupi-70-1l@1000ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898910095185",
+   "em": "2026-12-28T10:43:27.948Z",
+   "motivo": "não está no OFF"
+  },
+  "batata-pringles-cr-de-ceb-109g@109g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896004006475",
+   "em": "2026-12-28T10:43:28.745Z",
+   "motivo": "tamanho diferente (120 g)"
+  },
+  "cereja-brahma-lt-350ml@350ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7891149010509",
+   "em": "2026-12-28T10:43:29.539Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/114/901/0509/front_pt.7.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7891149010509",
+    "license": "CC BY-SA",
+    "offNome": "Brahma Chopp",
+    "offQuantity": "350ml",
+    "marca": "Brahma"
+   }
+  },
+  "chocottone-bauducco-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891962012735",
+   "em": "2026-12-28T10:43:30.343Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "costela-suina-fresca-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "14014",
+   "em": "2026-12-28T10:43:31.136Z",
+   "motivo": "não está no OFF"
+  },
+  "coxinha-da-asa-frango-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "16520",
+   "em": "2026-12-28T10:43:31.931Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "grao-de-bico-pronto-camil-380g@380g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896006715207",
+   "em": "2026-12-28T10:43:32.724Z",
+   "motivo": "tamanho diferente (247 g)"
+  },
+  "panettone-bauducco-frutas-400g@400g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891962000022",
+   "em": "2026-12-28T10:43:33.517Z",
+   "motivo": "tamanho diferente (500 g)"
+  },
+  "sorvete-kascao-pote-amarelo-napolitano-1-5l@1500ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896513915350",
+   "em": "2026-12-28T10:43:34.308Z",
+   "motivo": "não está no OFF"
+  },
+  "sorvete-nestle-moca-trio-1-5l@1500ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7899975803463",
+   "em": "2026-12-28T10:43:35.097Z",
+   "motivo": "não está no OFF"
+  },
+  "tequila-jose-cuervo-ouro-750ml@750ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7501035010109",
+   "em": "2026-12-28T10:43:35.893Z",
+   "motivo": "sem foto no OFF"
+  },
+  "tremocos-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "18678",
+   "em": "2026-12-28T10:43:36.688Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "vinho-el-lemur-cabernet-sauvignon-750ml@750ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "760532365168",
+   "em": "2026-12-28T10:43:37.477Z",
+   "motivo": "não está no OFF"
+  },
+  "vodka-absolut-1l@1000ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7312040017034",
+   "em": "2026-12-28T10:43:42.652Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/731/204/001/7034/front_en.42.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7312040017034",
+    "license": "CC BY-SA",
+    "offNome": "Absolut Vodka",
+    "offQuantity": "1 l",
+    "marca": "Absolut, The Absolut Company Aktiebolag"
+   }
+  },
+  "whisky-drurys-900ml@900ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896010000139",
+   "em": "2026-12-28T10:43:48.144Z",
+   "motivo": "não está no OFF"
   }
  }
 }

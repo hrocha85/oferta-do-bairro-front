@@ -9836,6 +9836,364 @@
     "offNome": "PEITO DE FRANGO SEM OSSO CONGELADO",
     "marca": ""
    }
+  },
+  "papel-higienico-familiar-folha-dupla-30-m@12rolos": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-28T10:43:08.683Z"
+  },
+  "requeijao-catupiry@1500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:09.080Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2331287-400-400/g.jpg.jpg?v=639326020099300000",
+    "produtoUrl": "https://www.atacadao.com.br/requeijao-catupiry-51841/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Requeijão Catupiry 1,5kg",
+    "marca": "Catupiry",
+    "ean": "7896353301207"
+   }
+  },
+  "linguica-toscana-sadia-congelada@5000g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:09.540Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2323359-400-400/g.jpg.jpg?v=639325975310800000",
+    "produtoUrl": "https://www.atacadao.com.br/linguica-toscana-sadia-congelada-22113/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Linguiça Toscana Sadia Congelada 5kg",
+    "marca": "Sadia",
+    "ean": "7893000024014"
+   }
+  },
+  "refresco-liquido-tampico-frutas-citricas@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:09.626Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2324390-400-400/g.jpg.jpg?v=639325981371870000",
+    "produtoUrl": "https://www.atacadao.com.br/refresco-liquido-tampico-frutas-citricas-28159/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Refresco Líquido Tampico Frutas cítricas 2L",
+    "marca": "Tampico",
+    "ean": "95188798573"
+   }
+  },
+  "batata-lavada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-28T10:43:10.039Z"
+  },
+  "saco-plastico-extrusa-pack-picotado-20x28cm@500un": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:10.157Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2312260-400-400/g.jpg.jpg?v=639325916221370000",
+    "produtoUrl": "https://www.atacadao.com.br/saco-plastico-extrusa-pack-picotado-20x28cm-rolo-com-500-unidades-3063/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Saco Plástico Extrusa-Pack Picotado 20x28cm 500un",
+    "marca": "Extrusa-Pack",
+    "ean": "7898415551636"
+   }
+  },
+  "arroz-pateko-agulhinha-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-28T10:43:11.194Z"
+  },
+  "biscoito-recheado-passatempo-nestle-chocolate@130g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:11.785Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2333214-400-400/g.jpg.png?v=639326030731800000",
+    "produtoUrl": "https://www.atacadao.com.br/biscoito-recheado-passatempo-nestle-chocolate-pacote-com-130g-55979/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Biscoito Recheado Passatempo Nestlé Chocolate 130g",
+    "marca": "Passatempo",
+    "ean": "7891000241356"
+   }
+  },
+  "chuchu@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:11.938Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680465623781.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/118306/chuchu",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CHUCHU",
+    "marca": ""
+   }
+  },
+  "panettone-bauducco-908g@908g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:12.701Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1702566118655.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/204918/panettone-bauducco-908g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PANETTONE BAUDUCCO 908G",
+    "marca": ""
+   }
+  },
+  "tomate-extra@200g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:13.592Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680478515818.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/205276/tomate-extra",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "TOMATE EXTRA",
+    "marca": ""
+   }
+  },
+  "morango-250g@250g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:13.613Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1727730879708.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/205880/morango-250g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MORANGO 250G",
+    "marca": ""
+   }
+  },
+  "suco-aurora-uva-tampa-1-5l@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:14.599Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1720191922646.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/207810/suco-aurora-uva-tampa-15l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SUCO AURORA UVA TAMPA 1.5L",
+    "marca": ""
+   }
+  },
+  "abacaxi-perola-un-t5@100g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:15.508Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1787665404612.PNG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215407/abacaxi-perola-un-t5",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "ABACAXI PEROLA UN T5",
+    "marca": ""
+   }
+  },
+  "suco-aurora-uva-branco-integral-1-5l@1500ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:15.525Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1702926329150.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/210837/suco-aurora-uva-branco-integral-15l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "SUCO AURORA UVA BRANCO INTEGRAL 1.5L",
+    "marca": ""
+   }
+  },
+  "batata-lavada@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:16.179Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680464225391.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215490/batata-lavada",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "BATATA LAVADA",
+    "marca": ""
+   }
+  },
+  "tomate-italiano@200g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:17.215Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680478564478.jpeg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215534/tomate-italiano",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "TOMATE ITALIANO",
+    "marca": ""
+   }
+  },
+  "nestle-grego-calda-morango-90g@90g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:17.614Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1695068176440.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/218288/nestle-grego-calda-morango-90g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "NESTLE GREGO CALDA MORANGO 90G",
+    "marca": ""
+   }
+  },
+  "pimentao-amarelo@300g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:17.767Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1680477242859.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/215528/pimentao-amarelo",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PIMENTÃO AMARELO",
+    "marca": ""
+   }
+  },
+  "cerveja-heineken-original-350ml-lata@350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:19.143Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1767023953964.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/221705/cerveja-heineken-original-350ml-lata",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CERVEJA HEINEKEN ORIGINAL 350ML LATA",
+    "marca": ""
+   }
+  },
+  "drumet-de-frango-congelado@2200g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:19.377Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1681145609705.jpeg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/272269/drumet-de-frango-congelado",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "DRUMET DE FRANGO CONGELADO",
+    "marca": ""
+   }
+  },
+  "linguica-toscana-seara@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:20.261Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1681772291619.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/272290/linguica-toscana-seara",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "LINGUIÇA TOSCANA SEARA",
+    "marca": ""
+   }
+  },
+  "espumante-chuva-de-prata-branco-660ml@660ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:21.169Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/BEBIDAFERMEN1588887478152.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/35139/espumante-chuva-de-prata-branco-660ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "ESPUMANTE CHUVA DE PRATA BRANCO 660ML",
+    "marca": ""
+   }
+  },
+  "refrigerante-lata-fanta-maracuja-350-ml@350ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:21.171Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1658930943664.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/64836/refrigerante-lata-fanta-maracuja-350-ml",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "REFRIGERANTE LATA FANTA MARACUJÁ 350 ML",
+    "marca": ""
+   }
+  },
+  "refrigerante-guarana-antarctica-2l@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:22.217Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891991001342.png",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/65165/refrigerante-guarana-antarctica-2l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "REFRIGERANTE GUARANÁ ANTARCTICA 2L",
+    "marca": ""
+   }
+  },
+  "refrigerante-pepsi-cola-2l@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:23.127Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1721137801785.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/65305/refrigerante-pepsi-cola-2l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "REFRIGERANTE PEPSI COLA 2L",
+    "marca": ""
+   }
+  },
+  "refrigerante-pepsi-cola-zero-2l@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:23.285Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/adicional/1681478336619.JPG",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/65308/refrigerante-pepsi-cola-zero-2l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "REFRIGERANTE PEPSI COLA ZERO 2L",
+    "marca": ""
+   }
+  },
+  "refrigerante-pepsi-twist-2l@2000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:24.478Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/images/webp/REFRIGERANTE1588888836125.webp",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/65315/refrigerante-pepsi-twist-2l",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "REFRIGERANTE PEPSI TWIST 2L",
+    "marca": ""
+   }
+  },
+  "chocottone-bauducco-908-gramas@908g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-28T10:43:24.619Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891962055312.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/95441/chocottone-bauducco-908-gramas",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "CHOCOTTONE BAUDUCCO 908 GRAMAS",
+    "marca": ""
+   }
   }
  }
 }

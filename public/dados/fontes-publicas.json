@@ -1,19 +1,19 @@
 {
- "atualizadoEm": "2026-12-25T07:41:36-03:00",
+ "atualizadoEm": "2026-12-28T07:42:26-03:00",
  "redes": [
   {
    "rede": "Atacadão",
    "nome": "Atacadão",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-25T07:24:51-03:00",
-   "ofertas": 246,
+   "ultimaBuscaEm": "2026-12-28T07:23:12-03:00",
+   "ofertas": 216,
    "status": "atualizado"
   },
   {
    "rede": "Assaí",
    "nome": "Assaí",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-25T07:25:30-03:00",
+   "ultimaBuscaEm": "2026-12-28T07:28:56-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -21,24 +21,24 @@
    "rede": "Fort Atacadista",
    "nome": "Fort Atacadista",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-25T07:26:05-03:00",
-   "ofertas": 122,
+   "ultimaBuscaEm": "2026-12-28T07:25:24-03:00",
+   "ofertas": 172,
    "status": "atualizado"
   },
   {
    "rede": "Extra",
    "nome": "Extra",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-25T07:27:04-03:00",
-   "ofertas": 195,
+   "ultimaBuscaEm": "2026-12-28T07:24:51-03:00",
+   "ofertas": 131,
    "status": "atualizado"
   },
   {
    "rede": "Colosso",
    "nome": "Colosso",
    "tipoFonte": "site",
-   "ultimaBuscaEm": "2026-12-25T07:24:53-03:00",
-   "ofertas": 16,
+   "ultimaBuscaEm": "2026-12-28T07:22:27-03:00",
+   "ofertas": 44,
    "status": "atualizado"
   },
   {
@@ -61,15 +61,15 @@
    "rede": "Varandas",
    "nome": "Varandas",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-25T07:40:25-03:00",
-   "ofertas": 61,
+   "ultimaBuscaEm": "2026-12-28T07:41:00-03:00",
+   "ofertas": 92,
    "status": "atualizado"
   },
   {
    "rede": "Babaloo",
    "nome": "Babaloo",
    "tipoFonte": "site",
-   "ultimaBuscaEm": null,
+   "ultimaBuscaEm": "2026-12-28T07:22:28-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   }
