@@ -1,5 +1,5 @@
 {
- "atualizadoEm": "2026-12-28T07:42:26-03:00",
+ "atualizadoEm": "2026-12-28T07:55:00-03:00",
  "redes": [
   {
    "rede": "Atacadão",
@@ -42,10 +42,18 @@
    "status": "atualizado"
   },
   {
+   "rede": "Colosso",
+   "nome": "Colosso",
+   "tipoFonte": "instagram",
+   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
+   "ofertas": 34,
+   "status": "atualizado"
+  },
+  {
    "rede": "Rede Krill",
    "nome": "Rede Krill",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-25T07:45:00-03:00",
+   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -53,7 +61,7 @@
    "rede": "Viva la Fruta",
    "nome": "Viva la Fruta",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-25T07:45:00-03:00",
+   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "atualizadoEm": "2026-12-28T10:43:52.378Z",
+  "atualizadoEm": "2026-12-28T10:54:52.774Z",
   "porChave": {
     "cerveja-heineken-lata-269-ml": "cerveja-lata",
     "biscoito-mabel-leite-maisena": "produto-generico",
@@ -17,6 +17,7 @@
     "linguica-toscana-sabor-braganca-congelada": "linguica-toscana",
     "gin-rock-s-tradicional-strawberry": "cat-bebida",
     "lombo-temperado-frimesa-congelado": "cat-acougue",
+    "lombo-suino-temperado-seara": "cat-acougue",
     "biscoito-recheado-nestle-sabores": "biscoito-recheado-pacote",
     "mop-giratorio-chic-lar-3-em-1": "produto-generico",
     "biscoito-cracker-adria-varios-sabores": "produto-generico",
@@ -25,6 +26,7 @@
     "papel-higienico-neve-folha-dupla-20m": "produto-generico",
     "pneu-dunlop-sp-fm800-195-55-r15-185-65-r15": "produto-generico",
     "bolo-decorado-kg": "produto-generico",
+    "chantymix-amelia": "produto-generico",
     "locao-hidratante-corporal-neutrogena-hidrata-e-suaviza-hidrata-revitaliza": "produto-generico",
     "frisante-macaw-750ml": "cat-bebida",
     "salmao-em-pedacos-costa-sul-congelado": "cat-congelado",
@@ -46,6 +48,7 @@
     "agua-mineral-minalba-sem-gas": "cat-bebida",
     "lava-roupas-em-po-tixan-ype-ct": "produto-generico",
     "limpador-veja": "multiuso-spray",
+    "tremocos-em-conservas": "produto-generico",
     "biscoito-rosquinha-mabel-varios-sabores": "produto-generico",
     "molho-de-tomate-pomarola-tradicional": "molho-tomate-pouch",
     "saco-de-lixo-embalixo-mega-economico-100l-50l-30l": "produto-generico",
@@ -67,6 +70,7 @@
     "fralda-huggies-supreme-care": "fralda-infantil-pacote",
     "shampoo-seda-varios-tipos": "produto-generico",
     "manta-de-pernil-com-batata-e-alecrim-100-g": "cat-hortifruti",
+    "guarana-antarctica-zero-e-tradicional": "cat-bebida",
     "cappuccino-soluvel-l-or-caramelo-chocolate": "produto-generico",
     "espumante-conde-foucauld-750ml-tipos": "espumante-garrafa",
     "bala-de-gelatina-fini-80-g-90-g": "produto-generico",
@@ -80,6 +84,7 @@
     "absorvente-interno-o-b-super-medio": "absorvente-pacote",
     "absorvente-com-abas-intimus-gel-soft-com-8-unidades": "absorvente-pacote",
     "bebida-alcoolica-dom-tapparo-doce-de-leite-pistache": "cat-bebida",
+    "ave-supreme-temperado-sadia": "cat-acougue",
     "kit-monange-shampoo-300-ml-condicionador-170-ml-lisos-hidratacao": "kit-shampoo-condicionador",
     "acai-polpa-amazonia-original": "cat-congelado",
     "ketchup-quero-400-g": "ketchup-squeeze",
@@ -87,6 +92,7 @@
     "fralda-huggies-rapida-absorcao": "fralda-infantil-pacote",
     "salgadinho-de-milho-doritos-queijo-nacho": "produto-generico",
     "farinha-de-trigo-dona-benta-tradicional": "farinha-trigo-pacote",
+    "alho-triturado-okker": "produto-generico",
     "biscoito-wafer-hershey-s-ao-leite-102-g": "produto-generico",
     "tender-seara-bolinha": "cat-acougue",
     "lava-roupas-liquido-omo-900-ml": "lava-roupas-liquido-frasco",
@@ -102,8 +108,10 @@
     "presunto-fatiado-seara-180-g": "presunto-fatiado",
     "fraldinha-bovina-friboi-a-vacuo": "cat-acougue",
     "agua-de-coco-taeq-tp-200-ml": "produto-generico",
+    "cerveja-brahma": "cat-bebida",
     "barra-de-proteina-emana-chocolate-pacoca": "produto-generico",
     "bife-ancho-bovino-maturatta-resfriado-congelado": "cat-acougue",
+    "coxinha-da-asa": "cat-acougue",
     "doce-de-leite-la-serenissima-400-g": "produto-generico",
     "sorvete-nobrelli-varios-sabores": "cat-congelado",
     "aparelho-depilatorio-venus-refil": "produto-generico",
@@ -133,12 +141,14 @@
     "detergente-liquido-ype-clear-500-ml": "produto-generico",
     "espumante-casa-perini-750ml-tipos": "espumante-garrafa",
     "licor-1922-bananinha-ou-doce-de-leite-700ml": "cat-bebida",
+    "guardanapo-whitepapper-30x30cm": "produto-generico",
     "saco-para-lixo-dover-pia-banheiro": "produto-generico",
     "champagne-veuve-clicquot-brut-c-cartucho-750ml": "espumante-garrafa",
     "espumante-saint-germain-660ml-tipos": "espumante-garrafa",
     "cerveja-eisenbahn-lata-sleek-350-ml": "cerveja-lata",
     "fritadeira-sem-oleo-mondial-110v-220v-5-l": "produto-generico",
     "lava-roupas-liquido-omo-ciclo-rapido-1-4-litros": "lava-roupas-liquido-frasco",
+    "pepino-ou-pickles-em-conserva-nativus": "produto-generico",
     "bis-lacta-chocolate-ao-leite-100-8-g": "produto-generico",
     "agua-sanitaria-super-candida-2-litros": "produto-generico",
     "espumante-ponto-nero-750ml": "espumante-garrafa",
@@ -160,6 +170,7 @@
     "folha-de-aluminio-pratsy-30-cm-x-4-m": "produto-generico",
     "molho-de-tomate-refogado-stella-d-oro-300-g": "molho-tomate-pouch",
     "ice-smirnoff-269ml-sabores": "cat-bebida",
+    "espumante-sidra-cereser-maca": "cat-bebida",
     "palmito-pupunha-inteiro-qualita-270-g": "produto-generico",
     "arroz-pateko-agulhinha-tipo-1": "arroz-pacote-1kg",
     "champagne-moet-chandon-nectar-imperial-brut-750ml": "cat-bebida",
@@ -182,11 +193,14 @@
     "mandioca-aipim": "cat-hortifruti",
     "oleo-capilar-pantene-pump": "produto-generico",
     "fralda-roupinha-huggies-varios-tamanhos": "fralda-infantil-pacote",
+    "papel-toalha-pratica": "produto-generico",
     "macarrao-com-ovos-todeschini-varios-tipos": "produto-generico",
+    "alcool-tupi": "produto-generico",
     "desinfetante-lysoform-fragrancias-1-litro": "desinfetante-frasco",
     "shampoo-infantil-huggies-fragrancias": "produto-generico",
     "licor-amarula-750ml-sabores": "cat-bebida",
     "absorvente-intimus-gel-com-abas-lv-pg": "absorvente-pacote",
+    "nozes-mariposa-descascada": "produto-generico",
     "biscoito-porto-alegre": "produto-generico",
     "salgadinho-batata-chips-bulnez-natural-cebola-e-salsa": "produto-generico",
     "pao-de-forma-pullman-tradicional-480-g": "pao-forma-pacote",
@@ -201,18 +215,24 @@
     "milho-ervilha-etti-sache": "produto-generico",
     "limpador-cremoso-cif-450ml": "produto-generico",
     "amaciante-roupas-concentrado-comfort-1-litro": "amaciante-frasco",
+    "pernil-s-osso-temperado-seara-pc": "cat-acougue",
     "sabonete-vegetal-giovanna-baby-varias-fragrancias": "sabonete-barra",
     "azeitona-verde-bulnez-fatiada-sem-caroco": "produto-generico",
     "extrato-de-tomate-elefante": "produto-generico",
+    "ameixa-seca-s-caroco": "produto-generico",
     "file-de-tilapia-seara-congelada-iqf": "cat-congelado",
     "vodka-absolut-750ml-sabores": "vodka-garrafa",
     "queijo-de-coalho-ipanema-espeto": "produto-generico",
     "sabonete-francis-varias-fragrancias": "sabonete-barra",
     "cafe-em-graos-pilao-especial-espresso": "cafe-torra-moida-pacote",
+    "vinho-santa-loreto-chileno-tinto": "vinho-tinto-garrafa",
     "pao-de-queijo-top-sabor-mineiro-congelado": "cat-congelado",
     "nozes-com-casca": "cat-hortifruti",
+    "costelinha-suina-sadia": "cat-acougue",
     "lava-roupas-liquido-mon-bijou-azul-verde": "lava-roupas-liquido-frasco",
+    "abacaxi-em-calda-cananeia": "produto-generico",
     "bebida-mista-kapo-sabores": "cat-bebida",
+    "cerveja-imperio": "cat-bebida",
     "carne-bovina-fraldinha-friboi-resfriada": "cat-acougue",
     "macarrao-com-ovos-adria-espaguete-8-ou-parafuso-500-g": "produto-generico",
     "cafe-l-or-varios-tipos": "cafe-torra-moida-pacote",
@@ -223,6 +243,7 @@
     "queijo-minas-frescal-fazenda-bela-vista-100-g": "produto-generico",
     "limpador-em-po-cif-limpeza-pesada": "cat-limpeza",
     "amaciante-roupas-concentrado-comfort": "amaciante-frasco",
+    "bombom-garoto-sortidos": "produto-generico",
     "chocolate-em-tablete-lacta-80-g-90-g-98-g-104-g": "chocolate-barra",
     "arroz-com-lentilha-linguica-e-cebola-dourada-100-g": "cat-hortifruti",
     "sabonete-dove-c-6-un": "sabonete-barra",
@@ -232,11 +253,13 @@
     "sopa-kodilar-creme-de-cebola": "produto-generico",
     "guardanapo-de-papel-bellevue-20x22-5-cm": "produto-generico",
     "espumante-salton-varios-tipos": "espumante-garrafa",
+    "espumante-chuva-de-prata-branca": "espumante-garrafa",
     "suco-nectar-pioneiro-laranja": "suco-pet",
     "bolo-cacarola-250-g": "produto-generico",
     "whisky-escoces-johnnie-walker-red-label-1-litro": "whisky-garrafa",
     "pessego-em-caldas-ole-metades": "produto-generico",
     "guarana-antarctica-ou-guarana-antarctica-zero-pet-1-5-litro": "produto-generico",
+    "pernil-semi-desossado-sadia-pc": "cat-acougue",
     "iogurte-liquido-danone-1-25-kg": "iogurte-pote",
     "torrada-bauducco-adria-varios-sabores": "produto-generico",
     "desodorante-aerossol-rexona-varias-fragrancias": "desodorante-aerossol",
@@ -260,18 +283,22 @@
     "biscoito-adria-mousse-varios-sabores": "produto-generico",
     "farinha-de-trigo-venturelli-tipo-1": "farinha-trigo-pacote",
     "salgadinho-doritos-queijo-nacho-75-g": "produto-generico",
+    "kani-kama-planalto": "produto-generico",
     "bebida-lactea-uht-qualita-chocolate-200-ml": "produto-generico",
     "lombo-de-bacalhau-dessalgado-bom-porto-congelado": "cat-congelado",
     "liquidificador-mondial-550w-220v-127v": "produto-generico",
     "gin-bombay-sapphire-750ml": "cat-bebida",
     "leite-de-coco-sococo": "produto-generico",
     "farofa-pronta-panzan-tradicional": "produto-generico",
+    "panettone-tommy-frutas": "panettone-caixa",
     "amaciante-de-roupas-downy-brisa-de-verao-1-litro": "amaciante-frasco",
     "farinha-lactea-nestle-lata-360-g": "produto-generico",
     "creme-dental-oral-b-4-em-1-lv-6-pg-5": "produto-generico",
     "drink-skol-beats-lata-sabores": "cat-bebida",
     "whisky-johnnie-walker-blue-label-750ml": "whisky-garrafa",
+    "azeite-portugues-bom-dia": "azeite-vidro",
     "biscoito-belvita-leite-mel-e-cacau": "produto-generico",
+    "posta-de-bacalhau-seara": "cat-congelado",
     "absorvente-intimus-noturno": "absorvente-pacote",
     "salsicha-hot-dog-perdigao-cry-500-g": "salsicha-hot-dog",
     "lava-roupas-liquido-tixan-ype": "lava-roupas-liquido-frasco",
@@ -371,6 +398,7 @@
     "pao-de-alho-mestre-pao-tradicional": "produto-generico",
     "cafe-soluvel-pilao-sache": "produto-generico",
     "camarao-costa-sul-congelado-descascado-cozido-45-80": "camarão-congelado",
+    "nugget-de-chester-perdigao": "cat-congelado",
     "lava-roupas-em-po-brilhante-1-6kg": "produto-generico",
     "gin-apogee-1-litro-sabores": "cat-bebida",
     "cerveja-coronita-garrafa-210-ml": "cerveja-long-neck",
@@ -378,8 +406,11 @@
     "refrigerante-coca-cola-tradicional-zero": "cat-bebida",
     "acem-bovino-em-cubos-atp-congelado-kg": "produto-generico",
     "gin-tanqueray-375ml-london-dry": "cat-bebida",
+    "lombo-suino-in-natura-sadia": "cat-acougue",
     "batata-palha-bulnez": "produto-generico",
     "sabonete-infantil-huggies-fragrancias": "sabonete-barra",
+    "pessego-em-calda-cananeia": "produto-generico",
+    "bife-ancho-entrecorte-na-brasa-perdigao": "cat-acougue",
     "filtro-de-papel-melitta-102-103-aroma-max": "produto-generico",
     "tempero-facil-kodilar-varios-tipos": "produto-generico",
     "azeitona-verde-la-violetera-ou-la-preferida": "produto-generico",
@@ -403,11 +434,12 @@
     "costela-suina-na-brasa-perdigao-congelada": "costela-pacote",
     "leite-fermentado-elege-sabores": "produto-generico",
     "maionese-hellmann-s-tradicional-250-g": "maionese-pote",
-    "bombom-garoto-sortidos": "produto-generico",
     "nuggets-de-frango-sadia-300-g": "produto-generico",
+    "azeitona-verde-fatiada": "produto-generico",
     "achocolatado-em-po-toddy-sache-700-g": "produto-generico",
     "gin-ingles-beefeater-750ml": "cat-bebida",
     "capsulas-para-cafe-pilao-espresso-12-intenso-com-10-unidades": "produto-generico",
+    "folha-aluminio-wyda": "produto-generico",
     "desinfetante-bak-ype": "desinfetante-frasco",
     "shampoo-pantene-bambu-200-ml": "produto-generico",
     "batata-assada-com-alecrim-100-g": "cat-hortifruti",
@@ -475,25 +507,31 @@
       "nome": "Produto genérico",
       "descricaoPrompt": "generic grocery product pack with blank label",
       "categoria": "outros",
-      "quantidadeProdutos": 211
+      "quantidadeProdutos": 225
     },
     "cat-bebida": {
       "nome": "Bebida genérica",
       "descricaoPrompt": "generic beverage bottle on shelf",
       "categoria": "bebidas",
-      "quantidadeProdutos": 37
-    },
-    "vinho-tinto-garrafa": {
-      "nome": "Vinho tinto garrafa",
-      "descricaoPrompt": "red wine bottle 750ml with plain neck label area",
-      "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 22
+      "quantidadeProdutos": 41
     },
     "cat-acougue": {
       "nome": "Produto açougue genérico",
       "descricaoPrompt": "raw meat tray generic butcher",
       "categoria": "acougue",
-      "quantidadeProdutos": 17
+      "quantidadeProdutos": 25
+    },
+    "vinho-tinto-garrafa": {
+      "nome": "Vinho tinto garrafa",
+      "descricaoPrompt": "red wine bottle 750ml with plain neck label area",
+      "categoria": "bebidas-alcool",
+      "quantidadeProdutos": 23
+    },
+    "cat-congelado": {
+      "nome": "Congelado genérico",
+      "descricaoPrompt": "frozen food box with frost effect plain",
+      "categoria": "congelados",
+      "quantidadeProdutos": 14
     },
     "cat-hortifruti": {
       "nome": "Produto hortifrúti genérico",
@@ -501,17 +539,11 @@
       "categoria": "hortifruti",
       "quantidadeProdutos": 13
     },
-    "cat-congelado": {
-      "nome": "Congelado genérico",
-      "descricaoPrompt": "frozen food box with frost effect plain",
-      "categoria": "congelados",
-      "quantidadeProdutos": 12
-    },
     "espumante-garrafa": {
       "nome": "Espumante garrafa",
       "descricaoPrompt": "sparkling wine bottle with foil neck, generic",
       "categoria": "bebidas-alcool",
-      "quantidadeProdutos": 12
+      "quantidadeProdutos": 13
     },
     "sabonete-barra": {
       "nome": "Sabonete barra",
@@ -615,6 +647,12 @@
       "categoria": "limpeza",
       "quantidadeProdutos": 4
     },
+    "panettone-caixa": {
+      "nome": "Panettone caixa",
+      "descricaoPrompt": "panettone tall box festive colors but no readable text",
+      "categoria": "padaria",
+      "quantidadeProdutos": 4
+    },
     "pao-forma-pacote": {
       "nome": "Pão de forma",
       "descricaoPrompt": "sliced bread loaf in clear bag with tie",
@@ -645,17 +683,17 @@
       "categoria": "mercearia",
       "quantidadeProdutos": 3
     },
-    "panettone-caixa": {
-      "nome": "Panettone caixa",
-      "descricaoPrompt": "panettone tall box festive colors but no readable text",
-      "categoria": "padaria",
-      "quantidadeProdutos": 3
-    },
     "vodka-garrafa": {
       "nome": "Vodka garrafa",
       "descricaoPrompt": "vodka clear bottle tall, unbranded",
       "categoria": "bebidas-alcool",
       "quantidadeProdutos": 3
+    },
+    "azeite-vidro": {
+      "nome": "Azeite vidro",
+      "descricaoPrompt": "olive oil glass bottle dark, plain label",
+      "categoria": "mercearia",
+      "quantidadeProdutos": 2
     },
     "batata": {
       "nome": "Batata",
@@ -726,12 +764,6 @@
     "acucar-pacote-1kg": {
       "nome": "Açúcar pacote 1 kg",
       "descricaoPrompt": "sugar bag one kilo white panel",
-      "categoria": "mercearia",
-      "quantidadeProdutos": 1
-    },
-    "azeite-vidro": {
-      "nome": "Azeite vidro",
-      "descricaoPrompt": "olive oil glass bottle dark, plain label",
       "categoria": "mercearia",
       "quantidadeProdutos": 1
     },

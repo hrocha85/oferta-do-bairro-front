@@ -481,14 +481,14 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898959899140",
-   "em": "2026-12-21T10:47:21.755Z",
+   "em": "2026-12-28T10:54:45.921Z",
    "motivo": "não está no OFF"
   },
   "ameixa-s-caroco-kg@por-kg": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "12669",
-   "em": "2026-12-21T10:47:22.551Z",
+   "em": "2026-12-28T10:54:46.714Z",
    "motivo": "não está no OFF"
   },
   "azeitona-verde-s-caroco-kg@por-kg": {
@@ -502,7 +502,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891203058119",
-   "em": "2026-12-21T10:47:24.152Z",
+   "em": "2026-12-28T10:54:47.512Z",
    "motivo": "OFF sem tamanho"
   },
   "cerveja-heineken-350ml@350ml": {
@@ -586,7 +586,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "18937",
-   "em": "2026-12-21T10:47:30.553Z",
+   "em": "2026-12-28T10:54:48.308Z",
    "motivo": "sem foto no OFF"
   },
   "ovos-codorna-desc-converv-kg@por-kg": {
@@ -607,28 +607,28 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891962018546",
-   "em": "2026-12-21T10:47:42.215Z",
+   "em": "2026-12-28T10:54:49.104Z",
    "motivo": "marca do OFF não aparece no nome"
   },
   "papel-toalha-pratica-c-2un@2un": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898644830342",
-   "em": "2026-12-21T10:47:43.365Z",
+   "em": "2026-12-28T10:54:49.901Z",
    "motivo": "não está no OFF"
   },
   "pessego-calda-cananeia-400g@400g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898959899171",
-   "em": "2026-12-21T10:47:44.156Z",
+   "em": "2026-12-28T10:54:50.693Z",
    "motivo": "não está no OFF"
   },
   "postas-bacalhau-seara-800g@800g": {
    "status": "sem-foto",
    "regras": 1,
    "ean": "7894904261437",
-   "em": "2026-12-21T10:47:49.445Z",
+   "em": "2026-12-28T10:54:51.486Z",
    "motivo": "não está no OFF"
   },
   "refrigerante-guarana-antarctica-2l@2000ml": {
