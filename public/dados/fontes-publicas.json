@@ -1,12 +1,12 @@
 {
- "atualizadoEm": "2026-12-28T07:55:00-03:00",
+ "atualizadoEm": "2026-12-29T07:40:02-03:00",
  "redes": [
   {
    "rede": "Atacadão",
    "nome": "Atacadão",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-28T07:23:12-03:00",
-   "ofertas": 216,
+   "ultimaBuscaEm": "2026-12-29T07:19:01-03:00",
+   "ofertas": 269,
    "status": "atualizado"
   },
   {
@@ -21,31 +21,31 @@
    "rede": "Fort Atacadista",
    "nome": "Fort Atacadista",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-28T07:25:24-03:00",
-   "ofertas": 172,
+   "ultimaBuscaEm": "2026-12-29T07:21:22-03:00",
+   "ofertas": 245,
    "status": "atualizado"
   },
   {
    "rede": "Extra",
    "nome": "Extra",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-28T07:24:51-03:00",
-   "ofertas": 131,
+   "ultimaBuscaEm": "2026-12-29T07:19:02-03:00",
+   "ofertas": 199,
    "status": "atualizado"
   },
   {
    "rede": "Colosso",
    "nome": "Colosso",
    "tipoFonte": "site",
-   "ultimaBuscaEm": "2026-12-28T07:22:27-03:00",
-   "ofertas": 44,
+   "ultimaBuscaEm": "2026-12-29T07:17:27-03:00",
+   "ofertas": 49,
    "status": "atualizado"
   },
   {
    "rede": "Colosso",
    "nome": "Colosso",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
+   "ultimaBuscaEm": "2026-12-29T07:26:00-03:00",
    "ofertas": 34,
    "status": "atualizado"
   },
@@ -53,7 +53,7 @@
    "rede": "Rede Krill",
    "nome": "Rede Krill",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
+   "ultimaBuscaEm": "2026-12-29T07:26:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -61,7 +61,7 @@
    "rede": "Viva la Fruta",
    "nome": "Viva la Fruta",
    "tipoFonte": "instagram",
-   "ultimaBuscaEm": "2026-12-28T07:47:00-03:00",
+   "ultimaBuscaEm": "2026-12-29T07:26:00-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   },
@@ -69,15 +69,15 @@
    "rede": "Varandas",
    "nome": "Varandas",
    "tipoFonte": "encarte",
-   "ultimaBuscaEm": "2026-12-28T07:41:00-03:00",
-   "ofertas": 92,
+   "ultimaBuscaEm": "2026-12-29T07:38:00-03:00",
+   "ofertas": 86,
    "status": "atualizado"
   },
   {
    "rede": "Babaloo",
    "nome": "Babaloo",
    "tipoFonte": "site",
-   "ultimaBuscaEm": "2026-12-28T07:22:28-03:00",
+   "ultimaBuscaEm": "2026-12-29T07:19:03-03:00",
    "ofertas": 0,
    "status": "sem-ofertas-publicas"
   }

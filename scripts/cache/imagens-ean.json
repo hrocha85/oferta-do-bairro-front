@@ -600,7 +600,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891962018553",
-   "em": "2026-12-21T10:47:36.587Z",
+   "em": "2026-12-29T10:41:18.545Z",
    "motivo": "marca do OFF não aparece no nome"
   },
   "panettone-tommy-frutas-400g@400g": {
@@ -649,7 +649,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7891991001373",
-   "em": "2026-12-21T10:47:51.336Z",
+   "em": "2026-12-29T10:41:19.348Z",
    "motivo": "marca do OFF não aparece no nome"
   },
   "requeijao-nestle-200g@200g": {
@@ -1063,6 +1063,27 @@
    "regras": 1,
    "ean": "7896010000139",
    "em": "2026-12-28T10:43:48.144Z",
+   "motivo": "não está no OFF"
+  },
+  "aguardente-velho-barreiro-cafe-910ml@910ml": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "27896050200869",
+   "em": "2026-12-29T10:41:16.938Z",
+   "motivo": "não está no OFF"
+  },
+  "farinha-de-rosca@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "12928",
+   "em": "2026-12-29T10:41:17.743Z",
+   "motivo": "oferta sem tamanho"
+  },
+  "tomate-carmem@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11594",
+   "em": "2026-12-29T10:41:20.146Z",
    "motivo": "não está no OFF"
   }
  }
