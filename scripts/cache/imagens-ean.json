@@ -264,7 +264,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "11396",
-   "em": "2026-12-14T22:14:11.323Z",
+   "em": "2026-12-30T10:44:27.624Z",
    "motivo": "não está no OFF"
   },
   "cereja-natal-kg@por-kg": {
@@ -327,7 +327,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "70904",
-   "em": "2026-12-14T22:14:32.249Z",
+   "em": "2026-12-30T10:44:30.804Z",
    "motivo": "sem foto no OFF"
   },
   "limao-kg@por-kg": {
@@ -376,7 +376,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "43",
-   "em": "2026-12-14T22:14:38.077Z",
+   "em": "2026-12-30T10:44:33.183Z",
    "motivo": "não está no OFF"
   },
   "morango-bandeja-200g@200g": {
@@ -404,7 +404,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "7898337980620",
-   "em": "2026-12-14T22:14:41.261Z",
+   "em": "2026-12-30T10:44:40.863Z",
    "motivo": "não está no OFF"
   },
   "pao-frances-kg-kg@por-kg": {
@@ -495,7 +495,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "18739",
-   "em": "2026-12-21T10:47:23.352Z",
+   "em": "2026-12-30T10:44:26.035Z",
    "motivo": "sem foto no OFF"
   },
   "bisc-panco-maisena-200g@200g": {
@@ -537,7 +537,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "63562",
-   "em": "2026-12-21T10:47:26.547Z",
+   "em": "2026-12-30T10:44:28.415Z",
    "motivo": "não está no OFF"
   },
   "coxao-duro-kg@por-kg": {
@@ -551,7 +551,7 @@
    "status": "sem-foto",
    "regras": 1,
    "ean": "9002490290450",
-   "em": "2026-12-21T10:47:28.144Z",
+   "em": "2026-12-30T10:44:30.009Z",
    "motivo": "sem foto no OFF"
   },
   "leite-de-coco-menina-200-ml@200ml": {
@@ -1085,6 +1085,118 @@
    "ean": "11594",
    "em": "2026-12-29T10:41:20.146Z",
    "motivo": "não está no OFF"
+  },
+  "batata-ruffles-original-115g@115g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7892840817978",
+   "em": "2026-12-30T10:44:26.833Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "creme-de-leite-italac-200g@200g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7898080640222",
+   "em": "2026-12-30T10:44:29.213Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/808/064/0222/front_en.7.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7898080640222",
+    "license": "CC BY-SA",
+    "offNome": "Creme de Leite UHT Italac",
+    "offQuantity": "200g",
+    "marca": "Italac"
+   }
+  },
+  "leite-fermentado-chamyto-450g@450g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7891000070444",
+   "em": "2026-12-30T10:44:31.597Z",
+   "motivo": "marca do OFF não aparece no nome"
+  },
+  "linguica-toscana-na-brasa-perdgao-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "25201",
+   "em": "2026-12-30T10:44:32.391Z",
+   "motivo": "não está no OFF"
+  },
+  "milho-verde-prd-200g@200g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7896292300507",
+   "em": "2026-12-30T10:44:33.980Z",
+   "motivo": "tamanho diferente (300 g)"
+  },
+  "mirtilo-125g@125g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7898963718017",
+   "em": "2026-12-30T10:44:34.773Z",
+   "motivo": "não está no OFF"
+  },
+  "pao-alho-reserva-one-bolinha-300g@300g": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7898337980668",
+   "em": "2026-12-30T10:44:35.574Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/833/798/0668/front_pt.3.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7898337980668",
+    "license": "CC BY-SA",
+    "offNome": "pão de alho bolinha tradicional",
+    "offQuantity": "300g",
+    "marca": "reservar one"
+   }
+  },
+  "picanha-bov-estancia-92-peca-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "407",
+   "em": "2026-12-30T10:44:41.844Z",
+   "motivo": "não está no OFF"
+  },
+  "presunto-sadia-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "43076",
+   "em": "2026-12-30T10:44:42.639Z",
+   "motivo": "sem foto no OFF"
+  },
+  "queijo-mussarela-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "57257",
+   "em": "2026-12-30T10:44:43.431Z",
+   "motivo": "não está no OFF"
+  },
+  "salg-doritos-qjo-nacho-140g@140g": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "7892840814540",
+   "em": "2026-12-30T10:44:44.229Z",
+   "motivo": "OFF sem tamanho"
+  },
+  "suco-uva-int-garibaldi-1-5l@1500ml": {
+   "status": "achou",
+   "regras": 1,
+   "ean": "7896034300819",
+   "em": "2026-12-30T10:44:45.024Z",
+   "match": {
+    "imageUrl": "https://images.openfoodfacts.org/images/products/789/603/430/0819/front_pt.4.400.jpg",
+    "produtoUrl": "https://br.openfoodfacts.org/produto/7896034300819",
+    "license": "CC BY-SA",
+    "offNome": "Suco de uva tinto integral",
+    "offQuantity": "1,5 litro",
+    "marca": "Garibaldi"
+   }
+  },
+  "vagem-macarrao-kg@por-kg": {
+   "status": "sem-foto",
+   "regras": 1,
+   "ean": "11600",
+   "em": "2026-12-30T10:44:45.825Z",
+   "motivo": "oferta sem tamanho"
   }
  }
 }

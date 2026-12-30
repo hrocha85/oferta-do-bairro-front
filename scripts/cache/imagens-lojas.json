@@ -6052,7 +6052,7 @@
   "papel-higienico-personal-vip-folha-dupla-30m@12rolos": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-15T10:48:38.723Z"
+   "em": "2026-12-30T10:44:19.044Z"
   },
   "guardanapo-de-papel-dadu-sachet@500un": {
    "status": "achou",
@@ -11438,6 +11438,234 @@
     "license": "loja",
     "fonteLoja": "Varandas",
     "offNome": "REQUEIJÃO VIGOR TRADICIONAL 500G",
+    "marca": ""
+   }
+  },
+  "refrigerante-tiss-varios-sabores@2000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:13.371Z"
+  },
+  "macarrao-instantaneo-apti-varios-sabores@70g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:14.093Z"
+  },
+  "creme-dental-even-jua-e-hortela@70g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:14.186Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2309166-400-400/g.jpg.jpg?v=639318826357830000",
+    "produtoUrl": "https://www.atacadao.com.br/creme-dental-even-jua-e-hortela-60035/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Creme Dental Even Juá e Hortelã 70g",
+    "marca": "Even",
+    "ean": "7896013106951"
+   }
+  },
+  "refrigerante-coca-cola-original-zero@2500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:14.282Z"
+  },
+  "energetico-dopping-varios-sabores@2000ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:14.588Z"
+  },
+  "beterraba@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:14.654Z"
+  },
+  "linguica-tipo-calabresa-perdigao-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:15.027Z"
+  },
+  "pao-de-forma-bulnez-tradicional@400g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:15.323Z"
+  },
+  "agua-de-coco-kero-coco@1000ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:15.398Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2324766-400-400/g.jpg.png?v=639325983601400000",
+    "produtoUrl": "https://www.atacadao.com.br/agua-de-coco-kero-coco-29746/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Água de Coco Kero Coco 1L",
+    "marca": "Kero Coco",
+    "ean": "7896828000239"
+   }
+  },
+  "arroz-branco-namorado-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:16.228Z"
+  },
+  "cafe-pilao-almofada-vacuo-tradicional-extraforte@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:17.102Z"
+  },
+  "agua-mineral-clarissima-pedra-bella-sem-gas@1500ml": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:17.436Z"
+  },
+  "queijo-mussarela-piracanjuba-fatiado@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:17.641Z"
+  },
+  "abobora-italiana@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:17.834Z"
+  },
+  "extrato-de-tomate-bonare@140g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:18.164Z"
+  },
+  "salame-italiano-fatiado-ceratti@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:18.380Z"
+  },
+  "carne-bovina-musculo-moida-reserva-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:19.525Z"
+  },
+  "arroz-bigua-longo-fino-tipo-1@5000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:19.532Z"
+  },
+  "alho-super-alho-bulnez-rainha-garlic-foods-triturado@2000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.240Z"
+  },
+  "sabonete-suave-maran-varias-fragrancias@80g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.255Z"
+  },
+  "feijao-carioca-5-estrelas-tipo-1@1000g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.275Z"
+  },
+  "pao-carvejinha-roseta@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.700Z"
+  },
+  "leite-condensado-moca-integral-lata@6x395g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.830Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2309406-400-400/g.jpg.png?v=639319690507630000",
+    "produtoUrl": "https://www.atacadao.com.br/leite-condensado-moca-integral-lata-19968/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Leite Condensado Moça Integral Lata 6x395g",
+    "marca": "Moça",
+    "ean": "7891000416952"
+   }
+  },
+  "banana-nanica@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:20.869Z"
+  },
+  "fatia-hungara-varios-sabores@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:21.142Z"
+  },
+  "carne-bovina-contra-file-friboi-bife-ancho-bovino-maturatta-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:21.567Z"
+  },
+  "cafe-bom-jesus-tradicional-extraforte-almofada-vacuo@500g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:21.637Z"
+  },
+  "bisteca-suina-carre-bisteca-resfriada-congelada-pedaco-fatiada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:21.910Z"
+  },
+  "pao-de-queijo-lanche-mini@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:22.110Z"
+  },
+  "bombom-nestle-especialidades@220g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:22.433Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2319391-400-400/g.jpg.jpg?v=639325952691570000",
+    "produtoUrl": "https://www.atacadao.com.br/bombom-nestle-especialidades-13570/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Bombom Nestlé Especialidades 220g",
+    "marca": "Nestlé",
+    "ean": "7891000457467"
+   }
+  },
+  "coxa-e-sobrecoxa-de-frango-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:22.585Z"
+  },
+  "carne-bovina-coxao-duro-miolo-de-alcatra-reserva-resfriada@por-kg": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:23.162Z"
+  },
+  "cachaca-d-ouro@475ml": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:23.379Z",
+   "match": {
+    "imageUrl": "https://atacadaobr.vteximg.com.br/arquivos/ids/2330935-400-400/g.jpg.jpg?v=639326018159130000",
+    "produtoUrl": "https://www.atacadao.com.br/cachaca-d’ouro-pet-com-475ml-51226/p",
+    "license": "loja",
+    "fonteLoja": "Atacadão",
+    "offNome": "Cachaça D’Ouro 475ml",
+    "marca": "D'Ouro",
+    "ean": "7898221931301"
+   }
+  },
+  "lava-roupas-em-po-tixan-ype-primavera@1600g": {
+   "status": "sem-foto",
+   "regras": 3,
+   "em": "2026-12-30T10:44:23.517Z"
+  },
+  "maionese-hellmanns-light-pet-500-gramas@500g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2026-12-30T10:44:25.189Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/1755270269852.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/51372/maionese-hellmanns-light-pet-500-gramas",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "MAIONESE HELLMANNS LIGHT PET 500 GRAMAS",
     "marca": ""
    }
   }
