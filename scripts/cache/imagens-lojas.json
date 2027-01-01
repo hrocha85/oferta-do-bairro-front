@@ -4723,7 +4723,7 @@
   "camarao-costa-sul-congelado-descascado-cozido-45-80@300g": {
    "status": "sem-foto",
    "regras": 3,
-   "em": "2026-12-23T10:48:02.994Z"
+   "em": "2027-01-01T10:43:19.826Z"
   },
   "bisnaguinha-pullman-artesano-bisnaga-na-chapa-original-brioche@300g": {
    "status": "sem-foto",
@@ -11802,6 +11802,19 @@
     "license": "loja",
     "fonteLoja": "Varandas",
     "offNome": "SIDRA LÍDER MAÇÃ 660ML",
+    "marca": ""
+   }
+  },
+  "panetone-panco-chocolate-400g@400g": {
+   "status": "achou",
+   "regras": 3,
+   "em": "2027-01-01T10:43:19.897Z",
+   "match": {
+    "imageUrl": "https://storage.googleapis.com/sicompra-files/uploads/catalogos/produtos/imagens/jpg/7891203063533.jpg",
+    "produtoUrl": "https://www.supermercadovarandasonline.com.br/produto/83353/panetone-panco-chocolate-400g",
+    "license": "loja",
+    "fonteLoja": "Varandas",
+    "offNome": "PANETONE PANCO CHOCOLATE 400G",
     "marca": ""
    }
   }
